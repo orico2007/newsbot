@@ -1873,3 +1873,60 @@ Next run: web, but only if a fetchable page offers rules outside the tested fami
 bars-cache is current again (last SPY bar 2026-11-24, branch updated 2026-11-25); the staleness flagged in run 89 is resolved. TLT/HYG/GLD still absent (145 symbols), so the credit/rates-filter direction stays closed unless scripts/fetch_bars.py adds them. No fetchable web page with rules outside tested families was found this run, so nothing was invented to fill the log.
 Variants tried: 0. Verdict: nothing promoted; challenger.py and live files untouched.
 Next run: web; if still nothing new, an exit-side or sleeve idea on the refreshed data.
+
+## 2026-11-28 (run 91) - ACTION ITEM for the daily improvement round: live code skips about 40% of the champion's mean-reversion signals (live-vs-backtest gap); plus first backtest of the `small` profile. Own idea. Scripts: lab_stopcap.py, lab_smallacct.py
+Data through 2026-11-24. Web: one search on position count / concentration for small accounts returned only generic pages (not fetched, unverified, nothing used): https://alphaarchitect.com/how-many-stocks-should-be-in-your-portfolio-a-practical-guide-to-portfolio-construction/ , https://setup4alpha.substack.com/p/low-drawdown-nasdaq-mean-reversion
+
+### 1. The 12% stop cap
+Mechanism: mr.detect sets stop = price - 4 x ATR14. bot._enter_signal passes it to risk.evaluate_entry as `override`; evaluate_entry returns "structure stop X% beyond max risk 12.0%" when it is farther than swing.long.max_stop_pct = 12. So live skips every mr signal with ATR14 > 3% of price. sweep.sim, used by every backtest, has no such cap. Combined with vol_min 1.75, live keeps only a narrow volatility band.
+Reproduced end to end with the real Engine._mr_scan and a mock broker: ATR 0.9% entered; ATR 3.8% and 8.4% journaled "blocked ... beyond max risk 12.0%". The journal has no real mr signal blocked this way yet (3 such rows, all chart-pattern trades). Live ATR and sweep ATR agree on accept/reject for all 488 signals. Stop distance over signals: median 11.1%, p90 18.3%, max 36.7%, 40% above 12%.
+Live gate accepts 291 of 488 signals, rejects 197 (2021 34/65, 2023 34/96, 2024 35/128, 2025 40/90, 2026 53/103).
+
+Standard portfolio 10% x 12, 4/day, flat size (lab.portfolio; realized-only DD). 3 fix options tried (clamp 12, cap 16, cap 20); the other rows are existing behaviour or diagnostics.
+| Variant | Trades | Win % | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| documented backtest (no cap) | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 | 4.11/.12/2.70/11.74/3.10/4.10 |
+| LIVE ACTUAL (reject ATR>3%) | 139 | 77.7 | 2.76 | 17.3 | 2.4 | 2.75 | 1.42/.26/2.49/6.38/2.81/2.13 |
+| only the rejected signals | 120 | 77.5 | 5.90 | 42.2 | 1.5 | 6.42 | 71.5/0/2.42/32.7/3.28/5.63 |
+| clamp stop to 12%, keep all | 243 | 77.8 | 3.82 | 60.2 | 2.5 | 3.47 | 4.11/.12/2.70/11.74/3.10/2.97 |
+| reject only if stop >16% | 194 | 76.3 | 3.36 | 33.5 | 2.5 | 2.53 | 3.24/.12/2.23/8.96/3.98/1.89 |
+| reject only if stop >20% | 224 | 76.8 | 3.65 | 47.0 | 2.5 | 3.51 | 3.24/.12/2.38/11.23/2.73/3.04 |
+With the live clipped size tilt (PF size-weighted): no cap PF 5.07 / ret 71.9 / DD 2.0; live actual 3.53 / 19.7 / 1.5; clamp 12 4.42 / 68.5 / 2.3.
+Dollar simulator with daily mark-to-market DD, $100k, flat: no cap ret 61.8, DD 3.0, worst trade -0.9% of equity; live actual 17.0, 2.4, -0.7; clamp 12 59.1, 3.4, -1.3.
+Reading: in every non-2022 year no-cap beats live-actual on PF, and it holds in 2021-23 as well as 2024-25. The cap removes about 70% of return and saves almost no drawdown. Clamping the stop (tighter stop, same signals) also beats live-actual but is worse than no cap, mostly in 2026. All champion/challenger numbers in challengers.md describe the NO-CAP rule, which the bot is not running; live expectation as coded is roughly PF 2.6-2.8, not 3.3-4.4.
+Caveats: the universe is today's watchlist (survivorship bias is probably strongest in the volatile names the cap removes, so their edge is likely overstated). One bad gap in a volatile name costs more without the cap; at 10% size a 37% stop is about 3.7% of equity before gaps.
+Suggested fix for the daily round (a trading-rule change, so NOT applied here): exempt mr_* from the max_stop_pct rejection (e.g. an mr-specific max stop in rules.yaml passed to evaluate_entry; a 40% limit covers every backtest signal), keeping 10% sizing; add a test through Engine._mr_scan with a high-ATR stock. Note the same cap applies to the `small` profile.
+
+### 2. Second gap: live market gate on mr entries (bot._gate), not in backtests (daily-close reconstruction; 6 variants)
+| Variant (no stop cap unless stated) | Trades | PF | Return % | L12 PF |
+|---|---|---|---|---|
+| documented backtest | 243 | 4.24 | 62.9 | 4.76 |
+| only the lagging-sector veto | 214 | 4.84 | 60.2 | 5.59 |
+| only the kill-switch veto (SPY<=-2% or VIXY>=+10%) | 218 | 3.82 | 50.1 | 4.18 |
+| all gate vetoes | 192 | 4.15 | 47.1 | 4.87 |
+| LIVE as coded: stop cap AND gate | 105 | 2.58 | 12.2 | 2.33 |
+Lagging-sector veto: removes weak signals (traded alone: PF 1.61, return 2.0). Keep. Kill switch: the signals it blocks were very good (alone: 30 trades, win 90%, PF 11.3, return 9.9), but few and clustered, and it is a safety device: not recommending removal on this evidence. Bear-regime veto: never fires on these signals. News veto and earnings blackout cannot be backtested here.
+
+### 3. `small` profile ($1.5k, 25% x 4, 2/day, 95% gross, whole shares, no tilt), first test; 19 variants + sweeps
+Assumes the stop cap is FIXED (no cap). Not modelled: news, scan and chart-pattern trades sharing the same slots, daily-loss halt, earnings/news vetoes, FX and transfer fees.
+| Variant | Trades | Win % | PF ($) | Return % | MTM DD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| standard $100k 10% x 12 | 243 | 77.8 | 4.18 | 61.8 | 3.0 | 4.57 | 4.15/.12/2.62/11.37/3.13/3.98 |
+| small $1500 25% x 4 | 206 | 75.7 | 3.80 | 140.0 | 5.4 | 3.82 | 4.88/.14/2.38/11.47/2.49/3.39 |
+| small, fractional shares | 214 | 76.2 | 3.65 | 169.2 | 6.0 | 3.56 | 4.49/.12/2.17/12.01/2.71/3.13 |
+| $1500 33% x 3 | 198 | 75.3 | 3.35 | 190.3 | 7.7 | 2.92 | 4.58/.12/1.99/14.63/2.44/2.58 |
+| $1500 50% x 2, 1/day | 145 | 69.7 | 2.20 | 123.8 | 11.1 | 1.81 | 3.57/.13/1.64/8.25/1.77/1.44 |
+| $1500 20% x 5 | 203 | 75.4 | 3.74 | 91.2 | 4.2 | 3.58 | 4.08/.14/2.63/9.98/2.86/3.13 |
+| $1500 12.5% x 8, 4/day | 179 | 77.1 | 3.93 | 43.2 | 2.9 | 4.26 | 4.90/.22/2.08/10.98/2.62/3.56 |
+| $1500 10% x 12, 4/day | 141 | 74.5 | 3.11 | 20.8 | 2.7 | 3.45 | 3.24/.30/1.57/10.05/1.66/2.97 |
+| small, no sector cap | 210 | 74.3 | 3.21 | 127.8 | 8.7 | 3.68 | 4.88/.14/1.68/11.13/1.82/3.33 |
+| small, only 2 slots free for mr | 157 | 69.4 | 2.54 | 59.3 | 5.7 | 1.72 | 5.11/.14/1.64/11.01/1.82/1.31 |
+| small $1500 AS CODED today (stop cap) | 115 | 75.7 | 2.51 | 28.2 | 4.9 | 2.68 | 1.41/.36/1.91/6.30/2.12/2.28 |
+- Starting capital $1200-2000 (17 steps), 25% x 4: return 125-150%, PF 3.56-3.83, MTM DD 5.2-5.9%. Whole shares are not a serious handicap down to about $1,200 in this test.
+- 300 random same-day pick orders, 25% x 4: return p5/med/p95 126/140/158, PF 3.38/3.72/4.05, DD 5.2/5.9/7.1.
+- Fresh start each calendar year, small: 2021 +14.9, 2022 -0.7, 2023 +8.5, 2024 +35.9, 2025 +6.9, 2026 +21.1 (MTM DD 1.9-5.3%).
+- Month bootstrap (12 months): p5 +4.7, median +16.9, p95 +33.0, 1% losing years. This only reshuffles months already seen, so it cannot show a regime worse than the sample; treat it as optimistic, not as a risk limit.
+- 103 of 126 universe stocks fit a $375 slot at the latest close. Bars are split-adjusted, so historical affordability is overstated for stocks that split.
+- 25% x 4 is reasonable; 50% x 2 is clearly worse. No change recommended to the profile sizes. Concern (code reading, not backtested): chart-pattern, scan and news swing trades share the 4 swing slots in `small`; if they leave only 2 for mr, results fall sharply. The daily round could consider reserving slots for mr in that profile.
+Verdict: no new strategy, nothing added to challenger.py. Section 1 is the priority ACTION ITEM for the daily improvement round. Live files untouched (rules.yaml, bot.py, risk.py, mr.py unchanged). Added tests/test_lab_smallacct.py (229 tests pass).
+Next run: web; also re-check that the daily round has acted on section 1.
