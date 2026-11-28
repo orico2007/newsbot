@@ -243,3 +243,28 @@ def test_live_rules_have_tilt_on():
     import yaml, pathlib
     live = yaml.safe_load((pathlib.Path(__file__).resolve().parent.parent / "rules.yaml").read_text())["swing"]["mr"]
     assert live["tilt"] is True
+
+
+def _volatile_pullback():
+    c = [50 + 0.4 * i for i in range(240)]
+    c += [c[-1] * 0.985, c[-1] * 0.97, c[-1] * 0.955]
+    d = [bar(x, 2_000_000, spread=x * 0.028) for x in c]
+    d[-1]["h"] = d[-1]["c"] * 1.03; d[-1]["l"] = d[-1]["c"] * 0.995
+    return d
+
+def test_mr_high_atr_signal_not_blocked_by_generic_12pct_stop_cap(mk3):
+    d = _volatile_pullback(); sig = mr.detect(d)
+    assert sig and (sig.price - sig.stop) / sig.price > 0.12              # the stop really is wider than the generic cap
+    b, e = mk3(); b.bar_data[("AAA", "1Day")] = d; b.snap["AAA"] = (d[-1]["c"], d[-2]["c"], 2e8)
+    e.mkt.regime = "neutral"; e.mkt.spy_above200 = True
+    assert e._mr_scan(NOW) == 1 and b.orders                                # entered with the wide stop
+    assert abs(b.orders[0][3] - sig.stop) < 0.05
+    b2, e2 = mk3(); b2.bar_data[("AAA", "1Day")] = d; b2.snap["AAA"] = (d[-1]["c"], d[-2]["c"], 2e8)
+    e2.mkt.regime = "neutral"; e2.mkt.spy_above200 = True
+    e2.r["swing"]["mr"].pop("max_stop_pct", None)                           # without the mr-specific cap the old behaviour blocks it
+    assert e2._mr_scan(NOW) == 0
+
+def test_live_rules_have_mr_stop_cap():
+    import yaml, pathlib
+    live = yaml.safe_load((pathlib.Path(__file__).resolve().parent.parent / "rules.yaml").read_text())["swing"]["mr"]
+    assert live["max_stop_pct"] == 40

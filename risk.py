@@ -3,7 +3,7 @@ import math
 from models import Decision
 
 def evaluate_entry(rules, strategy, side, symbol, price, prev_close, adv, account, positions, state,
-                   market_open, atr=None, shortable=True, override=None, size_mult=1.0):
+                   market_open, atr=None, shortable=True, override=None, size_mult=1.0, stop_cap_pct=None):
     a, n, s = rules["account"], rules["news"], rules[strategy]
     meta = state.get("meta", {})
     no = lambda why: Decision(False, why)
@@ -48,7 +48,7 @@ def evaluate_entry(rules, strategy, side, symbol, price, prev_close, adv, accoun
     if override:                     # סטופ/יעד לפי מבנה הגרף (מתחת לשפל / גובה התבנית); תקרת סיכון נשארת
         o_stop, o_take = override
         ok_dir = (o_stop < price < o_take) if side == "long" else (o_take < price < o_stop)
-        cap = (cfg.get("max_stop_pct") or cfg.get("stop_pct") * 1.7) / 100
+        cap = (stop_cap_pct or cfg.get("max_stop_pct") or cfg.get("stop_pct") * 1.7) / 100
         if ok_dir and abs(price - o_stop) / price <= cap and abs(o_take - price) >= 0.01 and abs(price - o_stop) >= 0.01:
             stop, take = o_stop, o_take
         elif ok_dir and abs(price - o_stop) / price > cap:

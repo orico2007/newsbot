@@ -555,7 +555,8 @@ class Engine:
                 rr = abs(ov[1] - price) / abs(price - ov[0])
                 if rr < 1: mult = round(max(0.5, mult * rr), 2)       # reward smaller than risk: smaller position (never blocked)
             dec = evaluate_entry(self.r, strategy, sig.side, sym, price, prev, adv, self.b.account(), self._pos(), self.state,
-                                 is_open, atr=atr, shortable=shortable, override=ov, size_mult=mult)
+                                 is_open, atr=atr, shortable=shortable, override=ov, size_mult=mult,
+                                 stop_cap_pct=(self.r["swing"].get("mr", {}).get("max_stop_pct") if sig.name.startswith("mr_") else None))
         except Exception as e:
             log.warning("signal eval failed %s: %s", sym, e)
             self._j(now, sym, head, None, strategy, sig.side, "error", str(e)); return False
