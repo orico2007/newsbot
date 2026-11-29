@@ -1,4 +1,5 @@
-import numpy as np
+import pytest
+np = pytest.importorskip("numpy")   # lab-only dependency; the live bot and CI do not install numpy
 from lab_margin import combine, MARGINS
 
 def test_combine_stricter_looser_base():

@@ -1,5 +1,6 @@
 import random
-import numpy as np
+import pytest
+np = pytest.importorskip("numpy")   # lab-only dependency; the live bot and CI do not install numpy
 import mr, sweep
 import lab_partialbar as P
 

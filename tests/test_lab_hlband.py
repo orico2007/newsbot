@@ -1,3 +1,5 @@
+import pytest
+pytest.importorskip("numpy")   # lab-only dependency; CI does not install numpy
 import lab_hlband as m
 
 
