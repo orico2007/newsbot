@@ -2049,3 +2049,42 @@ Findings:
 3. Confirmation is weak. The gain is mainly in 2021-23 (the selection years). In 2024-25 it is small (paired wins 63-75% of seeds at k=0.1, 51-66% at k=0.2, about a coin flip at k=0.3), 2025 PF improves little or not at all, and on clean closes 2024-25 is slightly worse (5.41 vs 5.59). This looks like "deeper signals are a bit better per trade", with little evidence of a specific cure for decision noise.
 Verdict: NOT a promotion candidate (fails the total-return bar; weak confirmation; rests on an unmeasured noise model). Nothing added to challenger.py (the weekly job uses official closes, so it could not test the live problem). No change suggested to the daily round beyond finding 1. The 15:45-vs-close signal log proposed in run 93 is still the way to measure the real gap. Added tests/test_lab_margin.py. Live files untouched.
 Next run: web.
+
+## 2026-11-29 (run 96) - monthly overnight / intraday return persistence, "tug of war" (web idea: Lou, Polk & Skouras, JFE 2019). Script: lab_tugofwar.py
+Sources (fetched through a fetch agent): https://personal.lse.ac.uk/polk/research/TugOfWar.pdf (about the first third read verbatim, incl. the persistence design and Table 1) , https://alphaarchitect.com/2015/02/overnight-momentum-vs-intraday-momentum/ . Paper claim (unverified; 1993-2013, value-weighted deciles, ex-microcaps): last month's overnight winners keep winning OVERNIGHT and give it back intraday (and the mirror for intraday winners). It reports return COMPONENTS only, not a tradeable overnight-only strategy, and no cost analysis. Run 37 / run 18 only used the split on the signal-day decline; the cross-sectional monthly sort is new here.
+Rules: overnight = open/prior close-1, intraday = close/open-1, compounded over the formation window. Universe = non-ETF cached stocks with 253 bars (median 126). Sort at each month-end close, quintile (about 25 stocks), hold to the next month-end close, 0.05% slip, 4 ATR stop, SPY>200d gate in sleeves; sleeve 10% x 10 (sector cap 2), combined shared 10% x 12, 4/day. DEVIATIONS: the daily bar open replaces the paper's 9:30-10:00 VWAP (the cached bars' open may be a thin first print), equal weight, today's survivor watchlist. Sample starts 2021-07; data through 2026-11-24. Selection 2021-23, confirm 2024-25, 2026 used for no choice (shown for the last-12-month bar).
+
+A. Gross decomposition, next-month excess over the equal-weight universe, % per month (21-23 / 24-25):
+| Sort (top quintile) | next overnight | next intraday | next close-to-close |
+|---|---|---|---|
+| overnight 1m | -0.39 (t -1.4) / +1.28 (t 3.0) | -0.67 / -1.22 | -1.02 (t -2.4) / +0.09 |
+| overnight 12m | +0.24 (t 0.8) / +1.59 (t 3.5) | -0.64 / -0.62 | -0.39 / +0.91 |
+| intraday 1m | -0.35 / +0.38 | +0.46 (t 1.4) / +0.83 (t 2.5) | +0.07 / +1.20 (t 2.3) |
+(A uses every month; sleeve excess below uses gated months only, so the intraday-1m numbers differ.) Bottom overnight-12m stocks lagged overnight in both periods (-0.69 / -0.83). The paper's pattern is weak or wrong-signed for the 1-month overnight sort in 2021-23 and clearer in 2024-25.
+
+B. Sleeves (6 pre-specified, incl. 1 control):
+| Variant | Trades | Win % | PF | Return % | Max DD % (realized) | L12 PF | PF 2021/22/23/24/25/26 | random-pick placebo: PF / return beats |
+|---|---|---|---|---|---|---|---|---|
+| LIVE ref (vol60+zreg) | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 | 4.11/.12/2.70/11.74/3.10/4.10 | - |
+| V1 top overnight 1m | 500 | 50.2 | 1.28 | 65.6 | 30.4 | 2.07 | .94/.12/1.20/1.34/1.67/2.01 | 83% / 94% |
+| V2 top overnight 12m | 500 | 48.2 | 1.17 | 40.5 | 33.1 | 1.30 | .93/.20/.99/2.04/1.13/1.27 | 53% / 73% |
+| V3 top overnight-minus-intraday 1m | 499 | 42.5 | 1.02 | 0.3 | 41.0 | 2.36 | .47/.09/1.15/1.17/1.02/2.11 | 11% / 11% |
+| V4 top intraday 1m | 499 | 56.3 | 1.54 | 138.7 | 14.4 | 1.04 | 1.65/.40/1.78/2.08/2.35/0.90 | 100% / 100% |
+| V5 bottom intraday 1m | 500 | 44.6 | 0.99 | -7.5 | 46.5 | 2.37 | .58/.12/1.24/.86/.94/2.57 | 7% / 5% |
+| C1 bottom overnight 1m (control) | 500 | 50.8 | 1.19 | 37.3 | 35.5 | 1.24 | .63/.09/1.73/1.17/2.35/1.16 | - |
+| LIVE + V1 | 365 | 62.2 | 1.53 | 65.0 | 15.5 | 2.41 | 1.03/.17/1.28/1.44/3.31/1.95 | |
+| LIVE + V2 | 379 | 63.3 | 1.58 | 85.7 | 13.6 | 2.00 | 1.57/.22/1.64/2.26/1.38/1.76 | |
+| LIVE + V3 | 389 | 60.9 | 1.60 | 80.2 | 18.2 | 3.18 | .46/.22/1.64/2.06/1.67/3.03 | |
+| LIVE + V4 | 382 | 66.2 | 1.78 | 88.4 | 6.8 | 1.54 | 1.57/.58/1.73/2.33/2.85/1.32 | |
+Daily mark-to-market ($100k): LIVE 62.4% / DD 3.0; V4 alone 127.1% / DD 17.7; LIVE+V4 85.7% / DD 9.1. Monthly correlation V4 vs LIVE 0.12, vs SPY 0.44.
+
+C. Overnight-only trading (buy every close, sell next open, 100% invested). Top overnight-12m basket, gate: +114% at 0 cost, +41% at 2bp per side, -25% at 5bp; 2022 and 2023 negative at every cost level. Top overnight-1m: +96% / +29% / -31%. Whole universe: +41% / -7% / -50%. A gross edge over the universe exists but depends entirely on near-zero costs and good auction fills, and the bot cannot assume either. Rejected.
+
+D. LIVE trades split by the stock's cross-sectional rank (all with 252d history: n=229, PF 4.43, ret 60.5%): overnight-21d upper half n=131 PF 5.10 ret 35.7 DD 1.3 vs lower half PF 2.72 ret 19.9; overnight-252d upper 4.27 vs lower 3.16; intraday-252d upper 4.37 vs lower 3.21. Both halves stay profitable; any filter fails the total-return bar. No tilt tested (tilt family judged saturated).
+
+Robustness of V4 (added AFTER seeing it; diagnostics only, nothing re-selected): month-end neighbours: decile / third PF 1.55 / 1.55; formation 10/42/63/126d PF 1.29/1.41/1.36/1.25 (21d is the peak); skip last 3 days PF 1.42. Plain 1m total-return momentum has the same PF (1.55) and more return (149.9%, DD 19.5). Rebalance every 21 sessions on 7 shifted calendars: V4 PF 1.24/1.42/1.41/1.34/1.20/1.22/1.54, median 1.34 (month-end 1.54 ties the best); excess over universe positive 6/7 offsets in 2021-23 and 4/7 in 2024-25, with no 2021-23 offset above t=1.5. V4 minus plain momentum on the same offset is mixed (return higher on 3 of 7). Dropping the 10 biggest winners (hindsight; AMD, MU, PLTR, NET, NVDA, ...) cuts PF to 1.23, return 45%, and 2024-25 excess t to 0.9. 2026 sleeve PF 0.90, L12 PF 1.04.
+
+Multiple comparisons: 11 sleeve/conditioner variants (6 sleeves + 6 half-splits, one of which is the mirror of another; plus 18 overnight-only cost/gate cells and about 25 robustness diagnostics). V4's 100% placebo score and t=2.4 came from the month-end calendar, which shifted calendars show to be on the lucky side; the placebo does not test timing luck.
+Verdict: NOT a promotion candidate. V4 is far below the champion on PF (1.54 vs 4.24, typical offset about 1.34), weak in the last 12 months, and adding it cuts PF to 1.78 and triples drawdown. The intraday-vs-total-momentum split does not show a reliable advantage here. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_tugofwar.py.
+Method note for later runs: test any monthly sleeve on shifted 21-session calendars as well as month-end (earlier monthly sleeves, e.g. runs 25, 71, 77, 92, were rejected anyway).
+Next run: own idea.
