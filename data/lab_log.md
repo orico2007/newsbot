@@ -2178,3 +2178,72 @@ Multiple comparisons: 12 books (4 leg sets x 3 constructions) at 3 cost levels, 
 Caveats: about 5 years and 64 months is a weak test of a 28-year claim (a small real effect cannot be ruled out: the t-stats are near zero, not strongly negative); nine ETFs; ETF costs may be nearer 1bp than 5bp, but 0bp does not change the verdict on long-only; short borrow not charged.
 Verdict: NOT a promotion candidate. Long-only loses money, long-short is about flat after 2bp per side, sector choice adds no reliable excess, and the published calendar is ordinary among shifted ones. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_intramonth.py (252 tests pass).
 Next run: own idea.
+
+## 2026-11-29 (run 99) - audit of every live filter on the live-like signal set (own idea; run 98 was web). Script: lab_filteraudit.py
+No web sources. Follow-up to run 97: the filters' gains were measured on the reference set with the pre-filter cooldown, never on the signals the bot can actually take. Rules: all A/E/F trigger days (15,821 raw), then all filters, no pre-filter cooldown (LIVE-like = uptrend close>SMA50>SMA200, SPY>200d, breadth>=10%, vol60>=1.75, zreg20<-1.5; exit close > prior high, hold 7, 4 ATR stop; 10% x 12, 4/day, sector cap 2, weakest-peer rank, flat size, realized-only DD). It reproduces run 97's cooldown-0 row. Data through 2026-11-24. 2021-23 = early, 2024-25 = check; 2026 appears in the full/L12/yearly columns but in no judgement or placebo.
+IMPORTANT LIMIT: neither window is a true holdout. The live filters were picked over many earlier runs that saw all these years. This test asks "does each filter beat dropping the same number of signals at random?", not "will it work out of sample".
+
+### A. Leave one filter out
+| Variant | Trades | Win % | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 | PF 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE-like | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 | 2.74 / 4.05 |
+| no zreg | 321 | 72.3 | 2.46 | 54.8 | 4.3 | 3.06 | 2.46/.87/1.54/4.79/1.70/2.74 | 1.86 / 2.83 |
+| no vol60 | 532 | 70.9 | 2.02 | 57.2 | 3.7 | 2.89 | 2.11/.10/1.53/2.72/1.89/2.55 | 1.49 / 2.31 |
+| no breadth | 298 | 75.2 | 2.57 | 55.2 | 3.7 | 1.81 | 5.06/.12/2.45/7.59/1.71/1.65 | 3.09 / 3.26 |
+| no SPY>200d gate | 298 | 73.5 | 2.62 | 53.0 | 5.7 | 3.92 | 4.22/.35/2.58/12.06/1.97/3.55 | 1.47 / 4.05 |
+| no stock trend filter | 907 | 65.4 | 1.29 | 45.8 | 12.9 | 1.74 | 1.59/.12/1.33/1.14/1.49/1.72 | 1.02 / 1.29 |
+| trend = close>SMA200 only | 542 | 67.0 | 1.52 | 46.6 | 6.9 | 1.92 | 1.53/.09/1.55/1.87/1.15/2.00 | 1.24 / 1.50 |
+
+### B. Placebo: real filter vs 1000 random thinnings of the pool without it (percentile of random draws beaten: PF / return)
+| Filter | 2021-23 | 2024-25 | 2021-25 |
+|---|---|---|---|
+| zreg < -1.5 | 99 / 95 | 99 / 100 | 100 / 100 |
+| vol60 >= 1.75 | 100 / 100 | 100 / 100 | 100 / 100 |
+| stock uptrend | 100 / 98 | 100 / 100 | 100 / 100 |
+| SPY > 200d (random whole days) | 100 / 99 | removes nothing | 100 / 100 |
+| breadth >= 10% (random single signals) | 13 / 4 | 98 / 96 | 93 / 72 |
+| breadth >= 10% (random whole days) | 20 / 11 | 98 / 94 | 89 / 65 |
+Percentiles are rounded.
+
+Breadth detail: the 19 trades it removes in 2021-23 were very good (PF 6.66, win 84%); the 28 removed in 2024-25 were bad (PF 0.75). On 2021-23 alone it would NOT have been chosen. Its full-period PF gain over "no breadth" comes from 2024, 2025 and 2026; "no breadth" has higher PF in 2021 and 2023. This is the weakest of the entry filters.
+
+### C. Neighbours (one setting changed; 15 tried)
+| Setting | Trades | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 | PF 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|
+| zreg -1.0 / -1.25 | 294 / 283 | 2.72 / 2.87 | 55.8 / 56.5 | 3.6 / 3.6 | 2.97 / 3.05 | | 2.20/3.20 ; 2.41/3.32 |
+| zreg -1.75 | 214 | 3.76 | 52.9 | 2.5 | 4.05 | 6.56/.12/2.43/14.64/1.93/3.71 | 3.26 / 4.16 |
+| zreg -2.0 | 147 | 2.81 | 27.0 | 4.4 | 3.22 | 8.15/-/1.53/13.31/.92/3.27 | 2.73 / 2.62 |
+| vol 1.25 | 414 | 2.17 | 52.2 | 3.4 | 2.80 | 2.86/.02/1.79/3.33/1.65/2.52 | 1.72 / 2.36 |
+| vol 1.5 | 323 | 2.92 | 62.5 | 4.0 | 3.76 | 3.33/.04/2.42/5.35/1.81/3.40 | 2.38 / 3.01 |
+| vol 2.0 | 193 | 3.88 | 51.1 | 2.8 | 4.37 | 90.8/0/1.87/13.05/1.93/3.98 | 3.64 / 3.96 |
+| vol 2.25 | 153 | 3.78 | 41.3 | 2.0 | 3.84 | 77.7/-/2.33/12.91/1.90/3.47 | 4.59 / 3.61 |
+| breadth 5% | 285 | 2.66 | 54.3 | 3.4 | 1.89 | 5.37/.12/2.00/13.14/1.76/1.67 | 2.85 / 3.79 |
+| breadth 15% | 215 | 4.29 | 53.5 | 2.5 | 3.83 | 7.46/.26/2.22/11.64/4.06/3.26 | 3.20 / 6.56 |
+| breadth 20% | 170 | 5.75 | 46.1 | 1.9 | 7.51 | 85.4/.26/2.93/8.30/4.46/6.54 | 5.29 / 5.76 |
+| hold 5 / 10 | 254 / 253 | 3.16 / 3.43 | 52.5 / 58.2 | 2.9 / 3.1 | 2.75 / 4.21 | | 2.90/3.88 ; 2.72/3.72 |
+| stop 3 / 6 ATR | 254 / 254 | 3.42 / 3.56 | 57.9 / 59.1 | 3.2 / 2.5 | 3.74 / 3.88 | | 2.59/4.15 ; 2.74/4.28 |
+("-" = no PF reported. Huge 2021 PFs are from a handful of losing trades.)
+Reading: hold and stop are flat, so they are not fragile. zreg is a real hump around -1.5 to -1.75. vol60 and breadth are a smooth trade-off: stricter = higher PF, fewer trades. Vol 2.0-2.25 costs return; vol 1.5 gains 4 return points but loses PF. Breadth 15-20% raises PF in BOTH windows (and lowers DD) but gives up 5-12 return points and does not improve enough years (15%: below live in 2023, 2024, 2026), so it fails the bar. Nothing meets all promotion criteria.
+
+### D. Same-day ranking
+Weakest-peer rank vs 500 random orders: PF percentile 46 (2021-23), 74 (2024-25), 74 (2021-25); return 30 / 65 / 57. No measurable value on this set (slots rarely bind). Harmless; do not count it as edge.
+
+### E. Size tilt (PF size-weighted) vs the same daily multipliers shuffled across entry days (1000 draws)
+| Tilt | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 | beats shuffles PF/ret 21-23 | 24-25 | 21-25 |
+|---|---|---|---|---|---|---|---|---|
+| flat | 3.48 | 58.5 | 2.5 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 | - | - | - |
+| dispersion only | 3.62 | 65.8 | 3.0 | 3.98 | 5.86/.12/2.72/12.43/1.80/3.61 | 97/97 | 24/65 | 71/93 |
+| SPY IBS only | 3.72 | 62.0 | 2.9 | 4.28 | 4.46/.20/3.23/12.47/1.91/3.73 | 99/99 | 33/71 | 82/95 |
+| SPY volume only | 3.96 | 64.6 | 2.3 | 3.86 | 6.27/.12/2.78/11.94/2.36/3.55 | 99/99 | 83/84 | 99/97 |
+| all three (live) | 4.12 | 67.9 | 2.5 | 4.29 | 7.84/.20/3.95/12.19/2.02/3.83 | 100/100 | 42/84 | 96/100 |
+In 2024-25 the live tilt's PF is 3.95 vs 4.05 flat: no better than random day sizing on PF, mildly better on return (84th percentile, 26.6 vs 25.8 with average size 0.96). Dispersion and IBS flags show almost all their PF evidence in 2021-23; the SPY volume flag holds up best in both (and is the one live may under-fire on partial volume, run 93).
+
+Multiple comparisons: 6 leave-one-out + 15 neighbours + 1 ranking test + 4 tilts, about 40 placebo cells. Nothing was picked as a winner; with this many cells a lone 95th-99th percentile means little, so only the filters at about 99+ in both windows are called solid. Caveats: today's watchlist (survivorship, probably strongest for the high-vol names vol60 keeps); official closes (partial-bar loss of run 93 and live gate vetoes of run 91 not included); random single-signal draws ignore same-day clustering and so can flatter stock-level filters (zreg, vol60, trend).
+
+NOTES FOR THE DAILY ROUND (no live change made here):
+1. Solid on the live-like set: stock uptrend, vol60, zreg, SPY>200d (the last rests on 2021-23 only). No change suggested; do not loosen them to get more trades.
+2. Breadth>=10% has mixed evidence (negative 2021-23, positive 2024-25). Not enough to remove it or to move it to 15%.
+3. Treat the size tilt's PF gain as uncertain: unconfirmed in 2024-25 apart from a small return gain. Size live expectations from the flat row (about PF 3.5 before live frictions). Not enough evidence to remove it.
+4. Peer rank, hold length and stop width are not where the edge is; tuning them further is not worthwhile.
+Verdict: robustness audit, NOT a promotion candidate; nothing added to challenger.py. Live files untouched. Added tests/test_lab_filteraudit.py (255 tests pass).
+Next run: web.
