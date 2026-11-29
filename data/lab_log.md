@@ -1955,3 +1955,40 @@ Daily mark-to-market ($100k simulator): V1 return 47.6%, DD 31.1%; V3 59.7% / 21
 Findings: the paper's key interaction does not appear with this volume proxy. In the selection years 2021-23, high-volume winners LAGGED both the universe and low-volume winners (wrong sign); they led in 2024-25, mostly 2025 (+3.1%/month excess), which looks like one momentum-leadership episode. Over all months C1 and C2 beat V1, so the volume split adds nothing. V1's excess over the universe is +0.63%/month, t=0.9. The sleeve is nearly uncorrelated with LIVE, but adding it cuts PF from 4.24 to 1.5-1.9 and raises realized DD 3-5x for the extra return; it fails the PF bar. Caveats: proxy is not turnover level (a real test needs point-in-time shares outstanding); survivor-biased universe of today's watchlist flatters every long momentum row (the excess and placebo columns remove only part of that).
 Verdict: NOT a promotion candidate; nothing added to challenger.py. Live files untouched. Added tests/test_lab_stmom.py.
 Next run: own idea.
+
+## 2026-11-29 (run 93) - partial-bar robustness: the bot decides ~15 min before the close, every backtest decides on the close (own idea; run 92 was web). Script: lab_partialbar.py
+Code reading first: scale-out and trailing stops already skip mr_* positions (no gap there). But bot._mr_scan and the mr exit in bot.swing_pass run when <= 15 min remain, on an unfinished daily bar.
+Method: no intraday history, so the DECISION price is perturbed: close x (1 + k x sd60 x z), z normal. k = remaining move as a share of one day's stdev (assumption: about 0.2 for 15 minutes by square-root-of-time with extra late-day activity; NOT measured). Indicators, breadth, vol60 and zreg are rebuilt on the perturbed bar; with k=0 this reproduces the documented backtest exactly (243 / PF 4.24 / ret 62.9). Fills at the official close. 200 seeds per row, median [p5, p95]. 8 noise settings + 3 fill-bound runs + 6 volume factors; this is a stress test, nothing was selected as a winner. Data through 2026-11-24.
+Standard portfolio 10% x 12, 4/day, flat size (realized-only DD):
+| Setting | Trades | Win % | PF | Return % | Max DD % | L12 PF | median PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| documented backtest (k=0) | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 | 4.11/.12/2.70/11.74/3.10/4.10 |
+| entry k=0.1 | 246 | 76.2 | 3.44 [2.85, 4.05] | 54.3 | 3.0 | 3.48 | 4.04/.12/2.35/8.61/2.55/3.03 |
+| entry k=0.2 | 252 | 74.6 | 3.00 [2.40, 3.70] | 49.1 | 3.4 | 3.08 | 4.21/.14/1.94/7.91/2.25/2.74 |
+| entry k=0.3 | 259 | 73.4 | 2.65 [2.10, 3.36] | 44.6 | 3.7 | 2.86 | 4.11/.75/1.46/6.94/2.12/2.59 |
+| entry k=0.5 (stress) | 284 | 71.5 | 2.19 [1.82, 2.69] | 38.8 | 4.2 | 2.52 | 3.55/.52/1.11/4.82/1.83/2.32 |
+| exit decision only k=0.2 | 243 | 76.1 | 3.86 [3.30, 4.38] | 59.4 | 2.4 | 4.61 | 3.98/.00/2.83/7.69/3.25/3.91 |
+| entry+exit k=0.2 | 251 | 73.2 | 2.75 [2.21, 3.30] | 45.6 | 3.2 | 2.95 | 3.84/.12/1.91/5.37/2.27/2.55 |
+| entry+exit k=0.3 | 260 | 71.6 | 2.42 [1.88, 3.02] | 40.7 | 3.4 | 2.55 | 3.94/.21/1.67/4.58/2.12/2.28 |
+| entry+exit k=0.5 (stress) | 288 | 68.0 | 2.02 [1.56, 2.56] | 34.0 | 4.0 | 2.13 | 3.43/.32/1.29/3.54/1.84/1.94 |
+Why: at k=0.2 only 75% of the documented trades are still taken. Those kept earn PF 4.41 (avg +2.07%); the replacements (near-misses that look like signals on the noisy price) earn PF 1.26 (avg +0.34%). Every non-2022 year loses PF except 2021. The edge is concentrated in states that qualify AT THE CLOSE; just-missing states are much weaker.
+How to read it (important): this is a sensitivity bound, NOT a measurement of live results. The model assumes the reversal edge belongs to the closing-price state. If a state seen at 15:45 predicts as well as the same state at 16:00 (with no special role for the close), live would not lose this. Filling the same noisy signals at the decision price (biased up by construction) gives PF 3.55 / 3.28 / 3.35 at k=0.1/0.2/0.3, still under 4.24. So plan on live PF below the documented 4.24 (about 2.4-3.4 under this model for k 0.2-0.3), before the news, earnings and market-gate effects noted in run 91. The same dilution probably applies to the other filters and challengers, which were all measured on official closes. Only intraday (15:45) bars or enough live fills can settle it.
+
+Part 2: live SPY volume tilt flag. mr.tilt_multiplier compares TODAY'S PARTIAL SPY volume (IEX feed) with 20 FULL prior days, while the backtest uses the full day. The flag therefore fires less often live. f = live ratio / full-day ratio (not measured; the journal has no tilted mr entry yet).
+| f | flag on (entry days) | mean size mult | PF (size-weighted) | Return % | Max DD % | L12 PF |
+|---|---|---|---|---|---|---|
+| flat 10% | - | - | 4.24 | 62.9 | 2.5 | 4.76 |
+| 1.0 (backtest) | 78/161 | 1.00 | 5.07 | 71.9 | 2.0 | 4.99 |
+| 0.9 | 58/161 | - | 5.11 | 69.0 | 2.0 | 4.96 |
+| 0.8 | 39/161 | 0.91 | 5.10 | 65.5 | 2.0 | 5.34 |
+| 0.7 | 25/161 | - | 5.20 | 63.8 | 1.7 | 5.22 |
+| 0.5 | 7/161 | 0.83 | 4.94 | 57.5 | 1.7 | 5.27 |
+| 0.0 | 0/161 | 0.82 | 4.87 | 54.7 | 1.7 | 5.36 |
+Share of all sessions with the flag on: 31% at f=1, 22% at .9, 13% at .8, 7% at .7, 2% at .5. Effect: PF barely moves, but average size shrinks (about 9% smaller at f=0.8, 17-18% at f<=0.5) and return falls with it.
+
+NOTES FOR THE DAILY ROUND (no live change made here):
+1. Treat PF 4.24 / 5.07 as an upper-end figure when judging live results.
+2. At the next few mr entries, compare the journal's "SPY volume ratio x" with that date's full-day ratio to measure f. If f is well below 1, a fix (scaled threshold or time-matched volume) is a trading-rule change for the daily round.
+3. Cheap way to settle part 1: log the 15:45 signal list daily and compare it with the signal list recomputed on official bars after the close (or pull Alpaca intraday history in an Actions job, where keys exist).
+Verdict: robustness finding, no new strategy, nothing added to challenger.py. Live files untouched. Added tests/test_lab_partialbar.py.
+Next run: web.
