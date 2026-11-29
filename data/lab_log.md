@@ -2088,3 +2088,52 @@ Multiple comparisons: 11 sleeve/conditioner variants (6 sleeves + 6 half-splits,
 Verdict: NOT a promotion candidate. V4 is far below the champion on PF (1.54 vs 4.24, typical offset about 1.34), weak in the last 12 months, and adding it cuts PF to 1.78 and triples drawdown. The intraday-vs-total-momentum split does not show a reliable advantage here. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_tugofwar.py.
 Method note for later runs: test any monthly sleeve on shifted 21-session calendars as well as month-end (earlier monthly sleeves, e.g. runs 25, 71, 77, 92, were rejected anyway).
 Next run: own idea.
+
+## 2026-11-29 (run 97) - trigger ablation of the live mean-reversion setup, plus a hidden-cooldown flaw in the reference backtest (own idea; run 96 was web). Scripts: lab_trigabl.py, lab_cooldown.py
+No web sources. Question: rules A/E/F were chosen before the breadth, vol60 and regression-z filters existed. Do they still carry the edge, or would a looser trigger give more trades under those filters?
+Rules: every row keeps uptrend (close>SMA50>SMA200), SPY>200d, breadth>=10%, vol60>=1.75%, zreg20<-1.5, exit close > prior high, hold 7, 4 ATR stop, 10% x 12, 4/day, weakest-peer rank, flat size, realized-only DD. In the ablation rows ALL filters are applied first, then a 3-bar per-symbol cooldown, so every trigger is treated alike. Data through 2026-11-24. 2026 used for no choice (it is inside the full-period and L12 columns). Selection 2021-23, confirm 2024-25.
+
+### A. Triggers (full period)
+| Variant | Trades | Win % | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 | PF 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| V0 live A+E+F | 253 | 76.7 | 3.59 | 59.8 | 2.5 | 3.88 | 4.22/.12/2.65/12.19/1.97/3.50 | 3.00 / 4.08 |
+| V1 no trigger (filters only) | 681 | 66.7 | 1.56 | 59.1 | 9.4 | 1.95 | 2.13/.47/.94/1.93/1.70/1.89 | 1.16 / 1.81 |
+| V2 IBS<0.25 only | 513 | 64.5 | 1.41 | 33.3 | 9.6 | 1.74 | 1.71/.44/.99/1.62/2.07/1.65 | 1.04 / 1.82 |
+| V3 RSI2<10, no extras | 409 | 69.4 | 2.06 | 53.7 | 5.8 | 2.38 | 2.41/.59/1.03/4.13/2.00/2.15 | 1.38 / 2.90 |
+| V4 RSI2<15 | 517 | 69.6 | 1.69 | 50.3 | 7.8 | 2.41 | 1.68/.33/1.14/3.32/1.38/2.28 | 1.13 / 2.09 |
+| V5 RSI2<25 | 634 | 67.7 | 1.64 | 60.9 | 8.8 | 2.21 | 1.56/.53/.99/2.71/1.60/2.16 | 1.06 / 2.07 |
+| V6 no trigger, zreg<-2.0 | 376 | 66.5 | 1.40 | 22.2 | 11.0 | 2.05 | 2.52/.09/.67/3.31/.99/2.08 | 0.86 / 1.75 |
+| V0 first, then IBS<0.25 | 568 | 66.2 | 1.55 | 49.6 | 10.1 | 1.81 | 1.99/.42/.93/2.60/1.77/1.72 | 1.05 / 2.16 |
+| V0 first, then RSI2<10 | 411 | 70.3 | 2.15 | 57.2 | 5.8 | 2.45 | 2.32/.59/1.05/5.33/1.99/2.22 | 1.37 / 3.22 |
+| V0 first, then RSI2<15 | 530 | 71.3 | 1.91 | 67.0 | 7.8 | 2.57 | 1.67/.33/1.16/5.09/1.71/2.46 | 1.14 / 2.79 |
+Signals only the looser trigger adds, traded alone: PF 1.24-1.64 overall, 0.78-1.03 in 2021-23, 1.55-2.67 in 2024-25. The only gain anywhere is +7 return points for "V0 then RSI2<15", at about half the PF and 3x the drawdown.
+Rule ablation (same method):
+| Rules | Trades | PF | Return % | Max DD % | L12 PF |
+|---|---|---|---|---|---|
+| A only | 126 | 3.80 | 22.3 | 1.5 | 4.44 |
+| E only | 105 | 4.13 | 23.9 | 2.4 | 3.45 |
+| F only | 225 | 3.47 | 47.8 | 2.5 | 3.95 |
+| E+F | 253 | 3.59 | 59.8 | 2.5 | 3.88 |
+| A+F | 225 | 3.46 | 47.7 | 2.5 | 3.95 |
+| A+E | 179 | 3.94 | 38.0 | 2.0 | 4.04 |
+E+F equals A+E+F, and A+F is nearly F alone: A adds no signals under today's filters (it only changes priority). F supplies most of the return; E adds real extra trades. Keep the three rules.
+Verdict A: the RSI(2) pullback trigger still carries the edge (extends run 39 to the zreg setup). Loosening is rejected.
+
+### B. FLAW: the reference backtest has a cooldown the live bot does not have
+sweep2.sig2 / portfolio_test.gen applies a 3-bar cooldown PER RULE on raw signals, BEFORE breadth / vol60 / zreg. So a raw signal that FAILS those filters hides a qualifying signal on the same stock in the next sessions. bot._mr_scan has no such rule (cooldown_minutes only follows an exit; read in code). The reference candidates are a strict subset: 321 vs 397.
+| Variant | Trades | Win % | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 | PF 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| reference (cooldown before filters) | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 | 4.11/.12/2.70/11.74/3.10/4.10 | 2.99 / 5.59 |
+| filters first, cooldown 0 (closest to live) | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 | 2.74 / 4.05 |
+| reference + live tilt (PF size-weighted) | 243 | 77.8 | 5.07 | 71.9 | 2.0 | 4.99 | 7.63/.20/4.58/11.74/3.27/4.27 | 5.25 / 5.61 |
+| cooldown 0 + live tilt | 254 | 76.0 | 4.12 | 67.9 | 2.5 | 4.29 | 7.84/.20/3.95/12.19/2.02/3.83 | 4.88 / 3.95 |
+Filters-first with cooldown 1/2/3/5/10: PF 3.48-3.59 (10: 3.55), return 57.5-59.8, so the result is about WHERE the cooldown sits, not its length. $100k simulator with daily mark-to-market: reference PF 4.18 / ret 61.8 / DD 3.0 / worst trade -0.9% of equity; cooldown 0: 3.41 / 57.3 / 2.9 / -2.0%.
+The 76 hidden signals traded alone (no slot limits): win 75%, PF 1.83, +0.90% avg; by year 2021 6 trades all wins, 2023 PF 0.54, 2024 16.0, 2025 0.41, 2026 2.65. They are still profitable.
+Should live adopt the suppression as a filter? Not on this evidence: vs the live-like row the reference is better on PF, return, L12 and 2023/2025/2026, but worse in 2021 and 2024 (fails "all but one non-2022 year"), it was found by accident (an artifact, not a hypothesis), and the hidden group's yearly PF swings widely on 6-24 trades. NOT a promotion candidate.
+Who is affected: all lab rows built from PT.gen followed by post-filters, including "LIVE ref (vol60+zreg)" in recent runs and the filtered champion rows in challengers.md. Comparisons made against the same reference stay internally consistent, but their ABSOLUTE levels are optimistic, and a conditioner's measured gain was not checked on the live-like signal set. Any future candidate should be re-checked with lab_trigabl.trades(..., cooldown=0).
+challenger.py left as is (changing the champion's definition would break week-to-week comparison; left for the daily round to decide).
+
+Multiple comparisons: 15 trigger/rule variants (6 replacements, 3 unions, 6 rule subsets) + 5 cooldown settings beside the base 3. Nothing was picked as a winner. Caveats: survivor-biased watchlist; 2025/2026 differences rest on small groups.
+NOTES FOR THE DAILY ROUND (no live change): (1) For live expectations use about PF 3.5 flat / 4.1 tilted as the official-close backtest, not 4.24 / 5.07; the partial-bar (run 93) and market-gate (run 91) effects come on top and were not re-measured on this signal set. (2) No trigger change recommended.
+Verdict: no promotion candidate; nothing added to challenger.py. Live files untouched. Added tests/test_lab_cooldown.py (249 tests pass).
+Next run: web.
