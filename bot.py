@@ -407,7 +407,8 @@ class Engine:
         for sym, sig in sigs.items():
             try:
                 ok, why, pts = self._gate(sym, "long")
-                if not ok: continue
+                if not ok:
+                    self._j(now, sym, sig.notes, None, "swing", "long", "blocked", f"{sig.name}: {why}"); continue
                 veto, bonus, nwhy = self._mr_news(now, sym, cfg)
                 if veto:
                     self._j(now, sym, sig.notes, None, "swing", "long", "blocked", f"{sig.name}: {nwhy}"); continue

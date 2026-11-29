@@ -268,3 +268,12 @@ def test_live_rules_have_mr_stop_cap():
     import yaml, pathlib
     live = yaml.safe_load((pathlib.Path(__file__).resolve().parent.parent / "rules.yaml").read_text())["swing"]["mr"]
     assert live["max_stop_pct"] == 40
+
+def test_market_gate_veto_is_journaled(mk3, monkeypatch):
+    """a signal rejected by the market/sector gate used to vanish without a journal row"""
+    b, e = mk3(); _setup(b, e); e.mkt.regime = "bull"; e.mkt.spy_above200 = True
+    rows = []
+    monkeypatch.setattr(e, "_gate", lambda sym, side: (False, "against market/sector: XBI lagging", 0.0))
+    monkeypatch.setattr(e, "_j", lambda now, sym, headline="", v=None, strategy="", side="", action="", detail="": rows.append((sym, action, detail)))
+    assert e._mr_scan(NOW) == 0 and not b.orders
+    assert rows == [("AAA", "blocked", "mr_A: against market/sector: XBI lagging")]
