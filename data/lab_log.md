@@ -2137,3 +2137,44 @@ Multiple comparisons: 15 trigger/rule variants (6 replacements, 3 unions, 6 rule
 NOTES FOR THE DAILY ROUND (no live change): (1) For live expectations use about PF 3.5 flat / 4.1 tilted as the official-close backtest, not 4.24 / 5.07; the partial-bar (run 93) and market-gate (run 91) effects come on top and were not re-measured on this signal set. (2) No trigger change recommended.
 Verdict: no promotion candidate; nothing added to challenger.py. Live files untouched. Added tests/test_lab_cooldown.py (249 tests pass).
 Next run: web.
+
+## 2026-11-29 (run 98) - sectoral intramonth momentum cycle in sector ETFs (web idea: Quantpedia / Nathan, Suominen & Tasa). Script: lab_intramonth.py
+Source (fetched through a fetch agent): https://quantpedia.com/sectoral-intramonth-momentum-cycle/ (Dujava, Aug 2026; cites Nathan/Suominen/Tasa 2026, SSRN 6426026, not fetched). Published claim (unverified; 1998-2026, gross, no cost figures, no out-of-sample test): composite Sharpe about 0.54-0.55, 3.8% a year (vs short SPY) / 6.0% (long-short), max DD 15-22%. Runs 10 (monthly sector rotation) and 2 / TOM runs did not test intramonth sector windows.
+Rules: XLB XLE XLF XLI XLK XLP XLU XLV XLY ranked by 252-day return at each month-end close. D = last session of a month. PRE: buy top 3 at close D-10 (previous month-end ranking), sell close D-5. D1: re-rank, buy top 3 at close D, sell close D+1. REV: buy bottom 3 at close D+1, sell close D+3. COMPOSITE = all three, cash otherwise. Books: long-only, long-short (opposite third short), short-SPY hedge; controls = SPY and 9-sector equal weight in the SAME windows. DEVIATION / lookahead: D ranking uses close D and fills at close D (the lag-1 row removes this).
+Data: cache through 2026-11-24; first trade 2021-07-30, so the sample sits almost entirely INSIDE the article's; only 13 windows are after it. 2021-23 vs 2024-25 shown; nothing was selected (published rules only).
+
+A. Books at 100% per side, daily marked, 0.02% per side (win and PF are per window)
+| Book | Windows | Win % | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 | PF 21-23 / 24-25 | Return % at 0 / 5bp |
+|---|---|---|---|---|---|---|---|---|---|
+| COMPOSITE long-only | 191 | 55.0 | 0.93 | -9.8 | 26.3 | 2.06 | 2.50/.74/.72/.67/1.12/2.26 | .84 / .85 | -2.6 / -19.6 |
+| COMPOSITE long-short | 191 | 52.4 | 1.03 | 1.3 | 16.2 | 1.02 | 1.87/1.08/1.05/.69/1.04/1.07 | 1.17 / .85 | 18.0 / -19.5 |
+| COMPOSITE vs short SPY | 191 | 43.5 | 0.80 | -13.7 | 21.1 | 1.06 | 1.10/1.03/.64/.39/.68/1.22 | .88 / .51 | 0.6 / -31.4 |
+| control: SPY, same windows | 191 | 54.5 | 0.92 | -10.8 | 24.3 | 1.39 | 2.55/.64/.74/.90/1.16/1.29 | .77 / 1.02 | -3.7 / -20.5 |
+| control: equal weight, same windows | 191 | 51.3 | 0.86 | -14.9 | 27.5 | 1.87 | 2.36/.73/.59/.71/1.04/1.80 | .75 / .84 | -8.1 / -24.1 |
+| PRE long-short | 63 | 54.0 | 1.15 | 5.2 | 12.6 | 1.85 | | .86 / 1.30 | 10.6 / -2.5 |
+| D1 long-short | 64 | 54.7 | 0.93 | -2.4 | 12.8 | 0.63 | | 1.87 / .36 | 2.7 / -9.6 |
+| REV long-short | 64 | 48.4 | 0.97 | -1.3 | 7.0 | 0.69 | | 1.17 / .91 | 3.9 / -8.6 |
+SPY buy and hold over the same dates: +64.0%, max DD 25.4.
+
+B. Does the sector choice add anything? Chosen basket minus equal weight, bp per window (t): composite 2021-23 +4.3 (0.48), 2024-25 -1.2 (-0.15), all +3.4 (0.60). D1 flips: +18.9 (1.6) then -18.8 (-1.9). Random 3-of-9 picks on the same calendar (2000 draws): the real composite beats 75%, PRE 80%, D1 62%, REV 48%. After the article's sample (13 windows, gross sum of window returns): long +8.0, equal weight +6.5, long-short +5.7, SPY-hedged +0.6: too few to mean anything.
+
+C. Calendar placebo (all legs moved by 0..20 sessions, gross): composite excess +3.4bp ranks 8/21 (median shifted +1.8, range -8.0..9.6); long-short return ranks 4/21 (+18.0 vs median +0.4, range -28..35); long-only return ranks 15/21 (-2.6 vs median shifted +23.4). The published windows are not special.
+
+D. Robustness (long-only / long-short return at 2bp): rank at close-1 -16.3 / -5.4; lookback 126d -11.3 / -3.8; 63d -23.8 / -27.1; top-2 -12.8 / 2.6; top-4 -12.3 / -4.1. All weaker than or about equal to the gross published setting; none rescues it.
+
+E. Long-only sleeve in the champion simulator (10% x 12, 4/day, 0.05% slip, no stop, sleeve yields priority to the champion; PF per ETF position)
+| Variant | Trades | Win % | PF | Return % | Max DD % (realized) | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref (documented) | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 | 4.11/.12/2.70/11.74/3.10/4.10 |
+| LIVE-like (cooldown 0, run 97) | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 |
+| sleeve COMPOSITE | 573 | 51.3 | 0.87 | -5.8 | 9.7 | 1.32 | 1.71/.75/.69/.65/.99/1.37 |
+| sleeve COMPOSITE, SPY>200d | 453 | 50.1 | 0.84 | -5.5 | 9.4 | 1.34 | 1.71/.28/.57/.65/1.02/1.40 |
+| sleeve PRE / D1 / REV | 189/192/192 | 55/51/49 | .79/.91/.99 | -4.6/-1.1/-0.1 | 8.0/4.3/4.9 | 1.43/.87/2.20 | |
+| LIVE ref + sleeve COMPOSITE | 799 | 59.3 | 1.72 | 53.6 | 5.4 | 2.78 | 2.88/.73/1.20/2.33/1.76/2.58 |
+| LIVE-like + sleeve COMPOSITE | 808 | 58.9 | 1.63 | 48.9 | 5.4 | 2.50 | 2.94/.73/1.14/2.38/1.44/2.39 |
+Monthly correlation with LIVE 0.03-0.17, but with no positive return there is nothing to diversify into: every sleeve lowers the combined return and PF.
+
+Multiple comparisons: 12 books (4 leg sets x 3 constructions) at 3 cost levels, 5 robustness settings, 21 calendar offsets, 5 portfolio sleeves. Nothing was picked as a winner.
+Caveats: about 5 years and 64 months is a weak test of a 28-year claim (a small real effect cannot be ruled out: the t-stats are near zero, not strongly negative); nine ETFs; ETF costs may be nearer 1bp than 5bp, but 0bp does not change the verdict on long-only; short borrow not charged.
+Verdict: NOT a promotion candidate. Long-only loses money, long-short is about flat after 2bp per side, sector choice adds no reliable excess, and the published calendar is ordinary among shifted ones. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_intramonth.py (252 tests pass).
+Next run: own idea.
