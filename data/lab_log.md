@@ -2019,3 +2019,33 @@ Single-stock sleeve (V1-V8): avg trade only +0.16% to +0.25% after slippage, hol
 Filter use: "LIVE and band 2.0" looks better in 2021-23 (4.46 vs 2.99) but is WORSE in the 2024-25 confirmation (4.50 vs 5.59) and gives up 18 points of return, so it fails. (Filter trade counts add to more than 243 because removing trades frees slots.)
 Verdict: NOT a promotion candidate; the published QQQ edge does not carry over to this stock universe in any version tried. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_hlband.py.
 Next run: own idea.
+
+## 2026-11-29 (run 95) - qualification MARGIN against the partial-bar loss of run 93 (own idea; run 94 was web). Script: lab_margin.py
+Question: the bot decides ~15 min before the close (run 93: under simulated price noise the live setup loses PF). Can a rule computable at 15:45 win it back?
+Rule: judge each signal (rules A/E/F AND zreg20<-1.5) on the observed price and on a shifted price obs x (1 + m x sd60). m>0 = stricter, must still qualify after a small bounce (observed AND shifted). m<0 = looser, observed OR shifted. m=0 = live. vol60 and breadth stay on the observed price. Same noise model as run 93 (decision = close x (1 + k x sd60 x z), fills at the official close, exit decided on the close). k is an ASSUMPTION, not measured.
+Portfolio 10% x 12, 4/day, flat size, realized-only DD. Data through 2026-11-24. 100 seeds per noisy row (medians; all margins share the same noise, so comparisons are paired). k=0 m=0 reproduces the documented backtest (243 / PF 4.24 / ret 62.9). Tried: 5 non-zero margins x 4 noise levels. Choice made on 2021-23, checked on 2024-25.
+| k / m | Trades | Win % | PF | Ret % | DD % | L12 PF | PF 21-23 | PF 24-25 | PF 2021/22/23/24/25/26 | seeds beating m=0: PF / ret / 24-25 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0 / -0.1 | 264 | 73.9 | 2.96 | 52.8 | 3.2 | 2.64 | 2.70 | 3.90 | 4.40/.12/2.04/6.82/2.39/2.25 | - |
+| 0 / 0 (documented) | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 | 2.99 | 5.59 | 4.11/.12/2.70/11.74/3.10/4.10 | - |
+| 0 / +0.1 | 213 | 78.4 | 4.33 | 54.4 | 2.0 | 5.21 | 3.42 | 5.18 | 3.92/.12/3.56/11.12/3.03/4.40 | - |
+| 0 / +0.2 | 191 | 78.5 | 4.76 | 51.5 | 2.0 | 5.93 | 3.81 | 5.41 | 6.65/.12/3.10/15.26/2.79/5.11 | - |
+| 0.1 / 0 | 246 | 76.3 | 3.44 | 54.2 | 3.0 | 3.46 | 2.80 | 4.40 | 4.05/.12/2.35/8.53/2.51/3.02 | - |
+| 0.1 / +0.1 | 220 | 77.2 | 3.84 | 52.7 | 2.5 | 4.38 | 2.99 | 4.88 | 4.11/.12/2.67/11.75/2.67/3.81 | 93 / 39 / 75% |
+| 0.1 / +0.2 | 193 | 77.7 | 4.21 | 47.8 | 2.4 | 5.85 | 3.09 | 4.76 | 5.36/.12/2.58/12.73/2.50/5.47 | 98 / 10 / 63% |
+| 0.2 / -0.2 | 303 | 71.9 | 2.36 | 46.9 | 4.5 | 2.37 | 1.63 | 3.51 | 3.58/.81/1.15/6.20/2.25/2.09 | 5 / 35 / 33% |
+| 0.2 / -0.1 | 278 | 73.3 | 2.63 | 48.6 | 4.0 | 2.59 | 2.07 | 3.80 | 3.92/.81/1.56/7.15/2.26/2.25 | 9 / 43 / 48% |
+| 0.2 / 0 | 250 | 74.6 | 2.99 | 48.5 | 3.4 | 3.13 | 2.50 | 3.81 | 4.26/.12/1.97/7.83/2.19/2.76 | - |
+| 0.2 / +0.05 | 237 | 75.3 | 3.15 | 47.8 | 3.2 | 3.33 | 2.59 | 4.02 | 4.24/.12/2.04/8.62/2.19/2.91 | 70 / 42 / 51% |
+| 0.2 / +0.1 | 223 | 75.7 | 3.31 | 46.4 | 2.9 | 3.62 | 2.72 | 4.01 | 4.51/.12/2.25/9.63/2.16/3.32 | 85 / 33 / 58% |
+| 0.2 / +0.2 | 195 | 76.8 | 3.70 | 43.3 | 2.5 | 4.39 | 3.02 | 4.17 | 5.12/.12/2.40/10.57/2.21/4.15 | 96 / 15 / 66% |
+| 0.3 / 0 | 258 | 73.6 | 2.67 | 44.0 | 3.5 | 2.87 | 2.06 | 3.46 | 4.23/.81/1.52/7.04/2.13/2.62 | - |
+| 0.3 / +0.1 | 230 | 74.7 | 2.94 | 43.2 | 3.2 | 3.32 | 2.33 | 3.63 | 4.45/.17/1.75/8.33/2.00/3.00 | 87 / 31 / 50% |
+| 0.3 / +0.2 | 201 | 75.6 | 3.26 | 39.7 | 2.8 | 3.75 | 2.66 | 3.58 | 4.88/.12/1.94/8.80/1.95/3.58 | 93 / 14 / 51% |
+(k=0.1 and 0.3 rows for m=-0.2/-0.1/+0.05 show the same ordering; run the script for the full grid.)
+Findings:
+1. LOOSER qualification (catching near-misses) is worse at every noise level and on clean closes. Do not loosen thresholds to make up for the 15:45 decision.
+2. STRICTER qualification raises PF steadily and lowers drawdown, but takes fewer trades and earns less total return. At k=0.2, m=+0.2 gets back about half of the lost PF (2.99 -> 3.70 vs 4.24) and gives up about 5 return points.
+3. Confirmation is weak. The gain is mainly in 2021-23 (the selection years). In 2024-25 it is small (paired wins 63-75% of seeds at k=0.1, 51-66% at k=0.2, about a coin flip at k=0.3), 2025 PF improves little or not at all, and on clean closes 2024-25 is slightly worse (5.41 vs 5.59). This looks like "deeper signals are a bit better per trade", with little evidence of a specific cure for decision noise.
+Verdict: NOT a promotion candidate (fails the total-return bar; weak confirmation; rests on an unmeasured noise model). Nothing added to challenger.py (the weekly job uses official closes, so it could not test the live problem). No change suggested to the daily round beyond finding 1. The 15:45-vs-close signal log proposed in run 93 is still the way to measure the real gap. Added tests/test_lab_margin.py. Live files untouched.
+Next run: web.
