@@ -1992,3 +1992,30 @@ NOTES FOR THE DAILY ROUND (no live change made here):
 3. Cheap way to settle part 1: log the 15:45 signal list daily and compare it with the signal list recomputed on official bars after the close (or pull Alpaca intraday history in an Actions job, where keys exist).
 Verdict: robustness finding, no new strategy, nothing added to challenger.py. Live files untouched. Added tests/test_lab_partialbar.py.
 Next run: web.
+
+## 2026-11-29 (run 94) - "range band" pullback: close < 10-day high minus 2.5 x 25-day average range, plus IBS < 0.3 (web idea). Script: lab_hlband.py
+Sources (fetched via summary agent, treated as unverified): https://www.quantitativo.com/p/a-mean-reversion-strategy-with-211 and https://github.com/idousse/mean-reversion-strategy (third-party replication). Published claim: QQQ Sharpe 2.11, max DD -20%. Per the replication that Sharpe counts invested days only (about 0.74-0.87 on calendar days), the instrument (QQQ) and SMA length were picked after testing, and no single stocks were tested.
+Rules: band = max(high,10) - mult x mean(high-low,25); buy at the close if close < band and IBS < 0.3; sell on the first close above the prior day's high. V1 no filter / no stop (30-day cap is my addition); V2 entry only if close > SMA300; V3 V2 + exit if close < SMA300; V4 V2 + SPY > 200d, stop 4 ATR, hold 7; V5 +vol60>=1.75; V6 +breadth>=10%; V7/V8 V6 with mult 2.0 / 3.0. All start at bar 300. Portfolio 10% x 12, 4/day, same-day ties ranked by weakest sector peers; slippage as in sweep.py; close fills (the replication used next open); stock universe is today's watchlist incl. ETFs (survivor bias flatters long rows). LIVE ref = vol60+zreg setup. Data through 2026-11-24. Tried: 8 sleeves, 5 combinations, 2 conditioners.
+| Variant | Trades | Win % | PF | Ret % | Max DD % | L12 n/PF | PF 2021/22/23/24/25/26 | PF 21-23 | PF 24-25 |
+|---|---|---|---|---|---|---|---|---|---|
+| LIVE ref | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 73 / 4.76 | 4.11/.12/2.70/11.74/3.10/4.10 | 2.99 | 5.59 |
+| V1 published base | 2736 | 62.2 | 1.12 | 52.9 | 20.4 | 587 / 1.10 | 2.74/.83/1.09/1.19/1.37/1.05 | 1.03 | 1.28 |
+| V2 close>SMA300 | 2264 | 63.7 | 1.20 | 73.6 | 18.0 | 530 / 1.13 | 2.62/.81/1.34/1.03/1.66/1.08 | 1.17 | 1.31 |
+| V3 dynamic SMA300 stop | 2452 | 61.0 | 1.15 | 54.9 | 19.1 | 581 / 1.14 | 2.73/.79/1.25/1.01/1.40/1.10 | 1.12 | 1.19 |
+| V4 house gate/stop/hold | 2119 | 62.6 | 1.14 | 41.7 | 17.8 | 559 / 1.08 | 2.20/.20/1.27/1.05/1.44/1.05 | 1.09 | 1.22 |
+| V5 +vol60 | 1316 | 62.2 | 1.13 | 31.3 | 17.0 | 431 / 1.25 | 1.73/.16/1.18/1.13/1.19/1.24 | 0.97 | 1.16 |
+| V6 +breadth | 896 | 62.1 | 1.13 | 19.7 | 14.0 | 303 / 1.26 | 1.73/.21/1.05/1.14/1.46/1.26 | 0.87 | 1.26 |
+| V7 mult 2.0 | 1046 | 62.3 | 1.15 | 26.2 | 13.4 | 341 / 1.09 | 2.67/.40/1.02/1.31/1.27/1.11 | 1.02 | 1.29 |
+| V8 mult 3.0 | 740 | 61.1 | 1.10 | 12.4 | 11.9 | 262 / 1.15 | 1.20/.27/1.14/1.31/1.16/1.19 | 0.84 | 1.25 |
+| LIVE + V4 | 2160 | 63.1 | 1.16 | 52.5 | 17.4 | 562 / 1.09 | 2.24/.20/1.28/1.10/1.46/1.06 | 1.13 | 1.26 |
+| LIVE + V5 | 1364 | 62.9 | 1.17 | 42.4 | 15.6 | 435 / 1.25 | 1.83/.19/1.25/1.17/1.21/1.23 | 1.06 | 1.19 |
+| LIVE + V6 | 953 | 63.4 | 1.19 | 31.3 | 13.2 | 310 / 1.28 | 1.89/.19/1.18/1.22/1.44/1.27 | 0.99 | 1.30 |
+| LIVE + V7 | 1089 | 63.1 | 1.20 | 36.5 | 13.7 | 343 / 1.11 | 2.57/.39/1.11/1.37/1.26/1.13 | 1.11 | 1.32 |
+| LIVE + V8 | 806 | 62.8 | 1.15 | 20.5 | 12.0 | 271 / 1.17 | 1.43/.19/1.35/1.34/1.24/1.19 | 0.95 | 1.30 |
+| LIVE and band 2.0 (filter) | 169 | 78.1 | 4.70 | 44.9 | 2.3 | 58 / 6.10 | 7.11/-/3.39/9.46/2.70/5.24 (2022 "-": no PF reported) | 4.46 | 4.50 |
+| LIVE and band 2.5 (filter) | 151 | 79.5 | 4.09 | 35.2 | 2.3 | 52 / 5.76 | 6.32/-/2.64/7.63/2.77/4.79 | 3.60 | 4.01 |
+| LIVE and NOT band 2.0 | 105 | 73.3 | 2.30 | 12.9 | 2.7 | 21 / 1.79 | 1.82/.00/1.14/18.80/1.61/1.69 | 1.25 | 4.60 |
+Single-stock sleeve (V1-V8): avg trade only +0.16% to +0.25% after slippage, hold ~4 days, worst trade -21% to -41%. The part of V4/V5/V6 that does not overlap LIVE (only 2-7% of band signals are LIVE signals) has PF 1.05-1.11, so it is different from LIVE but too weak to add: every combination drops PF to 1.15-1.20, lowers return and raises realized drawdown 5-7x.
+Filter use: "LIVE and band 2.0" looks better in 2021-23 (4.46 vs 2.99) but is WORSE in the 2024-25 confirmation (4.50 vs 5.59) and gives up 18 points of return, so it fails. (Filter trade counts add to more than 243 because removing trades frees slots.)
+Verdict: NOT a promotion candidate; the published QQQ edge does not carry over to this stock universe in any version tried. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_hlband.py.
+Next run: own idea.
