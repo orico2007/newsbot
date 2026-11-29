@@ -1930,3 +1930,28 @@ Assumes the stop cap is FIXED (no cap). Not modelled: news, scan and chart-patte
 - 25% x 4 is reasonable; 50% x 2 is clearly worse. No change recommended to the profile sizes. Concern (code reading, not backtested): chart-pattern, scan and news swing trades share the 4 swing slots in `small`; if they leave only 2 for mr, results fall sharply. The daily round could consider reserving slots for mr in that profile.
 Verdict: no new strategy, nothing added to challenger.py. Section 1 is the priority ACTION ITEM for the daily improvement round. Live files untouched (rules.yaml, bot.py, risk.py, mr.py unchanged). Added tests/test_lab_smallacct.py (229 tests pass).
 Next run: web; also re-check that the daily round has acted on section 1.
+
+## 2026-11-29 (run 92) - short-term momentum among high-turnover stocks, monthly sleeve (web idea: Medhat & Schmeling, RFS 2022). Script: lab_stmom.py
+Sources (fetched): https://alphaarchitect.com/short-term-momentum/ , https://repec.cepr.org/repec/cpr/ceprdp/DP15857.pdf (2021 discussion paper, read in part). Paper claim (unverified; 1963-2018, value-weighted, ex-financials, true share turnover, long-short deciles): one-month winners keep winning among HIGH-turnover stocks (largest 500: +0.42%/month long-short) and reverse among LOW-turnover stocks.
+First checked: the daily round acted on run 91's stop-cap action item (fix logged 2026-11-29 in improvement_log.md).
+Rules: universe = non-ETF cached stocks (median 125). On the last session of each month: return = close / close 21 bars ago - 1; keep the top quintile; then keep the half with the highest ABNORMAL VOLUME (21d mean volume / mean of the 252 sessions before). Buy at that close (0.05% slip), sell at the next month-end close, 4 ATR stop, SPY>200d gate where stated. Sleeve alone: 10% x 10, sector cap 2; combined: shared 10% x 12, 4/day. DEVIATIONS: no shares outstanding in the cache, so turnover is proxied by abnormal volume (a change in a stock's own activity, NOT its turnover level; this is not a true replication); long leg only; quintile/half instead of double deciles; equal weight. 273 bars of warm-up, so the sleeve starts 2021-08 (62 months, 2021 = 5 months). Data through 2026-11-24, last entry month-end 2026-09-30.
+8 variants tried, pre-specified (V1-V4 + 4 controls). Selection window 2021-23, confirm 2024-25; 2026 played no part in the verdict.
+| Variant | Trades | Win % | PF | Return % | Max DD % (realized) | L12 PF | PF 2021/22/23/24/25/26 | excess vs universe %/month: 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE ref (vol60+zreg) | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 | 4.11/.12/2.70/11.74/3.10/4.10 | - |
+| V1 winners x HIGH vol, gate | 437 | 54.0 | 1.31 | 53.0 | 27.9 | 1.54 | .99/.14/.88/1.47/2.95/1.42 | -0.41 / +1.50 |
+| V2 same, no gate | 557 | 54.8 | 1.27 | 61.2 | 24.3 | 1.35 | .99/.86/.98/1.47/2.34/1.22 | -0.91 (t -2.2) / +1.52 |
+| V3 V1 but skip last 3 days of formation | 446 | 54.7 | 1.35 | 65.0 | 18.0 | 1.18 | .97/.41/1.02/1.77/2.63/1.11 | -0.33 / +1.74 |
+| V4 V1 ex-financials | 419 | 52.0 | 1.17 | 25.7 | 30.7 | 1.24 | .90/.14/.65/1.67/2.48/1.11 | -0.80 (t -2.3) / +2.08 |
+| C1 winners x LOW vol | 454 | 52.2 | 1.43 | 85.7 | 18.3 | 1.38 | 1.82/.29/1.42/2.30/1.56/1.07 | +1.15 / +1.35 |
+| C2 all winners (plain 1m momentum) | 488 | 52.5 | 1.42 | 92.0 | 19.2 | 1.40 | 1.75/.27/1.39/2.19/1.64/1.12 | +0.45 / +1.56 |
+| C3 losers x LOW vol | 466 | 49.8 | 1.23 | 42.4 | 27.4 | 1.62 | .85/.04/1.96/1.57/.95/1.80 | -0.00 / -0.32 |
+| C4 losers x HIGH vol | 454 | 52.0 | 1.03 | 2.5 | 30.0 | 1.40 | 1.13/.12/1.35/.89/1.38/1.33 | +0.03 / -0.70 |
+| LIVE + V1 | 383 | 63.2 | 1.68 | 72.2 | 13.3 | 1.83 | 2.18/.14/.94/2.09/3.67/1.58 | |
+| LIVE + V2 | 435 | 62.3 | 1.52 | 68.0 | 12.7 | 1.57 | 2.18/.68/1.00/2.09/2.92/1.34 | |
+| LIVE + V3 | 378 | 67.2 | 1.89 | 93.5 | 8.5 | 2.16 | 2.73/.22/1.27/2.15/3.52/1.85 | |
+Random-pick placebo (1000 draws, same months and pick counts): V1 PF beats 89% of draws (1.31 vs median 1.15, p95 1.37), return beats 86%; V3 beats 93% on both; V2 (no gate) beats only 60% PF / 50% return. None clears the 95th percentile, before allowing for 8 variants.
+Daily mark-to-market ($100k simulator): V1 return 47.6%, DD 31.1%; V3 59.7% / 21.4%; LIVE 62.4% / 3.0%; LIVE+V3 90.8% / 9.9%. Monthly correlation with LIVE 0.08-0.12.
+Findings: the paper's key interaction does not appear with this volume proxy. In the selection years 2021-23, high-volume winners LAGGED both the universe and low-volume winners (wrong sign); they led in 2024-25, mostly 2025 (+3.1%/month excess), which looks like one momentum-leadership episode. Over all months C1 and C2 beat V1, so the volume split adds nothing. V1's excess over the universe is +0.63%/month, t=0.9. The sleeve is nearly uncorrelated with LIVE, but adding it cuts PF from 4.24 to 1.5-1.9 and raises realized DD 3-5x for the extra return; it fails the PF bar. Caveats: proxy is not turnover level (a real test needs point-in-time shares outstanding); survivor-biased universe of today's watchlist flatters every long momentum row (the excess and placebo columns remove only part of that).
+Verdict: NOT a promotion candidate; nothing added to challenger.py. Live files untouched. Added tests/test_lab_stmom.py.
+Next run: own idea.
