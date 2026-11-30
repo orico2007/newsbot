@@ -2420,3 +2420,58 @@ Verdict: NOT a promotion candidate. Chosen variant has less return and a weaker 
 Live files untouched. Added tests/test_lab_ensemble.py (276 tests pass).
 NOTE FOR THE DAILY ROUND: no rule change suggested; do not re-tune vol_min / zreg_max / breadth_min.
 Next run: web.
+
+## 2026-11-30 (run 104) - capital gains overhang / V-shaped disposition effect: monthly sleeve and conditioner of the live setup (web idea: Grinblatt & Han; An, RFS 2016). Script: lab_cgo.py (`final` argument = section D)
+Sources (read through a fetch agent): https://www.pbcsf.tsinghua.edu.cn/__local/7/F2/46/2791B196CF976B77FC540000D33_75631A61_77521.pdf?e=.pdf (An; only the first third verbatim, the rest as the fetcher's summary), https://rpc.cfainstitute.org/research/cfa-digest/2016/07/asset-pricing-when-traders-sell-extreme-winners-and-losers-digest-summary, https://eng.pbcsf.tsinghua.edu.cn/info/1075/1547.htm (abstract), https://nber.org/papers/w8734 (Grinblatt-Han abstract only; their formula was not read). Published claim (unverified here): high VNSP beats low next month, alpha 0.5-1%/month, Sharpe 1.5, US 1963-2013. The effect is described as stronger in small, speculative stocks; the summary part says the gain side vanishes in large caps (not verified verbatim).
+Rules: weight of day t-n = V(t-n) x product of (1-V) over the later days before t, normalised to 1; gain = weighted sum of max((P_t-P_{t-n})/P_t, 0), loss = same with min (<=0); CGO = gain+loss; VNSP = gain - 0.23 x loss. Primary (set before running): VNSP, assumed turnover 100%/yr, window 504 sessions (min 300). DEVIATIONS: no shares outstanding, so V = turnover/252 x volume / window mean volume; window 504 not 5 years; 126 large caps; month-end close signal and fill. Most symbols start 2020-07, so the primary measure begins 2021-10 (2021 = 3 months).
+Data: cache through 2026-11-24. Screen on 2021-25; 2026 opened only for D.
+
+A. Next month, top minus bottom quintile, % per month (t). Positive = paper direction
+| Sort (primary settings) | 2021-23 | 2024-25 | years 2021..2025 | rank IC (t), 2021-25 |
+|---|---|---|---|---|
+| VNSP | +0.77 (0.8) | +1.52 (1.1) | -5.86/1.33/1.87/1.69/1.35 | +.042 (1.2) |
+| CGO | -0.67 (-0.5) | +1.08 (0.9) | -3.43/-.30/-.35/1.91/.17 | +.014 (0.4) |
+| VNSP residual to 12-1m momentum, 1m return, 21d vol | +0.55 (0.8) | +0.10 (0.1) | -2.12/.91/.87/.67/-.53 | +.012 (0.5) |
+| control: 12-1m momentum | -0.49 (-0.4) | +0.90 (0.7) | -5.09/.19/-.02/2.56/-.91 | +.008 (0.2) |
+Turnover 250% and window 252 give similar signs (VNSP 21-23 +0.66 / +0.88, 24-25 +1.70 / +1.63; no VNSP or CGO t above 1.4). VNSP rank correlation: 0.57 with momentum, 0.35 with volatility, 0.29 with 1m return.
+
+B. Monthly sleeves, SPY>200d, top quintile, 10% x 10, 4 ATR stop, 0.05% slip, 2021-25. L12 column = calendar 2025
+| Variant | Trades | Win % | PF | Return % | Max DD % | 2025 PF | PF 2021/22/23/24/25 | PF 21-23 / 24-25 | random picks beaten PF / ret |
+|---|---|---|---|---|---|---|---|---|---|
+| LIVE-like flat, 10% x 12 | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 1.97 | 4.22/.12/2.27/12.06/1.97 | 2.74 / 4.05 | - |
+| S1 high VNSP (primary) | 380 | 52.1 | 1.21 | 36.7 | 40.3 | 1.65 | .26/.12/1.30/2.13/1.65 | 0.72 / 1.93 | 89% / 96% |
+| LIVE + S1 (shared 12 slots) | 282 | 64.5 | 1.29 | 26.3 | 20.3 | 1.55 | .49/.18/1.34/2.24/1.55 | 0.84 / 1.92 | - |
+| S2 high CGO | 380 | 50.5 | 1.14 | 21.5 | 39.0 | 1.54 | .28/.10/1.10/2.08/1.54 | 0.63 / 1.84 | 77% / 85% |
+| S3 high VNSP residual | 380 | 48.9 | 0.92 | -14.0 | 36.8 | 1.26 | .50/.10/1.21/1.16/1.26 | 0.69 / 1.20 | 14% / 11% |
+| control: high 12-1m momentum | 380 | 51.3 | 1.18 | 29.5 | 36.5 | 0.92 | .26/.14/1.31/2.81/.92 | 0.70 / 1.85 | 84% / 93% |
+| control: low VNSP | 380 | 49.2 | 0.93 | -7.3 | 21.4 | 1.38 | 1.44/.16/.87/.90/1.38 | 0.78 / 1.07 | 17% / 22% |
+S1 loses 25.7% in 2021-23. Its edge over random picks is close to plain momentum's, and it disappears once momentum, 1m return and volatility are removed (S3 is below random).
+
+C. Conditioner on LIVE-like trades (cross-sectional rank at the signal close). Median rank of live signals is 0.82 for both VNSP and CGO: the live uptrend filter already picks high-overhang stocks. Fair baseline = trades where the measure exists (165 of 190; from 2021-10)
+| Filter | Trades | Win % | PF | Return % | DD % | 2025 PF | PF 2022/23/24/25 | PF/ret 21-23 | PF/ret 24-25 |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline, measure available | 165 | 77.0 | 3.65 | 35.8 | 2.5 | 1.97 | .12/2.27/12.06/1.97 | 2.91 / 7.9 | 4.05 / 25.8 |
+| VNSP rank>=0.5 | 149 | 76.5 | 3.50 | 32.3 | 2.5 | 1.97 | .12/1.93/13.16/1.97 | 2.59 / 6.7 | 4.01 / 24.0 |
+| VNSP rank>=0.75 | 109 | 75.2 | 3.74 | 25.7 | 2.9 | 2.03 | .12/2.58/13.05/2.03 | 3.16 / 6.1 | 4.03 / 18.5 |
+| VNSP rank<0.5 | 17 | 82.4 | 8.09 | 2.7 | 0.2 | 2.17 | -/none/6.85/2.17 | 5 trades | 5.23 / 1.6 |
+| CGO rank>=0.5 | 146 | 75.3 | 3.39 | 31.3 | 2.5 | 1.93 | .12/1.86/12.85/1.93 | 2.52 / 6.4 | 3.88 / 23.4 |
+| CGO rank>=0.75 | 108 | 74.1 | 3.65 | 25.5 | 2.9 | 1.91 | .12/2.22/11.82/1.91 | 2.85 / 5.2 | 4.03 / 19.3 |
+| CGO rank<0.5 | 27 | 92.6 | 20.63 | 4.9 | 0.2 | no losers | -/none/10.82/none | 11 trades | 14.51 / 3.4 |
+VNSP/CGO rank<0.25: 4 and 9 trades, not reported. Rule (best 2021-23 PF with >=90% of baseline 2021-23 return): NO filter passes. The very high PFs of the "<0.5" rows come from 17-27 trades with almost no losers.
+
+D. All years incl. 2026, only the champion and the pre-set primary sleeve (data through 2026-11-24)
+| Variant | Trades | Win % | PF | Return % | DD % | L12 PF (n) | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| CHAMPION (tilted, size-weighted PF) | 254 | 76.0 | 4.12 | 67.9 | 2.5 | 4.29 (76) | 7.84/.20/3.95/12.19/2.02/3.83 |
+| LIVE-like flat | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 (76) | 4.22/.12/2.27/12.06/1.97/3.50 |
+| S1 high VNSP | 470 | 50.6 | 1.30 | 77.1 | 40.3 | 1.69 (100) | .26/.12/1.30/2.13/1.87/1.47 |
+| CHAMPION + S1 | 360 | 63.9 | 1.44 | 56.9 | 20.0 | 1.79 (91) | .58/.18/1.41/2.28/1.76/1.63 |
+| flat + S1 | 360 | 63.9 | 1.41 | 52.5 | 20.3 | 1.78 (91) | .49/.18/1.34/2.24/1.83/1.63 |
+$100k simulator, daily mark-to-market: flat PF 3.42, ret 58.0%, DD 2.9%; S1 alone 1.29 / 60.2% / 44.2%; flat+S1 1.40 / 48.1% / 21.5%. Monthly correlation flat vs S1 0.31. S1's higher total return than the champion comes with about 15x the drawdown, and adding it lowers the champion's return and PF (it takes the champion's slots).
+
+Multiple comparisons: 7 sorts x 3 settings (diagnostics), 5 sleeves + 1 combo, 8 filters. Nothing was tuned.
+Caveats: survivor-biased watchlist (favours holding past winners); turnover is a proxy; only about 2 years of price memory against the paper's 5; 38 gated months; large caps are where the paper's effect is reportedly weakest. This does not refute the published effect.
+Verdict: NOT a promotion candidate, as a sleeve or a conditioner. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_cgo.py (282 tests pass).
+NOTE FOR THE DAILY ROUND: no rule change suggested.
+Data note: with most symbols starting 2020-07, ideas needing more than about 1 year of lookback lose part or all of 2021.
+Next run: own idea.
