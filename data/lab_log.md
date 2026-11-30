@@ -2599,3 +2599,26 @@ Caveats: survivor-biased large caps (the paper says the effect is smallest in la
 Verdict: NOT a promotion candidate, as a sleeve or a filter. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_volprem.py.
 NOTE FOR THE DAILY ROUND: no rule change suggested from this run (run 105's slot / sector-cap crowding note still stands).
 Next run: own idea.
+
+## 2026-11-30 (run 107) - the live 2% DAILY-LOSS HALT on mean-reversion entries (own idea; run 106 was web). Script: lab_dayhalt.py
+Why: risk.evaluate_entry refuses every new entry for the rest of the day once equity is down account.max_daily_loss_pct (2%) from the prior close. mr entries come ~15 min before the close, often on selloff days, and no backtest or earlier run modelled this (runs 91 and 105 list it as not modelled or leave it out). No web source. Data through 2026-11-24.
+Rules: live-like signals (challenger.live_like, 397), dollar account with whole shares, daily mark-to-market. On each day, after that day's exits, day change = equity at the close / prior close equity - 1; if <= -limit, no entry that day. Without a limit the simulator matches lab_smallacct.simulate exactly (asserted). Standard: 10% x 12, 4/day, 90% gross. Small: $1500, 25% x 4, 2/day, 95% gross, flat. PF is in dollars and DD is mark-to-market, so these numbers differ from challengers.md (PF 4.17, data through 11-27). Variants: limits 3 / 2 (live) / 1.5 / 1% and an intraday upper bound at 3 / 2% (all held stocks at their day lows at once), on 3 profiles, plus 3 sizes of other-strategy book.
+
+| Variant | Trades | Win % | PF $ | Return % | MTM DD % | L12 PF (n) | PF 2021/22/23/24/25/26 | 21-23 PF/ret | 24-25 PF/ret |
+|---|---|---|---|---|---|---|---|---|---|
+| standard TILT, no halt | 254 | 76.0 | 3.94 | 66.6 | 3.1 | 4.12 (76) | 8.04/.20/3.84/11.82/2.03/3.70 | 4.77/14.9 | 3.80/25.4 |
+| standard TILT, halt 2% (LIVE) | 253 | 75.9 | 3.85 | 64.6 | 3.1 | 3.88 (75) | 8.04/.20/3.84/11.82/2.03/3.45 | 4.77/14.9 | 3.80/25.4 |
+| standard TILT, halt 1.5% | 251 | 75.7 | 3.79 | 63.1 | 3.6 | 3.87 (75) | 8.04/.20/3.84/11.82/1.88/3.45 | 4.77/14.9 | 3.68/24.2 |
+| standard TILT, halt 1% | 250 | 75.6 | 3.77 | 62.3 | 3.6 | 3.82 (75) | 7.85/.20/3.82/11.82/1.89/3.40 | 4.70/14.6 | 3.69/24.3 |
+| standard TILT, 2% at all-lows mark (upper bound) | 251 | 75.7 | 3.79 | 63.1 | 3.6 | 3.87 (75) | 8.04/.20/3.84/11.82/1.88/3.45 | 4.77/14.9 | 3.68/24.2 |
+| standard flat, no halt = halt 2% | 254 | 76.0 | 3.41 | 57.3 | 2.9 | 3.75 (76) | 4.26/.12/2.22/11.66/1.97/3.40 | 2.68/10.5 | 3.87/24.7 |
+| small, no halt | 218 | 75.7 | 3.30 | 142.1 | 5.2 | 3.10 (63) | 4.88/.14/2.12/13.03/2.11/2.67 | 2.85/22.5 | 4.14/61.5 |
+| small, halt 2% (LIVE) | 215 | 75.3 | 3.17 | 135.7 | 5.9 | 2.89 (62) | 5.14/.14/2.04/12.71/1.94/2.46 | 2.86/23.3 | 4.01/59.4 |
+| small, 2% upper bound | 213 | 75.1 | 3.17 | 135.0 | 6.1 | 2.89 (62) | 5.07/.14/2.09/12.71/1.92/2.46 | 2.89/23.2 | 3.99/59.1 |
+
+(3% limit: no effect on either standard book; small 3.23 PF / 137.9% return.)
+- How often the mr book alone is down that much at the close (of 1373 sessions, no halt): standard tilted <=-1% 5, <=-2% 1 (worst -2.06); flat <=-1% 6, <=-2% 0; small <=-1% 21, <=-2% 5 (worst -3.15).
+- Signals entered on halt-size days in the no-halt book: all winners at 2% (standard tilt n=1, small n=4 on 3 days); at 1%: standard tilt 5/5, small 10/11. Far too few to say these signals are better than others.
+- Other strategies' longs also move the account (random watchlist books, 200 draws, no mr slots taken): at 12-18% extra gross, median 1 blocked signal (p90 3), tilted return 66.6 -> 64.6 [63.1, 64.6]; at 32% gross, median 3 blocked (p90 4), return -> 63.1, DD 3.1 -> 3.6. These books are long-only random stocks and leave out crypto, day trades and shorts.
+Limits: daily bars only. The close stands in for the 15:45 decision. The intraday bound matters only if a news or day entry is evaluated near the low (that sets the halt for the whole day); lows of all holdings never line up exactly, and non-mr positions' lows were not included in the bound. The market gate / kill switch (run 91) would already block some of the same days, so the extra cost live is probably smaller still. Survivorship (today's watchlist) as in earlier runs.
+Verdict: NOT a material live-vs-backtest gap. On the standard account the 2% halt costs at most a few trades in ~5.9 years (about 2 return points tilted, 0 flat); small profile about 6 points of 142 and 0.7 more DD. The halt did not lower drawdown in any row, but there are too few events to judge its value as a safety device. NO change recommended. Not a strategy; nothing added to challenger.py, no promotion candidate. Added tests/test_lab_dayhalt.py. Next run: web.
