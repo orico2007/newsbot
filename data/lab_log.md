@@ -2331,3 +2331,45 @@ Caveats: today's watchlist (survivorship, strongest among high-vol names); the r
 Verdict: NOT a promotion candidate; nothing added to challenger.py. Evidence supports keeping the live absolute 1.75% cutoff: at matched trade counts relative versions are about equal (rank, median ratio) or worse (SPY ratio). Live files untouched. Added tests/test_lab_relvol.py (262 tests pass).
 NOTE FOR THE DAILY ROUND: no change suggested. If signals dry up in a long calm market, a percentile-rank version is worth re-checking.
 Next run: web.
+
+## 2026-11-30 (run 102) - the "trend factor": moving averages of many lengths combined by cross-sectional regression (web idea: Han, Zhou & Zhu, JFE 2016). Script: lab_trendfactor.py
+Sources (both secondary and read through a fetch agent; the original paper was NOT read): https://www.cxoadvisory.com/technical-trading/trend-factor-and-stock-returns/ (via https://cxoadvisory.com/?p=22343), https://core.ac.uk/download/162136972.pdf (2018 Aalto replication thesis, partly agent-summarised). Published claim (unverified): US common stocks 1926-2014, top-minus-bottom quintile 1.63%/month GROSS, turnover 66%/month.
+Rules: month-end A(L) = mean of last L closes / close. Cross-sectional OLS with intercept of the month's return on A(L) from the previous month-end; expected coefficient = mean of the last 12 estimates; forecast = sum(coef x today's A(L)), no intercept. Long the top quintile, hold one month. 126 non-ETF stocks. DEVIATIONS: lags 3,5,10,20,50,100,200 only (400-1000 need more history); large-cap watchlist; signal and fill on the same close (A2 has skip rows).
+Data: cache through 2026-11-24; 53 forecast months from 2022-05, so the "early" period is only 2022-2023 (20 months). Published settings, nothing chosen on any period; 2026 shown only.
+
+A. Next-month return minus equal-weight universe, % per month (t)
+| | 2022-23 | 2024-25 | All | years 2022..2026 |
+|---|---|---|---|---|
+| rank IC | -.046 (-0.9) | -.003 (-0.1) | -.020 (-0.6) | -.05/-.04/-.06/.06/-.01 |
+| HIGH forecast excess | +0.08 (0.1) | -0.25 (-0.3) | -0.14 (-0.2) | .25/-.03/-1.29/.80/-.32 |
+| LOW forecast excess | +0.42 (0.6) | +0.34 (0.5) | +0.45 (0.9) | .85/.13/.93/-.25/.80 |
+| HIGH-LOW (paper direction positive) | -0.34 (-0.2) | -0.58 (-0.5) | -0.58 (-0.6) | -.60/-.17/-2.22/1.05/-1.12 |
+Forecast is nearly unrelated to the same month's return (rank corr 0.06).
+A2, 15 diagnostics (smoothing 6/18 months; 3 other lag sets; +400-day lag; skip 1/5 sessions; 7 shifted calendars): all-period HIGH-LOW between -1.17 and +0.41, 11 of 15 negative, no |t| above 1.2.
+
+B. Sleeve, SPY>200d, 10% x 10, 4 ATR stop (champion portfolio simulator, 0.05% slip); first gated month 2022-11
+| Variant | Trades | Win % | PF | Return % | Max DD % | L12 PF | PF 2022/23/24/25/26 | PF 22-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE-like, flat, full history (2021-) | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 | .12/2.27/12.06/1.97/3.50 (2021 4.22) | 2.74 (21-23) / 4.05 |
+| LIVE-like, sleeve window | 218 | 75.7 | 3.48 | 49.9 | 2.5 | 3.88 | -/2.27/12.06/1.97/3.50 | 2.27 / 4.05 |
+| top forecast quintile | 419 | 49.4 | 1.17 | 29.6 | 29.1 | 1.51 | .02/1.14/.97/1.63/1.34 | 0.87 / 1.27 |
+| control: bottom quintile | 416 | 52.2 | 1.48 | 88.2 | 14.5 | 1.52 | .01/1.82/1.75/1.02/1.58 | 1.57 / 1.38 |
+| LIVE-like + top (shared 12 slots) | 328 | 60.4 | 1.45 | 44.5 | 15.7 | 1.84 | .05/1.50/1.42/1.79/1.38 | 1.24 / 1.59 |
+Top quintile vs 1000 random picks (same months and counts; median PF 1.26, return 36.8%): beats 26% on PF, 37% on return. SPY over the same window: +76%.
+$100k simulator, daily mark-to-market, same window: LIVE-like PF 3.41, ret 49.5%, DD 2.9%; sleeve alone 1.21 / 39.0% / 30.9%; combined 1.46 / 47.5% / 16.4%. Monthly correlation 0.03. Uncorrelated, but adding it lowers return and multiplies drawdown about 6x.
+
+C. Conditioner on LIVE-like stock signals (rank of the forecast across stocks, using coefficients from the last month-end before the signal day; n=218, PF 3.48, ret 49.9; median signal rank 0.53)
+| Filter | Trades | PF | Return % | L12 PF | PF 2023/24/25/26 |
+|---|---|---|---|---|---|
+| rank>=0.50 / <0.50 | 133 / 99 | 3.00 / 3.85 | 25.2 / 20.5 | 4.34 / 2.12 | 101/3.72/1.97/3.87 ; 1.98/27.0/0.0/2.12 |
+| rank>=0.80 / <0.80 | 86 / 150 | 2.99 / 3.27 | 18.1 / 26.5 | 6.93 / 1.87 | -/4.20/1.63/6.46 ; 2.21/13.33/2.07/1.60 |
+| rank>=0.20 / <0.20 | 175 / 60 | 3.64 / 3.08 | 40.2 / 10.1 | 3.75 / 3.61 | 6.23/12.96/1.97/3.36 ; 1.59/13.13/-/3.61 |
+(The two sides of a split can add to more than 218 because skipped same-day / slot-limited signals differ. Huge or "0.0" PFs come from very few trades.) No monotone or stable effect; every filter gives up 10-40 return points.
+
+Data note found while checking: HON shows a -51% step on 2026-06-29. That date matches Honeywell's announced aerospace spin-off plus reverse split (https://www.honeywell.com/us/en/news/press-releases/2026/06/honeywell-board-of-directors-sets-record-date-and-announces-expected-timing-for-spin-off-of-honeywell-aerospace-and-honeywell-reverse-stock-split, search hit only, not opened). broker.py requests adjustment="split", which does not back-adjust for spin-offs, so this is the likely cause. Effect here: none (without HON: same sleeve PF/return, same all-period spread). No live-like HON trade in 2025-26.
+
+Multiple comparisons: 1 published spec, 15 robustness diagnostics, 2 sleeves (one a control) + 1 combination, 6 conditioner splits.
+Caveats: short sample against an 88-year claim; the paper's effect is reportedly stronger in hard-to-value stocks (small, volatile, low coverage) and this watchlist is large-cap and survivor-biased; no 400-1000 day lags; 126 stocks is a small cross-section for a 7-regressor fit. This does not refute the paper; it says there is no usable version of it on this universe.
+Verdict: NOT a promotion candidate, as a sleeve or a conditioner. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_trendfactor.py (272 tests pass).
+NOTE FOR THE DAILY ROUND: no rule change suggested. Minor data caveat: spin-offs are not back-adjusted (HON 2026-06-29). By construction the inflated SMA200 would keep HON failing the uptrend filter until those old prices roll out of the window; a spin-off on a held position could also look like a crash through its stop.
+Next run: own idea.
