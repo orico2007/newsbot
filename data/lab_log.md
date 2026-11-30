@@ -2373,3 +2373,50 @@ Caveats: short sample against an 88-year claim; the paper's effect is reportedly
 Verdict: NOT a promotion candidate, as a sleeve or a conditioner. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_trendfactor.py (272 tests pass).
 NOTE FOR THE DAILY ROUND: no rule change suggested. Minor data caveat: spin-offs are not back-adjusted (HON 2026-06-29). By construction the inflated SMA200 would keep HON failing the uptrend filter until those old prices roll out of the window; a spin-off on a held position could also look like a crash through its stop.
 Next run: own idea.
+
+## 2026-11-30 (run 103) - parameter ENSEMBLE: 27 neighbouring configs instead of one hard cutoff per filter (own idea; run 102 was web). Script: lab_ensemble.py
+Rules: live-like set (run 97/99: A+E+F, stock close>SMA50>SMA200, SPY>200d, no pre-filter cooldown, weakest-peer rank, hold 7, 4 ATR stop, exit close>prior high, 10% x 12, 4/day). Grid: vol60 >= {1.5, 1.75, 2.0} x zreg20 < {-1.25, -1.5, -1.75} x breadth >= {.07, .10, .13}. "Votes" = how many of the 27 configs accept a signal. Vote sizing = 10% x share / (mean share of the selected pool's 2021-23 signals), so the average bet is about 10%; largest bet about 16-17% (PF is then size-weighted). Chosen on 2021-23, checked on 2024-25. Data through 2026-11-24. No web source.
+
+A. All 27 hard configs (flat size). Live = (1.75, -1.5, .10)
+| | n min/med/max | PF min/med/max | Return % min/med/max | live PF (rank) | live return (rank) |
+|---|---|---|---|---|---|
+| 2021-23 | 46/79/120 | 1.78/2.91/4.17 | 9.3/10.9/12.8 | 2.74 (18/27) | 10.6 (17/27) |
+| 2024-25 | 61/110/170 | 2.53/3.79/7.75 | 17.1/24.0/27.7 | 4.05 (8/27) | 25.8 (7/27) |
+| 2021-25 | 107/190/290 | 2.21/3.48/5.56 | 28.9/37.2/42.2 | 3.48 (14/27) | 39.2 (8/27) |
+The live cutoffs sit at the middle of their neighbourhood, so they are not a lucky peak WITHIN THIS GRID. All 27 stay above PF 1.7 in both periods. This does not remove selection bias in the filter family itself or survivorship. Rank correlation of config PF between periods 0.5 (configs overlap heavily, so not independent evidence). Best 2021-23 PF config (2.0, -1.25, .13; 4.17) gave 4.18 in 2024-25 (6th).
+
+B. Ensemble variants, 2021-25 (5 variants + 2 flat controls)
+| Variant | Trades | Win % | PF | Return % | Max DD % | PF 2021/22/23/24/25 | PF/ret 21-23 | PF/ret 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE-like flat | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 4.22/.12/2.27/12.06/1.97 | 2.74/10.6 | 4.05/25.8 |
+| any vote, size by share | 290 | 72.1 | 3.32 | 63.1 | 4.7 | 5.99/.25/1.64/7.31/2.40 | 2.50/15.8 | 4.03/40.8 |
+|   same trades flat (control) | 290 | 72.1 | 2.21 | 38.2 | 4.9 | 3.48/.19/1.52/4.70/1.49 | 1.80/9.8 | 2.53/25.8 |
+| votes>=4, size by share | 280 | 73.9 | 3.42 | 61.0 | 4.3 | 6.09/.30/1.72/7.43/2.41 | 2.63/15.6 | 4.08/39.3 |
+|   same trades flat (control) | 280 | 73.9 | 2.47 | 42.2 | 3.7 | 4.03/.32/1.92/4.75/1.52 | 2.30/12.7 | 2.58/26.1 |
+| votes>=8, flat | 258 | 75.2 | 2.64 | 42.3 | 3.5 | 3.90/.42/2.98/4.52/1.46 | 3.00/14.7 | 2.47/24.0 |
+| votes>=12, flat | identical trades to LIVE | | | | | | | |
+| votes>=18, flat | 172 | 76.7 | 3.78 | 38.5 | 2.5 | 6.67/.12/2.23/12.85/2.07 | 3.04/11.2 | 4.38/24.6 |
+(Very high yearly PFs come from very few losing trades.)
+
+C. Trade level by votes (no portfolio), 2021-23 | 2024-25: 1-4 votes n=12 PF 0.04 | n=16 PF 1.66; 5-8: n=24 0.79 | n=31 2.00; 9-17: n=60 3.58 | n=113 1.25; 18-27: n=104 2.65 | n=164 3.53. Only the barely-qualifying signals (1-8 votes) are weak in both periods; above 8 there is no stable ordering.
+
+D. Pre-set choice rule (best 2021-23 PF with >=90% of live 2021-23 return): votes>=18 flat. 2024-25: PF 4.38 vs 4.05 but return 24.6 vs 25.8.
+All years incl. 2026
+| | Trades | PF | Return % | DD % | L12 PF (n) | 2026 PF |
+|---|---|---|---|---|---|---|
+| LIVE-like flat | 254 | 3.48 | 58.5 | 2.5 | 3.88 (76) | 3.50 |
+| LIVE-like + live tilt (champion) | 254 | 4.12 | 67.9 | 2.5 | 4.29 (76) | 3.83 |
+| chosen votes>=18 flat | 232 | 3.67 | 56.4 | 2.5 | 3.72 (71) | 3.40 |
+| chosen votes>=18 + tilt | 232 | 4.31 | 65.8 | 2.4 | 3.87 (71) | 3.50 |
+| any vote, size by share + tilt (not chosen, see E) | 387 | 3.94 | 118.8 | 3.1 | 3.59 (112) | 3.14 |
+| votes>=4, size by share + tilt (not chosen) | 374 | 3.99 | 112.7 | 2.8 | 3.47 (108) | 3.03 |
+Disclosure: after seeing B, I also opened 2026 for the two vote-sized variants (last two rows), outside the choice rule.
+
+E. Why vote sizing returns so much more (added after B). Over 2021-26 it takes 387 trades vs 254 and puts 376 size-units to work vs 254 (+48%), with about the same profit per unit of size (1.76% vs 1.82%; 2026 alone 1.84 vs 2.04). So the extra return is more money at work, NOT a better edge per dollar. The sizes do carry information: against the same trades with vote shares shuffled (1000 draws), real "any vote" sizing beats 98.5% (2021-23) / 99.9% (2024-25) of shuffles on PF; votes>=4 only 82.8% in 2021-23, 100% in 2024-25. That shows marginal signals deserve smaller size, not that the pool beats live. Against simply betting bigger on live (2021-25, flat): live x1.3 / x1.5 / x1.7 give return 53.6 / 64.0 / 75.0 with DD 3.3 / 3.8 / 4.3; flat vote sizing gives 63.1 with DD 4.7, i.e. WORSE return per drawdown. With the market tilt on top the picture flips (2021-25: vote 79.5 / DD 3.1 vs live 45.7 / DD 2.5), but DD here is realized-only and based on few losing clusters, and the simulator ignores the 90% gross-exposure cap while stacked vote x tilt bets can reach about 2.5x (25% of equity in one name), so that return is likely overstated.
+
+Multiple comparisons: 5 ensemble variants + 2 flat controls; the 27 hard configs are a robustness spread, none is proposed.
+Caveats: today's watchlist (survivorship); the grid is centred on cutoffs that were chosen on this same history; official closes (run 93 partial-bar issue applies); live market gate and news veto not modelled. An ensemble might help with the partial-bar problem (a near-miss would change size instead of flipping in/out), but that was NOT tested here.
+Verdict: NOT a promotion candidate. Chosen variant has less return and a weaker last 12 months than the champion; vote sizing has lower PF and a weaker last 12 months and 2026, is worse than the champion in 2023 and 2024, and its extra return is mostly extra exposure. Nothing added to challenger.py. Useful finding: the live thresholds are mid-pack among their neighbours, so no re-tune is justified; a realistic neighbourhood expectation (2021-25 median) is PF about 3.5 before survivorship, fill and live-gate haircuts.
+Live files untouched. Added tests/test_lab_ensemble.py (276 tests pass).
+NOTE FOR THE DAILY ROUND: no rule change suggested; do not re-tune vol_min / zreg_max / breadth_min.
+Next run: web.
