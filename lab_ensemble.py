@@ -38,6 +38,13 @@ def norm_of(T):
     """mean vote share of the 2021-23 signals only, so later years never set the size scale."""
     return statistics.mean(t["share"] for t in FA.span(T, "2021", "2023"))
 
+def rank_corr(a, b):
+    """Spearman rank correlation, ties get their average rank (CI runs Python 3.11, which has no method="ranked")."""
+    def ranks(v):
+        o = sorted(v)
+        return [o.index(x) + (o.count(x) - 1) / 2 for x in v]
+    return statistics.correlation(ranks(a), ranks(b))
+
 def shuffled_shares(Q, norm, draws=1000, seed=1):
     """percentile of the real vote sizing against the same trades with vote shares shuffled among them (PF, return)."""
     rng = random.Random(seed); real = FA.port(vote_sized(Q, norm)); sh = [t["share"] for t in Q]; null = []
@@ -69,7 +76,7 @@ def main():
             vals = sorted(g[w][k] for g in grid.values()); lv = grid[live_key][w][k]
             print(f"{w:5} {k:8} min {vals[0]:7} med {vals[N // 2]:7} max {vals[-1]:7} | live {lv} (rank {1 + sum(x > lv for x in vals)}/{N})")
     key = lambda w: [grid[k][w]["pf_pct"] for k in sorted(grid)]
-    print("rank corr of config PF, 2021-23 vs 2024-25:", round(statistics.correlation(key("early"), key("late"), method="ranked"), 2))
+    print("rank corr of config PF, 2021-23 vs 2024-25:", round(rank_corr(key("early"), key("late")), 2))
     best_early = max(grid, key=lambda k: grid[k]["early"]["pf_pct"])
     print("best-PF config on 2021-23:", best_early, "early", grid[best_early]["early"]["pf_pct"], "-> 2024-25", grid[best_early]["late"]["pf_pct"],
           "rank", 1 + sum(g["late"]["pf_pct"] > grid[best_early]["late"]["pf_pct"] for g in grid.values()))

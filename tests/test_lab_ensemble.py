@@ -22,3 +22,7 @@ def test_select_and_vote_sized_use_share_and_early_years_only():
     assert abs(norm - 6 / 27) < 1e-12
     S = E.vote_sized(T, norm)
     assert abs(S[1]["pnl_pct"] - 4 / 3) < 1e-12 and T[1]["pnl_pct"] == 1.0
+
+def test_rank_corr_handles_ties():
+    assert abs(E.rank_corr([1, 2, 2, 5], [10, 20, 20, 90]) - 1) < 1e-12
+    assert abs(E.rank_corr([1, 2, 3], [3, 2, 1]) + 1) < 1e-12
