@@ -2295,3 +2295,39 @@ Multiple comparisons: 4 sorts + 2 IC-only controls, 4 sleeves + 2 combos, 12 con
 Caveats: survivor-biased watchlist; 65 months is short against an 85-year claim (a small effect cannot be ruled out); large caps only; the paper was read only in part.
 Verdict: NOT a promotion candidate, as a sleeve or a conditioner. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_salience.py.
 Next run: own idea.
+
+## 2026-11-30 (run 101) - absolute vs market-relative volatility filter (own idea; run 100 was web). Script: lab_relvol.py (`all` argument prints every variant with 2026)
+Sources: none. Question: the live cutoff vol60>=1.75% is a fixed number, so the share of stock-days that pass swings by year (2021 43%, 2022 72%, 2023 43%, 2024 39%, 2025 54%; median stock vol60 1.51-2.16%). Would a market-relative cutoff be better?
+Rules: live-like signal set (all live filters first, no pre-filter cooldown; run 97), 10% x 12, 4/day, flat size. Only the vol test changes: (abs) vol60 >= %; (rank) the stock's percentile among the 126 stocks' vol60 that day >= q; (x_median) vol60 / that day's median stock vol60 >= k; (x_spy) vol60 / SPY vol60 >= k. Cache through 2026-11-24. Screen and choice on 2021-25 with 2026 not printed; 2026 opened only for live and the chosen variant.
+
+| Variant | 21-23: n / PF / ret % | 24-25: n / PF / ret % | 21-25 PF / ret % / DD % | PF 2021/22/23/24/25 |
+|---|---|---|---|---|
+| no vol filter | 196 / 1.49 / 9.2 | 244 / 2.31 / 26.5 | 1.90 / 38.1 / 3.7 | 2.11/.10/1.53/2.72/1.89 |
+| abs 1.5 | 100 / 2.38 / 10.8 | 144 / 3.01 / 26.2 | 2.76 / 39.8 / 4.0 | 3.33/.04/2.42/5.35/1.81 |
+| abs 1.75 (LIVE) | 79 / 2.74 / 10.6 | 111 / 4.05 / 25.8 | 3.48 / 39.2 / 2.5 | 4.22/.12/2.27/12.06/1.97 |
+| abs 2.0 | 57 / 3.64 / 10.9 | 86 / 3.96 / 20.5 | 3.83 / 33.6 / 2.8 | 90.8/0/1.87/13.05/1.93 |
+| rank 0.5 | 97 / 2.30 / 10.4 | 129 / 3.66 / 26.7 | 3.03 / 39.8 / 2.6 | 2.63/.12/2.25/6.43/2.15 |
+| rank 0.6 | 76 / 2.47 / 9.2 | 104 / 4.33 / 24.7 | 3.45 / 36.2 / 2.4 | 3.66/0/1.91/11.24/2.11 |
+| rank 0.7 | 60 / 2.75 / 9.2 | 79 / 4.07 / 19.4 | 3.46 / 30.5 / 2.5 | 5.15/-/1.81/15.65/1.88 |
+| rank 0.8 | 47 / 4.07 / 10.3 | 60 / 3.65 / 15.7 | 3.80 / 27.6 / 2.8 | 83.6/-/1.96/13.06/1.68 |
+| x_median 1.0 / 1.15 | PF 2.30 / 2.62 | PF 3.67 / 4.11 | 3.04 / 39.9 ; 3.43 / 34.7 | |
+| x_median 1.3 / 1.5 | PF 2.70 / 3.84 | PF 3.91 / 3.39 | 3.35 / 29.3 ; 3.56 / 23.9 | |
+| x_spy 1.5 / 1.75 | PF 1.64 / 2.10 | PF 2.47 / 2.44 | 2.09 / 38.7 ; 2.31 / 37.9 | |
+| x_spy 2.0 / 2.5 | PF 2.01 / 2.79 | PF 3.11 / 3.57 | 2.62 / 36.1 ; 3.25 / 32.3 | |
+| rank 0.62 (matched count) | 74 / 2.59 / 9.4 | 101 / 4.37 / 24.1 | 3.54 / 35.8 / 2.4 | 4.32/0/1.87/12.77/2.04 |
+| x_median 1.13 (matched) | 76 / 2.52 / 9.7 | 105 / 4.13 / 23.7 | 3.37 / 35.6 / 2.4 | 3.59/.28/2.00/10.01/2.04 |
+| x_spy 2.23 (matched) | 77 / 2.47 / 9.9 | 121 / 3.03 / 22.3 | 2.81 / 34.4 / 3.7 | 3.64/0/1.94/5.44/1.78 |
+| abs 1.75 AND rank 0.5 | 79 / 2.74 / 10.6 | 107 / 4.18 / 25.6 | 3.53 / 39.0 / 2.5 | 4.22/.12/2.27/12.06/2.01 |
+| abs 1.75 OR rank 0.8 | identical to LIVE (every rank-0.8 pass already passes 1.75) | | | |
+("-" = no PF reported. "Matched" thresholds give about the same number of 2021-23 signals as live. Huge 2021 PFs come from very few losing trades.)
+
+2x2, trade level (LIVE vs rank 0.6): both pass 2021-23 n=106 PF 2.23, 2024-25 n=171 PF 3.71; both fail n=186 PF 0.86 / n=254 PF 1.42. The disagreement cells are tiny (only-absolute 11 / 15 trades, only-relative 14 / 5): the two filters pick nearly the same trades, so nothing can be concluded from the differences.
+
+Choice on 2021-23 only (best PF among relative/hybrid variants keeping >=90% of live's 2021-23 return; 9 eligible): rank 0.8, PF 4.07 / ret 10.3 vs live 2.74 / 10.6. It FAILS the 2024-25 check: PF 3.65 / ret 15.7 vs 4.05 / 25.8.
+Unsealed (all years): LIVE n=254 PF 3.48 ret 58.5 DD 2.5 L12 PF 3.88 (2026 PF 3.50); rank 0.8 n=131 PF 4.26 ret 39.9 DD 2.8 L12 PF 7.41 on only 30 trades (2026 PF 6.69). With the live size tilt: LIVE PF 4.12 / ret 67.9; rank 0.8 PF 4.99 / ret 47.7. Higher PF, but about 19-20 return points less; 2023 and 2025 are worse than live.
+
+Multiple comparisons: 19 non-live variants (14 grid including abs 1.5/2.0, 3 matched, 2 hybrids) plus the no-filter control.
+Caveats: today's watchlist (survivorship, strongest among high-vol names); the rank is over this watchlist, not the whole market; official closes. The calm and turbulent years here differ only moderately (no 2008/2017-type extremes), so this cannot say how the fixed cutoff behaves in a far calmer or wilder market: in a very calm one it would starve the strategy of signals, and rank >= about 0.6 would be the natural fallback to re-test.
+Verdict: NOT a promotion candidate; nothing added to challenger.py. Evidence supports keeping the live absolute 1.75% cutoff: at matched trade counts relative versions are about equal (rank, median ratio) or worse (SPY ratio). Live files untouched. Added tests/test_lab_relvol.py (262 tests pass).
+NOTE FOR THE DAILY ROUND: no change suggested. If signals dry up in a long calm market, a percentile-rank version is worth re-checking.
+Next run: web.
