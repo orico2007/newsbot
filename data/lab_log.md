@@ -2540,3 +2540,62 @@ NOTES FOR THE DAILY ROUND (a live trading-rule change, so NOT applied here). Sug
 Either needs a test through Engine._mr_scan with a book full of non-mr positions.
 Verdict: execution / portfolio-rule finding, not a new strategy; nothing added to challenger.py (the champion row already describes the no-crowding case, which live does not currently get). Live files untouched. Added tests/test_lab_slots.py.
 Next run: web.
+
+## 2026-11-30 (run 106) - high-volume return premium: sleeve and conditioner of the live setup (web idea: Gervais, Kaniel & Mingelgrin, J. Finance 2001). Script: lab_volprem.py (`checks`, `final`)
+Source (read through a fetch agent; the 1998 working-paper version, first part verbatim, the rest a model summary): https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2014/04/9901.pdf
+Paper: a day is HIGH volume if its dollar volume ranks in the top 5 of the last 50 days, LOW if bottom 5; price >= $5. High minus low earns more over the next 20 days, more strongly without an extreme return. NYSE 1963-96. For large firms 20-day high-minus-low was only about 0.5%, and the summary says it largely disappears after costs.
+Untested here before as its own effect (runs 13/57/92 used signal-day volume, SPY volume and turnover momentum).
+Rules: those classes every session (paper: one formation day per 50); "normal return" = day return in the middle 40% of that day's cross-section; no earnings/dividend exclusion (no dates cached); 126 stocks. Sleeves: SPY>200d, buy at the close, 4 ATR stop, time exit, ranked by volume / prior-49-day mean, 10% x 12, 4/day, 2 per sector. S1 (H, normal return, hold 20) was fixed as primary before any run. Screen is 2021-25 only (windows and trades finished by 2025-12-31); data through 2026-11-24.
+
+A. Event study 2021-25, market-adjusted forward return %, mean of monthly means (t)
+| Group | 1d | 5d | 10d | 20d | 20d, enter next close |
+|---|---|---|---|---|---|
+| H | +0.02 | +0.02 | -0.02 | -0.05 (-0.3) | -0.09 |
+| L | +0.02 | -0.10 | -0.14 | -0.13 (-0.6) | -0.12 |
+| H, normal return | -0.02 | -0.01 | -0.11 | -0.15 (-0.5) | -0.29 |
+| H minus L | +0.00 (0.1) | +0.12 (1.0) | +0.11 (0.5) | +0.05 (0.1) | +0.00 |
+| H minus L, normal | -0.01 | +0.19 (1.2) | +0.04 (0.2) | -0.04 (-0.1) | -0.08 |
+20-day H-L normal by year 2021..2025: -1.54/+1.69/-0.83/-0.30/+0.77. No premium at any horizon.
+
+B. Sleeves 2021-25 (L12 here = calendar 2025)
+| Variant | Trades | Win % | PF | Return % | DD % | 2025 PF | PF 2021/22/23/24/25 | PF/ret 21-23 | PF/ret 24-25 | beats random picks PF / ret |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LIVE-like flat | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 1.97 | 4.22/.12/2.27/12.06/1.97 | 2.74/10.6 | 4.05/25.8 | - |
+| S1 H normal, hold 20 (primary) | 644 | 51.9 | 1.20 | 37.8 | 26.3 | 1.52 | 1.59/.21/1.56/1.01/1.52 | 1.19/18.7 | 1.36/28.1 | 28% / 23% |
+| LIVE + S1 (shared slots) | 704 | 54.0 | 1.32 | 69.6 | 21.4 | 1.27 | 1.96/.22/1.64/1.19/1.27 | 1.39/42.2 | 1.39/34.3 | - |
+| S2 H any return, hold 20 | 659 | 53.7 | 1.30 | 74.3 | 23.5 | 1.22 | 1.86/.25/1.47/1.37/1.22 | 1.30/36.9 | 1.16/14.1 | 69% / 71% |
+| S3 H and day return top 30% | 646 | 55.1 | 1.47 | 134.1 | 33.7 | 1.69 | 1.78/.16/1.33/2.23/1.69 | 1.21/27.0 | 1.52/51.5 | 97% / 98% |
+| S4 H normal, hold 10 | 1111 | 51.1 | 1.12 | 29.4 | 21.2 | 1.05 | 1.42/.32/1.27/1.20/1.05 | 1.12/13.7 | 1.13/13.8 | 6% / 8% |
+| S5 S1 entered next close | 630 | 53.2 | 1.31 | 61.1 | 22.7 | 1.25 | 1.86/.32/1.56/1.33/1.25 | 1.32/32.4 | 1.16/11.9 | 62% / 46% |
+| C1 control: L normal, hold 20 | 632 | 51.9 | 1.09 | 16.2 | 26.7 | 1.09 | 1.34/.14/1.40/1.22/1.09 | 1.04/3.3 | 1.15/11.9 | 9% / 9% |
+("2024-25" rows are run as their own portfolio, so their 2025 PF can differ slightly.) Random picks = same days and counts, random stocks, 300 draws.
+S3 is the one that stands out, and it does not hold up (post-hoc controls): (a) the same sleeve with the same H-and-up candidates but RANDOM ranking has median PF 1.23, return 55.8, so most of 1.47/134 comes from the volume-ratio ordering inside a limited number of slots; (b) against random stocks it beats only 61%/65% in 2021-23 (85%/88% in 2024-25); (c) in the event study the same group has -0.17% market-adjusted at 20 days (-0.75 in 2025); (d) max drawdown 33.7%. Related controls: up top 30% without high volume, ranked by volume ratio, PF 1.07 / ret 13.5; up top 30% any volume, ranked by return, 1.25 / 84.2; random ranking without high volume, median 1.19 / 46.6.
+
+C. Conditioner on LIVE-like trades 2021-25
+| Filter | Trades | Win % | PF | Return % | DD % | 2025 PF | PF 2021/22/23/24/25 | PF/ret 21-23 | PF/ret 24-25 |
+|---|---|---|---|---|---|---|---|---|---|
+| baseline | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 1.97 | 4.22/.12/2.27/12.06/1.97 | 2.74/10.6 | 4.05/25.8 |
+| signal day is H | 40 | 67.5 | 2.16 | 5.1 | 2.5 | 0.84 | -(no losers or none)/-/1.27/9.66/.84 | 15 trades | 1.91/3.1 |
+| signal day not H | 167 | 79.6 | 3.72 | 34.4 | 2.2 | 2.01 | 4.26/.12/2.81/13.51/2.01 | 3.14/11.0 | 4.19/21.1 |
+| an H day in prior 1-20 | 148 | 76.4 | 3.74 | 31.4 | 2.6 | 2.86 | 4.98/.12/1.34/12.83/2.86 | 2.05/5.6 | 5.57/24.5 |
+| no H day in prior 1-20 | 54 | 75.9 | 2.91 | 8.3 | 2.2 | 0.78 | 3.98/-/12.59/7.56/.78 | 7.01/6.6 | 1.49/1.5 |
+| an H day in prior 1-5 | 59 | 74.6 | 2.96 | 11.3 | 2.4 | 2.14 | 107/-/.46/9.91/2.14 | 1.83/2.2 | 3.94/9.0 |
+| an L day in prior 1-20 | 119 | 75.6 | 3.02 | 17.2 | 2.6 | 5.71 | 1.76/.00/1.67/9.82/5.71 | 1.59/3.4 | 7.05/13.3 |
+Signal day is L: 12 trades, not reported.
+Rule (best 2021-23 PF with >=90% of baseline 2021-23 return): "signal day not H" passes. Confirmation fails on return: 2024-25 PF 4.19 vs 4.05 but return 21.1 vs 25.8. Against dropping the same number of signals at random (1000 draws) it beats PF/return 91%/86% in 2021-23, 74%/31% in 2024-25, 84%/54% over 2021-25. One survivor out of 7 filters at that level is what chance gives. Its 2026 was not opened. Other rows flip between early and late.
+
+D. All years incl. 2026, only the champion and the pre-set primary sleeve
+| Variant | Trades | Win % | PF | Return % | DD % | L12 PF (n) | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| CHAMPION (tilted, size-weighted PF) | 254 | 76.0 | 4.12 | 67.9 | 2.5 | 4.29 (76) | 7.84/.20/3.95/12.19/2.02/3.83 |
+| LIVE-like flat | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 (76) | 4.22/.12/2.27/12.06/1.97/3.50 |
+| S1 | 779 | 52.1 | 1.19 | 46.0 | 26.3 | 1.12 (138) | 1.59/.21/1.56/1.01/1.56/1.11 |
+| CHAMPION + S1 | 862 | 54.6 | 1.31 | 92.3 | 21.4 | 1.32 (172) | 1.98/.22/1.63/1.17/1.28/1.31 |
+| flat + S1 | 862 | 54.6 | 1.32 | 93.3 | 21.4 | 1.32 (172) | 1.96/.22/1.64/1.19/1.27/1.31 |
+$100k simulator, daily mark-to-market (flat sizes): flat PF 3.42, ret 58.0, DD 2.9; S1 1.30 / 69.9 / 19.9; flat+S1 1.36 / 93.5 / 19.4. Monthly correlation flat vs S1 about 0.00. The combined return is higher because far more capital is invested, at about 7x the drawdown and much lower PF; S1's own stock picks are no better than random ones, so the low correlation is not a reason to add it.
+
+Multiple comparisons: event study 8 groups/spreads x 5 horizon settings; 5 sleeves + 1 control + 1 combo; 7 filters; post-hoc about 5 S3 controls. Nothing was tuned.
+Caveats: survivor-biased large caps (the paper says the effect is smallest in large firms); earnings days are not removed; the live bot would see a partial day's volume ~15 min before the close; every-day formation overlaps, so monthly t-stats are somewhat generous. This does not refute the published effect in its own universe and era.
+Verdict: NOT a promotion candidate, as a sleeve or a filter. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_volprem.py.
+NOTE FOR THE DAILY ROUND: no rule change suggested from this run (run 105's slot / sector-cap crowding note still stands).
+Next run: own idea.
