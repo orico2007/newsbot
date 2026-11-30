@@ -2247,3 +2247,51 @@ NOTES FOR THE DAILY ROUND (no live change made here):
 4. Peer rank, hold length and stop width are not where the edge is; tuning them further is not worthwhile.
 Verdict: robustness audit, NOT a promotion candidate; nothing added to challenger.py. Live files untouched. Added tests/test_lab_filteraudit.py (255 tests pass).
 Next run: web.
+
+## 2026-11-30 (run 100) - salience theory: monthly sleeve and conditioner of the live setup (web idea: Cosemans & Frehen). Script: lab_salience.py (`robust` argument = section D)
+Sources: https://www.aaii.com/files/pdf/SalientStocks_FMA.pdf (July 2017 version; read through a fetch agent, only the first part verbatim, the rest as its summary); https://research.tilburguniversity.edu/en/publications/salience-theory-and-stock-prices-empirical-evidence/ (search hit only). https://alphaarchitect.com/salient-returns/ was also fetched: it covers a different paper (Sim & Kim, momentum screen), not used. Published claim (unverified; US 1931-2015, gross, no costs seen in the part read): low-ST stocks beat high-ST next month; spread 1.91%/month equal-weighted, 0.80% value-weighted.
+Rules: per stock, day salience = |r - rm| / (|r| + |rm| + 0.1), rm = equal-weight mean of the universe that day; rank days (1 = most salient), weight 0.7^rank normalised to mean 1; ST = weighted mean return - plain mean return over the calendar month (>=15 sessions). 126 non-ETF stocks. Sort at month-end close, hold to next month-end. DEVIATIONS: large-cap watchlist only (paper says the effect is weaker there); quintiles, not deciles; signal and fill on the same close (D has a skip-1 row).
+Data: cache through 2026-11-24; 65 months from 2021-05. Nothing was selected on any period (published settings); 2026 is shown only.
+
+A. Next-month return minus equal-weight universe, % per month (t). LOW-HIGH positive = paper direction
+| Sort | 2021-23 | 2024-25 | All | years 2021..2026 | rank IC all (t) |
+|---|---|---|---|---|---|
+| ST (paper) LOW-HIGH | +0.69 (1.1) | -1.01 (-1.2) | +0.05 (0.1) | -.82/1.34/1.05/-.59/-1.44/.60 | +.005 (0.3) |
+| ST residual to 1m return | +0.63 (1.0) | +1.27 (1.8) | +0.74 (1.7) | .74/.70/.48/1.78/.76/-.29 | -.023 (-1.4) |
+| ST residual to 1m return and MAX | +0.79 (1.4) | +1.09 (1.6) | +1.13 (2.3) | -.44/1.49/.92/1.50/.68/2.44 | -.027 (-1.6) |
+| plain 1m return LOW-HIGH (reversal) | +0.72 (0.6) | -1.95 (-1.8) | -0.30 (-0.4) | -2.34/1.74/1.73/-1.43/-2.47/.48 | |
+Rank correlation of ST with same-month return 0.68, with MAX 0.39. Raw ST fails: IC about zero and the sign flips in 2024-25 (both tails beat the universe by about 0.45%/month).
+
+B. Monthly sleeves, SPY>200d, 10% x 10, 4 ATR stop (champion portfolio simulator, 0.05% slip)
+| Variant | Trades | Win % | PF | Return % | Max DD % | L12 PF | PF 2021/22/23/24/25/26 | PF 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE-like (cooldown 0, run 97), 10% x 12 | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 | 2.74 / 4.05 |
+| S1 low ST (paper long side) | 519 | 48.7 | 1.13 | 27.2 | 36.4 | 1.57 | .86/.20/1.61/1.00/1.26/1.84 | 0.94 / 1.13 |
+| S2 low ST residual (1m, MAX) | 520 | 52.7 | 1.28 | 74.8 | 35.5 | 1.80 | .73/.23/1.47/1.61/1.54/1.88 | 0.89 / 1.58 |
+| control: high ST (paper short side) | 519 | 52.2 | 1.25 | 65.2 | 29.3 | 1.22 | 1.09/.09/1.24/1.78/2.04/1.14 | 0.87 / 1.90 |
+| control: low 1m return | 520 | 49.0 | 0.98 | -8.9 | 42.7 | 1.21 | .77/.12/1.55/1.07/1.06/1.32 | 0.79 / 1.07 |
+| LIVE-like + S1 (shared 12 slots) | 428 | 63.1 | 1.35 | 45.6 | 22.7 | 1.64 | .87/.18/1.82/1.79/1.53/1.61 | 1.02 / 1.65 |
+| LIVE-like + S2 (shared 12 slots) | 406 | 62.6 | 1.30 | 41.0 | 22.1 | 1.53 | 1.02/.15/1.51/1.97/1.40/1.42 | 1.00 / 1.65 |
+Random picks (same months and counts, 1000 draws; median PF 1.17, return 28.9%): S1 beats 37% PF / 47% return; S2 83% / 94%; high ST 78% / 91%; low 1m return 6% / 4%. SPY returned about +92% over the same months.
+$100k simulator, daily mark-to-market: LIVE-like PF 3.42, ret 58.0%, DD 2.9%; S1 alone 1.10 / 21.0% / 37.8%; S2 alone 1.28 / 62.1% / 38.1%; LIVE+S1 1.34 / 42.8% / 23.6%; LIVE+S2 1.27 / 37.3% / 23.3%. Monthly correlation with LIVE 0.05 (S1) and 0.17 (S2). Low correlation, but adding either sleeve lowers return and raises drawdown about 8x, because it takes the champion's slots.
+
+C. Conditioner on LIVE-like trades: stock's rolling ST rank at the signal close (21 / 10 / 63 days). Median rank of live signals 0.66 / 0.25 / 0.83.
+| Filter | Trades | PF | Return % | PF 21-23 / 24-25 |
+|---|---|---|---|---|
+| ST21 rank<0.25 | 48 | 5.65 | 10.4 | fewer than 20 early trades (7, PF 0.72) / 13.61 |
+| ST21 rank>=0.25 | 216 | 3.13 | 45.0 | 2.87 / 3.53 |
+| ST10 rank<0.25 | 129 | 2.35 | 18.0 | 2.40 / 2.91 |
+| ST10 rank>=0.50 | 91 | 4.60 | 21.7 | 4.38 / 3.84 |
+| ST63 rank>=0.25 | 234 | 3.68 | 55.7 | 3.23 / 3.92 |
+No stable rule: the 21d "low ST" tail looks high only in 2024+, the 10d rows are not monotone (rank<0.10 PF 4.54, <0.25 PF 2.35), the 63d filter adds 0.2 PF while losing 2.8 return points. Every filter gives up return.
+
+D. Robustness of the residual spread (added AFTER seeing A, so post hoc; diagnostics only), all-months % per month (t):
+- Settings, residual to (1m, MAX): delta 0.5 +0.76 (1.6); delta 0.9 +0.66 (1.5); theta 0.01 +0.59 (1.0; 2021-23 -0.33); skip 1 session +0.99 (2.2).
+- Adding 21d volatility as a control: +0.05 (0.1) at base; range -0.15..+0.06 across delta/theta/skip.
+- 7 shifted calendars (every 21 sessions), residual to (1m, MAX): +0.87/+0.58/+0.26/+0.03/+0.16/+0.06/+0.92; with 21d volatility too: +0.22/+0.19/+0.22/-0.45/-0.35/-0.36/-0.11.
+So the t=2.3 result depends on the month-end calendar and disappears once volatility is controlled.
+
+Multiple comparisons: 4 sorts + 2 IC-only controls, 4 sleeves + 2 combos, 12 conditioner filters, and about 48 post-hoc robustness cells. One t=2.3 among these is what chance gives.
+Caveats: survivor-biased watchlist; 65 months is short against an 85-year claim (a small effect cannot be ruled out); large caps only; the paper was read only in part.
+Verdict: NOT a promotion candidate, as a sleeve or a conditioner. Nothing added to challenger.py. Live files untouched. Added tests/test_lab_salience.py.
+Next run: own idea.
