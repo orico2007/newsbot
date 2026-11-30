@@ -2475,3 +2475,68 @@ Verdict: NOT a promotion candidate, as a sleeve or a conditioner. Nothing added 
 NOTE FOR THE DAILY ROUND: no rule change suggested.
 Data note: with most symbols starting 2020-07, ideas needing more than about 1 year of lookback lose part or all of 2021.
 Next run: own idea.
+
+## 2026-11-30 (run 105) - SLOT CROWDING: other strategies share the mean-reversion champion's 12 slots and its 2-per-sector cap (own idea; run 104 was web). Script: lab_slots.py
+No web sources. Gap: in live, chart-pattern, scan, news and (at the scan time) day positions count toward max_open_positions_total 12, swing.max_positions 12 (swing only) and sector_cap 2 (bot._gate counts every stock position). Every backtest gives mr all 12 slots and all sector room. Run 91 tested this only in part, for the `small` profile.
+LIVE EVIDENCE (data/reports, journal): open stock positions went 2 (11-03), 6-8 (11-06..11-11), 12 (11-12, 11-13, 11-16: every slot full), 11, then 7-9. Nearly all are non-mr. Chart-pattern entries since 11-05 were about $1.1k-2.1k each (about 1-2% of equity; one news trade about 4%), yet each uses a slot that an mr trade would fill with 10-15%. On the 11-27 report, XLV (ABBV, LLY) and XLP (COST, WMT) were at the cap, so any mr signal in those sectors would be rejected while the book stays like this. No journal row yet shows an mr signal rejected for this (rejections by _gate have only been logged since the 11-27 round).
+Rules: live-like signal set (all live filters first, no pre-filter cooldown; run 97), 10% per position, 12 slots, 4/day, weakest-peer rank, hold 7, 4 ATR stop, exit close > prior high, realized-only DD. take() reproduces lab.portfolio exactly with no other positions (asserted). "Other positions" in C-F are RANDOM stocks, m at a time, mean life 15 sessions, max 2 per sector, 300 draws: they use slots and sector room and block their own symbol. Their own P&L is NOT modelled. Data through 2026-11-24. Nothing is chosen on any period.
+
+A. Only k of 12 slots free for mr (no sector effect), flat size
+| k | Trades | Win % | PF | Return % | DD % | L12 PF (n) | PF 2021/22/23/24/25/26 | PF/ret 21-23 | PF/ret 24-25 |
+|---|---|---|---|---|---|---|---|---|---|
+| 12 and 8 (identical) | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 (76) | 4.22/.12/2.27/12.06/1.97/3.50 | 2.74/10.6 | 4.05/25.8 |
+| 6 | 251 | 75.7 | 3.41 | 56.4 | 2.5 | 3.68 (75) | 4.22/.12/2.27/11.91/1.97/3.29 | 2.74/10.6 | 4.02/25.5 |
+| 5 | 247 | 75.7 | 3.45 | 56.0 | 2.5 | 3.62 (74) | 4.11/.12/2.52/11.86/1.97/3.23 | 2.88/10.8 | 4.01/25.4 |
+| 4 | 237 | 75.1 | 3.35 | 52.3 | 2.5 | 3.06 (69) | 4.46/.12/2.44/14.46/1.92/2.70 | 2.95/11.2 | 4.12/25.3 |
+| 3 | 212 | 73.6 | 2.93 | 39.9 | 2.7 | 2.36 (62) | 4.20/.12/1.95/17.80/1.48/2.08 | 2.60/8.7 | 3.81/21.6 |
+| 2 | 166 | 71.1 | 2.33 | 23.4 | 3.0 | 1.59 (47) | 4.42/.12/1.71/12.47/1.40/1.25 | 2.48/6.3 | 3.09/14.6 |
+| 1 | 99 | 66.7 | 1.78 | 9.4 | 3.4 | 1.17 (27) | 3.54/.22/1.50/7.00/.88/1.11 | 2.24/3.7 | 1.95/5.2 |
+With the live size tilt (PF size-weighted), k=12/6/4/3/2: PF 4.12/4.00/3.95/3.43/2.54, return 67.9/64.8/60.4/45.3/24.4.
+mr never held more than 8 positions at once.
+
+B. Why few slots hurt: trades by number of mr positions already open at entry (flat, k=12)
+| Already open | Trades | Win % | PF | Sum of trade % | 21-23 n / PF | 24-25 n / PF |
+|---|---|---|---|---|---|---|
+| 0 | 80 | 63.8 | 1.30 | 33.3 | 24 / 1.78 | 38 / 1.33 |
+| 1 | 69 | 73.9 | 3.16 | 105.0 | 22 / 2.42 | 28 / 7.96 |
+| 2-3 | 81 | 86.4 | 13.59 | 261.8 | 25 / 5.56 | 36 / 17.63 |
+| 4-5 | 20 | 85.0 | 7.40 | 47.2 | 8 / 1.75 | 6 / 3.38 |
+| 6+ | 4 | 100 | no losers | 15.7 | none | 3 / - |
+The first open mr trade is the weakest; the 2nd and later ones, taken while a dip cluster is under way, carry most of the profit in both periods (the 4+ groups are small). A slot-starved book keeps the weak first entries and drops the good later ones. (Descriptive, post hoc: not a new entry rule.)
+
+C. Random other book from the 40-stock watchlist: median [p10, p90]
+| m others | Sector cap | Trades | PF | Return % | L12 PF | ret 21-23 | ret 24-25 |
+|---|---|---|---|---|---|---|---|
+| 0 (every backtest) | - | 254 | 3.48 | 58.5 | 3.88 | 10.6 | 25.8 |
+| 4 | shared (live) | 203 | 3.01 [2.70, 3.42] | 37.0 [32.0, 42.1] | 2.88 | 7.6 | 19.1 |
+| 6 | shared | 174 | 2.83 [2.44, 3.35] | 28.9 [23.8, 34.4] | 2.71 | 6.1 | 14.8 |
+| 8 | shared | 144 | 2.65 [2.25, 3.23] | 21.6 [16.8, 27.0] | 2.50 | 4.7 | 11.3 |
+| 10 | shared | 104 | 2.33 [1.87, 3.04] | 13.4 [9.7, 17.5] | 1.82 | 4.0 | 7.0 |
+| 11 | shared | 67 | 1.93 [1.46, 2.85] | 6.7 [3.6, 10.6] | 1.44 | 2.2 | 3.8 |
+| 6 | mr counts only mr | 237 | 3.37 [3.20, 3.58] | 52.4 [48.6, 55.8] | 3.76 | 9.9 | 23.4 |
+| 8 | mr counts only mr | 222 | 3.30 [3.07, 3.54] | 47.0 [43.6, 50.9] | 3.22 | 10.2 | 22.5 |
+| 10 | mr counts only mr | 159 | 2.44 [2.21, 2.73] | 23.8 [20.7, 27.8] | 1.85 | 6.1 | 14.2 |
+("mr counts only mr" = others still use slots and block their symbol, but not the sector cap.) DD stays 2.2-3.2%. Mean life 8 sessions gives nearly the same numbers.
+
+F. Median PF by year (flat, mean life 15): 2021/22/23/24/25/26
+- m=0: 4.22/.12/2.27/12.06/1.97/3.50
+- m=4 shared: 3.53/.12/2.09/11.20/1.83/2.58
+- m=6 shared: 3.41/.12/2.09/9.88/1.69/2.31
+- m=8 shared: 3.10/.00/2.08/8.66/1.54/2.15
+- m=6 mr-only sector count: 4.15/.12/2.19/11.57/1.86/3.34
+- m=8 mr-only sector count: 4.46/.12/2.34/13.52/1.82/2.82
+
+E. Where the random others come from (m=4/6/8, return %): shared cap: watchlist 37/29/22; all 126 stocks 47/40/33; watchlist with 25% outside the universe 42/35/29. mr-only sector count: 55/52/47; 57/54/49; 56/53/49. The size of the loss depends on how much the others overlap mr's sectors; the direction does not.
+
+D. Gross exposure is not the binding limit ($100k, whole shares, daily mark-to-market, flat 10%): gross room left to mr 90/75/60/45/30% -> return 57.3/57.2/55.7/52.4/37.5, PF 3.41/3.40/3.35/3.28/2.76, DD 2.9-3.0. (Tilted sizes up to 15% were not run here; they need more room than flat.)
+
+Reading: the biggest cost is the SHARED SECTOR CAP, then the slot count. Under a shared cap, a book of 6 unrelated positions cuts the champion's backtest return by about a third to a half (58.5 -> 29-40) and takes about 0.4-0.65 off PF, in 2021-23 as well as 2024-25. If mr counted only mr positions for both slots and sectors, it would be the m=0 row; mr never needed more than 8 slots, and 6 kept almost everything (56.4).
+Limits: (1) the random book is unrelated to mr timing. Real pattern longs may be stopped out during washouts (freeing room, which would shrink the cost) or may be bought just before them (which would raise it); about 4 weeks of live history cannot tell which. m=4 is the lighter-book case. (2) The other trades' own profit or loss is not counted, so this does not show whether they are worth keeping; at 1-2% size and a documented holdout PF of about 1.2 (rules.yaml comment) their contribution should be small, but that was not re-measured. (3) Separate counting would allow up to 2 mr + 2 other names in one sector (about 2-4% extra exposure from the small ones; news/scan trades can be bigger) and more than 12 positions in total, risk that the realized-only DD here does not measure. (4) Today's watchlist (survivorship); official closes (run 93); market-gate vetoes (run 91) not included.
+Multiple comparisons: 8 slot counts x 2 sizings, 5 depth buckets, 2 lifetimes x 9 book settings, 18 book-source cells, 6 yearly rows, 5 gross levels. Nothing was tuned or picked as a winner; this measures a constraint.
+
+NOTES FOR THE DAILY ROUND (a live trading-rule change, so NOT applied here). Suggested, in order of effect:
+1. For mr_* entries, count only mr positions toward sector_cap (bot._gate). In the m=6-8 cases this recovers most of the lost return.
+2. Also protect slots: count only mr positions for mr's slot limit (risk.evaluate_entry: both the account-wide 12 and swing 12), keeping the 90% gross cap; or equivalently limit non-mr stock positions to 4-6 so that at least 6-8 slots stay free for mr. The second form keeps total position count at 12 but, on its own, does not fix the sector cap.
+Either needs a test through Engine._mr_scan with a book full of non-mr positions.
+Verdict: execution / portfolio-rule finding, not a new strategy; nothing added to challenger.py (the champion row already describes the no-crowding case, which live does not currently get). Live files untouched. Added tests/test_lab_slots.py.
+Next run: web.
