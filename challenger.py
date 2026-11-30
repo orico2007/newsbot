@@ -99,8 +99,33 @@ def spyvol_tilt(trades, thr=1.1, hi=1.25, lo=0.75):
         out.append(u)
     return out
 
+def stack3cap(base):
+    """The live size tilt: the three 1.25x/0.75x flags multiplied, clipped to 0.5-1.5x (lab run 59). PF becomes size-weighted."""
+    st3 = spyvol_tilt(spyibs_tilt(disp_tilt([dict(t) for t in base])))
+    out = []
+    for b, s3 in zip(base, st3):
+        m = (s3["pnl_pct"] / b["pnl_pct"]) if b["pnl_pct"] else 1.0
+        m = min(1.5, max(0.5, m)); u = dict(b); u["pnl_pct"] = b["pnl_pct"] * m
+        if "R" in u: u["R"] = b["R"] * m
+        out.append(u)
+    return out
+
+def live_like(AS, ctx, tilt=True, **change):
+    """Trade list of the live mean-reversion setup: every live filter first and no pre-filter cooldown (lab runs 97, 99).
+    Build new variants on this: change overrides lab_filteraudit.LIVE (trend, gate, breadth, vol, z, hold, stop)."""
+    import lab_breadth, lab_sector, lab_filteraudit as FA
+    raw = FA.raw_signals(AS, ctx, lab_breadth.breadth_series(AS), lab_sector.feats(AS))
+    T = FA.build(AS, raw, **change)
+    return stack3cap(T) if tilt else T
+
+CHAMPION = "CHAMPION (live): A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, zreg20<-1.5, size tilt, hold 7, stop 4 ATR, 10% x 12, no pre-filter cooldown"
+# rows whose trade list gets an advantage the live bot cannot have; never promotion candidates
+REFERENCE_ONLY = {"lab run44: vol60>=1.75% setup, 20d regression-residual z < -1.5": "pre-filter cooldown that live lacks, run 97"}
+
 VARIANTS = [   # name, rules, portfolio kwargs
-    ("CHAMPION (live): A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12", ruleset(), DEF_PORT, "live_vol175"),
+    (CHAMPION, ruleset(), DEF_PORT, "live_like"),
+    ("live setup without the size tilt", ruleset(), DEF_PORT, "live_like_flat"),
+    ("previous champion: A+E+F, SPY>200d, breadth, peer rank, vol60>=1.75% (no zreg, no tilt)", ruleset(), DEF_PORT, "live_vol175"),
     ("previous champion: live setup without the volatility filter", ruleset(), DEF_PORT, "live"),
     ("previous champion: A+E+F, SPY>200d, no breadth filter, no sector rank", ruleset(), DEF_PORT),
     ("gate: strict bull regime", ruleset(gate="bullreg"), DEF_PORT),
@@ -180,7 +205,9 @@ def run():
     F = None
     for v in VARIANTS:
         name, rules, kw = v[:3]; T0 = PT.gen(AS, ctx, rules)
-        if len(v) > 3 and v[3] == "bear_sleeve":
+        if len(v) > 3 and v[3] in ("live_like", "live_like_flat"):
+            T0 = live_like(AS, ctx, tilt=v[3] == "live_like")
+        elif len(v) > 3 and v[3] == "bear_sleeve":
             import lab_bear
             T0 = T0 + lab_bear.bear_long(AS, ctx)
         elif len(v) > 3 and v[3] == "live":
@@ -242,13 +269,7 @@ def run():
                 return v_ is not None and v_ >= 1.75
             base = [dict(t, score=-F[(t["sym"], t["t"])]["m3"]) if (t["sym"], t["t"]) in F else t
                     for t in T0 if B.get(t["t"][:10], (0, 0))[0] >= 0.10 and hv(t)]
-            st3 = spyvol_tilt(spyibs_tilt(disp_tilt([dict(t) for t in base])))
-            T0 = []
-            for b, s3 in zip(base, st3):
-                m = (s3["pnl_pct"] / b["pnl_pct"]) if b["pnl_pct"] else 1.0
-                m = min(1.5, max(0.5, m)); u = dict(b); u["pnl_pct"] = b["pnl_pct"] * m
-                if "R" in u: u["R"] = b["R"] * m
-                T0.append(u)
+            T0 = stack3cap(base)
         elif len(v) > 3 and v[3] == "live_vol175_stack":
             import lab_breadth, lab_sector
             B = lab_breadth.breadth_series(AS); F = lab_sector.feats(AS)
@@ -319,12 +340,14 @@ def markdown(rows, last):
     ch = rows[0]
     L = [f"# Champion vs challengers (data through {last})", "",
          "Backtests only. The live bot is **not** changed by this file. A challenger marked PROMOTE-CANDIDATE beat the champion on profit factor, total return, the last 12 months and all but at most one of the non-2022 years; it still needs review before it goes live.", "",
+         "Champion baseline reset 2026-11-30: it now includes the regression-z filter and the size tilt (both live) and drops the pre-filter cooldown live does not have; earlier PROMOTE-CANDIDATE flags were against an older setup and do not count toward the 3 consecutive weekly runs. Rows other than the first two are built with that cooldown. The live market gate and news veto are not modelled; PF with a size tilt is size-weighted.", "",
          "| Variant | Trades | Win % | PF | Return % | Max DD % | Sharpe | Last 12m n | Last 12m win % | Last 12m PF | Verdict |", "|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in rows:
         yrs = [y for y in ch["years"] if y != "2022" and r["years"].get(y) is not None]
         beat = sum(1 for y in yrs if r["years"][y] > ch["years"][y])
         r["beat"] = f"{beat}/{len(yrs)}"
         v = "champion" if r is ch else ("PROMOTE-CANDIDATE" if r["pf"] > ch["pf"] * 1.03 and r["ret"] > ch["ret"] and r["l12_pf"] > ch["l12_pf"] and beat >= len(yrs) - 1 else "")
+        if r is not ch and r["name"] in REFERENCE_ONLY: v = f"reference only ({REFERENCE_ONLY[r['name']]})"
         if v == "" and r is not ch: v = f"better in {beat}/{len(yrs)} years"
         L.append(f"| {r['name']} | {r['n']} | {r['win']} | {r['pf']} | {r['ret']} | {r['mdd']} | {r['sharpe']} | {r['l12_n']} | {r['l12_win']} | {r['l12_pf']} | {v} |")
     L += ["", "## Profit factor by year", "", "| Variant | " + " | ".join(sorted(ch["years"])) + " |", "|---|" + "---|" * len(ch["years"])]
