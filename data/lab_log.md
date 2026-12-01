@@ -2858,3 +2858,32 @@ Verdict: NOT a promotion candidate; nothing added to challenger.py; no live chan
 - Sleeve: primary loses money in the selection years (21-23 PF 0.94) and DD is 31%. Cross-section shows no ranking power (t about 0.2), so the 90th-percentile random-pick result is not supported. Sharing slots with it wrecks the champion (PF 3.48 -> 1.32, return 39 -> 26, DD 2.5 -> 15). Volume adds almost nothing over the sign of the return.
 - Conditioner: the paper does not predict this for dip signals. Dips in LOW-CO names (past gains not volume-backed, or recent down months on volume) had higher PF in both windows and lower DD, but keeping only them gives up about two thirds of the return, and the early sample is 18 portfolio trades. 4 cuts here, after about 112 earlier runs: treat as a lucky-winner suspect. It points the OPPOSITE way to run 55 (higher 12-1 momentum dips looked better, PF 3.89 vs 2.14) despite CO-momentum correlation 0.62, which is more reason for caution. Watch item only; 2026 stays sealed for this cut.
 Multiple comparisons: 8 sleeve variants/controls + 4 conditioner cuts + 3 post-hoc cuts; nothing selected.
+
+## 2026-12-01 (run 114) - LIVE-CODE PARITY REPLAY: does the code that trades pick what the backtest champion picks? (own idea; run 113 was web). Script: lab_parity.py
+No web sources. Earlier checks covered single parts (stop cap through Engine._mr_scan, run 91; mr.zreg equals the lab version; champion settings tied to rules.yaml). I found no end-to-end replay in the log.
+Method: for every session from 2021, run the live Engine._mr_scan itself (mr.detect, breadth, vol60, zreg20, weakest-peer ranking, tilt_multiplier) on point-in-time slices with the live 900-calendar-day history window, no holdings, every qualified candidate recorded in live order. Side effects off (no orders, journal or alerts). Compare with challenger.live_like (lab_filteraudit). Same cached bars on both sides (through 2026-11-24, official closes), so this tests CODE parity, not live data. Entry days limited to those the backtest can score (>=205 bars of history, 2 bars of future).
+NOT replayed (all can still make live differ): news/revenue veto, market-gate veto (run 91), partial bar ~15 min before the close (run 93), earnings blackout (see below), slots and sector room used by other strategies (run 105), whole shares, and the buying-power / 90% gross / daily-loss checks (runs 105, 107).
+
+A. Qualified signals before slot limits: backtest 397, live code 397, in both 397, none missing on either side. Negative control (live zreg_max loosened to -1.4 against an unchanged backtest): 436 live, 39 live-only, 0 backtest-only, so the comparison does detect a one-setting difference.
+B. Same ranking order on 91 of 91 days with 2+ candidates (same top 4 on all 9 days with more than 4).
+C. Size tilt differs on 6 of 201 signal days (mean multiplier 0.936 live vs 0.941 backtest). On all 6 the cause is the dispersion flag: live measures dispersion over the 126 stocks, challenger.disp_rank over all 145 cached symbols including ETFs and VIXY (noted but not measured at the 11-30 champion reset, improvement_log). SPY IBS and volume ratio match; running mr.disp_pct on all 145 symbols reproduces the backtest percentile on all 6.
+D. Two live exit details the backtest lacks: (1) the time stop counts weekdays including market holidays, so 55 of 397 signals get a shorter limit, but only 3 outcomes change (+0.9 sum of trade % points); (2) live brackets carry a take-profit at signal close + 8 ATR: it changes 0 of 397.
+
+E. Portfolio, 10% x 12, 4/day (tilted rows: PF size-weighted). All rows: 254 trades, win 76.0%.
+| Variant | PF | Return % | DD % | L12 PF (n=76) | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|
+| CHAMPION backtest (tilted) | 4.12 | 67.9 | 2.5 | 4.29 | 7.84/.20/3.95/12.19/2.02/3.83 |
+| live code: signals + order + tilt | 4.07 | 66.6 | 2.5 | 4.29 | 7.32/.20/3.95/12.21/1.99/3.83 |
+| + weekday time stop | 4.12 | 67.0 | 2.4 | 4.29 | 7.32/.20/3.83/13.44/2.04/3.83 |
+| + 8-ATR take-profit (as live) | 4.12 | 67.0 | 2.4 | 4.29 | 7.32/.20/3.83/13.44/2.04/3.83 |
+| as live, but backtest tilt | 4.17 | 68.2 | 2.4 | 4.29 | 7.84/.20/3.83/13.42/2.07/3.83 |
+| backtest flat | 3.48 | 58.5 | 2.5 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 |
+| as live, flat | 3.50 | 58.6 | 2.5 | 3.88 | 4.22/.12/2.21/12.83/2.00/3.50 |
+The as-live and champion portfolios take the same 254 (day, symbol) trades.
+
+Verdict: PARITY CONFIRMED for the parts replayed: same signals and order, sizes equal on 195 of 201 days, and the exit differences are negligible (return 67.9 -> 67.0, PF 4.12 both). No live bug found; no live change. This says nothing about whether the edge is real or will persist: same survivor universe, same in-sample filter choices. It narrows where a live-vs-backtest gap can come from to the NOT-replayed list above.
+challenger.py left unchanged on purpose: switching its dispersion to stocks only would move the champion by about 0.05 PF and 1.3 return points and reset the baseline again, for 6 days in ~5.9 years. Use lab_parity.py after any change to mr.py, bot._mr_scan or the mr settings (about 100 s; expect section A to show 0 on both sides when the backtest was changed to match). Do not switch the live dispersion universe on this evidence: 6 days cannot separate the two.
+Still unmodelled and not previously sized as a live rule: earnings.blackout_days=2 / exit_before=true apply to mr trades too (bot._earnings_block, swing_pass), and no historical earnings dates are cached, so no backtest includes them. (Run 29 used a volume/gap proxy for entry proximity only.)
+Variants: 0 searched; 5 comparison rows plus 2 baselines and 1 negative control; nothing selected or tuned. 2026 appears only for the champion setup, seen in many earlier runs. Added tests/test_lab_parity.py (synthetic bars).
+NOTE FOR THE DAILY ROUND: no rule change suggested. Run 105's slot / sector-cap note is a separate, much larger live gap.
+Next run: web.
