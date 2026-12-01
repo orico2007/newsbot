@@ -2720,3 +2720,10 @@ NOTES FOR THE DAILY ROUND:
 - ESTIMATE, not checked against the account (no keys here): paper equity is probably overstated by about $1.2k (about 1.2%) since 11-19 (half of the post-split sale 37 x 29.73 plus half of the last 41 x ~30.24). Discount equity-based results by this. 
 - The bot has no split handling: scale_out compared the post-split price with the pre-split entry and sold TP2 on a false gain, and meta entry/stop/ATR stay unadjusted. A split in a held watchlist stock could do the same (a forward split would look like a crash). Needs a guard (for example: skip software exits and alert when the price jumps by a split-like ratio, or check Alpaca corporate actions). Not changed here because it affects order logic.
 Next run: web.
+
+## 2026-12-01 (run 110) - cost of a missed session, and catching up on missed signals (own idea, daily round). Script: lab_missed.py
+Flat size, live filters, 2021-25. Missed day = no entries and no software exits; broker stop still works.
+Same signals filled late: on time PF 3.48 / ret 39.2 / DD 2.5 (n=190); 1 session late 2.63 / 27.7 / 4.7 (n=209; 2021-23 3.34 vs 2.74, 2024-25 2.30 vs 4.05); 1 late only if close <= signal close 2.95 / 10.2 (n=75); 2 late 2.20 / 26.2.
+Random missed sessions (500 draws, median [p10,p90] return): 2% 38.9 [36.5,40.5]; 5% 37.8 [34.4,41.3]; 20% 33.1 [26.8,39.3] (PF 3.16). With a next-close catch-up: 39.1, 38.9, 36.7 (PF 3.46, 3.39, 3.01); paired difference at 20% missed +3.3 [-0.1,+7.5].
+Reading: an occasional missed day costs little on average (one given day can matter more); frequent misses cost return. A catch-up adds a little return, not PF, and late fills are not consistently good across periods: not worth new order logic now.
+Limits: random days (real outages may cluster); close fills; news veto and market gate not modelled. A first print let a few late fills dated 2026 into part A (one 2026 yearly PF, 2 sessions late, was shown); fixed and rerun; nothing was chosen from it.
