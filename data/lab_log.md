@@ -2926,3 +2926,18 @@ Verdict: NOT a promotion candidate; nothing added to challenger.py; 2026 stays s
 - Limits: about 5 years, few independent market episodes, 120d windows instead of the long ones in the literature.
 Multiple comparisons: 12 filter sides (6 flags) + 3 pre-set tilts + post-hoc: same-size rescale of the 3 tilts and 3 AR neighbours; after about 114 earlier runs. Nothing selected.
 Next run: own idea.
+
+## 2026-12-01 (run 117) - distance below the 20d volume-weighted average price (VWAP20), scaled by vol60, as conditioner of the live setup (own idea; run 115 was web). Script: lab_vwap.py
+Sources: none (own idea; no earlier lab script uses a volume-weighted price level).
+Rules: on the live-like set (SPY>200d gate, breadth>=10%, vol60>=1.75%, zreg20<-1.5, weakest-peer rank), x = (close / VWAP20 - 1) * 100 / vol60 at the signal close, VWAP20 = sum(close*volume)/sum(volume) over 20 days. Thirds by x (most negative = deepest below VWAP). Portfolio 10% x 12, 4/day, size tilt as challenger.DEF_PORT. Tercile cutoffs are in-sample over all years (a lenient choice).
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 PF (n) | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE-like reference | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 (73) | 4.11/.12/2.70/11.74/3.10/4.10 |
+| deepest third | 87 | 79.3 | 4.95 | 22.7 | 1.7 | 3.73 (32) | 28.1/-/2.38/18.1/2.70/3.49 |
+| middle third | 97 | 78.4 | 3.69 | 15.9 | 1.4 | 4.76 (23) | 2.11/-/4.89/16.7/1.11/4.08 |
+| shallowest third | 94 | 77.7 | 3.55 | 20.2 | 2.3 | 7.59 (26) | 2.0/0/1.98/10.0/2.95/5.94 |
+| skip shallowest third | 166 | 78.3 | 4.36 | 38.6 | 2.3 | 4.03 (50) | 7.82/-/3.92/15.8/2.23/3.63 |
+Split: early 2021-23 reference PF 2.99 (76 trades) vs skip-shallowest 5.30 (45); late 2024-26 reference 4.92 (167) vs skip-shallowest 4.13 (121).
+Verdict: NO EFFECT / NOT A CANDIDATE. The early-year gain comes from dropping the 2022 losers; it reverses in 2024-26 (PF 4.92 -> 4.13), the last 12 months are worse (4.76 -> 4.03), and the shallowest third is the best in the last 12 months (7.59), so the sign is unstable. Skipping trades also cuts return from 62.9 to 38.6. Nothing added to challenger.py; no live change.
+Variants: 4 splits + 1 early/late check, nothing selected. 2026 appears only inside the standard per-year print, not used for choosing.
+Next run: web.
