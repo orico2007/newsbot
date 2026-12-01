@@ -2,19 +2,19 @@
 
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
-| ALL | 13 | 30.8 | 2.515 | 21.28 / -5.82 | 1.62 | 2.11 | 0.076 |
+| ALL | 13 | 30.8 | -2.92 | 3.61 / -5.82 | 0.28 | -0.33 | 0.076 |
 
 ## By strategy
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
 | crypto | 4 | 25.0 | -4.974 | 2.92 / -7.61 | 0.13 | -0.66 | None |
 | day | 2 | 50.0 | 0.023 | 0.44 / -0.39 | 1.12 | 0.3 | 0.006 |
-| swing | 7 | 28.6 | 7.507 | 40.87 / -5.84 | 2.8 | 4.22 | 0.096 |
+| swing | 7 | 28.6 | -2.587 | 5.54 / -5.84 | 0.38 | -0.32 | 0.096 |
 
 ## By pattern / signal
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
-| avwap_reclaim | 1 | 100.0 | 74.196 | 74.2 / 0 | None | 33.39 | 0.0 |
+| avwap_reclaim | 1 | 100.0 | 3.542 | 3.54 / 0 | None | 1.59 | 0.0 |
 | ema9_pullback_5m | 2 | 50.0 | 0.023 | 0.44 / -0.39 | 1.12 | 0.3 | 0.006 |
 | trend_pullback | 3 | 33.3 | -0.933 | 7.54 / -5.17 | 0.73 | -0.55 | 0.018 |
 | cum_rsi2 | 2 | 50.0 | -1.208 | 2.92 / -5.34 | 0.55 | -0.25 | 0.019 |

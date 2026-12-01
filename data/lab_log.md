@@ -2663,3 +2663,61 @@ Limits: price correlation is a weaker link than shared analysts (it may just pic
 Verdict: REJECTED as a sleeve (monthly and weekly: PF 1.0-1.1 in 2021-23, drawdowns 18-42% vs champion 2.5%) and as a peer-momentum filter. Live files untouched. Added tests/test_lab_peerlead.py.
 NOTE FOR THE DAILY ROUND: no rule change suggested.
 Next run: own idea.
+
+## 2026-12-01 (run 107) - the REAL chart-pattern swing book: what it earns, and what it costs the mean-reversion champion (own idea; run 106 was web). Script: lab_patternbook.py (`sensitivity`)
+Closes the two limits of run 105, which used random "other positions" and ignored their P&L. No web strategy source.
+Rules: all live daily + weekly long detectors on the 40-stock watchlist (35,685 raw signals -> 10,203 candidate stock-days), live market/sector veto, >=3 tools, confluence >=45, best signal per stock-day, 2 pattern entries/day by confluence, entry at the close, pattern stop/target (rejected beyond 12%; 2/4 ATR if on the wrong side), live size (4% x 0.5 x confluence multiplier), 33% off at 1R and 2R with the stop moved up, ATR breakeven/trail updated at each close, 21-session time stop, stop checked before target. mr runs first each day (as in bot._scan), 4/day, 10%. 12 slots, 2 per sector. PF is money-weighted; DD is daily mark-to-market. Data through 2026-11-24. NOT modelled: news veto, revenue filter, earnings blackout, kill switch, "most active" extra symbols, fundamental scan and news trades, structure trailing, whole shares. Detector on/off lists are today's backtest.json, chosen on this same history, so the pattern book is flattered.
+Fidelity: simulated pattern positions held at the daily scan: median 8, p90 11, max 12. Live showed mostly 6-9, with 12 on three days.
+
+A. Pattern book on its own
+| Variant | Trades | Win % | PF | Return % | DD % | L12 PF | PF 2021/22/23/24/25/26 | 21-23 PF/ret | 24-25 PF/ret |
+|---|---|---|---|---|---|---|---|---|---|
+| live exits | 1619 | 43.5 | 1.11 | 6.5 | 6.4 | 1.02 | 1.03/0.50/1.38/1.41/1.45/0.94 | 0.95/-1.4 | 1.43/8.4 |
+| plain bracket + 21d stop | 1247 | 50.7 | 1.20 | 13.8 | 6.1 | 1.12 | 1.05/0.63/1.55/1.56/1.32/1.12 | 1.06/1.3 | 1.45/10.5 |
+Placebo (same entry days, stop/target distances and weights, RANDOM watchlist stock, 100 draws):
+| Exits | Period | Pattern PF | Random PF median [p10, p90] | Pattern beats |
+|---|---|---|---|---|
+| live | all / 21-23 / 24-25 | 1.11 / 0.95 / 1.43 | 1.19 [1.10,1.29] / 1.17 [1.04,1.30] / 1.38 [1.19,1.58] | 11% / 1% / 68% |
+| plain | all / 21-23 / 24-25 | 1.20 / 1.06 / 1.45 | 1.16 [1.07,1.26] / 1.15 [1.02,1.29] / 1.31 [1.12,1.49] | 69% / 18% / 88% |
+Average invested 17.4% of equity; SPY at the same daily exposure made 7.6% (book: 6.5%). No reliable stock-selection skill, even with the flattering detector list.
+
+B. Co-timing: pattern positions held when mr has a signal: mean 8.2 (7.2 on other days). Of 397 mr signals, 39 (10%) were already held by the pattern book and 79 (20%) had a sector already full of pattern positions. The overlap is NOT benign: the book is a bit fuller exactly when mr fires.
+
+C. Joint book (mr alone weighted P&L: flat 46.3, tilt 52.2; under LIVE rules mr gets 23.2 / 26.8 and keeps 154 trades of 254)
+FLAT mr size
+| Variant | Trades | PF | Return % | DD % | L12 PF | PF 2021/22/23/24/25/26 | 21-23 PF/ret | 24-25 PF/ret |
+|---|---|---|---|---|---|---|---|---|
+| mr alone (every earlier backtest) | 254 | 3.48 | 58.0 | 2.9 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 | 2.74/10.6 | 4.05/24.9 |
+| LIVE: shared slots + sector cap | 1728 | 1.48 | 36.5 | 5.8 | 1.37 | 1.77/.53/1.41/2.39/1.54/1.33 | 1.19/5.7 | 1.96/22.2 |
+| mr sector cap counts only mr | 1736 | 1.61 | 55.1 | 5.8 | 1.62 | 1.81/.53/1.58/2.64/1.43/1.60 | 1.29/8.9 | 1.96/29.1 |
+| sector cap AND slots count only mr | 1752 | 1.63 | 58.3 | 5.8 | 1.77 | 1.82/.53/1.44/2.64/1.50/1.70 | 1.25/7.9 | 2.01/29.6 |
+| shared, pattern capped at 6 | 1133 | 1.74 | 48.1 | 4.7 | 1.67 | 2.63/.48/1.84/3.28/1.45/1.56 | 1.47/10.4 | 2.21/22.7 |
+| shared, pattern capped at 4 | 858 | 1.93 | 48.0 | 4.2 | 1.93 | 2.76/.44/1.77/3.56/2.02/1.74 | 1.45/7.8 | 2.71/24.7 |
+| shared, pattern capped at 2 | 565 | 2.29 | 51.9 | 3.1 | 2.56 | 3.77/.62/1.73/5.13/1.50/2.30 | 1.83/10.0 | 2.71/22.5 |
+| mr-only sector count + cap 6 | 1161 | 1.83 | 57.5 | 4.9 | 1.83 | 2.77/.46/1.64/3.34/1.80/1.69 | 1.42/10.0 | 2.41/28.8 |
+LIVE TILT mr size
+| Variant | PF | Return % | DD % | L12 PF | PF 2021/22/23/24/25/26 | 21-23 PF/ret | 24-25 PF/ret |
+|---|---|---|---|---|---|---|---|
+| mr alone | 4.12 | 67.2 | 2.8 | 4.29 | 7.84/.20/3.95/12.19/2.02/3.83 | 4.88/14.9 | 3.95/25.6 |
+| LIVE shared | 1.54 | 41.4 | 5.8 | 1.44 | 1.98/.53/1.49/2.45/1.51/1.40 | 1.27/7.6 | 1.96/23.1 |
+| mr sector cap counts only mr | 1.68 | 60.9 | 5.7 | 1.67 | 2.08/.53/1.77/2.65/1.42/1.66 | 1.41/11.8 | 1.95/29.6 |
+| sector cap and slots only mr | 1.70 | 65.6 | 5.7 | 1.87 | 2.10/.53/1.61/2.63/1.51/1.79 | 1.37/11.2 | 1.99/29.7 |
+| shared, cap 4 | 2.10 | 55.3 | 4.1 | 2.08 | 3.52/.44/2.07/3.75/2.07/1.86 | 1.65/10.3 | 2.80/26.3 |
+| mr-only sector count + cap 6 | 1.95 | 65.9 | 4.8 | 1.93 | 3.40/.47/1.97/3.32/1.84/1.77 | 1.64/14.2 | 2.41/29.4 |
+Money split (flat, mr / pattern weighted P&L): live 23.2/8.3; mr-only sector 36.7/8.0; both 40.1/6.6; cap 4 38.5/1.2; cap 0 46.3/0. Pattern alone by year: 2021 +0.2, 2022 -5.0, 2023 +3.5, 2024 +5.0, 2025 +3.7, 2026 -0.8.
+Monthly return correlation mr vs pattern: 0.32.
+
+Sensitivity (post hoc; plain-bracket exits, 1 pattern entry/day, random pattern priority; flat and tilt): "mr sector cap counts only mr" beats live shared on total PF and return in all 6 cells, and on return and PF-or-better in 2024-25 and on return in 2021-23 in all 6 (in the main run its 2024-25 PF is equal flat, 1.96, and 1.96->1.95 with the tilt). Cap 0 (no pattern book) always has the highest PF and lowest DD of the book designs; its flat return (58.0) beats the live shared book in every cell and but a shared-book design sometimes returns slightly more than cap 0: by up to 2.8 points flat (60.8 vs 58.0) and 1.7 with the tilt (68.9 vs 67.2).
+Multiple comparisons: 8 sharing rules x 2 sizings, plus 6 x 3 x 2 sensitivity cells. Years were all printed (this measures the running setup; nothing was tuned). A cap of 0/2/4/6 should not be fine-tuned from these numbers.
+Verdict: portfolio-rule finding, not a new strategy; nothing added to challenger.py. The champion row (mr alone) is what live does NOT currently get: in this reconstruction the live book makes about 36-41% vs 58-67% for mr alone, with twice the drawdown.
+
+NOTES FOR THE DAILY ROUND (live rule changes, NOT applied here), supersedes run 105's list:
+1. Lowest-risk first step: count only mr positions toward sector_cap for mr_* entries (bot._gate). Return +19 points in the main run, same DD. Combine with a cap on pattern positions if wanted.
+2. Reduce or switch off the chart-pattern swing scan (signals.swing.scan_watchlist_patterns). It adds a little P&L (at most about 8 points of weighted P&L over six years) while under live rules displacing about 23-25 points of mr P&L, and its picks are not reliably better than random stocks. Not measured: news / fundamental-scan trades, which also use slots.
+
+### Data bug fixed in this run: RWM logged as +74.2% (33R)
+RWM did a 1-for-2 reverse split on 2026-11-19 while held (web search headline: https://news.futunn.com/en/post/1003469458/short-russell-2000-proshares-to-carry-out-1-for-2 ; the page itself did not load). Own evidence: TP1 filled at 14.72 on 11-16 and TP2 at 29.73 on 11-19 while IWM moved only a few percent. The paper account kept the old entry price, and the daily reports show the share count unadjusted (78 before, 41 after selling 37). Split-neutral trade: later legs halved -> exit 14.9101, +3.54%, 1.59R. Fixed that one row in data/trades.csv and regenerated the scorecard (test: tests/test_rwm_split_row.py). Scorecard ALL: PF 1.62 -> 0.28, average +2.5% -> -2.9% per trade (13 trades); swing PF 2.8 -> 0.38.
+NOTES FOR THE DAILY ROUND:
+- ESTIMATE, not checked against the account (no keys here): paper equity is probably overstated by about $1.2k (about 1.2%) since 11-19 (half of the post-split sale 37 x 29.73 plus half of the last 41 x ~30.24). Discount equity-based results by this. 
+- The bot has no split handling: scale_out compared the post-split price with the pre-split entry and sold TP2 on a false gain, and meta entry/stop/ATR stay unadjusted. A split in a held watchlist stock could do the same (a forward split would look like a crash). Needs a guard (for example: skip software exits and alert when the price jumps by a split-like ratio, or check Alpaca corporate actions). Not changed here because it affects order logic.
+Next run: web.
