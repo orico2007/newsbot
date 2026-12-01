@@ -2773,3 +2773,45 @@ Final (2026 opened only for champion and S1, the pre-set primary):
 Daily mark-to-market, flat size: champion-flat PF 3.42, ret 58.0, DD 2.9; S1 PF 1.09, ret 20.7, DD 35.7; both PF 1.31, ret 38.7, DD 19.0. Monthly correlation 0.26.
 Verdict: REJECT. No cross-sectional effect for either definition, the sleeve is no better than random picks with a 31-36% drawdown, adding it lowers the champion's PF and return and multiplies drawdown about 7x, and no filter passes. Nothing added to challenger.py; no promotion candidate. Limits: 126 current large caps (survivor bias; the papers use all US stocks and a short leg), 53 months, one-month hold instead of the paper's 6, full papers not read.
 Next run: own idea.
+
+## 2026-12-01 (run 112) - ONE-TIME 2026 confirmation of run 108's watch item: size up live signals whose price-linked peers were WEAK (own idea / follow-up; run 111 was web). Script: lab_weakpeer.py (`open2026`)
+Why: run 108 left one lead: a size tilt that beat the champion in all four non-2022 years of 2021-25. It was found after seeing the screen, as the best of 8 filters plus a tilt, so it needed a year it had not seen. No new web source (the link idea came from run 108's sources). Data through 2026-11-24.
+Frozen rule: peers = 10 stocks with the highest positive correlation of SPY-residual daily returns over the prior 252 sessions; peer value = correlation-weighted 21d return; its rank in that day's cross-section < 0.5 -> 1.25x, else 0.75x, no links 1.0x. PRIMARY, as the watch item words it ("clipped like the other tilts"): the total multiplier of all tilts is clipped to 0.5-1.5x. SECONDARY: unclipped (0.375-1.875x), which is what run 108's screen actually computed (the two wordings in run 108 disagreed).
+Bar, written in the script before 2026 was run: primary must beat the champion on return, PF, last-12-months PF, PF in all but at most one of 2021/23/24/25/26, PF in 2026, and beat random flags of the same count on PF and return in >=90% of draws.
+Same trades in every row (sizing only); 10% x 12, 4/day; PF is size-weighted.
+
+A. 2021-25 (run before 2026 was opened; 'L12' = 2025)
+| Variant | Trades | Win % | PF | Return % | DD % | L12 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion | 190 | 76.8 | 4.24 | 45.7 | 2.5 | 2.02 | 7.84/.20/3.95/12.19/2.02 |
+| PRIMARY (clipped) | 190 | 76.8 | 4.47 | 43.8 | 1.8 | 2.23 | 7.78/.20/3.58/13.09/2.23 |
+| unclipped (reproduces run 108) | 190 | 76.8 | 4.78 | 47.6 | 1.8 | 2.18 | 8.75/.20/4.32/14.31/2.18 |
+With the clip, the early-year gain disappears (2021 and 2023 get worse) and return drops, so the primary already failed the return test on 2021-25. Much of run 108's improvement came from letting sizes exceed the 0.5-1.5x limit.
+
+B. 2026 opened (once)
+| Variant | Trades | Win % | PF | Return % | DD % | L12 PF | PF 2021/22/23/24/25/26 | avg size mult |
+|---|---|---|---|---|---|---|---|---|
+| champion | 254 | 76.0 | 4.12 | 67.9 | 2.5 | 4.29 | 7.84/.20/3.95/12.19/2.02/3.83 | 0.97 |
+| PRIMARY (clipped) | 254 | 76.0 | 4.20 | 62.5 | 1.8 | 4.08 | 7.78/.20/3.58/13.09/2.23/3.61 | 0.92 |
+| unclipped | 254 | 76.0 | 4.45 | 67.9 | 1.8 | 4.17 | 8.75/.20/4.32/14.31/2.18/3.72 | 0.95 |
+| primary rescaled to champion's avg size (diagnostic) | 254 | 76.0 | 4.20 | 66.7 | 1.9 | 4.08 | as primary | 0.97 |
+
+C. Real flag vs 1000 random flags of the same count (share of draws beaten, PF / return)
+| Version | 2021-25 | 2026 only | 2021-26 |
+|---|---|---|---|
+| clipped | 92 / 82 | 30 / 11 | 84 / 57 |
+| unclipped | 95 / 82 | 35 / 20 | 90 / 67 |
+
+D. Every linked signal at equal size
+| Period | Weak peers: n, win %, PF, avg % | Other peers: n, win %, PF, avg % |
+|---|---|---|
+| 2021-25 | 136, 80.9, 4.50, 1.89 | 146, 74.0, 2.23, 1.17 |
+| 2026 | 40, 72.5, 2.68, 1.51 | 54, 75.9, 4.27, 2.22 |
+The signal-level gap REVERSED in 2026 (only 40 and 54 trades, on 27 and 36 entry days, so 2026 alone does not show that the opposite is true either).
+A 90% gross cap does not change the tilted rows (peak wanted gross: champion 90%, primary 81%, unclipped 86%; champion capped PF 4.11 / ret 67.8).
+
+Verdict: REJECT; the watch item is CLOSED. The primary passes only 1 of 6 bar tests (total PF). In the unseen year it lowers PF (3.61 vs 3.83) and does worse than most random flags; the unclipped version also lowers 2026 and last-12-months PF and only ties on return. The lower drawdown (2.5 -> 1.8, realized-exit basis, not placebo-tested) is not enough. Do not re-tune it on 2026. Nothing added to challenger.py; no promotion candidate; live files untouched. Added tests/test_lab_weakpeer.py.
+Multiple comparisons: 2 pre-named versions plus 1 rescaled diagnostic this run; the rule itself was the survivor of run 108's many looks. 2026 has now been seen for this rule, and for the champion in many earlier runs.
+Limits: survivor universe of current large caps; close fills; the news veto and market gate are not modelled; price correlation is only a proxy for linked firms (HON's 2026-06-29 spin-off step, noted in run 102, can distort its peer links).
+NOTE FOR THE DAILY ROUND: no rule change suggested.
+Next run: web.
