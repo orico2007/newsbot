@@ -2887,3 +2887,42 @@ Still unmodelled and not previously sized as a live rule: earnings.blackout_days
 Variants: 0 searched; 5 comparison rows plus 2 baselines and 1 negative control; nothing selected or tuned. 2026 appears only for the champion setup, seen in many earlier runs. Added tests/test_lab_parity.py (synthetic bars).
 NOTE FOR THE DAILY ROUND: no rule change suggested. Run 105's slot / sector-cap note is a separate, much larger live gap.
 Next run: web.
+
+## 2026-12-01 (run 115) - MARKET FRAGILITY: absorption ratio, average correlation, financial turbulence (web idea). Script: lab_fragility.py (`checks`)
+Sources: https://portfoliooptimizer.io/blog/the-absorption-ratio-measuring-financial-risk/ (fetched: Kritzman et al. absorption ratio; the page reports its own weekly timing version, Oct 2000-Mar 2022, Sharpe ~0.85 vs ~0.54 buy-and-hold, no costs, scaling method undisclosed) ; https://econpapers.repec.org/RePEc:eee:jfinec:v:96:y:2010:i:3:p:364-380 (abstract only: Pollet & Wilson, higher average stock correlation predicts higher quarterly market returns) ; https://alphaarchitect.com/2020/05/skulls-financial-turbulence-and-risk-management (summary only, no formula: Kritzman & Li turbulence; reduce risk when turbulent). Published claims not trusted.
+Rules (all at the day's close, trailing data only): AR = variance share of the top 2 principal components of 11 sector-ETF daily returns, 120d window; flag "fragile" when (mean15 - mean250) / sd250 of AR > 1 (second flag: < 0). AVGCORR = mean pairwise 60d correlation of the 126 stocks, percentile vs previous 250d (>=0.5, >=0.75). TURB = Mahalanobis distance of today's 11 ETF returns vs the previous 250d (min 120), percentile (>=0.75, >=0.9). DEVIATIONS: the cache starts 2020-07, so shorter windows and daily data (first AR shift 2021-04, trailing stats use whatever history exists, min 60d; my recollection, not checked here, is that the original AR uses a 500d weighted window). Formulas for turbulence and average correlation are the standard textbook forms, not read from the sources.
+Placebo: each flag series is circularly time-shifted (500 draws for tilts, 300 for filters): same share of days on and same clustering, wrong dates. Stricter than shuffling days. Selection 2021-23, confirm 2024-25. 2026 NOT opened.
+
+A. SPY forward returns, non-overlapping, 2021-25: nothing predicts. All |t| of the on/off return difference <= 1.3 (7d and 21d). Avg correlation high had LOWER next returns (opposite of Pollet-Wilson, t -0.2 to -1.0; their horizon is quarterly over decades, far more data). Fragile-AR days had higher forward sd (1.07 vs 0.81 at 7d) and higher, not lower, return.
+
+B. Filters on live-like flat signals (kept side; control = signals with a value). "beats" = PF / return vs time-shifted flags
+| Filter | Trades | Win % | PF | Ret % | DD % | 2025 PF | 21-23 PF / n | 24-25 PF / n | beats 21-23 | beats 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| control | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 1.97 | 2.74 / 79 | 4.05 / 111 | - | - | 4.22/.12/2.27/12.06/1.97 |
+| skip fragile AR | 171 | 76.6 | 4.08 | 38.9 | 2.5 | 2.69 | 2.74 / 79 | 5.68 / 92 | 47/73 | 88/82 | 4.22/.12/2.27/12.06/2.69 |
+| only fragile AR | 19 | 78.9 | 1.08 | 0.2 | 2.0 | 1.08 | - / 0 | 1.08 / 19 | - | 20/19 | -/-/-/-/1.08 |
+| only AR shift<0 | 150 | 76.0 | 3.94 | 34.0 | 2.5 | 2.69 | 2.73 / 68 | 5.33 / 82 | 49/70 | 81/81 | 4.22/.12/2.18/11.93/2.69 |
+| only avgcorr<0.5 (control 180: PF 3.77, ret 39.7) | 149 | 77.2 | 3.53 | 29.2 | 2.5 | 2.24 | 2.94 / 60 | 3.93 / 89 | 56/70 | 53/72 | 8.05/-/2.15/10.92/2.24 |
+| only avgcorr<0.75 (same control) | 168 | 77.4 | 3.85 | 36.7 | 2.5 | 2.16 | 2.79 / 65 | 4.61 / 103 | 29/44 | 76/94 | 8.05/.12/2.27/13.42/2.16 |
+| only turb>=0.75 | 78 | 82.1 | 3.99 | 17.8 | 3.6 | 0.59 | 7.38 / 31 | 3.11 / 47 | 91/95 | 37/75 | 73.1/0/5.2/64.9/.59 |
+| only turb<0.75 | 135 | 73.3 | 2.83 | 20.7 | 2.5 | 2.66 | 1.81 / 56 | 3.94 / 79 | 3/4 | 53/20 | 1.8/-/1.8/7.17/2.66 |
+| only turb>=0.9 | 29 | 79.3 | 6.23 | 7.3 | 0.8 | 0.35 | 7.82 / 11 | 5.58 / 18 | 83/71 | 62/62 | -/0/-/39.6/.35 |
+(Other kept sides: avgcorr>=0.5 36 trades PF 3.60, ret 8.2; >=0.75 only 13 portfolio trades; turb<0.9 PF 3.32; AR shift>=0 40 trades PF 2.12.)
+
+C. Size tilts on top of the champion, each in its paper's direction (set before results). "Same size" = rescaled so the average multiplier equals the champion's (post-hoc diagnostic; it matters because T1's raw return is mostly extra size: fragile days hold only 24 of 303 signals, so nearly everything got 1.25x).
+| Variant (2021-25) | Trades | Win % | PF | Ret % | DD % | 2025 PF | PF 2021/22/23/24/25 | raw beats PF/ret | same size: ret / beats PF, ret |
+|---|---|---|---|---|---|---|---|---|---|
+| CHAMPION | 190 | 76.8 | 4.24 | 45.7 | 2.5 | 2.02 | 7.84/.20/3.95/12.19/2.02 | - | 45.7 |
+| T1 fragile AR 0.75x else 1.25x | 190 | 76.8 | 4.62 | 60.1 | 2.8 | 2.27 | 7.84/.20/3.95/12.19/2.27 | 93/89 | 47.6 / 93, 64 |
+| T2 avgcorr>=0.5 1.25x else 0.75x | 190 | 76.8 | 4.07 | 38.4 | 2.5 | 1.70 | 8.1/.20/4.1/12.37/1.70 | 29/22 | 47.2 / 29, 63 (DD 3.0) |
+| T3 turb>=0.75 0.75x else 1.25x | 190 | 76.8 | 4.06 | 46.0 | 1.9 | 2.42 | 5.68/.33/3.65/9.41/2.42 | 25/3 | 42.8 / 25, 12 |
+
+D. AR parameter neighbours, T1 at same size (post-hoc): 2021-25 PF / return vs champion 4.24 / 45.7: primary 4.62 / 47.6; 1 component 4.67 / 49.0; 60d window 4.23 / 45.6 (nothing); 250d window 4.43 / 46.4 (2021-23 WORSE: 4.38 vs 4.88).
+
+Verdict: NOT a promotion candidate; nothing added to challenger.py; 2026 stays sealed; no live change.
+- T1 / skip fragile AR: the primary version never fires on a 2021-23 signal, so the selection years cannot support it. The whole gain is 2025 (PF 2.02 -> 2.27; no other year changes). Neighbours disagree (60d: nothing; 250d: worse early). One episode, not a repeatable effect.
+- Turbulence: the paper direction (reduce risk) is wrong for this dip strategy in 2021-23 (T3 beats only 4% of shifted flags). The reverse (turbulent days better: PF 7.38 vs 1.81, beats 91-95%) was found there but did NOT confirm: 2024-25 turbulent-only PF 3.11 < control 4.05, and 2025 PF 0.59. Textbook failed confirmation.
+- Average correlation: no usable effect in either direction on this sample.
+- Limits: about 5 years, few independent market episodes, 120d windows instead of the long ones in the literature.
+Multiple comparisons: 12 filter sides (6 flags) + 3 pre-set tilts + post-hoc: same-size rescale of the 3 tilts and 3 AR neighbours; after about 114 earlier runs. Nothing selected.
+Next run: own idea.
