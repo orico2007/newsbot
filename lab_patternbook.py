@@ -1,4 +1,4 @@
-"""Lab run 107 (2026-12-01): the REAL chart-pattern swing book, rebuilt from the live detectors and gates, instead of the random
+"""Lab run 109 (2026-12-01): the REAL chart-pattern swing book, rebuilt from the live detectors and gates, instead of the random
 "other positions" of lab run 105. Questions: what does the book earn on its own, is it open when mean-reversion (mr) signals
 fire, and what does mr get under different slot / sector-cap sharing rules? Own idea. Backtest only.
 Not modelled: news veto, revenue filter, earnings blackout, kill switch, the 'most active' extra symbols, the fundamental

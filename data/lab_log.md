@@ -2664,7 +2664,7 @@ Verdict: REJECTED as a sleeve (monthly and weekly: PF 1.0-1.1 in 2021-23, drawdo
 NOTE FOR THE DAILY ROUND: no rule change suggested.
 Next run: own idea.
 
-## 2026-12-01 (run 107) - the REAL chart-pattern swing book: what it earns, and what it costs the mean-reversion champion (own idea; run 106 was web). Script: lab_patternbook.py (`sensitivity`)
+## 2026-12-01 (run 109) - the REAL chart-pattern swing book: what it earns, and what it costs the mean-reversion champion (own idea; run 108 was web). Script: lab_patternbook.py (`sensitivity`)
 Closes the two limits of run 105, which used random "other positions" and ignored their P&L. No web strategy source.
 Rules: all live daily + weekly long detectors on the 40-stock watchlist (35,685 raw signals -> 10,203 candidate stock-days), live market/sector veto, >=3 tools, confluence >=45, best signal per stock-day, 2 pattern entries/day by confluence, entry at the close, pattern stop/target (rejected beyond 12%; 2/4 ATR if on the wrong side), live size (4% x 0.5 x confluence multiplier), 33% off at 1R and 2R with the stop moved up, ATR breakeven/trail updated at each close, 21-session time stop, stop checked before target. mr runs first each day (as in bot._scan), 4/day, 10%. 12 slots, 2 per sector. PF is money-weighted; DD is daily mark-to-market. Data through 2026-11-24. NOT modelled: news veto, revenue filter, earnings blackout, kill switch, "most active" extra symbols, fundamental scan and news trades, structure trailing, whole shares. Detector on/off lists are today's backtest.json, chosen on this same history, so the pattern book is flattered.
 Fidelity: simulated pattern positions held at the daily scan: median 8, p90 11, max 12. Live showed mostly 6-9, with 12 on three days.
