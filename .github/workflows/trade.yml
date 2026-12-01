@@ -85,6 +85,7 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
+      - run: echo "T0=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip }
@@ -108,8 +109,25 @@ jobs:
           if [ "$go" = "True" ]; then
             gh api -X POST repos/${{ github.repository }}/actions/workflows/trade.yml/dispatches -f ref=main -f 'inputs[stock_only]=true'
           fi
+      - name: Watch for a missed stock session (background)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: nohup python scripts/session_watchdog.py --minutes 345 > "$RUNNER_TEMP/watchdog.log" 2>&1 &
       - name: Crypto session (paper)
         run: python crypto.py --session --minutes 340
       - name: Save crypto journal and state
         if: always()
         run: bash scripts/save_data.sh "crypto journal update"
+      - name: Watchdog log
+        if: always()
+        run: cat "$RUNNER_TEMP/watchdog.log" || true
+      - name: Chain the next crypto run
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub cron can skip a whole US session (2026-11-30), so this job keeps itself going; the cron is only a restart.
+          ran=$(( $(date +%s) - T0 ))
+          if [ "$ran" -gt 3600 ]; then      # the >1 h guard stops a crash loop
+            gh api -X POST repos/${{ github.repository }}/actions/workflows/trade.yml/dispatches -f ref=main -f 'inputs[stock_only]=false'
+          fi
