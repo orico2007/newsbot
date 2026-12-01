@@ -2727,3 +2727,49 @@ Same signals filled late: on time PF 3.48 / ret 39.2 / DD 2.5 (n=190); 1 session
 Random missed sessions (500 draws, median [p10,p90] return): 2% 38.9 [36.5,40.5]; 5% 37.8 [34.4,41.3]; 20% 33.1 [26.8,39.3] (PF 3.16). With a next-close catch-up: 39.1, 38.9, 36.7 (PF 3.46, 3.39, 3.01); paired difference at 20% missed +3.3 [-0.1,+7.5].
 Reading: an occasional missed day costs little on average (one given day can matter more); frequent misses cost return. A catch-up adds a little return, not PF, and late fills are not consistently good across periods: not worth new order logic now.
 Limits: random days (real outages may cluster); close fills; news veto and market gate not modelled. A first print let a few late fills dated 2026 into part A (one 2026 yearly PF, 2 sessions late, was shown); fixed and rerun; nothing was chosen from it.
+
+## 2026-12-01 (run 111) - momentum ACCELERATION and price-path CONVEXITY (web idea). Script: lab_accel.py (`final`)
+Sources (read through a fetch agent; summaries and abstract, not the full papers): https://cxoadvisory.com/momentum-investing/return-acceleration-more-effective-than-momentum , https://ideas.repec.org/p/chf/rpseri/rp1530.html (Ardila, Forro, Sornette 2015), https://www.cxoadvisory.com/momentum-investing/stock-price-acceleration-as-a-momentum-investing-enhancement/ (Chen & Yu 2013), https://rpc.cfainstitute.org/blogs/enterprising-investor/2016/dumb-alpha-accelerating-momentum
+Published: gross long/short US all-stock results, 1962-2013; no long-only numbers on those pages.
+Rules: acceleration = return over the last 126 sessions minus return over the 126 before. Convexity = t^2 coefficient of log close on (1, t, t^2), 231 sessions ending 21 ago. Sleeves: month-end, SPY>200d, 126 stocks, hold to next month-end, 4 ATR stop, 10% x 10. S1 (primary, set before running) top quintile acceleration; S2 top 30% by 12-1 momentum, then its more convex half; S3 acceleration residual on 12-1 momentum, 1m return, 20d vol; S4 3 vs 3 months; controls C1 12-1 momentum, C2 LOW acceleration. Conditioner: stock's rank at the live signal close, 8 filters. Pre-set filter bar: higher PF than the control in 2021-23 keeping >=40% of trades.
+Variants: 6 sleeves (4 test, 2 control) + 8 filters = 14.
+
+A. Next month, top minus bottom quintile, % per month (t), months formed from 2021-07, no gate (2021-23 n=30 / 2024-25 n=23):
+acceleration +0.68 (0.6) / -0.05 (-0.1); residual +0.04 / +0.35 (0.6); 3v3 -1.74 (-1.7) / +0.93 (0.7); convexity -0.38 / -0.48; convex winners minus all winners +0.12 (0.3) / -0.11 (-0.4). Nothing near significant. Rank correlation acceleration vs convexity 0.82, vs 12-1 momentum -0.09.
+
+B. Sleeves 2021-25 (realized-exit simulator; 'L12' = 2025):
+| Book | Trades | Win % | PF | Return % | DD % | 2025 PF | PF 2021/22/23/24/25 | 21-23 PF/ret | 24-25 PF/ret |
+|---|---|---|---|---|---|---|---|---|---|
+| live-like mr (flat) | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 1.97 | 4.22/.12/2.27/12.06/1.97 | 2.74/10.6 | 4.05/25.8 |
+| S1 acceleration | 408 | 49.5 | 1.13 | 20.6 | 31.0 | 1.09 | .75/.36/1.52/1.41/1.09 | 1.01/-0.1 | 1.25/20.7 |
+| S2 convex winners | 402 | 48.5 | 1.06 | 7.8 | 30.4 | 0.81 | .93/.30/1.47/1.38/.81 | 1.02/-0.2 | 1.11/8.0 |
+| S3 residual accel | 410 | 48.8 | 1.13 | 20.6 | 34.0 | 1.59 | .75/.13/1.15/1.58/1.59 | 0.79/-19.2 | 1.59/49.2 |
+| S4 accel 3v3 | 410 | 47.6 | 1.22 | 38.1 | 21.2 | 1.29 | 1.46/.25/1.03/1.71/1.29 | 0.97/-3.3 | 1.51/42.9 |
+| C1 12-1 momentum | 410 | 52.4 | 1.24 | 45.1 | 37.2 | 0.92 | .74/.14/1.31/2.81/.92 | 0.84/-16.1 | 1.85/73.0 |
+| C2 LOW acceleration | 408 | 49.8 | 1.08 | 11.0 | 35.5 | 1.24 | 1.11/.06/1.37/1.68/1.24 | 0.77/-20.8 | 1.50/40.1 |
+| live + S1 | 299 | 61.5 | 1.27 | 24.1 | 17.2 | 1.13 | 1.10/.14/1.70/1.41/1.13 | 1.26/11.2 | 1.28/11.5 |
+| live + S2 | 307 | 61.2 | 1.26 | 24.8 | 14.2 | 0.77 | 1.06/.85/1.38/2.08/.77 | 1.19/8.1 | 1.35/15.4 |
+Placebo (1000 draws of random picks, same months and count): median PF 1.08 / return 8.9%. S1 beats 65% on PF and 74% on return: not distinguishable from random. (S3 has the same count, so same placebo; its identical total PF/return with S1 is a coincidence, checked: summed P&L 215.3 vs 215.8, 66% shared picks.)
+
+C. Filters on live-like stock signals. Control (measure available): n=175, PF 3.60, 2021-23 2.85 (n=64), 2024-25 4.05.
+| Filter | n | PF | Ret % | 2021-23 PF (n) | 2024-25 PF |
+|---|---|---|---|---|---|
+| acc rank>=.5 | 119 | 3.09 | 24.0 | 2.67 (41) | 3.33 |
+| acc rank<.5 | 67 | 4.78 | 11.9 | 2.50 (26) | 7.93 |
+| acc rank>=.75 | 96 | 4.25 | 23.9 | 2.55 (36) | 6.09 |
+| acc rank<.25 | 44 | 9.43 | 10.0 | 3.93 (16) | 23.59 |
+| curv rank>=.5 | 123 | 3.78 | 26.3 | 2.70 (45) | 4.70 |
+| curv rank<.5 | 67 | 3.06 | 10.5 | 2.40 (23) | 3.37 |
+| curv rank>=.75 | 89 | 4.00 | 21.2 | 2.82 (34) | 5.03 |
+| curv rank<.25 | 43 | 3.07 | 7.8 | 3.94 (15) | 2.82 |
+None passes the pre-set bar (the two that beat 2.85 keep only 25% / 23%). "acc rank<.25" is the lucky-looking one: 44 trades, 16 early, and both the top and the bottom of the ranking beat the middle, which reads as noise. All filters return far less than the control (36.8%).
+
+Final (2026 opened only for champion and S1, the pre-set primary):
+| Book | Trades | PF | Return % | DD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|
+| champion (tilted) | 254 | 4.12 | 67.9 | 2.5 | 4.29 | 7.84/.20/3.95/12.19/2.02/3.83 |
+| S1 | 498 | 1.13 | 28.4 | 31.0 | 1.12 | .75/.36/1.52/1.41/1.24/1.02 |
+| champion + S1 (shared slots) | 376 | 1.38 | 46.6 | 17.0 | 1.61 | 1.19/.14/1.83/1.44/1.31/1.42 |
+Daily mark-to-market, flat size: champion-flat PF 3.42, ret 58.0, DD 2.9; S1 PF 1.09, ret 20.7, DD 35.7; both PF 1.31, ret 38.7, DD 19.0. Monthly correlation 0.26.
+Verdict: REJECT. No cross-sectional effect for either definition, the sleeve is no better than random picks with a 31-36% drawdown, adding it lowers the champion's PF and return and multiplies drawdown about 7x, and no filter passes. Nothing added to challenger.py; no promotion candidate. Limits: 126 current large caps (survivor bias; the papers use all US stocks and a short leg), 53 months, one-month hold instead of the paper's 6, full papers not read.
+Next run: own idea.
