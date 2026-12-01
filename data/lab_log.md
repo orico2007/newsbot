@@ -2622,3 +2622,44 @@ Rules: live-like signals (challenger.live_like, 397), dollar account with whole 
 - Other strategies' longs also move the account (random watchlist books, 200 draws, no mr slots taken): at 12-18% extra gross, median 1 blocked signal (p90 3), tilted return 66.6 -> 64.6 [63.1, 64.6]; at 32% gross, median 3 blocked (p90 4), return -> 63.1, DD 3.1 -> 3.6. These books are long-only random stocks and leave out crypto, day trades and shorts.
 Limits: daily bars only. The close stands in for the 15:45 decision. The intraday bound matters only if a news or day entry is evaluated near the low (that sets the halt for the whole day); lows of all holdings never line up exactly, and non-mr positions' lows were not included in the bound. The market gate / kill switch (run 91) would already block some of the same days, so the extra cost live is probably smaller still. Survivorship (today's watchlist) as in earlier runs.
 Verdict: NOT a material live-vs-backtest gap. On the standard account the 2% halt costs at most a few trades in ~5.9 years (about 2 return points tilted, 0 flat); small profile about 6 points of 142 and 0.7 more DD. The halt did not lower drawdown in any row, but there are too few events to judge its value as a safety device. NO change recommended. Not a strategy; nothing added to challenger.py, no promotion candidate. Added tests/test_lab_dayhalt.py. Next run: web.
+
+## 2026-12-01 (run 108) - peer lead-lag ("connected-firm" momentum) with price-only links (web idea). Script: lab_peerlead.py (`checks`, `final`)
+Sources (fetch agent): https://www.nber.org/system/files/working_papers/w25201/w25201.pdf (Ali & Hirshleifer: firms sharing analysts; last month's linked-firm return predicts next month, value-weighted L/S 5-factor alpha 1.19%/month; only about the first 40k characters read verbatim), https://ideas.repec.org/a/oup/rfinst/v20y2007i4p1113-1138.html (Hou 2007 intra-industry lead-lag; abstract only). Search hits not read: https://jfqa.org/wp-content/uploads/2025/10/25681_Decoding_Spillover_JFQA_MS.pdf , https://arxiv.org/pdf/2301.11394
+Rules (my PROXY, not the paper: no analyst data): peers = 10 stocks whose SPY-residual daily returns correlated most with the stock over the prior 252 sessions (positive only), data up to the formation close; windows with <=5% missing bars forward-filled (without this the cache's few holes dropped most stocks before 2023). CS = correlation-weighted 21d return of the peers. Sleeves: SPY>200d, month-end, top quintile, 10% x 10, 4 ATR stop, hold to next month-end. 126 stocks, data through 2026-11-24, first month 2021-07. The links look sensible for XOM / JPM / NVDA (0.3-0.8), weak for AAPL (about 0.2).
+
+A. Cross-section 2021-25, top minus bottom quintile, next month: CS -1.23%/mo 2021-23, +0.67 2024-25 (all-period IC +0.007, t=0.2); residualised on own 21d/12-1m/sector/vol: -0.95 / +0.24; peers-minus-own gap +0.40 / -0.99. No monthly effect. Weekly (5d formation): residualised CS +0.18%/wk (t=1.6, positive all 5 years), gap +0.12 (t=1.7), raw CS 0.00.
+
+B. Sleeves (2021-25; L12 on screen = 2025)
+| Sleeve | Trades | Win % | PF | Return % | DD % | PF 2021/22/23/24/25 | 21-23 PF/ret | 24-25 PF/ret | beats random picks PF/ret |
+|---|---|---|---|---|---|---|---|---|---|
+| LIVE-like (flat) | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 4.22/.12/2.27/12.06/1.97 | 2.74/10.6 | 4.05/25.8 | - |
+| S1 high CS (primary) | 397 | 51.1 | 1.25 | 38.0 | 17.7 | 1.22/.28/1.41/1.99/1.05 | 1.07/4.3 | 1.49/32.3 | 91/94 |
+| S2 high CS residualised | 410 | 49.8 | 1.06 | 7.2 | 30.0 | .89/.19/1.15/1.56/1.27 | 0.81/-16.4 | 1.42/28.1 | 43/46 |
+| S3 high gap peers-own | 410 | 47.1 | 0.91 | -17.1 | 42.0 | .52/.12/1.42/.95/1.47 | 0.72/-25.7 | 1.16/11.6 | 6/3 |
+| C1 sector ex-self 21d | 305 | 49.5 | 1.14 | 12.2 | 18.8 | .86/.49/.88/2.25/1.15 | 0.79/-10.5 | 1.63/25.4 | 68/58 |
+| C2 own 12-1 momentum | 410 | 52.4 | 1.24 | 45.1 | 37.2 | .74/.14/1.31/2.81/.92 | 0.84/-16.1 | 1.85/73.0 | 90/97 |
+| C3 low CS | 401 | 44.6 | 0.94 | -10.8 | 39.1 | .69/.05/1.57/1.56/.82 | 0.73/-21.3 | 1.20/13.3 | 10/9 |
+| W1 weekly, high residual CS (post-hoc) | 1689 | 53.4 | 1.20 | 65.7 | 27.8 | 1.14/.24/1.19/1.47/1.25 | 1.02/1.9 | 1.36/62.7 | 94/96 |
+| W2 weekly, high gap (post-hoc) | 1690 | 52.6 | 1.22 | 83.8 | 18.7 | 1.11/.22/1.38/1.31/1.31 | 1.11/15.6 | 1.31/59.0 | 96/99 |
+
+C. All years incl. 2026, only the champion and the pre-set primary S1
+| Variant | Trades | Win % | PF | Return % | DD % | L12 PF (n) | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| CHAMPION (tilted, size-weighted PF) | 254 | 76.0 | 4.12 | 67.9 | 2.5 | 4.29 (76) | 7.84/.20/3.95/12.19/2.02/3.83 |
+| LIVE-like flat | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 (76) | 4.22/.12/2.27/12.06/1.97/3.50 |
+| S1 | 482 | 50.2 | 1.31 | 64.0 | 17.7 | 1.44 (95) | 1.22/.28/1.41/1.99/1.12/1.47 |
+| CHAMPION + S1 (shared 12 slots) | 392 | 62.8 | 1.55 | 63.1 | 9.7 | 1.40 (100) | 1.33/.80/1.21/3.04/1.75/1.22 |
+Daily mark-to-market (flat sizes): flat PF 3.42, ret 58.0, DD 2.9; S1 1.27/57.2/21.5; flat+S1 1.48/56.8/11.5. Monthly correlation 0.29. Adding S1 lowers PF and return and raises drawdown.
+
+D. Conditioner on LIVE-like stock signals 2021-25 (8 filters pre-set; all in the screen output). Peer MOMENTUM does not help: "peer 21d rank>=.5" PF 2.45 vs 3.60 control (links available). The OPPOSITE half, weak peers (21d rank<.5), looked better: 92 trades, win 79.3, PF 5.04, ret 20.1 (baseline 175 / 3.60 / 36.8). As a FILTER it fails the selection rule (keeps only 75% of 2021-23 return, 49% of 2024-25), so it is not usable. Post-hoc checks:
+- Versus random thinning of the same size: PF beats 93% (2021-23), 93% (2024-25), 98% (all); return 94/42/71%.
+- Neighbours (k=5, k=20, 126d window, raw correlation): PF above the base in 2021-23 for all four (3.01-5.04 vs 2.85); in 2024-25 two are barely better or worse (look 126: 3.55, raw 4.19 vs 4.05).
+- Controls: own 21d rank<.5 PF 4.47 all years; sector ex-self 21d rank<.5 3.78 (so it is not just the sector, but it overlaps with own-stock weakness).
+- Size tilt on top of the live sizes (weak peers 1.25x, else 0.75x): 2021-25 PF 4.24 -> 4.78, ret 45.7 -> 47.6, DD 2.5 -> 1.8; per year 8.75/.20/4.32/14.31/2.18 vs 7.84/.20/3.95/12.19/2.02 (better in all 4 non-2022 years; 2025 PF 2.18 vs 2.02). Against random flags it beats PF/return 85/90% (2021-23), 90/59% (2024-25), 95/82% (all).
+This tilt was found after seeing the screen, in the direction OPPOSITE to the hypothesis, as the best of 8 filters + a tilt; one result at the 95th percentile is about what that many looks produce, and the return gain is small. NOT a promotion candidate and NOT added to challenger.py. 2026 was deliberately NOT opened for it. WATCH ITEM: a later run may open 2026 ONCE for exactly this rule (k=10, 252d residual links, 21d, rank<.5, 1.25/0.75, clipped like the other tilts), with no re-tuning.
+
+Multiple comparisons: 6 monthly + 6 weekly cross-section series, 6 monthly sleeves, 1 combo, 8 filters; post-hoc 4 neighbours, 2 controls, 1 tilt, 3 weekly sleeves. The gap-fill fix was made after the first screen (which started 2023-03); both versions gave the same verdict.
+Limits: price correlation is a weaker link than shared analysts (it may just pick same-factor stocks, whose past return is factor momentum); 126 survivor large caps; long-only (the paper is long-short and far broader). This does not refute the published effect.
+Verdict: REJECTED as a sleeve (monthly and weekly: PF 1.0-1.1 in 2021-23, drawdowns 18-42% vs champion 2.5%) and as a peer-momentum filter. Live files untouched. Added tests/test_lab_peerlead.py.
+NOTE FOR THE DAILY ROUND: no rule change suggested.
+Next run: own idea.
