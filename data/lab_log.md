@@ -2815,3 +2815,46 @@ Multiple comparisons: 2 pre-named versions plus 1 rescaled diagnostic this run; 
 Limits: survivor universe of current large caps; close fills; the news veto and market gate are not modelled; price correlation is only a proxy for linked firms (HON's 2026-06-29 spin-off step, noted in run 102, can distort its peer links).
 NOTE FOR THE DAILY ROUND: no rule change suggested.
 Next run: web.
+
+## 2026-12-01 (run 113) - CONTINUING OVERREACTION: recency-weighted signed monthly volume, sleeve and conditioner (web idea: Byun, Lim & Yun, JFQA 2016). Script: lab_overreact.py (`final`)
+Source (read through a fetch agent; first ~40k characters verbatim, 2012 working paper, 1965-2009): https://qiniu-images.datayes.com/MC20_92_p17e48oa301ctn1k8f20uqq1i031.pdf . Search hit only: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2023158 . Published claim (not trusted): decile long-short about 0.8-1.1%/month gross, K=3/6; profits larger in small and low book-to-market firms.
+Rules: SV = +dollar volume / 0 / -dollar volume by the sign of the monthly return; CO = sum(w_j x SV of month t-j, j=1..12) / mean monthly volume of those months, w_j = 13-j (latest heaviest); month t skipped. Month-end sort, top quintile of 126 stocks, SPY>200d, one-month hold, 4 ATR stop, 10% x 10, 0.02% per side. DEVIATIONS: long-only large caps, quintiles, one-month hold, IEX-cache volume. First sleeve entry 2021-08-31 (needs 13 months), so "2021" is 4 months and 2021-23 is short. 2022 has few gated months.
+Variants (pre-set before results): 4 sleeves (12m skip, no skip, residual on 12-1 momentum + 1m return + vol, 9m skip), 3 controls (same weights on the return SIGN only, 12-1 momentum, low CO), 4 conditioner cuts on live signals. Selection 2021-23, confirm 2024-25; 2026 opened only for the primary sleeve and champion. Added after seeing results: random-thinning placebo and momentum double cut for the low-CO conditioner (2021-25).
+
+A. Cross-section, no market gate, 2021-25: no edge. CO top-minus-bottom quintile, next month: 21-23 -0.39%/mo (t -0.4), 24-25 +0.20 (t 0.3); IC -0.019 (t -0.8); top minus equal weight +0.07 (t 0.2). 3-month hold (overlapping): +0.95 / -0.29, t below 1. Residual CO is slightly NEGATIVE in 24-25. Rank correlation of CO with the volume-free sign score 0.95 (volume adds little), with 12-1 momentum 0.62.
+
+B. Sleeves, 2021-25 (L12 here = calendar 2025)
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 PF | PF 2021/22/23/24/25 | 21-23 PF / ret | 24-25 PF / ret | random picks beaten (PF / ret) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LIVE-like, flat size | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 1.97 | 4.22/.12/2.27/12.06/1.97 | 2.74 / 10.6 | 4.05 / 25.8 | - |
+| S1 high CO 12m skip 1 (primary) | 400 | 52.5 | 1.24 | 34.4 | 31.0 | 1.41 | .57/.21/1.61/1.93/1.41 | 0.94 / -5.7 | 1.67 / 42.6 | 90 / 93% |
+| S2 no skip | 400 | 50.5 | 1.16 | 20.5 | 25.2 | 1.40 | .70/.44/1.07/1.97/1.40 | 0.83 / -13.7 | 1.67 / 39.7 | 73 / 75% |
+| S3 residual | 400 | 51.8 | 1.22 | 30.6 | 28.3 | 1.40 | 1.43/.16/1.32/1.53/1.40 | 1.03 / 0.9 | 1.46 / 29.4 | 86 / 90% |
+| S4 9m skip 1 | 400 | 51.8 | 1.10 | 12.7 | 32.1 | 1.32 | .64/.21/1.23/1.75/1.32 | 0.83 / -14.8 | 1.53 / 32.4 | 58 / 61% |
+| C0 sign only | 400 | 50.5 | 1.13 | 15.1 | 28.9 | 1.35 | .68/.18/1.52/1.39/1.35 | 0.93 / -6.0 | 1.37 / 22.4 | 67 / 66% |
+| C1 12-1 momentum | 400 | 52.0 | 1.24 | 43.5 | 37.2 | 0.92 | .69/.14/1.31/2.81/0.92 | 0.83 / -17.0 | 1.85 / 73.0 | 90 / 96% |
+| C2 low CO | 400 | 47.0 | 1.01 | 0.0 | 25.3 | 1.61 | .85/.23/1.04/1.25/1.61 | 0.74 / -18.6 | 1.39 / 22.8 | 31 / 33% |
+| LIVE-like + S1, shared 12 slots | 314 | 62.7 | 1.32 | 25.5 | 15.3 | 1.55 | .64/.37/1.72/2.01/1.55 | 1.01 / -0.3 | 1.76 / 25.3 | - |
+
+Full period, data through 2026-11-24 (last 12 months):
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| CHAMPION (tilted, PF size-weighted) | 254 | 76.0 | 4.12 | 67.9 | 2.5 | 4.29 | 7.84/.20/3.95/12.19/2.02/3.83 |
+| LIVE-like flat | 254 | 76.0 | 3.48 | 58.5 | 2.5 | 3.88 | 4.22/.12/2.27/12.06/1.97/3.50 |
+| S1 high CO | 490 | 52.0 | 1.33 | 67.9 | 31.0 | 1.58 | .57/.21/1.61/1.93/1.61/1.53 |
+| CHAMPION + S1 | 398 | 62.3 | 1.39 | 41.8 | 15.0 | 1.62 | .67/.38/1.85/1.92/1.59/1.51 |
+$100k daily mark-to-market: flat PF 3.42, ret 58.0%, DD 2.9%; S1 1.33 / 60.6% / 33.5%; flat+S1 1.38 / 38.7% / 16.7%. Monthly correlation 0.27.
+
+C. Conditioner on live stock signals (2021-25; CO ranked at the last completed month BEFORE the signal month). Covered control: 169 trades, PF 3.68, ret 36.5, 21-23 3.00, 24-25 4.05.
+| Cut | Trades | PF | Ret % | DD % | 2025 PF | 21-23 PF | 24-25 PF |
+|---|---|---|---|---|---|---|---|
+| CO rank >=0.5 | 116 | 3.18 | 23.2 | 4.4 | 1.37 | 2.99 | 3.27 |
+| CO rank <0.5 | 64 | 6.00 | 13.2 | 0.7 | 9.06 | 3.97 (n=18) | 7.49 |
+| CO rank >=0.75 | 68 | 2.84 | 12.2 | 3.5 | 0.80 | 2.69 | 2.90 |
+| CO rank <0.25 | 21 | 11.34 | 5.8 | 0.3 | 7.30 | n=5 | 9.24 |
+Placebo for CO<0.5 (1000 random thinnings of 91 of the 273 covered raw signals, before slot caps): PF beats 97.7% (21-23 86%, 24-25 97%), return only 59% (63%, 57%).
+
+Verdict: NOT a promotion candidate; nothing added to challenger.py; no live change.
+- Sleeve: primary loses money in the selection years (21-23 PF 0.94) and DD is 31%. Cross-section shows no ranking power (t about 0.2), so the 90th-percentile random-pick result is not supported. Sharing slots with it wrecks the champion (PF 3.48 -> 1.32, return 39 -> 26, DD 2.5 -> 15). Volume adds almost nothing over the sign of the return.
+- Conditioner: the paper does not predict this for dip signals. Dips in LOW-CO names (past gains not volume-backed, or recent down months on volume) had higher PF in both windows and lower DD, but keeping only them gives up about two thirds of the return, and the early sample is 18 portfolio trades. 4 cuts here, after about 112 earlier runs: treat as a lucky-winner suspect. It points the OPPOSITE way to run 55 (higher 12-1 momentum dips looked better, PF 3.89 vs 2.14) despite CO-momentum correlation 0.62, which is more reason for caution. Watch item only; 2026 stays sealed for this cut.
+Multiple comparisons: 8 sleeve variants/controls + 4 conditioner cuts + 3 post-hoc cuts; nothing selected.
