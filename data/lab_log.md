@@ -2941,3 +2941,18 @@ Split: early 2021-23 reference PF 2.99 (76 trades) vs skip-shallowest 5.30 (45);
 Verdict: NO EFFECT / NOT A CANDIDATE. The early-year gain comes from dropping the 2022 losers; it reverses in 2024-26 (PF 4.92 -> 4.13), the last 12 months are worse (4.76 -> 4.03), and the shallowest third is the best in the last 12 months (7.59), so the sign is unstable. Skipping trades also cuts return from 62.9 to 38.6. Nothing added to challenger.py; no live change.
 Variants: 4 splits + 1 early/late check, nothing selected. 2026 appears only inside the standard per-year print, not used for choosing.
 Next run: web.
+
+## 2026-12-02 (run 118) - Hou-Moskowitz "price delay" (slow reaction to market news) as conditioner of the live setup (web idea, search-seeded). Script: lab_delay.py
+Sources: search hits only, not verified: https://business.columbia.edu/sites/default/files-efs/pubfiles/11568/str1.pdf , https://quantreturns.substack.com/p/overnight-mean-reversion (fetched; overnight CO-OC on futures/sector ETFs, hard to implement, no stock rules; overnight/intraday families already covered by runs 5, 18, 96). Not tested before: price delay (grep of the log found none).
+Rules: on the live-like set (SPY>200d gate, breadth>=10%, vol60>=1.75%, zreg20<-1.5, weakest-peer rank), D = 1 - R2(stock ~ SPY_t) / R2(stock ~ SPY_t..t-4) over 120 daily returns ending at the signal close. Thirds by D (in-sample cutoffs 0.053 / 0.142). Portfolio 10% x 12, 4/day, size tilt as challenger.DEF_PORT.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 PF (n) | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE-like reference | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 (73) | 4.11/.12/2.70/11.74/3.10/4.10 |
+| highest delay third | 94 | 71.3 | 2.88 | 17.6 | 2.5 | 5.57 (46) | 2.91/0/.42/11.55/1.47/4.70 |
+| middle third | 89 | 78.7 | 4.11 | 17.9 | 1.5 | 5.62 (15) | 3.68/0/1.55/9.02/7.32/5.31 |
+| lowest delay third | 85 | 82.4 | 5.16 | 19.2 | 1.4 | 2.73 (16) | -/-/44.6/15.3/2.30/2.25 |
+| skip lowest third | 173 | 74.6 | 3.45 | 37.4 | 2.4 | 5.89 (58) | 3.21/0/1.14/9.75/2.22/5.19 |
+Split: early 2021-23 reference PF 2.99 vs skip-lowest 1.73; late 2024-26 reference 4.92 vs skip-lowest 4.79.
+Verdict: NO EFFECT / NOT A CANDIDATE. The best-looking bucket (lowest delay, PF 5.16) has no 2021-22 trades at all, so it is an era artifact (low-delay names only qualify later), and its last-12-month PF is the worst (2.73). Skipping it cuts PF and return in both halves. Nothing added to challenger.py; no live change.
+Variants: 4 splits + 1 early/late check, nothing selected. 2026 appears only in the standard per-year print.
+Next run: own idea (e.g. a non-mean-reversion complement to the champion; the family list is close to saturated).
