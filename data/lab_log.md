@@ -2994,3 +2994,27 @@ Sources: https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reve
 Finding: long-worst/short-best N-bar cross-sectional reversal, enter next open, exit next close, no filters. Covered by the live-family work (lab_nextopen.py, lab_intraday.py, lab_ovnintra.py, lab_xsmom.py, lab_short.py); the short leg has never been proven and the unfiltered form is the weak base of the champion (PF about 1.3 before filters). No new price-only rule. Page content treated as data only.
 Variants: 0. Nothing added to challenger.py; no live change.
 Next run: skip logging empty web runs; only log when there is a new testable rule or when TLT/HYG/GLD/UUP appear in the bars cache.
+
+## 2026-12-02 (run 123) - turn-of-the-year / tax-loss-selling rebound: buy December's year-to-date losers (web idea). Script: lab_toy.py
+Sources: https://www.lehigh.edu/~xuy219/research/ToY.pdf (fetched via summary; CRSP: last 10 days of Dec vs first 10 of Jan, losers rebound, driven almost entirely by SMALL stocks, weak in large caps; text and table disagree on the large-cap sign). Search hits only, not read: https://quantpedia.com/strategies/january-effect-in-stocks/ , https://alphaarchitect.com/tis-the-season-for-strange-effects-in-the-stock-market/ . Not tested before (runs on month/day seasonality only conditioned the champion).
+Rules (primary, fixed before running): at the close of the 10th-last December session rank all cached stocks by year-to-date return (close / previous year's last close), buy the 12 lowest with a negative return, sell at the close of the 10th January session; no stop; costs as in sweep.sim. Needs >= 50 stocks with a full YTD.
+DATA LIMIT (important for any calendar or long-lookback idea): the cache starts 2020-07-27 for about 137 of 145 symbols, so only 4 usable year-turns (Dec 2021-Dec 2024) plus the sealed Dec 2025 one. The result cannot be statistically meaningful either way.
+| December of | Basket % | Equal-weight universe % | SPY % | Excess vs universe |
+|---|---|---|---|---|
+| 2021 | +0.85 | +2.03 | +1.03 | -1.18 |
+| 2022 | +8.78 | +4.82 | +3.76 | +3.96 |
+| 2023 | -0.19 | +0.23 | +1.17 | -0.42 |
+| 2024 | -3.71 | -1.15 | -2.08 | -2.56 |
+Primary trades: 48, win 54.2%, PF 1.39, avg +1.43%. Random 12-stock baskets in the same windows: the losers beat 78% of them in 2021-22, 11% in 2023-24, 49% overall.
+Variants (12 tried: primary, 8 other entry/exit days, drop >= 10% only, 4 ATR stop, bottom 4): confirm-year excess ranged -4.7 to +2.0. The large averages (exit 20th January, PF about 2) come almost entirely from the Dec 2022 turn (2022's crashed growth names, +20 to +27%); those variants lost to the universe in both 2023-24 turns. "Exit 5th January" was positive in both confirm turns but negative or about flat in selection, so it is not selectable.
+Placebo months (same rule at other month-ends, trailing 235 sessions): December excess +0.10 (1/4 positive), nothing special against other months (-4.2 to +3.5).
+Portfolio, entries before 2025-12-01 (10% x 12, 4/day; L12 = from 2024-12-01, so these numbers differ from challengers.md):
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 PF (n) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion | 178 | 77.0 | 4.04 | 41.2 | 2.5 | 1.70 (48) | 7.84/0.20/3.95/12.19/1.57 |
+| sleeve alone (4 of 12 enter) | 16 | 37.5 | 1.28 | 2.0 | 3.6 | 0.00 (4) | 0.11/28.5/4.47/0.00/- |
+| champion + sleeve | 192 | 74.5 | 2.97 | 44.7 | 5.1 | 1.22 (51) | 1.80/19.1/4.05/4.35/1.57 |
+| sleeve alone, all 12 enter | 48 | 54.2 | 1.39 | 6.7 | 7.3 | 0.33 (12) | 1.20/5.94/0.94/0.33/- |
+(Per-year labels are the year of the December entry.)
+Verdict: NOT A CANDIDATE. No excess return in the confirm turns, one lucky turn carries the averages, survivorship (today's large caps) flatters buying losers, and adding the sleeve cuts champion PF and doubles drawdown. Do not buy the losers this December on this evidence. Dec 2025 turn not looked at. Nothing added to challenger.py; no live change.
+Next run: own idea. Calendar and long-lookback ideas stay underpowered until the cache has history before mid-2020.
