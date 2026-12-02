@@ -2981,3 +2981,10 @@ Sources: https://www.nber.org/papers/w35840 (fetched abstract: Asymmetric Idiosy
 Finding: the AIR signal was already tested in run 39 (lab_resz.py, beta-adjusted residual z) and run 47 (lab_idio1.py, 1-day residual drop); the live zreg20<-1.5 filter is the surviving form. The abstract gives no new price-only rule beyond those. Nothing re-run, nothing added to challenger.py, no live change.
 Variants: 0.
 Next run: own idea; the conditioner family is saturated (runs 118, 119 and this one all found nothing new). Only a genuinely uncorrelated sleeve is worth testing; ideas not yet in the log: multi-day exposure-cap sizing of the sleeve book, or a bear-regime sleeve on non-equity ETFs (needs ETF bars in the cache; check coverage first).
+
+## 2026-12-02 (run 121) - coverage check for non-equity ETF ideas, no new backtest (own idea review)
+Sources: none.
+Finding: the bars cache (145 symbols, SPY through 2026-11-24) holds only equity ETFs (SPY, QQQ, IWM, DIA, XLE/XLF/XLK/XLP/XLU/XLV). No TLT, IEF, HYG, GLD, UUP or other cross-asset series, so the "bear-regime sleeve on non-equity ETFs" idea from run 120 and the old TLT/HYG cross-asset filter cannot be tested here. Other leftover ideas were checked against the log and scripts (defensive-vs-cyclical rotation: lab_defens.py; exposure-cap sizing: lab_slots.py / lab_portcap.py; next-open entry, trailing exits, targets, re-entry, clustering, gaps, streaks, calendar: all have scripts). Slot crowding is not binding for the champion (about 50 trades a year), so exposure-cap sizing adds nothing.
+Action item for the daily improvement round (not done here, it touches the bars-cache workflow): add TLT, HYG, GLD, UUP to the symbols the bars-cache job fetches. That unlocks the only untested family left (cross-asset risk-off filters and a bond/gold bear-regime sleeve).
+Variants: 0. Nothing added to challenger.py; no live change.
+Next run: web idea, focused on strategies that need only the existing universe and are uncorrelated with mean reversion; if none is new, stop logging empty runs and wait for the cross-asset data.
