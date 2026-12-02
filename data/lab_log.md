@@ -2975,3 +2975,9 @@ Early/late: QQQ skip-high early 2021-23 PF 1.78 vs ref 2.99 (worse), late 5.54 v
 Verdict: NO EFFECT / NOT A CANDIDATE. IWM is non-monotonic (low 2.9 / mid 6.2 / high 4.0), QQQ low third looks best (5.5) but the best slices cut return by a third or more and the early-period result reverses. Nothing added to challenger.py; no live change.
 Variants: 5 splits per ETF (10) + early/late checks, nothing selected, so the lucky-looking slices are discounted. 2026 only appears in the standard per-year print.
 Next run: web idea (the family list is nearly saturated; consider a genuinely uncorrelated sleeve rather than another conditioner).
+
+## 2026-12-02 (run 120) - web check, no new backtest (duplicate found)
+Sources: https://www.nber.org/papers/w35840 (fetched abstract: Asymmetric Idiosyncratic Reversal, residual shocks reverse, negative ones faster than positive); other search hits not fetched: https://alphaarchitect.com/daily-stock-returns/ , https://arxiv.org/html/2511.12490v1 (drift-regime factor, unverified), https://pyquantnews.substack.com/p/your-monthly-alpha-lab-deep-dive-d3d
+Finding: the AIR signal was already tested in run 39 (lab_resz.py, beta-adjusted residual z) and run 47 (lab_idio1.py, 1-day residual drop); the live zreg20<-1.5 filter is the surviving form. The abstract gives no new price-only rule beyond those. Nothing re-run, nothing added to challenger.py, no live change.
+Variants: 0.
+Next run: own idea; the conditioner family is saturated (runs 118, 119 and this one all found nothing new). Only a genuinely uncorrelated sleeve is worth testing; ideas not yet in the log: multi-day exposure-cap sizing of the sleeve book, or a bear-regime sleeve on non-equity ETFs (needs ETF bars in the cache; check coverage first).
