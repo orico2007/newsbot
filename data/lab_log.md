@@ -2988,3 +2988,9 @@ Finding: the bars cache (145 symbols, SPY through 2026-11-24) holds only equity 
 Action item for the daily improvement round (not done here, it touches the bars-cache workflow): add TLT, HYG, GLD, UUP to the symbols the bars-cache job fetches. That unlocks the only untested family left (cross-asset risk-off filters and a bond/gold bear-regime sleeve).
 Variants: 0. Nothing added to challenger.py; no live change.
 Next run: web idea, focused on strategies that need only the existing universe and are uncorrelated with mean reversion; if none is new, stop logging empty runs and wait for the cross-asset data.
+
+## 2026-12-02 (run 122) - web check, no new backtest (duplicate found)
+Sources: https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (fetched; results behind paywall, claims unverified; other hits not fetched: https://algotr.substack.com/p/the-mean-reversion-portfolio-that , https://algomatictrading.substack.com/p/strategy-9-the-5-day-mean-reversion).
+Finding: long-worst/short-best N-bar cross-sectional reversal, enter next open, exit next close, no filters. Covered by the live-family work (lab_nextopen.py, lab_intraday.py, lab_ovnintra.py, lab_xsmom.py, lab_short.py); the short leg has never been proven and the unfiltered form is the weak base of the champion (PF about 1.3 before filters). No new price-only rule. Page content treated as data only.
+Variants: 0. Nothing added to challenger.py; no live change.
+Next run: skip logging empty web runs; only log when there is a new testable rule or when TLT/HYG/GLD/UUP appear in the bars cache.
