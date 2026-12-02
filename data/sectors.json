@@ -1,12 +1,19 @@
 {
- "updated": "2026-12-02T18:31:34.720316+00:00",
+ "updated": "2026-12-02T20:52:17.012733+00:00",
  "regime": "neutral",
  "ranked": [
   {
    "etf": "XLC",
    "name": "Communication",
-   "score": 8.33,
-   "ret20": 9.0,
+   "score": 8.2,
+   "ret20": 8.9,
+   "above50": true
+  },
+  {
+   "etf": "XBI",
+   "name": "Biotech",
+   "score": 7.34,
+   "ret20": 6.1,
    "above50": true
   },
   {
@@ -19,84 +26,77 @@
   {
    "etf": "XLP",
    "name": "Consumer Staples",
-   "score": 7.29,
-   "ret20": 3.3,
-   "above50": true
-  },
-  {
-   "etf": "XBI",
-   "name": "Biotech",
-   "score": 6.64,
-   "ret20": 5.4,
+   "score": 6.9,
+   "ret20": 2.8,
    "above50": true
   },
   {
    "etf": "XLV",
    "name": "Healthcare",
-   "score": 5.57,
+   "score": 5.67,
    "ret20": -0.2,
    "above50": true
   },
   {
    "etf": "XLU",
    "name": "Utilities",
-   "score": 5.56,
-   "ret20": 2.7,
+   "score": 5.32,
+   "ret20": 2.4,
    "above50": true
   },
   {
    "etf": "ITA",
    "name": "Aerospace & Defense",
-   "score": 4.21,
-   "ret20": 1.1,
+   "score": 3.95,
+   "ret20": 0.8,
    "above50": true
   },
   {
    "etf": "XLF",
    "name": "Financials",
-   "score": 3.57,
-   "ret20": 0.4,
+   "score": 3.33,
+   "ret20": 0.1,
    "above50": true
   },
   {
    "etf": "XLI",
    "name": "Industrials",
-   "score": 3.53,
-   "ret20": -0.0,
+   "score": 3.3,
+   "ret20": -0.3,
    "above50": true
   },
   {
    "etf": "XLRE",
    "name": "Real Estate",
-   "score": 3.12,
-   "ret20": 0.3,
+   "score": 3.05,
+   "ret20": 0.2,
    "above50": true
   },
   {
    "etf": "XLB",
    "name": "Materials",
-   "score": 2.47,
-   "ret20": -1.7,
+   "score": 2.29,
+   "ret20": -1.9,
    "above50": true
   },
   {
    "etf": "XLE",
    "name": "Energy",
-   "score": -1.69,
-   "ret20": -4.4,
+   "score": -1.95,
+   "ret20": -4.7,
    "above50": false
   },
   {
    "etf": "XLK",
    "name": "Technology",
-   "score": -6.33,
-   "ret20": -6.8,
+   "score": -6.12,
+   "ret20": -6.6,
    "above50": false
   },
   {
    "etf": "SMH",
    "name": "Semiconductors",
-   "score": -10.36,
+   "score": -10.35,
    "ret20": -11.5,
    "above50": false
   }

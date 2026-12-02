@@ -1,34 +1,36 @@
-# Daily report 2026-12-01
+# Daily report 2026-12-02
 
-- Equity: $99,546.50  |  Day P&L: **-146.93 (-0.15%)**
-- Entries: 2  |  Exits: 0  |  Trailing-stop raises: 0  |  Blocked ideas: 6  |  Errors: 1
+- Equity: $99,513.59  |  Day P&L: **-29.98 (-0.03%)**
+- Entries: 1  |  Exits: 0  |  Trailing-stop raises: 0  |  Blocked ideas: 8  |  Errors: 2
 
 ## Market
-Regime: **neutral**. Leading: XLC (9.45), XBI (7.05), XLY (6.87). Lagging: XLE (-2.29), XLK (-5.4), SMH (-8.74)
+Regime: **neutral**. Leading: XLC (8.2), XBI (7.34), XLY (7.3). Lagging: XLE (-1.95), XLK (-6.12), SMH (-10.35)
 
 ## Open positions
 | Symbol | Side | Qty | Unrealized P&L |
 |---|---|---|---|
-| ABBV | long | 15 | -135.60 |
-| AMZN | long | 5 | +7.80 |
-| COST | long | 1 | -21.43 |
-| DIS | long | 17 | -5.71 |
-| F | long | 161 | +3.22 |
-| LLY | long | 1 | -31.38 |
-| V | long | 5 | +8.95 |
-| WMT | long | 14 | +0.00 |
-| XOM | long | 8 | -63.28 |
+| ABBV | long | 15 | -114.60 |
+| AMZN | long | 5 | +8.00 |
+| COST | long | 1 | -9.21 |
+| DIS | long | 17 | +0.83 |
+| F | long | 161 | -130.41 |
+| LLY | long | 1 | +0.80 |
+| MA | long | 2 | -2.22 |
+| V | long | 5 | +46.36 |
+| WMT | long | 14 | -12.53 |
+| XOM | long | 8 | -57.36 |
 
 ## Entries
 | Time (UTC) | Symbol | Strategy | Side | Why |
 |---|---|---|---|---|
-| 20:45 | DIS | swing | long | SWING donchian55: 55-day high 128.70 buy qty=17 stop=122.41 tp=146.26 conf=70.8 x0.59 neutral mar |
-| 20:45 | F | swing | long | SWING fib_pullback: retrace 38% candle=hammer buy qty=161 stop=11.35 tp=13.25 conf=52.8 x0.5 neutral marke |
+| 20:45 | MA | swing | long | SWING flag_W: weekly pole 25% flag 3d buy qty=2 stop=621.09 tp=804.67 conf=59.0 x0.46 neutral mark |
 
 ## Why ideas were blocked
-- 1x price 1.205 < 5
-- 1x price 2.13 < 5
-- 1x price 0.2417 < 5
-- 1x chart: no downtrend {"close": 13.62, "sma20": 13.57, "sma50"
-- 1x mr_A: only 4% of the market is oversold (need 10%) - lone di
+- 1x daily level 2.19 right in front
+- 1x price 0.5227 < 5
+- 1x price 0.308 < 5
+- 1x price 3.08 < 5
+- 1x price 2.87 < 5
+- 1x structure stop 30.3% beyond max risk 12.0%
+- 1x price 0.5225 < 5
 - 1x illiquid
