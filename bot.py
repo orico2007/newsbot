@@ -68,6 +68,8 @@ def weekdays_between(d1, d2):
     return n
 
 # ---------- engine ----------
+_COMPLETED_DEAL = re.compile(r"\b(complet\w*|clos(?:es|ed|ing)|finaliz\w*)\b.{0,80}\b(acquisition|merger|takeover|buyout)\b|\b(acquisition|merger|takeover|buyout)\b.{0,60}\b(complet\w*|closed|closes|finalized)\b", re.I)
+
 class Engine:
     def __init__(self, broker, brain, rules, state, funds=None, earnings=None):
         self.b, self.brain, self.r, self.state, self.funds = broker, brain, rules, state, funds
@@ -204,7 +206,12 @@ class Engine:
             self._j(now, sym, headline, v, strategy, side, "blocked", "not a US ticker"); return
         if strategy == "day" and mtc is not None and mtc <= d["flatten_minutes_before_close"] + 5:
             self._j(now, sym, headline, v, strategy, side, "blocked", "too close to market close"); return
+        if _COMPLETED_DEAL.search(headline or ""):
+            self._j(now, sym, headline, v, strategy, side, "blocked", "completed M&A: the deal is already priced in (and a target stops trading)"); return
         try:
+            a0 = self.b.asset(sym)
+            if a0.get("tradable") is False or a0.get("status") == "inactive":
+                self._j(now, sym, headline, v, strategy, side, "blocked", "asset not tradable/active (delisted or acquired)"); return
             price, prev, adv = self.b.snapshot(sym)
             atr, snap = None, {}
             if strategy == "day":

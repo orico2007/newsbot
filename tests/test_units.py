@@ -121,3 +121,10 @@ def test_small_profile_overlay_and_default_unchanged(tmp_path):
     assert s["day"]["enabled"] is False and s["crypto"]["enabled"] is False
     assert s["swing"]["mr"]["size_mult"] == 6.25 and s["swing"]["mr"]["tilt"] is False
     assert s["swing"]["mr"]["zreg_max"] == -1.5 and s["swing"]["mr"]["vol_min"] == 1.75      # untouched keys survive the merge
+
+def test_completed_deal_headlines_are_not_traded():
+    import bot
+    assert bot._COMPLETED_DEAL.search("Merck KGaA, Darmstadt, Germany, Completes US$ 11.3 Billion Acquisition of Bio-Techne")
+    assert bot._COMPLETED_DEAL.search("Closes $2B buyout of Z")
+    assert not bot._COMPLETED_DEAL.search("Company to acquire Rapid Micro Biosystems")
+    assert not bot._COMPLETED_DEAL.search("Acquisition talks begin, deal expected to close next year")
