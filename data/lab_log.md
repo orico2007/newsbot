@@ -2956,3 +2956,22 @@ Split: early 2021-23 reference PF 2.99 vs skip-lowest 1.73; late 2024-26 referen
 Verdict: NO EFFECT / NOT A CANDIDATE. The best-looking bucket (lowest delay, PF 5.16) has no 2021-22 trades at all, so it is an era artifact (low-delay names only qualify later), and its last-12-month PF is the worst (2.73). Skipping it cuts PF and return in both halves. Nothing added to challenger.py; no live change.
 Variants: 4 splits + 1 early/late check, nothing selected. 2026 appears only in the standard per-year print.
 Next run: own idea (e.g. a non-mean-reversion complement to the champion; the family list is close to saturated).
+
+## 2026-12-02 (run 119) - market STYLE leadership: QQQ-SPY and IWM-SPY 20d relative return as conditioners of the live setup (own idea; run 118 was web). Script: lab_style.py
+Sources: none. Not tested before except IWM vs SPY as a regime proxy in run ~vixy (not as a signal-day conditioner of the vol60+zreg setup).
+Rules: live-like set (SPY>200d gate, breadth>=10%, vol60>=1.75%, zreg20<-1.5, weakest-peer rank), x = 20d return of ETF minus 20d return of SPY at the signal close, thirds by x (in-sample cutoffs QQQ -0.3/+1.1 pts, IWM -2.0/+1.1 pts). Portfolio 10% x 12, 4/day, size tilt as challenger.DEF_PORT.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 PF (n) | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE-like reference | 243 | 77.8 | 4.24 | 62.9 | 2.5 | 4.76 (73) | 4.11/.12/2.70/11.74/3.10/4.10 |
+| QQQ-SPY low third | 94 | 78.7 | 5.47 | 27.7 | 0.8 | 6.83 (40) | 2.77/.12/6.03/19.76/3.66/5.48 |
+| QQQ-SPY mid third | 77 | 75.3 | 3.39 | 13.8 | 1.9 | 5.25 (21) | -/-/.44/10.39/2.02/5.07 |
+| QQQ-SPY high third | 76 | 78.9 | 3.46 | 13.1 | 1.3 | 2.04 (14) | 4.64/-/2.83/5.12/4.45/2.04 |
+| QQQ-SPY skip high third | 168 | 76.8 | 4.28 | 42.9 | 2.2 | 6.03 (59) | 2.77/.12/1.84/13.22/2.75/5.11 |
+| IWM-SPY low third | 94 | 75.5 | 2.87 | 15.4 | 2.3 | 1.92 (20) | -/-/2.06/9.77/1.49/1.92 |
+| IWM-SPY mid third | 89 | 77.5 | 6.24 | 27.3 | 0.6 | 4.68 (27) | 1.22/.12/13.45/17.42/6.70/4.38 |
+| IWM-SPY high third | 69 | 79.7 | 4.03 | 11.2 | 1.3 | 7.20 (29) | 1.13/-/2.55/6.31/23.35/5.08 |
+| IWM-SPY skip low third | 156 | 78.8 | 5.40 | 41.5 | 1.3 | 5.87 (55) | 1.15/.12/5.26/12.21/9.51/4.92 |
+Early/late: QQQ skip-high early 2021-23 PF 1.78 vs ref 2.99 (worse), late 5.54 vs 4.92 (better); IWM skip-low early 2.12 vs 2.99 (worse), late 7.46 vs 4.92 (better). Both flip sign between halves.
+Verdict: NO EFFECT / NOT A CANDIDATE. IWM is non-monotonic (low 2.9 / mid 6.2 / high 4.0), QQQ low third looks best (5.5) but the best slices cut return by a third or more and the early-period result reverses. Nothing added to challenger.py; no live change.
+Variants: 5 splits per ETF (10) + early/late checks, nothing selected, so the lucky-looking slices are discounted. 2026 only appears in the standard per-year print.
+Next run: web idea (the family list is nearly saturated; consider a genuinely uncorrelated sleeve rather than another conditioner).
