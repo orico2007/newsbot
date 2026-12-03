@@ -3133,3 +3133,27 @@ Conditioner of the live setup (flat; reference n=189, PF 3.46, ret 38.9): only a
 Variants: about 25 rows plus 21 start offsets.
 Verdict: NOT A CANDIDATE. The SPY rule does no better than the same window one week earlier and earns less than holding SPY. The stock sleeve has much lower PF and much larger drawdown than the champion, its edge over the universe is not significant (almost none in 2021-23) and the 4th-Friday definition is no better than a plain 5-day reversal. The month-end 5d reversal result was seen after the fact; not a watch item without longer history. Nothing added to challenger.py; no live change. 348 tests pass.
 Next run: own idea.
+
+## 2026-12-03 (run 129) - where and how to take the exit: resting limit at the prior high, first-profit exit, scale-out (own idea). Script: lab_limitexit.py
+Sources: none (run 128 was web). Not tested before: earlier exit runs used ATR targets, trailing/structural stops, indicator exits and next-open exits, not a resting limit at yesterday's high or selling in two halves.
+Rules (E1 primary, fixed before running; no parameter was re-picked after): entries = live-like signal set (all filters first, no cooldown), same size tilt, 4 ATR stop, hold 7, 10% x 12, 4/day, 0.05% slip per side; only the exit changes. E1: from the day after entry a sell limit rests at the previous day's high; gap above fills at the open; stop is checked first; sell at the close on day 7. E6/E7: half leaves on the live signal, the other half stays until close < prior low (E6) or to day 10 (E7), max day 10, same stop. 2026 sealed; data through 12-02.
+Size tilt (as live):
+| Variant | Trades | Win % | PF | Avg % | Ret % | DD % | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 | days held |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E0 live (= champion) | 189 | 76.7 | 4.22 | 1.99 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 | 3.1 |
+| E1 resting limit at prior high | 203 | 79.8 | 4.58 | 1.35 | 31.3 | 1.9 | 5.79/4.17 | 2.76 | 5.56/.11/10.33/6.58/2.76 | 2.0 |
+| E1b fill only 0.1% through | 203 | 79.3 | 4.53 | 1.35 | 31.2 | 1.9 | 5.80/4.11 | 2.76 | 5.57/.11/10.31/6.33/2.76 | 2.1 |
+| E2 limit at prior high + 0.25 ATR | 194 | 74.7 | 2.97 | 1.43 | 31.7 | 2.8 | 3.35/2.79 | 1.88 | 5.92/.31/2.93/4.38/1.88 | 2.9 |
+| E3 half limit, half live | 189 | 73.5 | 4.75 | 1.68 | 37.2 | 1.9 | 5.64/4.40 | 2.37 | 8.84/.14/5.46/11.06/2.37 | 3.1 |
+| E4 first close above entry | 194 | 89.7 | 6.36 | 1.31 | 28.8 | 1.2 | 3.29/12.15 | 6.30 | 4.30/.07/4.01/295/6.30 | 2.2 |
+| E5 first close above prior close | 194 | 76.8 | 4.23 | 1.10 | 23.6 | 1.2 | 3.87/4.44 | 3.92 | 4.55/.13/4.48/5.16/3.92 | 1.6 |
+| E6 half runs to close < prior low | 186 | 72.0 | 3.83 | 2.12 | 47.7 | 3.3 | 3.41/4.04 | 2.20 | 4.61/0/3.49/15.70/2.20 | 6.9 |
+| E7 half runs to day 10 | 174 | 64.9 | 2.80 | 2.01 | 41.2 | 4.1 | 2.09/3.24 | 2.14 | 2.28/0/2.72/6.88/2.14 | 9.7 |
+Flat size gives the same ordering (E0 PF 3.46 / ret 38.9; E1 3.96 / 28.3; E3 3.92 / 32.3; E4 4.46 / 26.8; E6 3.44 / 43.8). (days held for E6/E7 = until the second half is sold.)
+Paired difference vs the live exit, % per signal, all 302 signals (90% interval, bootstrap over entry days): E1 -0.48 [-0.81,-0.08] (2021-23 -0.30, 2024-25 -0.60); E3 -0.24 [-0.40,-0.04]; E4 -0.41 [-0.71,-0.11]; E5 -0.58 [-0.91,-0.22]; E6 +0.54 [+0.17,+0.86] (2021-23 +0.03, 2024-25 +0.86); E7 +0.69 [+0.26,+1.06] (2021-23 -0.02, 2024-25 +1.13).
+Slippage, flat: E0 PF 3.69/3.46/3.25 at 0/0.05/0.10% (ret 41.6/38.9/36.3); E1 4.37/3.96/3.59 (ret 30.9/28.3/25.7).
+Reading: selling earlier (limit, first profit, first up close) raises win rate or PF and lowers drawdown but gives up 0.4-0.6% per signal: waiting for the CLOSE above the prior high is where much of the profit comes from. The freed slot-days are worth little because slots rarely bind. Holding half longer adds per-trade gain only in 2024-25 (nothing in 2021-23), with about twice the time in the market, lower PF, higher drawdown and fewer trades; it looks like drift of high-beta names in a strong market, not a better exit.
+Caveats: daily bars cannot order the stop and the limit inside a day (stop assumed first); limit fills are assumed when touched; realized-only drawdown; survivor-biased universe.
+Verdict: NOT A CANDIDATE. No variant beats the champion on PF, return, last 12 months and years together; keep the live exit and do not add a resting sell limit. Nothing added to challenger.py; no live change.
+Variants: 8 alternatives (x flat/tilted) + 2 slippage levels of E0/E1.
+Next run: web idea.
