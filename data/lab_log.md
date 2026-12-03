@@ -3189,3 +3189,23 @@ Verdict: NOT A PROMOTION CANDIDATE; WATCH (top3 6m only). It adds return in 2021
 Variants: 6 pre-registered rules; about 25 follow-up/robustness rows (lookbacks, N, drop-one, offsets, slippage); 2 placebo sets.
 Possible follow-up (needs data changes by the daily round): cross.json.gz with adjustment="all" and history back to 2016 or earlier, then re-run top3 6m unchanged.
 Next run: own idea.
+
+## 2026-12-03 (run 131) - a second, smaller-size tier of near-miss signals for the idle cash (own idea). Script: lab_tier2.py
+Sources: none (run 130 was web). Not tested before: filter neighbours and leave-one-out (run 99) replaced the live setting at full size; no run kept the live signals and added the near-misses underneath them.
+Rules (primary fixed before running): tier 1 = live setup (10% x size tilt). Tier 2 = A/E/F signal with stock uptrend and SPY>200d that misses exactly ONE of zreg<-1.5 / vol60>=1.75% / breadth>=10%, by a little (zreg < -1.0, or vol60 >= 1.25%, or breadth >= 5%); size 5% or 3% flat, ranked behind all tier-1 signals of the day, shares the 12 slots / 4 per day / sector cap 2. Same exit, 4 ATR stop, hold 7, 0.05% slip. Control: champion alone with every position multiplied to the same average invested share. 2021-01 to 2025-12, data through 12-02, 2026 sealed (so "L12" = 2025). Return/DD/Sharpe marked to market daily; PF size-weighted. n = trades (tier1+tier2).
+| Variant | n | Win % | PF | Return % | Max DD % | Sharpe | avg / max invested % | PF 21-23 / 24-25 | L12 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 44.1 | 3.1 | 1.79 | 4.4/75 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| + near-miss @3% (PRIMARY size a) | 169+209 | 70.9 | 3.31 | 42.5 | 2.7 | 1.70 | 5.7/81 | 2.83/3.67 | 2.28 | 5.54/.14/2.20/6.36/2.28 |
+| + near-miss @5% (PRIMARY size b) | 169+209 | 70.9 | 2.83 | 43.4 | 3.2 | 1.61 | 6.8/85 | 2.47/3.11 | 1.96 | 4.90/.14/1.96/5.20/1.96 |
+| control: champion x1.54 (same exposure as @5%) | 189 | 76.7 | 4.22 | 75.2 | 4.8 | 1.79 | 6.8/116 | 4.81/3.95 | 2.02 | same as champion |
+| + miss one by any amount @3% | 165+345 | 69.0 | 2.84 | 42.3 | 3.0 | 1.65 | 6.7/87 | 2.35/3.26 | 2.21 | 3.38/.19/2.13/4.81/2.21 |
+| + near zreg only @3% | 179+38 | 74.2 | 3.68 | 41.3 | 3.0 | 1.69 | 4.4/75 | 3.77/3.62 | 1.95 | 6.25/.52/2.88/9.62/1.95 |
+| + near vol only @3% | 182+146 | 71.0 | 3.02 | 36.2 | 3.1 | 1.61 | 5.5/81 | 3.25/2.89 | 1.91 | 5.98/.05/2.86/5.36/1.91 |
+| + near breadth only @3% | 180+33 | 77.5 | 4.85 | 47.1 | 2.5 | 1.92 | 4.5/75 | 4.74/4.92 | 2.60 | 8.19/.20/3.62/12.52/2.60 |
+Tier 2 alone at 5%: PF 1.34 (near-miss), 1.23 (any amount), 1.30 zreg, 1.34 vol, 1.51 breadth (36 trades; 21-23 4.27, 24-25 1.02); 2022 PF about 0-0.2.
+Reading: near-misses are much weaker than live signals. Adding them leaves return flat, because they take slots, symbol and sector room from better trades, and lowers PF and Sharpe.
+The breadth-only row passes the promotion test on paper, so it was taken apart: (a) it pushed out 9 champion trades (sum of weighted trade P&L -15.8 points, of it -18.3 in 2025 and +2.5 in 2023) and let in none; (b) added WITHOUT displacing anything it gives PF 3.97 (champion 4.22), DD 3.9 (3.1), return 45.0 (44.1), 2025 PF 1.82 (2.02); (c) the PF "gain" grows as its size shrinks (1%: 5.13, 3%: 4.85, 10%: 4.14), so it comes from blocking, not from the new trades. Floors 0/3/7% give the same picture. A placebo of 41 other one-miss signals (500 draws) does not reproduce it (median PF 3.93), but that only shows these particular 33 positions blocked those particular 9 losers.
+Verdict: NOT A PROMOTION CANDIDATE, any variant. Idle cash is not a reason to loosen the filters. Not added to challenger.py; no live change. (Sizing the champion up earns more per added exposure than any tier-2, but that is leverage with the same Sharpe, the max invested share passes 100% from about x1.35, and survivor-biased history understates its risk; no recommendation to change size.)
+Variants: 5 tier-2 definitions x 2 sizes + 7 follow-up rows, 1 placebo set.
+Next run: web idea.
