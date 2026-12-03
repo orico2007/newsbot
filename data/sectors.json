@@ -1,103 +1,103 @@
 {
- "updated": "2026-12-02T20:52:17.012733+00:00",
+ "updated": "2026-12-03T18:31:18.466165+00:00",
  "regime": "neutral",
  "ranked": [
   {
-   "etf": "XLC",
-   "name": "Communication",
-   "score": 8.2,
-   "ret20": 8.9,
-   "above50": true
-  },
-  {
    "etf": "XBI",
    "name": "Biotech",
-   "score": 7.34,
-   "ret20": 6.1,
-   "above50": true
-  },
-  {
-   "etf": "XLY",
-   "name": "Consumer Discretionary",
    "score": 7.3,
-   "ret20": 3.6,
-   "above50": true
-  },
-  {
-   "etf": "XLP",
-   "name": "Consumer Staples",
-   "score": 6.9,
-   "ret20": 2.8,
-   "above50": true
-  },
-  {
-   "etf": "XLV",
-   "name": "Healthcare",
-   "score": 5.67,
-   "ret20": -0.2,
-   "above50": true
-  },
-  {
-   "etf": "XLU",
-   "name": "Utilities",
-   "score": 5.32,
-   "ret20": 2.4,
+   "ret20": 3.4,
    "above50": true
   },
   {
    "etf": "ITA",
    "name": "Aerospace & Defense",
-   "score": 3.95,
-   "ret20": 0.8,
+   "score": 7.27,
+   "ret20": 3.9,
    "above50": true
   },
   {
-   "etf": "XLF",
-   "name": "Financials",
-   "score": 3.33,
-   "ret20": 0.1,
+   "etf": "XLU",
+   "name": "Utilities",
+   "score": 6.35,
+   "ret20": 2.2,
+   "above50": true
+  },
+  {
+   "etf": "XLP",
+   "name": "Consumer Staples",
+   "score": 6.28,
+   "ret20": -0.5,
    "above50": true
   },
   {
    "etf": "XLI",
    "name": "Industrials",
-   "score": 3.3,
-   "ret20": -0.3,
+   "score": 6.07,
+   "ret20": 2.0,
    "above50": true
   },
   {
-   "etf": "XLRE",
-   "name": "Real Estate",
-   "score": 3.05,
-   "ret20": 0.2,
+   "etf": "XLY",
+   "name": "Consumer Discretionary",
+   "score": 5.97,
+   "ret20": -1.1,
+   "above50": true
+  },
+  {
+   "etf": "XLC",
+   "name": "Communication",
+   "score": 5.52,
+   "ret20": 3.6,
+   "above50": true
+  },
+  {
+   "etf": "XLV",
+   "name": "Healthcare",
+   "score": 4.19,
+   "ret20": -4.1,
    "above50": true
   },
   {
    "etf": "XLB",
    "name": "Materials",
-   "score": 2.29,
-   "ret20": -1.9,
+   "score": 2.87,
+   "ret20": -3.2,
+   "above50": true
+  },
+  {
+   "etf": "XLRE",
+   "name": "Real Estate",
+   "score": 2.37,
+   "ret20": -2.9,
+   "above50": true
+  },
+  {
+   "etf": "XLF",
+   "name": "Financials",
+   "score": 1.0,
+   "ret20": -4.6,
    "above50": true
   },
   {
    "etf": "XLE",
    "name": "Energy",
-   "score": -1.95,
-   "ret20": -4.7,
+   "score": 0.14,
+   "ret20": -0.6,
    "above50": false
   },
   {
    "etf": "XLK",
    "name": "Technology",
-   "score": -6.12,
-   "ret20": -6.6,
+   "score": -3.94,
+   "ret20": -5.4,
    "above50": false
   },
   {
    "etf": "SMH",
    "name": "Semiconductors",
-   "score": -10.35,
-   "ret20": -11.5,
+   "score": -6.59,
+   "ret20": -7.5,
    "above50": false
   }
  ]
