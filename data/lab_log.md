@@ -3018,3 +3018,22 @@ Portfolio, entries before 2025-12-01 (10% x 12, 4/day; L12 = from 2024-12-01, so
 (Per-year labels are the year of the December entry.)
 Verdict: NOT A CANDIDATE. No excess return in the confirm turns, one lucky turn carries the averages, survivorship (today's large caps) flatters buying losers, and adding the sleeve cuts champion PF and doubles drawdown. Do not buy the losers this December on this evidence. Dec 2025 turn not looked at. Nothing added to challenger.py; no live change.
 Next run: own idea. Calendar and long-lookback ideas stay underpowered until the cache has history before mid-2020.
+
+## 2026-12-03 (run 124) - exit when price gets back to its 20d trend line, instead of "close > prior high" (own idea). Script: lab_fitexit.py
+Sources: none. Not tested before: exit runs 22, 25, 28, 42 and 49 used price highs, moving averages, RSI2, targets and stops, never the regression line the live entry filter (zreg20<-1.5) measures the stretch from.
+Rules: live-like signals (all filters first, no pre-filter cooldown), buy at close, 4 ATR stop, same-close fills, 10% x 12, 4/day. Only the close exit changes. "z" = 20d regression-residual z on the day (data up to that close). "Frozen target" = value of the signal day's fitted line at the signal day. 2026 entries dropped (sealed), so "last 12m" here is calendar 2025. Data through 2026-11-24. 303 signals, 7 variants plus reference, each flat and size-tilted.
+Flat size:
+| Variant | Trades | Win % | PF | Ret % | DD % | Avg days | PF 21-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE ref: prior high, hold 7 | 190 | 76.8 | 3.48 | 39.2 | 2.5 | 3.1 | 2.74 / 4.05 | 4.22/.12/2.27/12.06/1.97 |
+| back to line z>=0, hold 7 | 184 | 67.4 | 2.42 | 36.9 | 2.5 | 4.8 | 2.00 / 2.79 | 2.23/0/2.61/4.21/1.87 |
+| back to line z>=0, hold 10 | 180 | 69.4 | 2.24 | 35.5 | 3.1 | 5.3 | 1.85 / 2.56 | 2.41/0/2.17/3.97/1.75 |
+| half way z>=-0.5 | 186 | 69.9 | 2.71 | 37.7 | 2.6 | 3.9 | 2.21 / 3.12 | 2.66/0/2.56/5.98/1.79 |
+| prior high OR z>=0 | 190 | 76.3 | 3.33 | 37.4 | 2.5 | 3.0 | 2.65 / 3.85 | 4.22/.12/2.13/10.40/1.94 |
+| prior high AND z>=0 | 184 | 69.0 | 2.65 | 42.1 | 2.5 | 5.0 | 2.09 / 3.16 | 2.22/0/2.86/4.87/2.09 |
+| frozen line target | 183 | 63.4 | 2.16 | 35.4 | 3.5 | 5.9 | 1.52 / 2.78 | 1.55/0/1.98/3.84/2.06 |
+| prior high OR frozen target | 190 | 76.8 | 3.46 | 38.9 | 2.5 | 3.1 | 2.70 / 4.05 | 4.22/.12/2.22/12.06/1.97 |
+Size-tilted (PF size-weighted): reference PF 4.24, ret 45.7, DD 2.5; best alternative on PF 4.21 (OR frozen), best on return 45.3; "AND" 2.68 / 41.6.
+Verdict: NOT A CANDIDATE. Every variant has lower PF than the current exit in both the selection years (2021-23) and the check years (2024-25), flat and tilted. "Prior high AND z>=0" returns 2.9 points more at flat size (but 4.1 less with the live tilt) while holding trades about 60% longer, so it earns less per day of capital used; that single better number among 14 rows is not evidence. Keep the live exit. Nothing added to challenger.py; no live change.
+Still open for the daily improvement round (from run 121): add TLT, HYG, GLD, UUP to the bars-cache symbols; the cache is also still the 11-25 build (data through 11-24).
+Next run: web idea.
