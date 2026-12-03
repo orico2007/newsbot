@@ -23,12 +23,12 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11", cache: pip }
       - run: pip install -r requirements.txt
-      - run: python scripts/fetch_bars.py --years "${{ github.event.inputs.years || '9' }}"
+      - run: python scripts/fetch_bars.py --years "${{ github.event.inputs.years || '9' }}" --cross-out bars_cache/cross.json.gz
       - name: Publish to a temporary branch (research cache, not part of main)
         run: |
           git config user.name "newsbot"; git config user.email "newsbot@users.noreply.github.com"
           git checkout --orphan bars-cache
           git rm -rf . >/dev/null 2>&1 || true
-          git add -f bars_cache/bars.json.gz
+          git add -f bars_cache/bars.json.gz bars_cache/cross.json.gz
           git commit -m "price history cache"
           git push -f origin bars-cache

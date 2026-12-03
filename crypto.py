@@ -157,11 +157,23 @@ class CryptoEngine:
             if done: taken += 1
             else: self._j(now, sym, s.notes, sc, s.name, "blocked", why)
 
+    def _count_news(self, item, syms):
+        """diagnostic only: no crypto headline has reached the journal since 2026-11-16, so record what the feed returns."""
+        st = self.news_stats = getattr(self, "news_stats", {"ids": set(), "crypto": set(), "symbols": set()})
+        st["ids"].add(item.id)
+        if syms: st["crypto"].add(item.id)
+        st["symbols"].update(x for x in item.symbols if any(k in x.upper() for k in ("BTC", "ETH", "SOL", "DOGE", "USD")))
+
+    def news_summary(self):
+        st = getattr(self, "news_stats", {"ids": set(), "crypto": set(), "symbols": set()})
+        return f"crypto news feed: {len(st['ids'])} items, {len(st['crypto'])} tagged crypto; crypto-like symbols seen: {sorted(st['symbols'])[:20]}"
+
     def news(self, now):
         c = self.c
         for item in self.b.news(minutes=c["news_max_age_minutes"] + 5):
             if item.id in self.state["seen"]: continue
             syms = [s for s in item.symbols if is_crypto_sym(s)]
+            self._count_news(item, syms)
             if not syms: continue
             self.state["seen"].append(item.id)
             if (now - item.created_at).total_seconds() / 60 > c["news_max_age_minutes"] or len(syms) != 1: continue
@@ -213,7 +225,8 @@ def main():
     while True:
         try: eng.step()
         except Exception as e: log.exception("crypto loop error: %s", e)
-        if not args.session or (time.monotonic() - t0) / 60 > args.minutes: return
+        if not args.session or (time.monotonic() - t0) / 60 > args.minutes:
+            log.info(eng.news_summary()); return
         time.sleep(60)
 
 if __name__ == "__main__":

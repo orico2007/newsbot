@@ -87,3 +87,9 @@ def test_crypto_exit_logged_to_scorecard(tmp_path, monkeypatch):
     e.step(NOW + timedelta(minutes=1))
     t = scorecard.read_trades(tmp_path / "trades.csv")
     assert t and t[0]["strategy"] == "crypto" and t[0]["pnl_pct"] < 0 and t[0]["pattern"]
+
+def test_news_summary_records_what_the_feed_returns(tmp_path, monkeypatch):
+    b, e = eng(tmp_path, monkeypatch)
+    b._news = [NewsItem("a", "Stock news", "", ["AAPL"], NOW, ""), NewsItem("b", "Coin news", "", ["ETH/USD"], NOW, "")]
+    e.news(NOW); e.news(NOW)
+    assert "2 items, 1 tagged crypto" in e.news_summary() and "ETH/USD" in e.news_summary()
