@@ -3157,3 +3157,35 @@ Caveats: daily bars cannot order the stop and the limit inside a day (stop assum
 Verdict: NOT A CANDIDATE. No variant beats the champion on PF, return, last 12 months and years together; keep the live exit and do not add a resting sell limit. Nothing added to challenger.py; no live change.
 Variants: 8 alternatives (x flat/tilted) + 2 slippage levels of E0/E1.
 Next run: web idea.
+
+## 2026-12-03 (run 130) - slow monthly cross-asset trend / momentum rotation as a second sleeve (web idea). Script: lab_gtaa.py
+Sources (rules only; claimed results not trusted): https://alphaarchitect.com/2014/09/are-uber-simple-asset-allocation-systems-robust/ (10-month SMA timing, SPY-TLT paired switching; the author finds weak out-of-sample support for the latter), https://indexswingtrader.blogspot.com/2017/07/breadth-momentum-and-vigilant-asset.html (Keller VAA, 13612W), https://concretumgroup.substack.com/p/global-tactical-asset-allocation (GTAA update, summary only). Dual momentum (Antonacci GEM) is written from its well-known form, not from a fetched page.
+Rules (6 variants fixed before running): decide and trade at the close of the last session of each month, 0.05% slip on traded value, rest in cash at 0%. GTAA-5 proxy (PRIMARY): SPY, IWM, IEF, GLD, HYG, 20% each if above its 10-month average. GTAA-7 adds TLT, UUP. Dual momentum: better 12m of SPY/IWM if it beats SHY, else IEF. VAA-G4 proxy: best 13612W of SPY/QQQ/IWM/HYG if all four are positive, else best of SHY/IEF/LQD. Top3: three best 6m returns of SPY/QQQ/IWM/GLD/TLT/UUP, equal thirds, only if positive. Paired: better 3m of SPY/TLT. Window 2021-07-30 to 2025-12-31 (12 months of warm-up); 2026 sealed. PRICE bars only (no dividends or coupons, which understates the bond ETFs); no foreign stocks, REITs or commodities except gold.
+Sleeves alone (daily marked; mPF = monthly profit factor, not comparable with the champion's per-trade PF):
+| Variant | Ret % | CAGR % | Max DD % | Sharpe | mPF | Ret 21-23 / 24-25 | Ret % by year 2021(5m)/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| GTAA-5 proxy (primary) | 15.7 | 3.4 | 12.7 | 0.54 | 1.53 | -9.3 / 27.6 | -1.0/-7.1/-1.5/10.5/15.5 |
+| GTAA-7 | 5.9 | 1.3 | 10.6 | 0.30 | 1.25 | -7.8 / 14.9 | -0.7/-4.5/-2.8/5.1/9.4 |
+| dual momentum | 21.8 | 4.6 | 32.5 | 0.36 | 1.30 | -9.3 / 34.4 | 2.6/-25.7/18.9/15.5/16.3 |
+| VAA-G4 proxy | -8.7 | -2.0 | 29.2 | -0.10 | 0.89 | -17.4 / 10.6 | -3.5/-18.8/5.4/-0.4/11.1 |
+| top3 6m | 57.3 | 10.8 | 11.7 | 1.01 | 2.21 | 11.5 / 41.0 | 6.1/-10.7/17.6/17.9/19.6 |
+| paired SPY/TLT | 1.0 | 0.2 | 33.7 | 0.10 | 1.06 | -7.3 / 8.9 | -0.1/-23.9/22.0/4.2/4.5 |
+| static EW GTAA-5 (no timing) | 27.3 | 5.6 | 20.5 | 0.58 | 1.50 | -3.3 / 31.7 | 1.2/-14.6/11.8/11.4/18.3 |
+| static EW of the top3 six | 31.9 | - | 20.2 | 0.63 | - | 0.4 / 31.4 | |
+| SPY buy and hold | 55.4 | 10.5 | 25.4 | 0.66 | 1.63 | 8.4 / 43.4 | 8.3/-19.5/24.3/23.3/16.3 |
+| GLD buy and hold | 133.3 | 21.2 | 21.0 | 1.30 | 3.01 | 12.5 / 107.4 | 0.6/-0.8/12.7/26.7/63.7 |
+Primary checks: loses to its own static mix on return (smaller drawdown only); negative in 2021-23 for SMA 6/8/10/12 months; without GLD it makes 0.5% in 4.4 years. FAILED.
+Top3 checks (picked after seeing the table, so discount): 6m lookback return/Sharpe 57.3/1.01; 1m 22.7/0.46, 3m 34.9/0.65, 9m 55.7/0.92, 12m 52.8/0.82, 13612W 34.5/0.65; N=1/2/4: 124.2/51.8/49.9. Rebalance day +4/+8/+12/+16 sessions: 45-57%, Sharpe 0.83-0.98. Dropping any one ETF other than GLD: 49-75%. Without GLD: 33.7 (static of the same five 16.4). Placebo (2000 random picks with the same number of holdings): return beats 97% (21-23 86%, 24-25 95%); without GLD 98% (97% / 86%).
+With the champion (champion marked to market daily; sleeve funded only from cash the champion leaves free; champion invested 4.8% on average, 80% max):
+| Book | Ret % | CAGR % | Max DD % | Sharpe | mPF | Ret 21-23 / 24-25 | L12 (2025) % | Ret % by year 2021(5m)/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (189 trades) | 41.5 | 8.2 | 3.1 | 1.85 | 8.55 | 12.6 / 25.6 | 6.1 | 5.8/-0.2/6.7/18.5/6.1 |
+| + 30% primary | 48.0 | 9.3 | 3.4 | 1.75 | 6.06 | 9.4 / 35.3 | 10.8 | 5.5/-2.4/6.3/22.1/10.8 |
+| + 30% top3 | 62.7 | 11.7 | 4.5 | 1.83 | 5.34 | 16.6 / 39.6 | 12.0 | 7.7/-3.5/12.1/24.6/12.0 |
+| + 60% top3 | 85.1 | 15.0 | 7.4 | 1.64 | 3.81 | 20.3 / 53.8 | 18.0 | 9.6/-6.7/17.6/30.3/18.0 |
+| + 30% static GTAA-5 | 52.8 | 10.1 | 6.3 | 1.69 | 3.84 | 11.8 / 36.7 | 11.6 | 6.2/-4.6/10.4/22.4/11.6 |
+Monthly correlation of the sleeves with the champion 0.11-0.23. (Champion figures differ from the trade-based table in challengers.md: window starts 2021-07-30 and open trades are marked daily.)
+Verdict: NOT A PROMOTION CANDIDATE; WATCH (top3 6m only). It adds return in 2021, 2023, 2024 and 2025 with idle cash and its momentum ranking beats random picking, but it raises drawdown, leaves Sharpe flat at 30% (lower at 60%), lowers monthly PF and loses more in 2022. The extra return is mostly extra money at work in a period that favoured stocks and especially gold. Limits: only 4.4 years, one rate shock, no dividends, the best of 6 variants. Not added to challenger.py (its trade simulator cannot hold a weighted monthly sleeve); no live change.
+Variants: 6 pre-registered rules; about 25 follow-up/robustness rows (lookbacks, N, drop-one, offsets, slippage); 2 placebo sets.
+Possible follow-up (needs data changes by the daily round): cross.json.gz with adjustment="all" and history back to 2016 or earlier, then re-run top3 6m unchanged.
+Next run: own idea.
