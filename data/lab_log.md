@@ -3069,3 +3069,11 @@ The 3-day size tilt's extra return is mostly more money at work (mean multiplier
 Variants: 17 (4 formations, 3 slippage levels of one sleeve, 10 conditioner/tilt rows).
 Verdict: NOT A CANDIDATE. The sleeve is flat after the lab's standard costs, the control with other weekdays does about as well, and no conditioner improves both periods. Nothing added to challenger.py; no live change.
 Next run: own idea. Bars cache is still the 11-25 build (data through 11-24); a refresh and TLT/HYG/GLD/UUP symbols remain open for the daily round.
+
+## 2026-12-03 (run 126, daily round) - cross-asset risk-off state (credit, bonds, gold, dollar). Script: lab_crossasset.py
+Data: cache rebuilt today (through 12-02) plus the new bars_cache/cross.json.gz (GLD HYG IEF LQD SHY TLT UUP, from 2020-07, price only, no dividends). Resolves the action item of run 121. 2026 dropped. Rules fixed before the first run.
+Live reference 2021-25: n=189, win 76.7, PF 4.22, ret 45.4, DD 2.5; PF 2021-23 4.81, 2024-25 3.95.
+Filter "only when risk on" (ret / PF 21-23 / PF 24-25): HYG/IEF above 50d 17.6 / 1.98 / 3.65; HYG/IEF 20d > -1% 32.2 / 3.56 / 4.01; TLT above 50d 23.1 / 13.73 / 2.21; gold 20d <= SPY 20d 16.5 / 6.69 / 1.72; UUP 20d < +1% 20.6 / 5.80 / 3.91. All lose return; none better in both periods (the complements are often as good or better).
+Size tilt 1.25/0.75 (ret / PF): HYG 50d 43.3 / 3.87; HYG 20d 51.0 / 4.03; TLT 46.8 / 4.23; gold 43.3 / 4.13; UUP 45.1 / 4.27. No gain beyond the change in money at work; PF and DD not better.
+Bear sleeve (SPY<200d, ETF above own 100d; 5-year sum of % returns at 100% sleeve size): TLT -12.1; GLD +21.9 (2022 -1.6, 2023 +12.0, 2025 +11.5); UUP +10.8 (all from 2022); equal thirds +6.9. Few bear days, and picking the winner of three after the fact is selection.
+Variants: 5 filters, 5 tilts, 4 sleeves. Verdict: no candidate; nothing added to challenger.py.
