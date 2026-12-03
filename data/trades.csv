@@ -13,3 +13,5 @@ closed,symbol,strategy,pattern,side,entry,exit,pnl_pct,R,held_days,entry_slip_pc
 2026-11-23T17:20:30.192676+00:00,RWM,swing,avwap_reclaim,long,14.4,14.9101,3.542,1.59,7,0.0,stop/target/other; corrected for 1-for-2 reverse split on 2026-11-19 (logged as exit 25.0842 +74.196%)
 2026-11-25T16:46:24.363776+00:00,ISRG,swing,trend_pullback,long,434.2,425.5975,-1.981,-1.71,1,0.014,stop/target/other
 2026-12-03T14:35:52.931891+00:00,F,swing,fib_pullback,long,12.32,11.34,-7.955,-1.01,2,0.041,stop/target/other
+2026-12-03T20:47:28.757276+00:00,ABBV,swing,higher_low_breakout,long,293.96,285.73,-2.8,-0.58,21,0.01,stop/target/other
+2026-12-03T20:51:22.891799+00:00,IBIT,day,vwap_reclaim_15m,long,29.9643,29.559,-1.353,-0.37,0,0.115,stop/target/other

@@ -1,36 +1,34 @@
-# Daily report 2026-12-02
+# Daily report 2026-12-03
 
-- Equity: $99,513.59  |  Day P&L: **-29.98 (-0.03%)**
-- Entries: 1  |  Exits: 0  |  Trailing-stop raises: 0  |  Blocked ideas: 8  |  Errors: 2
+- Equity: $99,341.58  |  Day P&L: **-172.34 (-0.17%)**
+- Entries: 1  |  Exits: 2  |  Trailing-stop raises: 0  |  Blocked ideas: 5  |  Errors: 1
 
 ## Market
-Regime: **neutral**. Leading: XLC (8.2), XBI (7.34), XLY (7.3). Lagging: XLE (-1.95), XLK (-6.12), SMH (-10.35)
+Regime: **neutral**. Leading: ITA (7.58), XBI (7.54), XLU (6.49). Lagging: XLE (-0.39), XLK (-4.05), SMH (-6.54)
 
 ## Open positions
 | Symbol | Side | Qty | Unrealized P&L |
 |---|---|---|---|
-| ABBV | long | 15 | -114.60 |
-| AMZN | long | 5 | +8.00 |
-| COST | long | 1 | -9.21 |
-| DIS | long | 17 | +0.83 |
-| F | long | 161 | -130.41 |
-| LLY | long | 1 | +0.80 |
-| MA | long | 2 | -2.22 |
-| V | long | 5 | +46.36 |
-| WMT | long | 14 | -12.53 |
-| XOM | long | 8 | -57.36 |
+| AMZN | long | 5 | -7.67 |
+| COST | long | 1 | -2.65 |
+| DIS | long | 17 | -21.52 |
+| LLY | long | 1 | -17.52 |
+| MA | long | 2 | -15.18 |
+| V | long | 5 | +34.55 |
+| WMT | long | 14 | -19.04 |
+| XOM | long | 8 | -69.92 |
 
 ## Entries
 | Time (UTC) | Symbol | Strategy | Side | Why |
 |---|---|---|---|---|
-| 20:45 | MA | swing | long | SWING flag_W: weekly pole 25% flag 3d buy qty=2 stop=621.09 tp=804.67 conf=59.0 x0.46 neutral mark |
+| 20:16 | IBIT | day | long | DAY vwap_reclaim_15m: reclaim vwap 29.93 buy qty=104 stop=28.86 tp=32.69 conf=45.8 x0.63 neutral mark |
+
+## Exits
+- 20:45 ABBV (swing): time stop 21d
+- 20:50 IBIT (day): end-of-day flatten
 
 ## Why ideas were blocked
-- 1x daily level 2.19 right in front
-- 1x price 0.5227 < 5
-- 1x price 0.308 < 5
-- 1x price 3.08 < 5
-- 1x price 2.87 < 5
-- 1x structure stop 30.3% beyond max risk 12.0%
-- 1x price 0.5225 < 5
+- 2x already ran up (chasing)
 - 1x illiquid
+- 1x price 3.405 < 5
+- 1x price 0.4313 < 5
