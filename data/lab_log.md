@@ -3077,3 +3077,32 @@ Filter "only when risk on" (ret / PF 21-23 / PF 24-25): HYG/IEF above 50d 17.6 /
 Size tilt 1.25/0.75 (ret / PF): HYG 50d 43.3 / 3.87; HYG 20d 51.0 / 4.03; TLT 46.8 / 4.23; gold 43.3 / 4.13; UUP 45.1 / 4.27. No gain beyond the change in money at work; PF and DD not better.
 Bear sleeve (SPY<200d, ETF above own 100d; 5-year sum of % returns at 100% sleeve size): TLT -12.1; GLD +21.9 (2022 -1.6, 2023 +12.0, 2025 +11.5); UUP +10.8 (all from 2022); equal thirds +6.9. Few bear days, and picking the winner of three after the fact is selection.
 Variants: 5 filters, 5 tilts, 4 sleeves. Verdict: no candidate; nothing added to challenger.py.
+
+## 2026-12-03 (run 127) - short-term mean reversion on non-equity ETFs as an uncorrelated sleeve (own idea). Script: lab_xmr.py
+Sources: none. Not tested before: run 126 used these ETFs only as risk-off filters and a bear-regime trend sleeve.
+Rules (primary, fixed before running): GLD, TLT, IEF, LQD, HYG, UUP. Buy at the close when RSI2 < 10 and close > SMA200; exit on close > prior high, max 7 days, 4 ATR stop (champion exit); one open trade per ETF; 0.05% slip per side; 10% x 12, 4/day. SHY left out (moves smaller than costs). Entries May 2021 to Dec 2025; 2026 sealed (a late-Dec trade may exit in early January). Data through 12-02. Bars are split-adjusted PRICE only: no dividends, and monthly distributions of bond ETFs can look like dips.
+Sleeve alone:
+| Variant | Trades | Win % | PF | Avg % | Ret % | DD % | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 | PF at zero slip |
+|---|---|---|---|---|---|---|---|---|---|---|
+| PRIMARY RSI2<10 | 154 | 65.6 | 1.23 | .06 | 0.9 | 0.8 | 1.24 / 1.22 | 2.82 | 1.04/6.68/.81/.80/2.82 | 1.67 |
+| RSI2<5 | 68 | 70.6 | 2.33 | .24 | 1.6 | 0.4 | 1.77 / 2.63 | 4.60 | 1.16/10.8/2.14/1.79/4.60 | 3.33 |
+| RSI2<5 & IBS<.25 | 52 | 73.1 | 2.23 | .26 | 1.3 | 0.4 | 1.46 / 2.71 | 3.82 | 1.16/-/.75/2.27/3.82 | 3.06 |
+| IBS<.25 | 541 | 55.5 | 0.82 | -.07 | -3.6 | 4.7 | 0.63 / 1.06 | 1.14 | .57/.84/.58/.99/1.14 | 1.09 |
+| RSI2<10, >1.5 ATR under SMA10 | 89 | 68.5 | 2.26 | .23 | 2.1 | 0.4 | 1.83 / 2.58 | 3.41 | .62/8.2/2.44/2.08/3.41 | 3.20 |
+| RSI2<10, no trend filter | 407 | 62.4 | 0.97 | -.01 | -0.6 | 3.7 | 0.79 / 1.54 | 2.39 | 1.47/.73/.70/1.12/2.39 | 1.24 |
+| RSI2<10, close>SMA50>SMA200 | 63 | 68.3 | 2.01 | .20 | 1.3 | 0.5 | 2.21 / 1.88 | 1.49 | 39/13.7/.69/2.29/1.49 | 2.76 |
+| RSI2<10, exit close>SMA5 | 151 | 64.9 | 1.26 | .09 | 1.3 | 1.2 | 1.15 / 1.38 | 2.97 | 1.19/12.9/.50/.92/2.97 | 1.60 |
+Primary by ETF (PF; avg % per trade vs the same exit on every uptrend day): GLD 1.54 (.215 vs .119), TLT 1.11 (.048 vs -.237), IEF 0.53 (-.131 vs -.144), LQD 0.65 (-.124 vs -.116), HYG 1.58 (.069 vs -.087), UUP 2.62 (.168 vs -.048).
+Placebo (2000 draws of random uptrend days, same count per ETF): primary average beats 96% overall, 93% in 2021-23, 82% in 2024-25.
+Combined with the champion (champion keeps slot priority; size-weighted PF; 2021-25):
+| Book | Trades | PF | Ret % | DD % | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|
+| champion | 189 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| + primary | 338 | 3.56 | 47.4 | 2.4 | 2.07 | 4.79/2.01/2.99/7.39/2.07 |
+| + RSI2<5 | 257 | 4.04 | 47.7 | 2.4 | 2.11 | 6.29/.76/3.86/9.40/2.11 |
+| + RSI2<5 & IBS | 241 | 4.05 | 47.3 | 2.4 | 2.07 | 6.29/.82/3.79/9.84/2.07 |
+Monthly P&L correlation with the champion: -0.05 to 0.05.
+Verdict: NOT A PROMOTION CANDIDATE; WATCH. There is a small dip-buying effect (above random days in both periods) and it is uncorrelated with the champion, but it adds only about 2 return points in 5 years, lowers combined PF and the 2021/2023/2024 PF, and depends on costs (primary PF 1.23 at 0.05% slip, 1.67 at zero). The stronger variants (RSI2<5, ATR stretch) were seen after the fact among 8 definitions. Not added to challenger.py; no live change. A larger position for these low-volatility ETFs would be leverage and was not tested.
+Variants: 8 signal definitions x 2 cost levels, 3 combined books.
+Possible follow-up (needs a data change by the daily round): fetch cross.json.gz with adjustment="all" so dividends are in the price, then re-run only RSI2<5 and the primary, unchanged.
+Next run: web idea.
