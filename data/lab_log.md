@@ -3106,3 +3106,30 @@ Verdict: NOT A PROMOTION CANDIDATE; WATCH. There is a small dip-buying effect (a
 Variants: 8 signal definitions x 2 cost levels, 3 combined books.
 Possible follow-up (needs a data change by the daily round): fetch cross.json.gz with adjustment="all" so dividends are in the price, then re-run only RSI2<5 and the primary, unchanged.
 Next run: web idea.
+
+## 2026-12-03 (run 128) - end-of-month reversal: SPY timing, stock sleeve, conditioner (web idea). Script: lab_eom.py
+Sources: https://csef.it/wp-content/uploads/JMP_GG_02Nov2024.pdf (Graziani, "Time Series Reversal: An End-of-the-Month Perspective"; fetched via summary, first ~75%: S&P 500 1975-2019, Sharpe 0.40 vs 0.27 for the market, index prices, no net-of-cost backtest, break-even ~16bp). Search hit only, not read: https://orbilu.uni.lu/bitstream/10993/21145/1/Dash4Cash.pdf . Claims unverified. Not tested before (run 2 TOM and run 73 quarter-end were calendar entry filters).
+Rules (primary, fixed before running): signal = return from the close of the 4th Friday to the month's last close. SPY: long next month if negative (else cash; also long/short). Stock sleeve (own cross-sectional extension, not in the paper): at the month-end close buy the 12 weakest, sell at the next month-end close; 10% each; 0.05% slip per side; no stop. Placebo: window moved 5/10/15 sessions earlier. Holding months to 2025-12 (2026 sealed); data from 2020-07 (so the sleeve has a few 2020 months), through 12-02. About 130 survivor large caps.
+SPY (65 months). Buy and hold: ret 150.9%, DD 24.8, Sharpe 0.98.
+| Window | next month after neg / pos | long-or-cash ret / DD / Sharpe | long/short ret / Sharpe |
+|---|---|---|---|
+| EOM (primary) | +2.44 / +0.95 | 82.1 / 17.6 / 0.97 | 15.5 / 0.24 |
+| shift 5 | +2.79 / +0.35 | 72.5 / 9.7 / 1.13 | 40.3 / 0.48 |
+| shift 10 | +0.78 / +1.33 | 13.0 / 17.4 / 0.27 | -39.6 / -0.51 |
+| shift 15 | +1.34 / +1.05 | 28.9 / 19.1 / 0.53 | -21.7 / -0.21 |
+Stock sleeve (PF after costs; excess = gross basket minus universe, % per month):
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 (2025) | PF 21-23 / 24-25 | PF 2021/22/23/24/25 | excess all (t) / 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|---|
+| EOM (primary) | 598 | 55.7 | 1.70 | 291 | 29.4 | 2.08 | 1.41/1.79 | 1.96/1.03/1.60/1.59/2.08 | +.86 (1.6) / +.26 / +1.19 |
+| shift 5 | 624 | 49.5 | 1.37 | 124 | 33.8 | 1.34 | 1.18/1.28 | 1.17/1.26/1.11/1.24/1.34 | +.23 / -.17 / +.14 |
+| shift 10 | 597 | 54.1 | 1.65 | 247 | 31.5 | 1.35 | 1.63/1.31 | 1.92/1.39/1.70/1.27/1.35 | +.73 / +1.02 / -.45 |
+| shift 15 | 587 | 53.5 | 1.42 | 129 | 41.2 | 2.25 | 1.05/2.13 | .98/.93/1.32/2.04/2.25 | +.03 / -.73 / +1.07 |
+| plain 21d reversal | 604 | 54.5 | 1.46 | 161 | 40.4 | 1.00 | 1.42/1.15 | 1.48/1.02/2.46/1.29/1.00 | +.22 / +.46 / -.60 |
+| plain 5d reversal | 598 | 56.9 | 1.94 | 444 | 26.8 | 2.08 | 1.76/1.90 | 1.87/1.34/2.35/1.74/2.08 | +1.16 (1.9) / +1.04 / +1.18 |
+| EOM winners | 618 | 49.8 | 1.34 | 98 | 30.8 | 1.51 | 1.20/1.53 | 1.07/.95/1.71/1.54/1.51 | -.53 / -.70 / -.19 |
+Beta: EOM sleeve beta 1.23 to the universe, alpha +0.54%/mo (t=1.0; 2021-23 +0.12, t=0.17). Plain 5d: beta 1.35, alpha +0.66 (t=1.1). 5d reversal held 21 sessions from 21 different start days: median excess +0.60, range -0.44..+1.68; month-end version beats 19/21. Sleeve returns are mostly market and high-beta exposure of survivors, not comparable with the champion's mostly-cash book. DD is from realized exits only.
+Combined (2021-25): champion PF 4.22, ret 45.4, DD 2.5, L12 2.02. Sharing 12 slots, the sleeve crowds the champion out (86 champion trades left of about 190): PF 1.74, ret 332, DD 29.2. Monthly exit-dated correlation 0.05 (not marked to market, so understates shared market risk).
+Conditioner of the live setup (flat; reference n=189, PF 3.46, ret 38.9): only after negative SPY EOM n=35, PF 4.89, ret 8.9, L12 1.47; after positive PF 3.20. Size 1.25/.75: PF 3.60, ret 33.4 (champion-tilted version 4.29 vs 4.22, ret 36.8 vs 45.4). Stock's own EOM below/above median: PF 3.74 / 3.56, and which is better flips between 2021-23 and 2024-25.
+Variants: about 25 rows plus 21 start offsets.
+Verdict: NOT A CANDIDATE. The SPY rule does no better than the same window one week earlier and earns less than holding SPY. The stock sleeve has much lower PF and much larger drawdown than the champion, its edge over the universe is not significant (almost none in 2021-23) and the 4th-Friday definition is no better than a plain 5-day reversal. The month-end 5d reversal result was seen after the fact; not a watch item without longer history. Nothing added to challenger.py; no live change. 348 tests pass.
+Next run: own idea.
