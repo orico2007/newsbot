@@ -3209,3 +3209,27 @@ The breadth-only row passes the promotion test on paper, so it was taken apart: 
 Verdict: NOT A PROMOTION CANDIDATE, any variant. Idle cash is not a reason to loosen the filters. Not added to challenger.py; no live change. (Sizing the champion up earns more per added exposure than any tier-2, but that is leverage with the same Sharpe, the max invested share passes 100% from about x1.35, and survivor-biased history understates its risk; no recommendation to change size.)
 Variants: 5 tier-2 definitions x 2 sizes + 7 follow-up rows, 1 placebo set.
 Next run: web idea.
+
+## 2026-12-03 (run 132) - earnings announcement premium with report dates guessed from price/volume (web idea: Frazzini & Lamont). Script: lab_annprem.py (`followup()` = post-hoc checks)
+Sources: https://www.nber.org/system/files/working_papers/w13090/w13090.pdf (fetched; US stocks to 2004: buy names expected to announce this month, stronger where volume concentrates in announcement months). Claimed premium not trusted. Different from runs 15/29/74, which used spike proxies as a conditioner or as post-event drift.
+Rules (6 variants fixed before running; 126 stocks; entries 2021-2025; 2026 sealed; 0.05% slip): "announcement-like day" = volume >= 1.8x prior 20d average AND |daily move| >= 1.5x prior 60d stdev, 40-day cooldown (3.6 per stock-year). Monthly sleeve: hold equal-weight every stock that had such a day in the same calendar month a year earlier (PRIMARY); or only the third with the most volume concentrated in such months. Window trades: buy at the close 5 sessions before the day + 252 (hold 10, or 4 = exit before the date; or with close>SMA200) or day + 63 (last quarter's day, hold 10); 4 ATR stop, 10% x 12, 4/day.
+Date proxy is weak: a predicted +/-5 day window holds a new spike 27.9% (lag 252) / 25.6% (lag 63) vs 15.7% for any window. This tests a noisy guess, not real earnings dates.
+| Variant | Trades | Win % | PF | Ret % | Max DD % | 2025 | PF (monthly sleeves: monthly PF) 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| CHAMPION (to 2025) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | PF 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| monthly: expected announcers (PRIMARY) | 1876 | 50.7 | mPF 1.55 | 50.4 | 30.7 | +15.1% | 2.07/.60/2.67/2.99/2.39 |
+| monthly: high volume concentration | 626 | 49.7 | mPF 1.20 | 13.2 | 40.7 | +3.8% | .88/.47/2.48/2.22/1.34 |
+| monthly control: NOT expected | 5668 | 54.3 | mPF 1.88 | 86.6 | 22.3 | +20.5% | 5.95/.69/2.64/2.05/4.35 |
+| window: day+252, hold 10 | 1003 | 49.0 | 0.96 | -13.4 | 46.4 | PF 1.22 | .87/.65/1.09/1.16/1.22 |
+| window: day+252, exit before date | 1465 | 50.0 | 0.96 | -12.5 | 36.2 | PF 1.31 | 1.68/.68/.98/.92/1.31 |
+| window: day+252, hold 10, >SMA200 | 702 | 49.7 | 0.92 | -15.4 | 37.8 | PF 1.52 | .56/.57/.68/1.12/1.52 |
+| window: day+63, hold 10 | 1073 | 53.5 | 1.46 | 190.8 | 21.8 | PF 1.67 | 1.64/1.27/1.84/1.17/1.67 |
+| champion + day+63 window | 1186 | 55.9 | 1.53 | 256.4 | 23.2 | PF 1.78 | 1.81/1.24/1.87/1.28/1.78 |
+Findings:
+- The paper's own method fails here. Expected announcers trailed non-announcers by 0.33%/month (t -1.07; 2021-23 -0.74, 2024-25 +0.27); high concentration was worse (-0.77, t -1.70). All three day+252 window forms lose money and are below wrong-date placebos.
+- One variant of six worked: day+63 (53 sessions after to 5 after the expected quarterly date). Post-hoc checks: same stock and year with random entry days, avg 0.88% per trade vs 0.43% (beats 99.8% of 2000 draws; 2021-23 97.8%, 2024-25 98.1%; but 2024 alone 38%). Entry-offset profile (k = 23..108 sessions after the day) peaks at k=58 (0.88%), k=53 0.71%, most others 0.25-0.58%. Lead 3/8 and hold 5/15 all PF 1.28-1.43; lead 1 hold 3 (tight around the date) is flat, PF 1.03, which argues against a pure announcement-day effect. Dropping the 5 best names: PF 1.34, 2024 0.98. Monthly correlation with the champion 0.00.
+- Daily marked: day+63 sleeve ret 177%, max DD 24.5%, Sharpe 1.23 at 82% average exposure, vs the universe held at the same exposure 81%, DD 19.9%, Sharpe 0.90. Most of the 190% is market exposure on a survivor universe.
+Multiple comparisons: 6 variants plus post-hoc checks; the winner is the secondary variant, the primary (and the source's method) failed, so discount it heavily.
+Verdict: NOT a promotion candidate (PF 1.46 vs 4.22, combined PF and 2025 PF below the champion, drawdown about 9x). Not added to challenger.py. WATCH: day+63 window.
+Pre-registered one-time 2026 check for a later run, rules frozen as above (lag 63, lead 5, hold 10, 4 ATR): pass only if 2026 avg per trade beats >=90% of same-stock same-year random-entry draws AND PF > 1.3. If it fails, close the idea. If it passes, the next step is real earnings dates, not a live change. Live files untouched.
+Next run: own idea (B), or that one-time 2026 check.
