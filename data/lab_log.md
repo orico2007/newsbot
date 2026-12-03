@@ -3037,3 +3037,35 @@ Size-tilted (PF size-weighted): reference PF 4.24, ret 45.7, DD 2.5; best altern
 Verdict: NOT A CANDIDATE. Every variant has lower PF than the current exit in both the selection years (2021-23) and the check years (2024-25), flat and tilted. "Prior high AND z>=0" returns 2.9 points more at flat size (but 4.1 less with the live tilt) while holding trades about 60% longer, so it earns less per day of capital used; that single better number among 14 rows is not evidence. Keep the live exit. Nothing added to challenger.py; no live change.
 Still open for the daily improvement round (from run 121): add TLT, HYG, GLD, UUP to the bars-cache symbols; the cache is also still the 11-25 build (data through 11-24).
 Next run: web idea.
+
+## 2026-12-03 (run 125) - same-weekday momentum: sleeve and conditioner of the live setup (web idea: Da & Zhang). Script: lab_weekday.py
+Sources: https://www.paris-december.eu/sites/default/files//papers/2024/paper-xiao-zhang.pdf (fetched via summary: 1963-2021, past 11 months skipping one, long-short deciles rebalanced daily, 2.05%/month before costs, no cost analysis). Search hits only, not read: https://www.nber.org/papers/w20815.pdf , https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4806275 . Claims unverified. Per-stock weekday seasonality was not tested before (run 35 only looked at the signal's weekday).
+Rules (primary, fixed before running): score of a stock for session d = its mean close-to-close return on d's weekday over sessions i-252+1 .. i-21 (>= 30 observations). Sleeve: buy the 12 highest scores at the previous close, sell at the close of d. Conditioner: the stock's cross-sectional percentile of that score, for the next session or averaged over the next 3. Returns need the prior year, so tests run 2021-07-28 to 2025-12-31; 2026 sealed. About 130 survivor large caps. Data through 2026-11-24.
+Gross replication (bp per day, top 12 minus universe; t-stat):
+| Variant | all | 2021-23 | 2024-25 | by year 21/22/23/24/25 |
+|---|---|---|---|---|
+| same weekday (primary) | 6.0 (1.83) | 3.7 (0.86) | 8.8 (1.75) | 2.1/-0.6/8.7/3.4/14.3 |
+| control: OTHER weekdays | 4.7 (1.24) | 2.0 (0.44) | 7.9 (1.28) | -0.9/2.5/2.8/11.0/4.9 |
+| same weekday, no skip | 5.5 (1.65) | 1.3 (0.30) | 10.5 (2.08) | -3.6/-4.6/9.4/4.2/16.9 |
+| same weekday, 6 months | 1.2 (0.37) | -2.1 (-0.48) | 5.3 (1.06) | -7.5/-6.1/4.3/-0.8/11.3 |
+Top minus bottom: primary 2.6 bp (t=0.51), control 4.8 bp. So there is no weekday-specific effect here beyond ordinary momentum. 86% of the basket changes each day.
+Sleeve portfolio (10% x 12):
+| Slippage per side | Trades | Win % | PF | Ret % | DD % | L12 (2025) PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| 0 (gross) | 9617 | 51.6 | 1.11 | 151.3 | 29.5 | 1.21 | 1.08/.94/1.27/1.11/1.21 |
+| 0.02% | 9617 | 50.9 | 1.06 | 71.0 | 33.2 | 1.16 | 1.04/.91/1.21/1.07/1.16 |
+| 0.05% (lab standard) | 9617 | 49.5 | 1.00 | -4.0 | 41.5 | 1.09 | .97/.86/1.13/1.00/1.09 |
+Conditioner of the live setup (flat size, signals with a score):
+| Variant | Trades | Win % | PF | Ret % | DD % | PF 21-23 / 24-25 | L12 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| live reference | 175 | 76.6 | 3.60 | 36.8 | 2.5 | 2.85/4.05 | 1.97 | 8.51/.12/2.27/12.06/1.97 |
+| next-day pct >= .5 | 118 | 73.7 | 2.77 | 22.3 | 3.8 | 2.17/3.15 | 1.31 | 6.15/0/1.77/12.36/1.31 |
+| next-day pct < .5 | 93 | 81.7 | 3.69 | 13.7 | 1.7 | 2.70/4.57 | 2.66 | -/-/1.61/13.74/2.66 |
+| 3-day pct >= .5 | 139 | 76.3 | 3.73 | 32.1 | 2.7 | 2.62/4.46 | 2.01 | 7.61/0/2.07/16.96/2.01 |
+| 3-day pct >= .67 | 71 | 70.4 | 3.18 | 15.4 | 2.8 | 0.86/7.23 | 3.49 | 1.53/0/.81/19.70/3.49 |
+| size 1.25/.75 by 3-day pct | 175 | 76.6 | 3.68 | 44.5 | 2.9 | 2.75/4.29 | 2.04 | 7.98/.07/2.20/13.34/2.04 |
+(Rows below 175 trades with "-" years had no losing trade or no trade that year.)
+The 3-day size tilt's extra return is mostly more money at work (mean multiplier 1.12); against 500 shuffles of the same multipliers it beats 67% on PF and 90% on return, and it is lower on PF in 2021-23. Per-signal correlation of percentile with trade P&L: 0.04-0.05 (n=282).
+Variants: 17 (4 formations, 3 slippage levels of one sleeve, 10 conditioner/tilt rows).
+Verdict: NOT A CANDIDATE. The sleeve is flat after the lab's standard costs, the control with other weekdays does about as well, and no conditioner improves both periods. Nothing added to challenger.py; no live change.
+Next run: own idea. Bars cache is still the 11-25 build (data through 11-24); a refresh and TLT/HYG/GLD/UUP symbols remain open for the daily round.
