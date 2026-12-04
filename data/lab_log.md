@@ -3363,3 +3363,32 @@ Caveats: single sector ETF per stock (ours, hand-mapped), no market-cap filter, 
 Multiple comparisons: about 17 variants. The s<-1.25 conditioner (25 trades) is too small to count.
 Verdict: NOT A PROMOTION CANDIDATE. The paper's edge is absent here after costs (gross PF only 1.09). Idea CLOSED. Not added to challenger.py; no live change.
 Next run: own idea (B).
+
+## 2026-12-04 (run 139) - how overfit is the champion's filter choice? CSCV "probability of backtest overfitting" + deflated Sharpe (own audit after 138 runs). Script: lab_cscv.py
+Method source (search hits only, not fetched): Bailey, Borwein, Lopez de Prado & Zhu, https://papers.ssrn.com/abstract=2326253. Not done before (run 99 audited filters one at a time, run 103 a 27-config ensemble).
+Rules (grid fixed before the first run): vol60 {off,1.5,1.75,2.0} x zreg {off,-1,-1.5,-2} x breadth {off,5,10,15%} x SPY>200d {off,on} x hold {5,7,10} x peer rank {off,on} x size tilt {off,on} = 1536 configs; 10% x 12, 4/day; entries and exits 2021-2025, 2026 sealed; data through 12-02. CSCV: 10 blocks of 6 months (by exit month), 252 half/half splits: pick the best config on one half, see its rank on the other. PBO = share of splits where it lands below the median (about 50% = selection is worthless).
+Live config on 2021-25: n=186, PF 4.20, return 37.0%, monthly Sharpe (annualised) 1.76. Median grid config: PF 2.03, return 27.4%, Sharpe 1.20. Live beats 93-96% of the grid, but it was chosen on these same years, so that rank is in-sample.
+| Selection metric | PBO | best on half A: score A -> score B | median config on B | walk-forward 2022-25 (re-pick yearly) vs fixed live |
+|---|---|---|---|---|
+| Sharpe | 38.5% | 2.30 -> 1.32 | 1.24 | 1.02 vs 1.70 |
+| return (6-month blocks) | 40.5% | 22.7 -> 14.2 | 13.6 | 20.4 vs 29.4 |
+| profit factor | 14.3% | 7.95 -> 3.88 | 2.01 | 2.18 vs 3.82 |
+Control: 200 skill-less sign-flipped copies of the live path give median PBO 44% (20 draws).
+Average effect of each choice over all other settings (account % over 5 years / pooled PF / median Sharpe):
+| Choice | off or alternative | live value | Holds up? |
+|---|---|---|---|
+| zreg < -1.5 | off 28.4 / 1.83 / 1.20 | 31.5 / 2.31 / 1.38 | yes; -2.0 is clearly worse (16.4 / 1.83) |
+| vol60 >= 1.75 | off 25.3 / 1.55 / 0.98 | 29.1 / 2.49 / 1.38 | yes; 1.5 and 2.0 close (plateau) |
+| SPY > 200d | off 25.0 / 1.77 / 1.09 | 27.8 / 2.23 / 1.32 | yes, almost all from 2022 (-1.0 vs -5.3) |
+| peer rank | off 25.3 / 1.91 / 1.16 | 27.6 / 2.01 / 1.25 | small but better in all 5 years |
+| size tilt | off 24.0 / 1.83 / 1.18 | 28.8 / 2.10 / 1.25 | better 4/5 years (not exposure-adjusted here) |
+| breadth >= 10% | off 26.9 / 1.85 / 1.17 | 25.6 / 1.94 / 1.16 | NO average effect; 15% is 26.0 / 2.21 / 1.34 |
+| hold 7 | 5: 26.7 / 1.99 / 1.24, 10: 25.9 / 1.93 / 1.14 | 26.6 / 1.97 / 1.24 | does not matter |
+PF per year of the live config: see champion row in challengers.md; every grid average loses in 2022 (pooled PF 0.2-0.6).
+Deflated Sharpe, probability the live Sharpe beats the best expected from N skill-less tries: with the grid's own Sharpe spread 0.998 / 0.984 / 0.933 for N = 100 / 1000 / 10000; with the wider null spread 1/sqrt(60) 0.978 / 0.836 / 0.543. The lab has tried very roughly a thousand or more variants (estimate, not counted).
+Reading: (1) picking the best return or Sharpe config from a backtest is close to useless here: out of sample it is about a median config. Do not expect parameter re-tuning to add anything. (2) Quality (PF) differences do persist, so the filters are not pure noise. (3) A fair forward expectation is between the median grid config (PF about 2) and the live backtest (PF about 4), nearer the lower end if in doubt. (4) The 10% breadth cutoff is the least supported live choice on average; it is not a reason to change it (run 99 audited it at the live setting).
+Caveats: the grid was designed knowing what won, so PBO and deflated Sharpe UNDERSTATE overfitting; survivor-picked universe; 60 months and few independent episodes; trials are correlated; breadth/z/vol effects interact, so averages differ from leave-one-out.
+Multiple comparisons: an audit, nothing selected from it.
+Verdict: no candidate (audit). Nothing added to challenger.py; no live change.
+For the daily improvement round: treat gains from further threshold tuning as noise unless shown on new data; judge live mr results against PF about 2, not 4.
+Next run: web idea.
