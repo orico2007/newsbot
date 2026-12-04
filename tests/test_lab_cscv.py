@@ -10,7 +10,7 @@ def test_a_truly_better_config_gives_zero_pbo():
 
 def test_monthly_uses_exit_month_and_ignores_sealed_year():
     M = L.monthly([{"t_exit": "2021-01-05", "pnl_pct": 3.0}, {"t_exit": "2021-01-20", "pnl_pct": -1.0}, {"t_exit": "2026-01-02", "pnl_pct": 50.0}])
-    assert M[0] == (0.2, 3.0, 1.0, 2) and sum(x[3] for x in M) == 2
+    assert round(M[0][0], 9) == 0.2 and M[0][1:] == (3.0, 1.0, 2) and sum(x[3] for x in M) == 2
 
 def test_rel_rank_and_deflation_gets_harder_with_more_trials():
     assert L.rel_rank(3, [1, 2, 3]) == 1.0 and L.rel_rank(1, [1, 2, 3]) == 0.0
