@@ -3313,3 +3313,25 @@ Premise check (all stocks, heavy-volume falls, forward return minus same-day all
 Multiple comparisons: about 17 variants. The two rows with higher PF than their reference (125/60: 4.90, ranking tweak) keep or return less money and 125/60 flips to the opposite result at 250/60: noise.
 Verdict: NOT A PROMOTION CANDIDATE. PRIMARY fails (lower PF, half the return, worse 2025). The sleeve is weak and drags the combined PF from 4.22 to 1.25. Idea CLOSED. Not added to challenger.py; no live change.
 Next run: own idea (B).
+
+## 2026-12-04 (run 137) - add a second unit when a held stock fires the live setup again (own idea). Script: lab_addon.py
+Sources: none (run 136 was web). Not tested before: run 22 scale-in added on the next lower close with half-size legs on an older setup; run 23 was about re-entry after a closed trade. Live and lab.portfolio skip every signal for a held symbol.
+Rules (primary fixed in the script before the first run): one add-on at most, on any later live signal while the first unit is open; same size and tilt as a normal entry, own 4 ATR stop, 7-day hold, prior-high exit; the add-on uses one of 12 slots and counts toward the 2-per-sector cap. Live signal set, 10% x 12, 4/day, entries 2021-2025, 2026 sealed, data through 12-02. Pass needs PF, return, last 12 months, all but one non-2022 year, AND more return than the champion sized up to the same capital.
+| Variant (tilted, as live) | Trades | Win % | PF | Ret % | DD % | Add-ons | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 0 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| PRIMARY one add-on | 210 | 78.1 | 3.79 | 46.4 | 3.2 | 28 | 3.67/3.86 | 1.96 | 7.80/.52/2.59/12.71/1.96 |
+| add only if close below first entry | 208 | 78.4 | 3.88 | 46.8 | 3.2 | 26 | 3.93/3.85 | 1.94 | 7.80/.52/2.85/12.71/1.94 |
+| add only if close at/above first entry | 191 | 76.4 | 4.11 | 45.0 | 2.5 | 2 | 4.40/3.96 | 2.03 | 7.63/.20/3.43/12.19/2.03 |
+| add only 2+ days after the last unit | 193 | 77.2 | 4.27 | 46.3 | 2.4 | 5 | 4.95/3.97 | 2.03 | 8.06/.20/3.95/12.26/2.03 |
+| add-on at half size | 210 | 78.1 | 4.09 | 45.9 | 2.6 | 28 | 4.10/4.09 | 2.11 | 7.56/.36/3.10/12.38/2.11 |
+| add-on ignores sector cap | 235 | 77.9 | 3.73 | 51.2 | 3.6 | 47 | 3.86/3.65 | 1.80 | 7.89/.52/2.71/11.94/1.80 |
+| champion sized x1.107 (same capital as PRIMARY) | 189 | 76.7 | 4.22 | 51.2 | 2.7 | 0 | 4.81/3.95 | 2.02 | same as champion |
+Flat size: champion PF 3.46 / ret 38.9 / DD 2.5; PRIMARY 3.34 / 41.7 / 3.6; champion x1.111 3.46 / 44.0 / 2.8. The add-on units alone: n=28, win 82%, PF 2.17 flat, 1.23 tilted, 2023 PF 0.58, 2025 0.61 tilted (1.35 flat). "Up to 3 units" equals PRIMARY (the sector cap blocks a third).
+All signals, no portfolio (flat): first signals n=219 avg +1.60% PF 3.07; repeat signals while the first is open n=83 avg +1.32% PF 2.86 (difference -0.28%, 90% day-block interval -1.19..+0.48; 48 entry dates).
+Daily mark-to-market, 90% gross cap: tilted champion ret 44.0 / DD 3.1 / largest single name 15% of equity; one add-on 45.0 / 3.8 / 30%; champion sized x1.2 54.8 / 3.7 / 15->18%. Flat: 37.8 / 2.9; add-on 40.5 / 4.3; x1.2 46.7 / 3.5.
+Reading: a repeat signal is about as good as a first one (no sign it is a falling knife, and no sign it is better), so doubling up only concentrates the same edge in one name. It adds less return than raising every position by about 11% and costs more drawdown.
+Caveats: 28 add-ons is a tiny sample; survivor-biased universe (flatters averaging down); each unit is simulated as its own bracket, which the live bot cannot do without code changes.
+Verdict: NOT A CANDIDATE. Keep one position per symbol. Nothing added to challenger.py; no live change.
+Variants: 7 add-on rules (x tilted/flat) + the same-capital control.
+Next run: web idea.
