@@ -168,6 +168,14 @@ class CryptoEngine:
         st = getattr(self, "news_stats", {"ids": set(), "crypto": set(), "symbols": set()})
         return f"crypto news feed: {len(st['ids'])} items, {len(st['crypto'])} tagged crypto; crypto-like symbols seen: {sorted(st['symbols'])[:20]}"
 
+    def news_probe(self):
+        """diagnostic only: ask the feed for coin symbols explicitly, since the unfiltered feed returns no crypto items."""
+        try:
+            q = ",".join(key(x) for x in self.c["symbols"])
+            return f"crypto news probe (symbols filter, 24h): {len(self.b.news(minutes=1440, symbol=q))} items"
+        except Exception as e:
+            return f"crypto news probe failed: {e}"
+
     def news(self, now):
         c = self.c
         for item in self.b.news(minutes=c["news_max_age_minutes"] + 5):
@@ -226,7 +234,7 @@ def main():
         try: eng.step()
         except Exception as e: log.exception("crypto loop error: %s", e)
         if not args.session or (time.monotonic() - t0) / 60 > args.minutes:
-            log.info(eng.news_summary()); return
+            log.info(eng.news_summary()); log.info(eng.news_probe()); return
         time.sleep(60)
 
 if __name__ == "__main__":

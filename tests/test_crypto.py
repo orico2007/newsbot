@@ -93,3 +93,10 @@ def test_news_summary_records_what_the_feed_returns(tmp_path, monkeypatch):
     b._news = [NewsItem("a", "Stock news", "", ["AAPL"], NOW, ""), NewsItem("b", "Coin news", "", ["ETH/USD"], NOW, "")]
     e.news(NOW); e.news(NOW)
     assert "2 items, 1 tagged crypto" in e.news_summary() and "ETH/USD" in e.news_summary()
+
+def test_news_probe_never_raises(tmp_path, monkeypatch):
+    b, e = eng(tmp_path, monkeypatch)
+    b._news = []
+    assert e.news_probe() == "crypto news probe (symbols filter, 24h): 0 items"
+    b.news = lambda **kw: (_ for _ in ()).throw(RuntimeError("boom"))
+    assert "failed: boom" in e.news_probe()

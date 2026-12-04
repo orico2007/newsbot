@@ -19,11 +19,21 @@ def read_journal(path, day):
         if (d.get("time") or "").startswith(day): out.append(d)
     return out
 
-def build(day, account, positions, rows, sectors=None, crypto_rows=None):
+def broker_exits(trades_path, day, rows):
+    """exits done by the broker (stop/target) never get an EXIT journal row; they only reach trades.csv when reconciled."""
+    p = pathlib.Path(trades_path)
+    if not p.exists(): return []
+    journaled = {r["symbol"] for r in rows if r["action"] == "EXIT"}
+    with p.open(encoding="utf-8-sig", newline="") as f:
+        return [{"time": t["closed"], "symbol": t["symbol"], "strategy": t["strategy"], "action": "EXIT",
+                 "detail": f"{t['reason']} {float(t['pnl_pct']):+.2f}%"} for t in csv.DictReader(f)
+                if t["closed"].startswith(day) and t["strategy"] != "crypto" and t["symbol"] not in journaled]
+
+def build(day, account, positions, rows, sectors=None, crypto_rows=None, closed=None):
     eq, last = float(account["equity"]), float(account["last_equity"])
     pnl = eq - last
     ent = [r for r in rows if r["action"] == "ENTER"]
-    ex = [r for r in rows if r["action"] == "EXIT"]
+    ex = sorted([r for r in rows if r["action"] == "EXIT"] + (closed or []), key=lambda r: r["time"])
     tr = [r for r in rows if r["action"] == "TRAIL"]
     blocked = Counter((r["detail"].split(" conf=")[0])[:60] for r in rows if r["action"] == "blocked")
     errors = [r for r in rows if r["action"] == "error"]
@@ -56,7 +66,9 @@ def write(day, account, positions, journal_path, crypto_journal_path, sectors_pa
     if sp.exists():
         try: sec = json.loads(sp.read_text(encoding="utf-8"))
         except Exception: pass
-    md = build(day, account, positions, read_journal(journal_path, day), sec, read_journal(crypto_journal_path, day))
+    rows = read_journal(journal_path, day)
+    closed = broker_exits(pathlib.Path(journal_path).with_name("trades.csv"), day, rows)
+    md = build(day, account, positions, rows, sec, read_journal(crypto_journal_path, day), closed)
     out = pathlib.Path(out_dir); (out / "reports").mkdir(parents=True, exist_ok=True)
     (out / "report.md").write_text(md, encoding="utf-8")
     (out / "reports" / f"{day}.md").write_text(md, encoding="utf-8")
