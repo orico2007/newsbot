@@ -3275,3 +3275,13 @@ Multiple comparisons: about 30 variants including definition neighbours (drop .1
 Verdict: NOT A PROMOTION CANDIDATE. skip>=8 also misses the bar (2021 is worse, 2024 only ties) and rests on two episodes. WATCH only. Nothing added to challenger.py; no live change.
 Pre-registered one-time 2026 check for a later run, rule frozen (drop 0.2, window 25, expiry 5%, skip count>=8, flat size): pass only if 2026 has >=15 skipped signals, their avg trade is below zero, and the kept list's PF beats the champion's. Fewer than 15 skipped = inconclusive, close it.
 Next run: own idea (B), or that one-time 2026 check.
+
+## 2026-12-04 (run 135, daily round) - one-time 2026 check of run 134's "skip distribution-day count >= 8". Script: lab_distdays26.py
+Rule and pass test frozen as pre-registered in run 134 (flat size; >= 15 skipped signals, their average < 0, kept PF above champion). Data through 2026-12-02. Reproduction 2021-25: champion PF 3.46 / ret 38.9; skip>=8 PF 4.23 / ret 40.4.
+| 2026 (flat size) | Trades | Win % | PF | Ret % | DD % |
+|---|---|---|---|---|---|
+| champion | 65 | 75.4 | 3.67 | 14.4 | 0.7 |
+| skip count>=8 | 48 | 79.2 | 4.48 | 12.4 | 0.9 |
+Skipped signals: 28, average +0.97% per trade (needed below zero).
+Verdict: FAIL. The skipped trades made money in 2026 and skipping them lowers return. Idea CLOSED; do not re-tune. Not added to challenger.py; no live change. Variants: 1 (pre-registered).
+Next run: web or own idea.

@@ -185,3 +185,10 @@ FOUND (cause not verified): no crypto headline has reached journal_crypto.csv or
 Added: fetch_bars.py --cross-out writes GLD HYG IEF LQD SHY TLT UUP to a separate bars_cache/cross.json.gz (the main cache and all existing backtests are unchanged); the fetch-bars workflow publishes both. Ran it once today: 145 + 7 symbols, data through 12-02.
 Research (lab run 126, lab_crossasset.py): cross-asset risk-off filters, size tilts and a bear-regime bond/gold/dollar sleeve. No candidate (details in lab_log.md).
 Tests after: 341 passed. Decision: no change to live trading rules; nothing added to challenger.py.
+
+## 2026-12-04 (UTC, Friday) - round: FIX daily report missing stop/target exits; crypto news probe; lab run 135
+Checked (~04:25 UTC): on 12-03 a stock job started 13:01 UTC (before the 14:30 open) and sessions covered the day to 21:00; cancelled runs are replaced queued duplicates. Errors 12-03: CPX 404 (ticker not on Alpaca, skipped, harmless) and one Alpaca read timeout at 20:27 caught by the loop. Report 12-03: equity $99,341.58 (-0.17%). Scorecard: 16 closed trades, win 25.0%, PF 0.22; only 1 is mean-reversion, so no comparison with the mr backtest (win ~76%, PF ~4.2) is possible; the other 15 (chart-pattern swing, news, crypto, day) are losing so far on a small sample.
+FIX (report only): exits done by the broker (stop/target) have no EXIT journal row, so the daily report left them out (F, -7.96% on 12-03, was missing). report.py now adds that day's trades.csv closes not already journaled. Test added.
+Crypto news: the new log line shows 261 feed items, 0 tagged crypto. Added a diagnostic probe asking for the coin symbols over 24h; read its line next round. No trading change.
+Research (lab run 135): the pre-registered 2026 check of "skip distribution-day count >= 8" FAILED (28 skipped signals averaged +0.97%). Closed.
+Tests: 374 passed. challengers.md (11-27): no 3-run streak. Decision: no change to live trading rules.
