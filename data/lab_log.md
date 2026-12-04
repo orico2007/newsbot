@@ -3233,3 +3233,17 @@ Multiple comparisons: 6 variants plus post-hoc checks; the winner is the seconda
 Verdict: NOT a promotion candidate (PF 1.46 vs 4.22, combined PF and 2025 PF below the champion, drawdown about 9x). Not added to challenger.py. WATCH: day+63 window.
 Pre-registered one-time 2026 check for a later run, rules frozen as above (lag 63, lead 5, hold 10, 4 ATR): pass only if 2026 avg per trade beats >=90% of same-stock same-year random-entry draws AND PF > 1.3. If it fails, close the idea. If it passes, the next step is real earnings dates, not a live change. Live files untouched.
 Next run: own idea (B), or that one-time 2026 check.
+
+## 2026-12-04 (run 133) - one-time 2026 check of run 132's "day+63" announcement window (follow-up). Script: lab_annprem26.py
+Sources: none new (idea from run 132, Frazzini & Lamont). Rules frozen as pre-registered: buy at the close 5 sessions before announcement-like day + 63, hold 10, 4 ATR stop, 10% x 12, 4/day, 0.05% slip. Pass only if the 2026 average per trade beats >= 90% of same-stock same-year random-entry draws (2000) AND PF > 1.3. Fixed in code before 2026 was printed: placebo on all signals (as in run 132), PF = portfolio PF; trades cut short by the end of data are dropped.
+Reproduction of 2021-25 first: n=1073, PF 1.46, ret 190.8, DD 21.8 (identical to run 132). 126 stocks, data through 2026-12-02.
+| 2026 (entries 01-02..11-17) | Trades | Win % | PF | Avg % | Ret % | DD % |
+|---|---|---|---|---|---|---|
+| portfolio | 221 | 48.9 | 1.02 | 0.05 | 0.3 | 8.5 |
+| all signals | 381 | 53.3 | 1.29 | 0.81 | - | - |
+Placebo: random-entry median 0.46% per trade (5-95%: -0.28 to 1.16); the real 0.81% beats 79.8% (needed 90%).
+Last 12 months (entries from 2025-12-01): n=243, PF 1.04, ret 2.2, DD 8.5.
+PF per year, portfolio: 2021 1.64 / 2022 1.27 / 2023 1.84 / 2024 1.17 / 2025 1.67 (run 132) / 2026 1.02.
+Verdict: FAIL on both conditions (the all-signal PF 1.29 is also under 1.3). Idea CLOSED: do not re-tune it and do not buy earnings dates for it on this evidence. Not added to challenger.py; no live change. The champion was not printed for 2026. 2026 is now used up for this rule family.
+Variants: 1 (pre-registered).
+Next run: web idea.
