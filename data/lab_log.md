@@ -3335,3 +3335,31 @@ Caveats: 28 add-ons is a tiny sample; survivor-biased universe (flatters averagi
 Verdict: NOT A CANDIDATE. Keep one position per symbol. Nothing added to challenger.py; no live change.
 Variants: 7 add-on rules (x tilted/flat) + the same-capital control.
 Next run: web idea.
+
+## 2026-12-04 (run 138) - ETF-residual "s-score" statistical arbitrage (web idea: Avellaneda & Lee). Script: lab_sscore.py
+Source: https://math.nyu.edu/~avellane/AvellanedaLeeStatArb071008.pdf (fetched). The paper reports average Sharpe about 1.1 for the ETF version (1997-2007) after 5 bps per trade, lower in the later years. Not tested here before (run 27 was stock-vs-stock pairs; runs 30/39/47 used SPY residuals as conditioners).
+Rules (primary fixed before the first run): 60-day OLS of each stock's daily returns on its sector ETF; cumulative residual X; AR(1) X' = a + bX; keep b < 0.9672; s = -(m - day's mean m)/sigma_eq, m = a/(1-b). Long stock / short beta x ETF at s < -1.25, close at s > -0.50; short stock / long ETF at s > +1.25, close at s < +0.75; trade at the close, 0.05% slip per side per leg, 30-day safety cap (ours). 126 mapped stocks, 10% x 12, 4/day, entries 2021-2025, 2026 sealed, data through 12-02. Borrow fees and dividends ignored; hedged positions would need more gross exposure than the live cap.
+| Variant (PF in % of the stock leg) | Trades | Win % | PF | Ret % | DD % | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| PRIMARY long+short, hedged | 1362 | 58.7 | 0.96 | -9.9 | 20.6 | .97/.95 | 0.94 | .97/.94/1.0/.95/.94 |
+| long side hedged | 1139 | 58.5 | 1.01 | 0.2 | 15.3 | 1.01/1.01 | 1.00 | .95/.88/1.25/1.02/1.0 |
+| short side hedged | 1456 | 57.5 | 0.99 | -3.2 | 31.1 | .83/1.30 | 1.46 | .92/.79/.78/1.14/1.46 |
+| long+short hedged, zero slippage | 1362 | 61.5 | 1.09 | 17.7 | 14.2 | 1.10/1.06 | 1.05 | 1.10/1.08/1.13/1.07/1.05 |
+| long+short hedged, entry 2.0 | 1007 | 57.2 | 1.05 | 7.8 | 15.0 | .94/1.23 | 1.09 | 1.09/.82/.93/1.37/1.09 |
+| long hedged, entry 2.0 | 671 | 59.5 | 1.13 | 15.2 | 13.0 | 1.05/1.25 | 1.13 | 1.16/.93/1.1/1.36/1.13 |
+| long+short hedged, cap 10 days | 2010 | 52.6 | 0.87 | -35.3 | 43.4 | .82/.96 | 1.11 | .85/.64/1.02/.81/1.11 |
+| long+short hedged, volume time | 1420 | 57.9 | 0.97 | -9.2 | 21.2 | .89/1.07 | 0.84 | .69/1.07/.95/1.39/.84 |
+| long+short hedged, window 120 | 915 | 57.0 | 0.85 | -29.8 | 42.6 | .84/.87 | 1.30 | .6/.91/1.11/.56/1.30 |
+| long stock only, no hedge | 1139 | 60.0 | 1.39 | 148.2 | 32.0 | 1.28/1.59 | 1.50 | 1.53/.88/1.88/1.69/1.50 |
+| long stock only, no hedge, >SMA200 | 867 | 60.9 | 1.27 | 62.1 | 18.8 | 1.08/1.53 | 1.32 | 1.11/.88/1.26/1.73/1.32 |
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| champion + primary | 1454 | 62.2 | 1.20 | 51.6 | 18.4 | 1.12/1.33 | 1.25 | 1.09/1.16/1.12/1.41/1.25 |
+| champion + long hedged | 1194 | 58.9 | 1.04 | 6.7 | 15.0 | 1.00/1.10 | 1.01 | 1.03/.85/1.16/1.19/1.01 |
+All signals, no portfolio, avg per trade after costs: long hedged -0.03% (n=2575), short hedged -0.13% (n=2869), long unhedged +0.82%.
+Placebo for the unhedged long (the big return): a random mapped stock bought and sold on the same dates averaged +0.83% vs +0.82% for the signal (beats 48% of 500 draws; 31% in 2021-23, 75% in 2024-25). It is market exposure in a survivor-picked universe, not stock selection.
+Champion conditioner (flat size; base n=189 PF 3.46 ret 38.9): keep s<-1.25 n=25 PF 5.91 ret 6.2 (complement PF 3.18); keep s<-0.5 n=79 PF 3.95 ret 19.4; rank by lowest s PF 3.30, ret 39.3, DD 3.8, 2025 1.61.
+Correlation of monthly P&L with the champion: primary -0.09, long hedged -0.02. Uncorrelated, but there is no return to diversify with.
+Caveats: single sector ETF per stock (ours, hand-mapped), no market-cap filter, today's universe, realized-only drawdown.
+Multiple comparisons: about 17 variants. The s<-1.25 conditioner (25 trades) is too small to count.
+Verdict: NOT A PROMOTION CANDIDATE. The paper's edge is absent here after costs (gross PF only 1.09). Idea CLOSED. Not added to challenger.py; no live change.
+Next run: own idea (B).
