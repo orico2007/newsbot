@@ -3392,3 +3392,28 @@ Multiple comparisons: an audit, nothing selected from it.
 Verdict: no candidate (audit). Nothing added to challenger.py; no live change.
 For the daily improvement round: treat gains from further threshold tuning as noise unless shown on new data; judge live mr results against PF about 2, not 4.
 Next run: web idea.
+
+## 2026-12-04 (run 140) - pension "rebalancing pressure": stocks lagging bonds in a 60/40 book (web idea: Harvey, Mazzoleni & Melone). Scripts: lab_rebal.py, lab_rebal2.py
+Source: https://www.edhec.edu/sites/default/files/2026-03/Scientific%20paper.%20ssrn-5122748.pdf (SSRN 5122748 / https://www.nber.org/papers/w33554 ; fetched via summary: S&P and 10-year Treasury futures 1997-09..2023-03, gross Sharpe 1.11, "close to 1" after costs). Claims unverified. Not tested before (run 126 cross-asset states, run 128 end-of-month reversal are different signals).
+Rules (fixed before the first run; the paper's calendar sign convention in the reversal day is my reading of its text): SPY and IEF daily closes, price only. Threshold = average over rebalancing bands 0..2.5% (0.1% steps) of the 60/40 book's stock weight minus 60%; position = -Threshold/1.5%. Calendar = same deviation since the last month-end; last 5 sessions position = -sign, first session of next month = +sign of 4 days earlier. Primary = average of the two, long/short SPY minus IEF, next day. Data 2020-07..2025-12 (2026 sealed). Paper sample ends 2023-03, so later data is out of sample.
+| SPY-IEF position, 1bp per leg | Ret % | DD % | Sharpe all | to 2023-03 | after 2023-03 | 2025 | 5bp Sharpe | 1 day late Sharpe |
+|---|---|---|---|---|---|---|---|---|
+| threshold | 7.4 | 12.8 | .24 | .85 | -.29 | -.09 | -.24 | -.07 |
+| calendar | 47.9 | 9.9 | .86 | .81 | .95 | -.40 | .39 | .29 |
+| combined (primary) | 27.2 | 6.3 | .81 | 1.07 | .51 | -.31 | .21 | .20 |
+By year (combined Sharpe) 2020..2025: 1.1 / 0.5 / 1.4 / 1.8 / 0.5 / -0.3. Circular-shift placebo: 100% all, 98% after 2023-03. SPY-only: long/short Sharpe .57; "1 + position, clipped 0..1" 1.00 vs buy-and-hold .90. Champion + 0.25 x spread (monthly): return 52.0 vs 44.0, DD 3.1 vs 1.9, Sharpe 1.88 vs 1.76 (correlation .17); needs a bond short and fades with costs and a one-day delay.
+Conditioner of the live setup (state at the signal day's close; "on" = threshold < 0, stocks underweight). 10% x 12, 4/day, 2021-25:
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| size 1.25 on / 0.75 off | 189 | 76.7 | 4.97 | 47.8 | 2.0 | 2.53 | 10.14/.20/5.58/12.16/2.53 |
+| same, as a 4th flag inside the live 0.5-1.5 clip | 189 | 76.7 | 4.64 | 43.1 | 1.8 | 2.51 | 8.2/.20/4.25/11.98/2.51 |
+| size tilt using the PREVIOUS close's state | 189 | 76.7 | 4.03 | 34.7 | 2.4 | 2.01 | 8.13/.20/3.84/9.72/2.01 |
+| clipped 4th flag, previous close | 189 | 76.7 | 4.00 | 34.2 | 2.1 | 2.05 | 7.0/.20/3.39/10.58/2.05 |
+| only trade when on | 62 | 83.9 | 6.87 | 19.1 | 1.5 | 3.86 | 91(13)/-/8.69/11.9/3.86 |
+| only trade when off | 135 | 72.6 | 2.38 | 17.4 | 3.2 | 0.76 | 2.37/.12/1.28/11.98/0.76 |
+Robustness (added after seeing the table): champion's taken trades on/off PF 10.78 (55) / 2.64 (134), same direction before and after 2023-03; circular-shift placebo on the taken trades beats 99.8% (no portfolio limits 97.4%); month bootstrap share<=0 .004. Random slot priority (300 draws): PF gain +9..+18%. Other bond leg TLT / SHY similar; LQD or no bond leg weaker. Plain "SPY/IEF 10d change < 0" does about as well (tilt PF 5.11 on all signals).
+Against it: (1) on ALL signals the gap is small (PF 3.39 vs 2.86, month bootstrap share<=0 .20); repeat signals on already-held names show the opposite. (2) With the previous close's state the effect vanishes (on PF 2.56 vs off 4.61): it lives in the signal day's own move, while the live bot decides about 15 minutes before that close and the paper's effect should not be that knife-edge. (3) The clipped version, the one that could be implemented, returns LESS than the champion (43.1 vs 45.4). (4) About 40 variants here after ~139 earlier runs.
+Verdict: NOT A PROMOTION CANDIDATE. WATCH ITEM only. The unclipped tilt passes the mechanical rule, but not "clearly beats": the implementable and lagged forms fail. Standalone spread: not a candidate (shorting, cost- and delay-sensitive, 2025 negative). Not added to challenger.py; no live change.
+Pre-registered follow-up (one time, a later run): on 2026 champion trades, compare "threshold < 0 at the signal close" on vs off, and the x1.25/0.75 tilt, same-day and previous-close; drop the idea unless same-day "on" beats "off" in average % per trade.
+Next run: own idea (B).
