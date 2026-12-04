@@ -3285,3 +3285,31 @@ Rule and pass test frozen as pre-registered in run 134 (flat size; >= 15 skipped
 Skipped signals: 28, average +0.97% per trade (needed below zero).
 Verdict: FAIL. The skipped trades made money in 2026 and skipping them lowers return. Idea CLOSED; do not re-tune. Not added to challenger.py; no live change. Variants: 1 (pre-registered).
 Next run: web or own idea.
+
+## 2026-12-04 (run 136) - per-stock dynamic volume-return relation: do heavy-volume moves in this stock reverse or continue? (web idea: Llorente, Michaely, Saar & Wang, RFS 2002). Script: lab_lmsw.py
+Sources: https://archive.nyu.edu/jspui/bitstream/2451/26698/1/FIN-00-032.pdf (fetched), https://www.nber.org/papers/w8312 (fetched, abstract). The paper explains return autocorrelation (NYSE/AMEX, 1993-98), it is not a trading backtest. Not tested here before.
+Rules (primary fixed before the first run): per stock, OLS R[t+1] = c0 + c1*R[t] + c2*R[t]*V[t] on the last 250 days up to the signal; V = ln(volume) minus its prior 200-day mean (log volume instead of turnover: no share counts). PRIMARY: keep live signals only if c2 < 0. Sleeve: close down >= 1.5 x 60d stdev on V>0, SPY>200d, c2<0, hold 5, 4 ATR stop. 10% x 12, 4/day, entries 2021-2025, 2026 sealed, 0.05% slip, data through 12-02.
+Coverage limit: the cache starts 2020-07, so 250+200 days leaves no c2 before 2022 (49 of 302 live-like signals lack it); the short warm-up rows were added after the first run to cover 2021.
+Premise check (all stocks, heavy-volume falls, forward return minus same-day all-stock mean): 5d excess c2<0 vs >=0: 2020-23 -0.21% vs +0.08%; 2024-25 +0.05% vs +0.07%. The expected bounce edge for c2<0 is not there. c2 itself barely persists: correlation with the next non-overlapping year 0.08 (market-excess returns 0.10).
+| Variant | Trades | Win % | PF | Ret % | DD % | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (all signals) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| champion, signals with c2 only | 154 | 76.6 | 3.95 | 35.1 | 2.5 | 3.95/3.95 | 2.02 | -/-/3.95/12.19/2.02 |
+| keep c2<0 (PRIMARY) | 95 | 75.8 | 3.16 | 17.0 | 3.0 | 4.34/2.89 | 1.45 | -/-/4.34/8.01/1.45 |
+| complement c2>=0 | 78 | 75.6 | 3.97 | 16.9 | 2.0 | 1.72/6.52 | 2.99 | -/-/1.72/36.2/2.99 |
+| size 1.25x c2<0 else 0.75x | 154 | 76.6 | 3.62 | 34.4 | 3.4 | 3.93/3.54 | 1.84 | -/-/3.93/10.4/1.84 |
+| rank by most negative c2 | 158 | 77.8 | 4.20 | 38.3 | 2.5 | 4.47/4.13 | 2.02 | -/-/4.47/13.6/2.02 |
+| c2 below that day's median | 86 | 74.4 | 2.90 | 14.0 | 3.0 | 5.72/2.44 | 1.43 | -/-/5.72/6.04/1.43 |
+| predicted next day > 0 | 64 | 73.4 | 2.41 | 7.7 | 2.7 | 1.45/2.91 | 1.52 | -/-/1.45/32.6/1.52 |
+| market-excess c2<0 | 86 | 76.7 | 2.91 | 14.1 | 3.0 | 4.68/2.54 | 1.07 | -/-/4.68/7.76/1.07 |
+| window 125 (vol mean 200), c2<0 | 94 | 77.7 | 4.24 | 21.8 | 2.4 | 4.67/4.02 | 1.07 | -/-/2.83/14.3/1.07 |
+| window 375, c2<0 | 91 | 76.9 | 4.15 | 17.1 | 1.3 | 3.70/4.37 | 2.43 | -/-/3.7/7.5/2.43 |
+| short warm-up 125/60, c2<0 | 110 | 80.0 | 4.90 | 26.6 | 2.4 | 6.24/4.19 | 1.08 | 24.9/-/3.22/14.6/1.08 |
+| short warm-up 250/60, c2<0 | 97 | 73.2 | 3.20 | 19.1 | 2.7 | 4.36/2.87 | 1.34 | -/.43/3.18/8.65/1.34 |
+| sleeve c2<0 | 1009 | 51.0 | 1.16 | 26.8 | 14.5 | 1.39/1.07 | 1.03 | -/0.0/1.46/1.11/1.03 |
+| sleeve control c2>=0 | 914 | 51.1 | 1.09 | 13.1 | 15.5 | 1.14/1.08 | 0.95 | -/0.0/1.17/1.22/.95 |
+| sleeve control, no c2 filter | 1288 | 50.2 | 1.07 | 12.1 | 21.9 | 1.26/.99 | 0.88 | -/0.0/1.33/1.09/.88 |
+| champion + sleeve c2<0 | 1093 | 53.2 | 1.25 | 46.1 | 14.8 | 1.55/1.13 | 1.05 | 7.63/.02/1.47/1.21/1.05 |
+Multiple comparisons: about 17 variants. The two rows with higher PF than their reference (125/60: 4.90, ranking tweak) keep or return less money and 125/60 flips to the opposite result at 250/60: noise.
+Verdict: NOT A PROMOTION CANDIDATE. PRIMARY fails (lower PF, half the return, worse 2025). The sleeve is weak and drags the combined PF from 4.22 to 1.25. Idea CLOSED. Not added to challenger.py; no live change.
+Next run: own idea (B).
