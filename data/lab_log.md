@@ -3417,3 +3417,22 @@ Against it: (1) on ALL signals the gap is small (PF 3.39 vs 2.86, month bootstra
 Verdict: NOT A PROMOTION CANDIDATE. WATCH ITEM only. The unclipped tilt passes the mechanical rule, but not "clearly beats": the implementable and lagged forms fail. Standalone spread: not a candidate (shorting, cost- and delay-sensitive, 2025 negative). Not added to challenger.py; no live change.
 Pre-registered follow-up (one time, a later run): on 2026 champion trades, compare "threshold < 0 at the signal close" on vs off, and the x1.25/0.75 tilt, same-day and previous-close; drop the idea unless same-day "on" beats "off" in average % per trade.
 Next run: own idea (B).
+
+## 2026-12-04 (run 141) - one-time 2026 check of run 140's watch item: bigger size when stocks lag bonds (own follow-up). Script: lab_rebal26.py
+Sources: none new (idea source in run 140). Run 140 used the web, so this is the own-idea turn.
+Rule (pre-registered by run 140, one time): on 2026 champion trades compare "threshold < 0 at the signal close" on vs off, and the x1.25/0.75 tilt, same-day and previous-close; drop unless same-day "on" beats "off" in average % per trade. 10% x 12, 4/day; data through 12-02. 2021-25 numbers reproduce run 140.
+| 2026 | Trades | Win % | PF | Avg % (flat) | Ret % | DD % |
+|---|---|---|---|---|---|---|
+| champion (live tilt) | 65 | 75.4 | 4.09 | | 15.8 | 1.1 |
+| champion (flat) | 65 | 75.4 | 3.67 | | 14.4 | 0.7 |
+| same-day on (stocks lag) | 16 (9 days) | 68.8 | 4.17 | +2.18 | | |
+| same-day off | 49 (34 days) | 77.6 | 3.54 | +2.05 | | |
+| previous-close on | 6 (5 days) | 66.7 | 2.98 | +1.62 | | |
+| previous-close off | 59 | 76.3 | 3.75 | +2.12 | | |
+| champion + same-day tilt (avg size x0.87) | 65 | | 4.17 | | 14.1 | 0.9 |
+| champion + previous-close tilt (avg size x0.80) | 65 | | 4.05 | | 12.3 | 0.8 |
+Day bootstrap of the same-day on-off gap (diagnostic, added after the verdict): 2021-25 +1.96% (5..95% +0.84..+3.06, share<=0 0.00); 2026 +0.13% (-2.23..+2.48, share<=0 0.46).
+Verdict: by the letter of the pre-registered rule it SURVIVES (+2.18 vs +2.05), but this is NO CONFIRMATION: the gap shrank from about 2.0 points to 0.13, a coin flip on 9 signal days; win rate is lower when on; the previous-close form again points the wrong way; the tilted book returns less than the champion (14.1 vs 15.8), so it fails the promotion rule. NOT A PROMOTION CANDIDATE. I CLOSE the idea: 2026 is now used for it, and nothing implementable remains. Lesson for future follow-ups: pre-register a minimum margin and trade count, not only the sign.
+Nothing added to challenger.py; no live change.
+Variants: 1 pre-registered comparison (plus the 3 secondary forms it listed).
+Next run: web idea.
