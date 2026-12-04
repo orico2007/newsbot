@@ -3247,3 +3247,31 @@ PF per year, portfolio: 2021 1.64 / 2022 1.27 / 2023 1.84 / 2024 1.17 / 2025 1.6
 Verdict: FAIL on both conditions (the all-signal PF 1.29 is also under 1.3). Idea CLOSED: do not re-tune it and do not buy earnings dates for it on this evidence. Not added to challenger.py; no live change. The champion was not printed for 2026. 2026 is now used up for this rule family.
 Variants: 1 (pre-registered).
 Next run: web idea.
+
+## 2026-12-04 (run 134) - classic market-timing signals as conditioners of the live setup: IBD distribution days, follow-through day, Zweig breadth thrust (web idea). Script: lab_distdays.py
+Sources (rules only; no claimed result trusted): https://www.luxalgo.com/library/concept/distribution-days/ , https://www.luxalgo.com/library/concept/follow-through-day/ (both fetched). Breadth-thrust levels are Zweig's well-known 0.40 / 0.615 within 10 days (search hits only, not fetched). Not tested before: run 57 used only the signal day's SPY volume.
+Rules (fixed before running): distribution day = SPY close down >=0.2% on higher volume than the day before, counted 25 sessions, dropped once SPY closes 5% above that close. PRIMARY: skip live signals when the count at the signal close is >=5. Follow-through (FTD): correction starts at close 7% under the 63d high close; ends on rally day 4+ with +1.25% on higher volume; a close under the rally low restarts it. Thrust: 10d EMA of the advancing share of the cached stocks (not NYSE) from <0.40 to >0.615 within 10 days; flag the next 63 sessions. Live signal set, 10% x 12, 4/day, 2021-2025, 2026 sealed, data through 12-02.
+Caveats: SPY volume is the feed's partial volume, not consolidated (a second run used the universe's summed dollar volume); cached history effectively starts 2020-07-27; 189 trades; 2022 has 3.
+| Variant (size tilt) | Trades | Win % | PF | Ret % | DD % | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| skip count>=5 (PRIMARY) | 78 | 89.7 | 6.24 | 17.9 | 2.5 | 165/3.04 | 1.48 | 66/-/534/9.73/1.48 |
+| half size when count>=5 | 189 | 76.7 | 4.63 | 30.8 | 2.4 | 7.45/3.69 | 1.87 | 9.85/.20/7.08/11.51/1.87 |
+| skip count>=3 | 16 | 87.5 | 7.24 | 1.5 | 0.2 | 102/1.71 | none | -/-/99/1.19/- |
+| skip count>=4 | 45 | 88.9 | 2.14 | 3.3 | 2.5 | 266/0.91 | 0.14 | -/-/188/7.22/.14 |
+| skip count>=6 | 114 | 83.3 | 5.76 | 31.3 | 2.5 | 9.69/4.74 | 1.73 | 4.71/.20/167/11.9/1.73 |
+| skip count>=5, universe $ volume | 106 | 80.2 | 3.94 | 19.7 | 2.4 | 5.02/3.48 | 2.00 | 1.45/.20/11.6/7.5/2.00 |
+| skip FTD correction | 189 | 76.7 | 4.22 | 45.4 | 2.5 | same | 2.02 | same |
+| skip 63d after a thrust | 148 | 77.7 | 4.19 | 35.2 | 2.5 | 7.76/3.15 | 2.02 | 7.63/.20/10.87/12.05/2.02 |
+| POST-HOC skip count>=7 | 146 | 81.5 | 5.34 | 37.3 | 2.4 | 6.51/4.89 | 2.07 | 4.71/.20/12.05/13.1/2.07 |
+| POST-HOC skip count>=8 | 172 | 79.7 | 5.14 | 46.0 | 2.4 | 6.21/4.73 | 2.52 | 6.52/.20/7.37/12.19/2.52 |
+| POST-HOC skip count>=9 | 184 | 76.6 | 4.51 | 46.0 | 2.4 | 4.64/4.44 | 2.33 | 7.63/.20/3.69/12.19/2.33 |
+Findings:
+- PRIMARY fails: higher PF (flat size 6.52 vs 3.46, above 99% of random day-thinnings) but return falls to under half, 2025 is worse, and 4+ vs 5+ swings PF 2.14 / 6.24, so the threshold is not stable. As a SPY timer the count is useless 2020-07..2025: SPY's 10d and 21d forward returns were HIGHER after count>=5 (0.71 / 1.53%) than on average (0.59 / 1.22%), and sitting out lost most of the return (14.5% vs 110.8%).
+- Inside the live signals the weak spot is a very high count: flat size, count 8 n=23 PF 0.21, avg -2.63%; count 9 n=9 PF 0.86. Almost all of it is two episodes, Sep 2023 and Feb-Mar 2025.
+- FTD is redundant: not one of the 302 live-like signals falls in a "correction" state (the stock trend and z filters already exclude them).
+- Thrust: no effect (flagged PF 4.34 vs 4.19 rest; all trades 2023-24).
+Multiple comparisons: about 30 variants including definition neighbours (drop .1/.4, window 20/30, no 5% expiry). skip>=8 was picked AFTER seeing the per-count table.
+Verdict: NOT A PROMOTION CANDIDATE. skip>=8 also misses the bar (2021 is worse, 2024 only ties) and rests on two episodes. WATCH only. Nothing added to challenger.py; no live change.
+Pre-registered one-time 2026 check for a later run, rule frozen (drop 0.2, window 25, expiry 5%, skip count>=8, flat size): pass only if 2026 has >=15 skipped signals, their avg trade is below zero, and the kept list's PF beats the champion's. Fewer than 15 skipped = inconclusive, close it.
+Next run: own idea (B), or that one-time 2026 check.
