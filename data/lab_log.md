@@ -3512,3 +3512,29 @@ Conditioner (champion, flat size): every champion stock signal already has MAD >
 Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter. The sleeve is indistinguishable from random picking here and much worse than the champion on PF, drawdown and 2025; adding it multiplies drawdown about 6-7x for almost no extra return. Limits: 126 large caps with survivorship, long-only, 4.5 years; this does not refute the published long-short result. Idea CLOSED. Not added to challenger.py; no live change.
 Variants: 1 primary + 3 secondary + 3 controls + 1 combination + 4 conditioner splits, after about 143 earlier runs.
 Next run: own idea (B).
+
+## 2026-12-05 (run 145) - left-tail risk / "left-tail momentum": sleeve and conditioner (web idea: Atilgan, Bali, Demirtas & Gunaydin). Script: lab_lefttail.py
+Sources: https://alphaarchitect.com/left-tail-risk-and-left-tail-momentum/ (fetched) and https://research.sabanciuniv.edu/id/eprint/41624/ (abstract only). The paper itself was not read. Claim there (unverified): stocks with high left-tail risk earn lower later returns (long-short alpha -0.94% a month), driven by the SHORT side, stronger after recent large losses. Not tested here before (run 76 tested kurtosis and worst-day/sigma on dips).
+Rules (fixed before the first run; the VaR1 definition is the usual one from memory): VaR1 = minus the 1st percentile of the last 250 daily returns (min 120). TAILX = VaR1 / stdev of the same returns. RECENT = a daily loss worse than the VaR1 of 42 sessions ago within the last 21; PERSIST = in both the last 21 and the 21 before. Sleeve S (primary) = lowest VaR1 decile at month-end, hold to next month-end, 4 ATR stop, SPY>200d, 10% x 10. Conditioner: skip champion signals by rank among all 126 stocks. Formations 2021-01 to 2025-11, exits through 2025; 2026 sealed. L12 = 2025. Data through 12-02.
+Next-month return minus equal-weight universe, % per month: high VaR1 decile +0.56 (t 0.4) in 2021-23, +2.12 (t 1.6) in 24-25; low VaR1 decile -0.67 / -0.78. The OPPOSITE sign to the claim (not significant; today's-survivor large caps flatter the risky names). TAILX and breach flags: signs flip or near zero, all |t| <= 1.5.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81 / 3.92 | 7.63/.20/3.95/12.19/1.94 |
+| S low VaR1 decile | 442 | 50.0 | 1.14 | 12.2 | 15.0 | 1.03 | 1.07 / 1.24 | 1.55/.18/.93/1.40/1.03 |
+| V1 low TAILX decile | 460 | 48.9 | 1.08 | 12.0 | 34.5 | 0.97 | 0.85 / 1.39 | 1.23/.15/.86/1.91/.97 |
+| C high VaR1 decile (control) | 392 | 49.7 | 1.04 | 5.3 | 51.2 | 1.20 | 0.84 / 1.42 | .92/.11/1.31/1.64/1.20 |
+| C high TAILX decile (control) | 465 | 49.0 | 1.09 | 11.5 | 28.0 | 1.20 | 1.08 / 1.11 | 2.13/.34/.82/1.04/1.20 |
+| champion + S (shared 12 slots) | 362 | 65.5 | 2.10 | 57.7 | 4.9 | 1.90 | 1.68 / 2.60 | 2.04/.32/1.73/3.53/1.90 |
+Placebo (300 random books, same months and counts): S PF beats 36% (median 1.18), return beats 20% (median 26.2). S is worse than random picking.
+Champion + S returns more (57.7 vs 44.4) only because it adds exposure from a sleeve that is below random; PF halves and DD doubles.
+Conditioner (flat size; all signals 186 trades PF 3.44, ret 38.1):
+| Filter | Trades | PF | Ret % | DD % | 2025 PF | PF 21-23 / 24-25 | all-signal avg of the SKIPPED |
+|---|---|---|---|---|---|---|---|
+| skip VaR1 rank >= 0.8 | 105 | 3.02 | 14.5 | 1.8 | 2.95 | 1.48 / 4.80 | +1.61% (n=140) |
+| skip TAILX rank >= 0.8 | 167 | 3.11 | 32.3 | 3.7 | 1.25 | 2.90 / 3.24 | +1.05% (n=26) |
+| skip RECENT breach | 165 | 3.55 | 33.0 | 2.5 | 2.59 | 2.59 / 4.46 | +1.61% (n=34) |
+| skip PERSIST breach | 186 | 3.44 | 38.1 | 2.5 | 1.90 | unchanged | only 2 signals |
+Placebos (500 random thinnings of the same size): no filter is outside chance in the good direction in both windows; skipping high VaR1 beats only 3% of random thinnings in 2021-23.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter; the published effect does not appear in this universe (long-only, 126 survivor large caps, under 5 years, so this does not refute the paper). Idea CLOSED. Not added to challenger.py; no live change.
+Variants: 1 primary sleeve + 1 secondary + 2 controls + 1 combination + 4 conditioners, after about 144 earlier runs; nothing selected.
+Next run: own idea (B).
