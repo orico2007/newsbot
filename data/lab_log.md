@@ -3559,3 +3559,30 @@ Variants: 6 portfolio rows, 1 real-date subset, 1 placebo; no parameter searched
 Verdict: NOT A PROMOTION CANDIDATE and not added to challenger.py (it is about a live safety rule, not a new strategy). No live file changed. No live earnings block appears in data/journal.csv so far.
 ACTION ITEM FOR THE DAILY ROUND (medium): do not drop the rule on this evidence. First get real dates for all stocks: the Nasdaq calendar URL in earnings.py takes a date, so a dispatch-only GitHub Actions job could cache 2021-2025 (about 1,300 weekday requests; historical coverage and timing field unverified). Then re-run lab_earnrule.py with them, comparing: both rules / no entry blackout for mr_* / blackout of 0 days. Pre-register that before looking.
 Next run: web idea, or this re-run if real dates have been cached.
+
+## 2026-12-05 (run 147) - intraday volatility breakout, Larry Williams style (web idea). Script: lab_lwbreak.py
+Sources: https://www.snappchart.app/blog/strategy-playbooks/larry-williams-trading-strategy (buy stop = open + k x prior-day range, k 0.25-0.5, not official; stop/exit unspecified) and https://mistakesoninvesting.substack.com/p/intraday-volatility-breakouts-an (open +/- 0.4 x ATR5, exit at close, 6 ETFs, 1-minute IEX data; claims PF 1.24-1.42 a year 2021-25, 0.93 in 2026, unverified). Not tested here before.
+Rules (fixed before the first run): long only; buy stop at today's open + k x (prior range, or prior ATR5); filled if the day's high reaches it; sell at the same close (V2: next open). Stock close > SMA200 and SPY > SMA200 on the prior close. No protective stop (daily bars cannot order stop vs entry). Slot order is unknowable from daily bars: random, median of 100 orderings. 126 stocks, entries 2021-05 to 2025, 2026 sealed. L12 = 2025. Data through 12-02.
+All signals, flat, 0.05% slippage each side:
+| Variant | Signals | Win % | PF | Avg % | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|
+| P 0.5 x range, exit close | 33,168 | 46.3 | 0.86 | -0.063 | .83/.60/.94/.87/.86 |
+| V1 0.4 x ATR5, exit close | 35,924 | 46.3 | 0.87 | -0.059 | .85/.64/.95/.86/.88 |
+| V2 0.5 x range, exit next open | 33,155 | 48.7 | 0.99 | -0.006 | 1.01/.59/.95/1.07/1.01 |
+| V3 P after an NR7 day | 6,828 | 48.2 | 0.96 | -0.018 | .99/.62/1.10/1.02/.80 |
+| V5 P, vol60>=1.75% stocks | 13,704 | 47.8 | 0.93 | -0.042 | .95/.60/1.03/.90/.93 |
+| control: open->close every day, no trigger | 76,006 | 47.6 | 0.85 | -0.087 | .87/.64/.93/.82/.85 |
+Slippage per side (P / V1 PF): 0% 1.09 / 1.10; 0.02% 0.99 / 1.00; 0.05% 0.86 / 0.87; 0.10% 0.68 / 0.69; 0.20% 0.43 / 0.44. Averaged by day, the gross (0% slippage) result is already slightly negative (-0.045% / -0.043%, t -2.1).
+| Portfolio 10% x 12, 4/day | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P | 3,534 | 43.3 | 0.70 | -41.4 | 41.5 | 0.73 | .67/.74 | .67/.55/.70/.74/.73 |
+| V1 | 3,540 | 43.2 | 0.72 | -39.6 | 39.9 | 0.73 | .71/.72 | .69/.67/.73/.72/.73 |
+| V2 | 3,530 | 46.5 | 0.85 | -27.9 | 30.1 | 0.88 | .79/.92 | .86/.56/.79/.95/.88 |
+| V3 | 2,928 | 46.3 | 0.83 | -20.2 | 21.4 | 0.71 | .88/.80 | .92/.56/.92/.87/.71 |
+| V5 | 3,494 | 43.4 | 0.71 | -49.4 | 49.9 | 0.73 | .71/.70 | .74/.51/.73/.68/.73 |
+Combined with the champion (separate capital, daily realized returns): champion ret 44.3, DD 2.5; + P ret -14.5, DD 19.8; + V1 -11.9 / 15.7; + V2 3.3 / 11.6. Daily correlation 0.01-0.08: uncorrelated, but a losing stream.
+Reading: the breakout trigger adds a few hundredths of a percent per trade at most over just holding open to close, far less than any realistic cost, and buy stops usually slip more than the 0.05% assumed. A 4-a-day cap turns it into about 3,500 trades, which compounds the loss. The ETF claim was not reproducible: the cache holds no index ETFs and has no intraday bars; the claim also uses shorts and a stop at the open. IEX daily opens/highs are an approximation of the consolidated tape.
+Verdict: NOT A PROMOTION CANDIDATE. Idea CLOSED for single stocks on daily bars. Nothing added to challenger.py; no live change.
+Variants: 5 rules + 1 control + 5 slippage levels, after about 146 earlier runs; nothing selected.
+Next run: own idea (B).
