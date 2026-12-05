@@ -3607,3 +3607,39 @@ Conditioner on champion signals (flat size; all 186 trades PF 3.44, ret 38.1): k
 Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter. Pooled price-shape matching finds nothing usable on these large caps. Idea CLOSED for this form (daily returns only; adding volume or market state would be a new, larger search with high overfit risk). Not added to challenger.py; no live change.
 Variants: 1 primary + 5 secondary + 1 control + 1 combination + 2 conditioners, after about 147 earlier runs; nothing selected.
 Next run: web idea (A).
+
+## 2026-12-05 (run 149) - Williams VIX Fix, a synthetic per-stock "fear spike" (web idea). Script: lab_wvf.py (`followup()` = section C)
+Sources: https://github.com/czarcrab/tv-indicators-strategies/blob/master/CM_Williams_Vix_Fix.tv (formula, defaults) and https://in.tradingview.com/script/wYbPyvTV-Williams-Vix-Fix-Bottoms-and-Tops/ (no backtest claims). Also read, not usable: a paywalled SPY volatility page and a crypto script with no results. Not tested here before.
+Rules (sections A and B fixed before the first run): WVF = (highest close 22 - low) / highest close 22 x 100; spike = WVF >= SMA20 + 2 stdev(20) or >= 0.85 x highest WVF(50). P (primary): spike day, close > SMA200, SPY>200d, exit close > prior high, max 7, 4 ATR stop, rank WVF/upper band, 10% x 12, 4/day. 126 stocks, entries/exits through 2025, 2026 sealed. L12 = 2025. Data through 2026-12-02.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P spike day | 2,231 | 64.9 | 1.05 | 12.0 | 15.0 | 1.05 | 1.01/1.09 | 1.15/.31/1.10/1.11/1.05 |
+| V1 first day after the spike | 1,898 | 68.8 | 1.21 | 46.2 | 12.6 | 1.44 | 1.15/1.26 | 1.43/.26/1.23/1.16/1.44 |
+| V2 P, hold 20, time exit | 584 | 50.7 | 1.18 | 33.2 | 21.2 | 1.57 | 1.12/1.47 | 1.80/.34/1.12/1.07/1.57 |
+| V3 P, close>SMA50>SMA200 | 1,540 | 64.0 | 1.00 | -1.4 | 17.3 | 0.81 | 0.98/1.02 | 1.13/.26/1.15/1.19/.81 |
+| V4 P, vol60>=1.75% | 1,222 | 68.1 | 1.25 | 49.9 | 15.1 | 0.88 | 1.43/1.13 | 1.77/.31/1.58/1.41/.88 |
+| V5 SPY spike: any stock >SMA200 | 448 | 70.1 | 1.42 | 22.3 | 10.8 | 0.85 | 1.33/1.50 | 3.62/.18/1.01/2.39/.85 |
+| champion + P (shared slots) | 2,248 | 65.1 | 1.10 | 25.1 | 14.6 | 1.09 | 1.02/1.15 | 1.21/.30/1.09/1.21/1.09 |
+| champion + V4 (shared slots) | 1,245 | 67.9 | 1.30 | 60.7 | 16.3 | 0.89 | 1.44/1.19 | 1.78/.28/1.61/1.55/.89 |
+Placebo (300 random books, same days/counts, stocks > SMA200): P PF 1.05 beats 38% (median 1.07), return beats 38%. Mark-to-market: champion ret 44.0 / DD 2.8, P 6.0 / 13.8, both 18.0 / 13.8. Monthly corr champion~P 0.24, P~SPY 0.57. 215 of 299 champion signals are also P signals.
+B. Champion signals split (flat size; all 186 trades PF 3.44, ret 38.1):
+| Subset | Trades | PF | Ret % | PF 2021-23 / 24-25 | L12 | vs 500 random thinnings (PF / ret) |
+|---|---|---|---|---|---|---|
+| stock in spike | 140 | 4.36 | 34.2 | 7.22/3.57 | 1.47 | 97% / 96% |
+| stock not in spike | 60 | 2.21 | 6.4 | 1.09/5.89 | 13.38 | 19% / 5% |
+| SPY in spike | 82 | 5.62 | 22.5 | 4.61/6.22 | 2.89 | 99% / 97% |
+| SPY not in spike | 118 | 2.37 | 15.3 | 2.17/2.53 | 1.07 | 2% / 1% |
+C. SPY-spike SIZE flag on top of the live tilt (added AFTER seeing B, so not pre-registered):
+| Variant | PF | Ret % | DD % | avg size | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|
+| champion | 4.20 | 44.4 | 2.5 | 0.96 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| 1.25/0.75, clip 0.5-1.5 | 4.46 | 41.7 | 1.8 | 0.89 | 4.56/4.41 | 8.28/.20/3.37/12.04/2.23 |
+| 1.25/0.75, no clip | 4.81 | 46.6 | 1.9 | 0.92 | 5.28/4.60 | 10.12/.20/3.77/12.73/2.32 |
+| 1.15/0.85, clipped | 4.35 | 42.8 | 2.0 | 0.92 | 4.67/4.19 | 7.99/.20/3.60/12.10/2.10 |
+| control: SPY 20d drawdown<=-2% instead | 4.45 | 42.6 | 1.8 | 0.91 | 4.73/4.32 | 8.20/.33/3.59/11.52/2.37 |
+8 indicator neighbours (clipped): PF 4.18-4.58, return 37.0-43.9, so none beats champion return. Placebo (1000 day shuffles of the flag): PF beats 92.5%, return 91.3%.
+Reading: as a stock strategy the VIX Fix spike is just a weak "buy the dip" with no edge over random uptrending stocks. As a champion conditioner it points the same way as earlier findings: buy harder when the whole market is washed out (live already sizes on SPY IBS, dispersion, SPY volume; spike days already get 1.04 vs 0.88 size, 63% of them also have SPY 20d drawdown <= -2%). The size flag adds about what the plain drawdown flag of runs 62-63 adds, which was not promoted. The no-clip row passes the formal criteria (PF, return, L12, all non-2022 years except 2023), but it is post hoc, one of 12 tilt variants, gets there by allowing larger single positions (up to 1.875x) and its 2023 is worse. Do not count it as a clear win.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Sleeve idea CLOSED. WATCH ITEM only: SPY-spike size flag; if checked on sealed 2026, check once, clipped 1.25/0.75 and the stock-count of flagged trades, decided in advance (expect very few trades).
+Variants: 6 sleeves + 2 combinations + 4 conditioners + 11 tilt rows + 1 control, after about 148 earlier runs.
+Next run: own idea (B).
