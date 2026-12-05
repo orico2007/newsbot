@@ -209,7 +209,10 @@ class Engine:
         if _COMPLETED_DEAL.search(headline or ""):
             self._j(now, sym, headline, v, strategy, side, "blocked", "completed M&A: the deal is already priced in (and a target stops trading)"); return
         try:
-            a0 = self.b.asset(sym)
+            try: a0 = self.b.asset(sym)
+            except Exception as e:      # foreign tickers (ZAB, VSVS, IMB...) are simply unknown to Alpaca: not an error
+                if getattr(getattr(e, "response", None), "status_code", None) != 404: raise
+                self._j(now, sym, headline, v, strategy, side, "blocked", "not listed on Alpaca (unknown asset)"); return
             if a0.get("tradable") is False or a0.get("status") == "inactive":
                 self._j(now, sym, headline, v, strategy, side, "blocked", "asset not tradable/active (delisted or acquired)"); return
             price, prev, adv = self.b.snapshot(sym)

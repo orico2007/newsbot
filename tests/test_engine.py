@@ -130,3 +130,20 @@ def test_non_us_ticker_blocked_not_error(mk, tmp_path):
     assert not b.orders
     t = journal_text(tmp_path)
     assert "NBG6" not in t or ("not a US ticker" in t and "error" not in t)
+
+def test_unknown_alpaca_asset_blocked_not_error(mk, tmp_path):
+    import requests
+    b, e = mk()
+    def asset(sym):
+        r = requests.Response(); r.status_code = 404
+        raise requests.HTTPError("404 Client Error: Not Found", response=r)
+    b.asset = asset
+    e.step(); t = journal_text(tmp_path)
+    assert not b.orders and "not listed on Alpaca" in t and ",error," not in t
+
+def test_other_asset_lookup_failure_still_error(mk, tmp_path):
+    b, e = mk()
+    def asset(sym): raise TimeoutError("read timed out")
+    b.asset = asset
+    e.step()
+    assert not b.orders and ",error," in journal_text(tmp_path)
