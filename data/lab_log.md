@@ -3586,3 +3586,24 @@ Reading: the breakout trigger adds a few hundredths of a percent per trade at mo
 Verdict: NOT A PROMOTION CANDIDATE. Idea CLOSED for single stocks on daily bars. Nothing added to challenger.py; no live change.
 Variants: 5 rules + 1 control + 5 slippage levels, after about 146 earlier runs; nothing selected.
 Next run: own idea (B).
+
+## 2026-12-05 (run 148) - nearest-neighbour "analog" matching of recent price shapes (own idea). Script: lab_knn.py
+Sources: none (own idea). Not tested here before (no analog / nearest-neighbour entry in the log).
+Rules (fixed before the first run): shape = last 10 daily log returns / stdev of the last 60. Target = next 5-session return minus the equal-weight mean of all stocks that day. At the start of each month the library holds every (stock, day) whose target was already known (15,827 rows in 2021-05, 160,434 by 2025-12); prediction = mean target of the 200 closest shapes. Sleeve P (primary): prediction >= +0.5%, buy at that close, rank by prediction, hold 5, 4 ATR stop, SPY>200d, 10% x 12, 4/day. 126 stocks, entries/exits 2021-05..2025, 2026 sealed. L12 = 2025. Data through 12-02.
+Forecast skill (daily rank correlation, prediction vs realized 5d excess): P -0.003 (2021-23) / -0.004 (2024-25); k=50 +0.002 / +0.004; 5-day shape +0.002 / +0.009. No yearly value above +0.013. There is essentially none.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P | 2,131 | 51.3 | 0.98 | -8.8 | 34.3 | 0.93 | 1.02/0.94 | 1.25/.26/1.26/.95/.93 |
+| V1 prediction >= 1.0% | 288 | 53.1 | 1.13 | 5.6 | 7.5 | 1.23 | 1.17/1.07 | 2.01/.19/1.24/.94/1.23 |
+| V2 k=50 | 2,179 | 50.7 | 1.05 | 13.6 | 40.6 | 1.13 | 0.91/1.19 | 1.28/.11/1.20/1.24/1.13 |
+| V3 5-day shape | 2,158 | 51.2 | 1.05 | 14.6 | 32.1 | 1.28 | 0.97/1.17 | 1.17/.40/1.03/1.02/1.28 |
+| V4 P + close>SMA50>SMA200 | 1,672 | 52.0 | 1.00 | -2.1 | 32.9 | 1.15 | 0.94/1.06 | 1.32/.41/.85/.99/1.15 |
+| V5 P without SPY gate | 2,757 | 52.6 | 1.05 | 23.0 | 33.4 | 1.08 | 1.08/1.02 | 1.25/.87/1.30/.96/1.08 |
+| control: plain 5d reversal, same count per day | 1,929 | 50.3 | 1.06 | 15.0 | 26.4 | 1.40 | 1.01/1.11 | 1.15/.29/1.16/.92/1.40 |
+| champion + P (shared 12 slots) | 2,161 | 52.6 | 1.01 | 0.4 | 33.8 | 0.96 | 1.03/0.98 | 1.35/.26/1.23/1.01/.96 |
+Placebo (300 random books, same days and counts): P PF 0.98 beats 6% (median 1.07), return -8.8 beats 6% (median 21.1). Daily mark-to-market: champion ret 44.0, DD 2.8; P ret -25.8, DD 36.4; champion + P ret 4.1, DD 32.5. Monthly correlation champion~P 0.16.
+Conditioner on champion signals (flat size; all 186 trades PF 3.44, ret 38.1): keep prediction>0: 95 trades, PF 2.73, ret 15.4; keep rank>=0.5: 97 trades, PF 2.78, ret 15.5. The skipped halves did at least as well (PF 3.68 / 3.55); 500-draw thinning placebos put both filters inside chance.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter. Pooled price-shape matching finds nothing usable on these large caps. Idea CLOSED for this form (daily returns only; adding volume or market state would be a new, larger search with high overfit risk). Not added to challenger.py; no live change.
+Variants: 1 primary + 5 secondary + 1 control + 1 combination + 2 conditioners, after about 147 earlier runs; nothing selected.
+Next run: web idea (A).
