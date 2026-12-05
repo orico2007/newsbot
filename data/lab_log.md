@@ -3490,3 +3490,25 @@ ACTION ITEM FOR THE DAILY ROUND (low priority): consider adjustment="split,spin-
 Side note: SPY, CMCSA, CSCO, DIS, MDLZ, PSX and SO carry one stray bar dated 2018-2019 before their history starts on 2020-07-27 (one old price inside the first 200-day averages; not measured, expected to be tiny).
 Variants: 1 adjustment + 6 stress sizes; no parameters chosen, so no selection bias on performance.
 Next run: web idea.
+
+## 2026-12-05 (run 144) - "moving average distance" MAD = MA21/MA200: sleeve and conditioner (web idea: Avramov, Kaplanski & Subrahmanyam). Script: lab_mad.py
+Sources: https://anderson-review.ucla.edu/wp-content/uploads/2021/03/Avramov-Kaplanski-Subra_2018_SSRN-id3111334.pdf (fetched, first 100k characters) and https://alphaarchitect.com/moving-average-distance/ (fetched). Claim there (US 1977-2018, long-short, gross): high-MAD stocks (at least one cross-sectional sigma above 1) beat low-MAD ones; long side stronger. Not tested here before.
+Rules (fixed before the first run): month-end, 126 stocks; primary S = top MAD decile AND MAD >= 1+sigma, hold to next month-end, 4 ATR stop, SPY>200d, 10% x 10. Formations 2021-05 to 2025-11, exits through 2025; 2026 sealed. L12 = 2025. Cache through 12-02 or later.
+Next-month return minus equal-weight universe, % per month (no gate): S 21-23 +0.99 (t 1.2), 24-25 +0.40 (t 0.4), years +0.02/+1.63/+0.99/+0.78/-0.01. Bottom decile + sigma (the paper's SHORT leg) +0.80 / +0.40, so no long-short spread. 12-1m momentum, same count: +0.64 / +1.06. 52w-high proximity: -0.50 / -0.77.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion, same window | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81 / 3.92 | 7.63/.20/3.95/12.19/1.94 |
+| S top decile + sigma | 364 | 49.7 | 1.12 | 18.0 | 31.5 | 1.02 | 0.97 / 1.30 | 1.00/.21/1.16/1.54/1.02 |
+| V1 top decile, no sigma | 364 | 49.7 | 1.12 | 18.0 | 31.5 | 1.02 | same as S (sigma only binds with the gate off) | same |
+| V2 top quintile + sigma | 429 | 50.6 | 1.12 | 20.9 | 30.2 | 1.10 | 0.95 / 1.33 | .98/.38/1.09/1.51/1.10 |
+| V3 S without SPY gate | 432 | 51.6 | 1.23 | 49.5 | 23.8 | 1.05 | 1.19 / 1.29 | 1.00/1.06/1.45/1.54/1.05 |
+| C bottom decile (control) | 415 | 49.2 | 1.06 | 7.5 | 36.6 | 1.86 | 0.93 / 1.23 | 1.39/.07/1.58/.93/1.86 |
+| 12-1m momentum, same n | 360 | 51.7 | 1.19 | 31.1 | 33.8 | 0.77 | 0.85 / 1.73 | .76/.26/1.23/2.72/.77 |
+| 52w-high proximity, same n | 409 | 50.9 | 1.18 | 20.1 | 19.1 | 0.86 | 1.18 / 1.18 | 2.41/.56/.78/1.51/.86 |
+| champion + S (shared 12 slots) | 298 | 62.1 | 1.45 | 47.3 | 17.1 | 1.21 | 1.23 / 1.72 | 1.18/.22/1.68/2.19/1.21 |
+Placebo (500 random books, same months and counts): S PF 1.12 beats 55% (median 1.10), return beats 61%.
+Daily mark-to-market: champion ret 44.0, DD 2.8; S alone ret 11.4, DD 34.2; champion + S ret 44.6, DD 17.9. Monthly corr champion~S 0.18, S~SPY 0.53; SPY over the window +62.3%.
+Conditioner (champion, flat size): every champion stock signal already has MAD >= 1.0 (the SMA50>SMA200 trend filter implies it in practice). MAD>=1.1: n=166 PF 3.19, ret 32.5 vs all 186 / 3.44 / 38.1. MAD<1.1: only 25 trades (PF 6.52, avg +1.69% vs +1.50%). Rank split: 288 of 299 signals are above the median, nothing to split.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter. The sleeve is indistinguishable from random picking here and much worse than the champion on PF, drawdown and 2025; adding it multiplies drawdown about 6-7x for almost no extra return. Limits: 126 large caps with survivorship, long-only, 4.5 years; this does not refute the published long-short result. Idea CLOSED. Not added to challenger.py; no live change.
+Variants: 1 primary + 3 secondary + 3 controls + 1 combination + 4 conditioner splits, after about 143 earlier runs.
+Next run: own idea (B).
