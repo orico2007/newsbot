@@ -3538,3 +3538,24 @@ Placebos (500 random thinnings of the same size): no filter is outside chance in
 Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter; the published effect does not appear in this universe (long-only, 126 survivor large caps, under 5 years, so this does not refute the paper). Idea CLOSED. Not added to challenger.py; no live change.
 Variants: 1 primary sleeve + 1 secondary + 2 controls + 1 combination + 4 conditioners, after about 144 earlier runs; nothing selected.
 Next run: own idea (B).
+
+## 2026-12-05 (run 146) - what do the LIVE earnings rules do to the champion? (own idea; open item from run 114). Script: lab_earnrule.py
+Sources: real report dates from https://alphaquery.com/stock/NVDA/earnings-history and https://www.alphaquery.com/stock/WFC/earnings-history (same path for AVGO, TSLA, DDOG, MU). Before-open/after-close timing is not on those pages (entered from memory). Background: https://quantpedia.com/strategies/reversal-during-earnings-announcements (summary of So & Wang, 1996-2011: short-term losers rebound around reports, 1.45% per 3 days long-short for all sizes vs 0.22% in random windows, no costs; the page says its own out-of-sample test is slightly negative; paper not read).
+Rules modelled (as coded in bot._earnings_block / swing_pass, which apply to mr entries): no entry when the report is 0-2 sessions away; close a held position the day before. Champion, entries/exits 2021-2025; 2026 sealed. PROXY dates (for all stocks): one day per 3-month block with the largest SPY-relative opening gap x volume surge. It finds 53% of the 121 real reactions of the 6 stocks exactly (56% within a session; chance about 1.6%), is chosen with hindsight, and favours big gaps whether or not they are earnings.
+Real dates, the 6 stocks' 51 champion signals: the rules refuse 2 entries (MU 2025-12-17, would have made +10.0%; NVDA 2024-02-21, +16.3%); no position was closed early. Average per signal +2.74% -> +2.32%.
+| Champion portfolio (live tilt) | Trades | Win % | PF | Ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| no earnings rule (what backtests assume) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 7.63/.20/3.95/12.19/1.94 |
+| real dates, 6 stocks only | 184 | 76.6 | 4.00 | 41.1 | 2.5 | 1.76 | 7.63/.20/3.95/11.44/1.76 |
+| proxy, all after-close, blackout only | 171 | 76.0 | 3.77 | 27.9 | 2.0 | 2.06 | 9.64/.20/2.47/7.31/2.06 |
+| proxy, all after-close, both rules | 171 | 76.6 | 3.81 | 27.9 | 2.0 | 2.06 | 12.58/.16/2.47/7.17/2.06 |
+| proxy, all before-open, blackout only | 171 | 77.2 | 3.61 | 31.6 | 2.4 | 1.63 | 9.64/.20/2.47/10.18/1.63 |
+| proxy, all before-open, both rules | 171 | 77.2 | 4.21 | 30.4 | 2.0 | 2.85 | 9.14/.20/2.47/7.48/2.85 |
+Flat size: champion PF 3.44, ret 38.1; proxy after-close both rules PF 3.06, ret 23.9.
+Proxy detail: refused entries n=18-19, avg +7.3% / +5.7% (champion average about +1.5%); early closes only 3-4 trades (the day-before exit hardly matters because trades are short).
+Placebo (flat, after-close, 300 draws of the same calendar shifted by a random 8-55 sessions per stock): refused avg median +1.56% (95th +2.65%) vs +7.26% with the proxy dates; return median 36.0 (5th 33.0) vs 23.9; PF median 3.34 vs 3.06.
+Reading: the rules remove few trades, but in this history those were unusually good ones. Treat the size of the effect as NOT established: the real-date evidence is 2 trades, and the proxy is picked from the same big gaps that make a trade's result large, so the random-phase placebo does not remove that bias (the proxy's refused trades are likely too good). The direction agrees between both and with the cited reversal literature. Past champion backtests probably overstate what live can do if the refused trades really are the best ones (real-date 6-stock estimate: about 3 return points and 0.2 PF; proxy upper-end: about 14-16 return points). The rules also protect against a gap through the stop, which five years of survivor large caps may under-show.
+Variants: 6 portfolio rows, 1 real-date subset, 1 placebo; no parameter searched or chosen.
+Verdict: NOT A PROMOTION CANDIDATE and not added to challenger.py (it is about a live safety rule, not a new strategy). No live file changed. No live earnings block appears in data/journal.csv so far.
+ACTION ITEM FOR THE DAILY ROUND (medium): do not drop the rule on this evidence. First get real dates for all stocks: the Nasdaq calendar URL in earnings.py takes a date, so a dispatch-only GitHub Actions job could cache 2021-2025 (about 1,300 weekday requests; historical coverage and timing field unverified). Then re-run lab_earnrule.py with them, comparing: both rules / no entry blackout for mr_* / blackout of 0 days. Pre-register that before looking.
+Next run: web idea, or this re-run if real dates have been cached.
