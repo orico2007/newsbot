@@ -3463,3 +3463,30 @@ Reading: the champion's SPY>200d gate already removes the Bear state, and loosen
 Multiple comparisons: 14 portfolio variants after about 141 earlier runs.
 Verdict: NOT A PROMOTION CANDIDATE. Idea CLOSED. Not added to challenger.py; no live change.
 Next run: own idea (B).
+
+## 2026-12-05 (run 143) - data audit: unadjusted spin-off price steps in the cache and in live data (own idea). Script: lab_spinoff.py
+Sources (facts only): https://docs.alpaca.markets/us/reference/stockbars (adjustment = raw/split/dividend/spin-off/all, comma-separated, default raw) and https://docs.alpaca.markets/us/changelog/optionally-adjust-bars-after-spin-offs (spin-off option added 2025-10-28; coverage and method not documented). Search hits for event dates, not opened: https://www.geaerospace.com/news/press-releases/other-news-information/ge-completes-separation-ge-healthcare , https://investors.att.com/stock-information/historical-stock-information/historical-other-corporate-actions , https://investors.danaher.com/2023-08-25-Danaher-Declares-pro-Rata-Dividend-of-Veralto-Common-Stock-and-Announces-Expected-When-issued-Trading-of-Veralto-Common-Stock . The other event dates come from my own knowledge plus the price step in the cache.
+Finding: broker.py requests adjustment="split" for the research cache AND for live trading, so a spin-off looks like an overnight crash in the parent. Steps found (overnight gap relative to SPY): PFE 2020-11-17 -1.7%, MRK 2021-06-03 -3.1%, IBM 2021-11-04 -3.4%, T 2022-04-11 -21.1%, GE 2023-01-04 -20.2%, DHR 2023-10-02 -11.8%, GE 2024-04-02 -19.2%, HON 2025-10-30 -4.7%, CMCSA 2026-01-05 -6.6%, HON 2026-06-29 -48.5%. (The list may be incomplete; the gap also contains that night's real news.)
+Rules (fixed before the first run): back-adjust = multiply all earlier prices by (1+parent gap)/(1+SPY gap); volume untouched. Champion 10% x 12, 4/day, 2021-25. Synthetic stress (added after the first table): put a fake step of x% on EVERY stock-day of 2021-25 with SPY>200d and breadth>=10%, recompute the stock's features, apply the champion's triggers/filters, exit as live. Ex-date signals only; all signals, flat size, no slot limits.
+| Champion 2021-25 | Signals | Trades | Win % | PF | Ret % | DD % | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| cache (split only), live tilt | 299 | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 7.63/.20/3.95/12.19/1.94 |
+| spin-off adjusted, live tilt | 299 | 186 | 76.9 | 4.20 | 44.3 | 2.5 | 1.94 | 7.63/.20/3.95/12.17/1.94 |
+| either, flat size | 299 | 186 | 76.9 | 3.44 | 38.1 | 2.5 | 1.90 | 4.11/.12/2.27/12.06/1.90 |
+Historical effect: NONE. No champion signal differs in any year (2026 results not printed), none within 200 sessions of a spin-off, no trade held across an ex-date. Past backtests of the champion stand.
+| Fake step on the signal day | Stock-days | Qualify | Rate | Win % | PF | Avg % |
+|---|---|---|---|---|---|---|
+| none (real) | 43,499 | 273 | 0.63% | 76.9 | 2.89 | +1.46 |
+| 3% | 43,499 | 850 | 1.95% | 69.8 | 1.62 | +0.66 |
+| 5% | 43,499 | 1,098 | 2.52% | 67.2 | 1.43 | +0.47 |
+| 8% | 43,499 | 1,063 | 2.44% | 65.1 | 1.41 | +0.45 |
+| 12% | 43,499 | 589 | 1.35% | 67.9 | 1.45 | +0.54 |
+| 20% | 43,499 | 105 | 0.24% | 63.8 | 1.31 | +0.57 |
+(The qualifying columns for a fake step include stock-days that would have qualified anyway.)
+Reading: a 3-12% spin-off step makes the champion 2 to 4 times more likely to buy that stock that day, and such buys are much weaker (avg +0.5% vs +1.5%). But it is rare: about 10 events in six years here, and a 1-3% chance per event even on a day when the market conditions are on. Not a large expected cost.
+Second live risk (reasoning, not tested): a held parent that spins off gaps down; a step larger than the stop distance would fill the broker stop at an apparent loss, the book would not count the spun-off shares, and meta entry/stop/ATR stay unadjusted (same family as the split guard already open since run 109).
+Verdict: DATA / LIVE-ROBUSTNESS finding, not a strategy. Nothing for challenger.py; no live file changed.
+ACTION ITEM FOR THE DAILY ROUND (low priority): consider adjustment="split,spin-off" for daily bars in broker.py (it changes what the live signal sees, so it is that task's call). Check with real keys first that the IEX feed accepts it and actually adjusts, e.g. GE around 2024-04-02; it does not fix the held-position case, which needs a corporate-action or jump guard together with the split guard.
+Side note: SPY, CMCSA, CSCO, DIS, MDLZ, PSX and SO carry one stray bar dated 2018-2019 before their history starts on 2020-07-27 (one old price inside the first 200-day averages; not measured, expected to be tiny).
+Variants: 1 adjustment + 6 stress sizes; no parameters chosen, so no selection bias on performance.
+Next run: web idea.
