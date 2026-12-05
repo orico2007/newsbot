@@ -3436,3 +3436,30 @@ Verdict: by the letter of the pre-registered rule it SURVIVES (+2.18 vs +2.05), 
 Nothing added to challenger.py; no live change.
 Variants: 1 pre-registered comparison (plus the 3 secondary forms it listed).
 Next run: web idea.
+
+## 2026-12-05 (run 142) - "momentum turning points" market states as gate / size rule (web idea: Goulding, Harvey & Mazzoleni). Script: lab_turnpoint.py
+Sources: https://benny.aeaweb.org/conference/2021/preliminary/paper/492Ds6fk (working paper, fetched, first 100k characters) and https://econpapers.repec.org/RePEc:eee:jfinec:v:149:y:2023:i:3:p:378-406 (abstract, JFE 2023). Claims there (US market 1969-2018, monthly, annualised next-month excess return): Bull +9.5%, Correction +6.5%, Bear -7.7%, Rebound +9.6%. Not tested here before.
+Rules (fixed before the first run): SPY price only. slow = sign of the average of the last 12 monthly returns, fast = sign of the last monthly return (zero counts as up). Bull(+,+), Correction(+,-), Bear(-,-), Rebound(-,+). MONTHLY (primary) uses month-end closes before the current month; DAILY (secondary) uses 252d / 21d returns at the signal close. Entries and exits 2021-2025 (monthly states start 2021-07, so earlier signals drop out of state-based rows), 2026 sealed, data through 12-02. 10% x 12, 4/day.
+SPY next-day return by state, 2021-25 (ann., no T-bill): monthly Bull +8%, Correction +28%, Bear +32%, Rebound -27%; daily +12 / +9 / +15 / +11%. Nothing like the paper's ordering; 4.5 years holds very few separate episodes.
+Mean-reversion signals with no SPY gate (all signals, flat size), avg % per trade: monthly Rebound & SPY<200d -2.20 (n=28, PF 0.19); Bear n=7 +1.75; daily Bear & SPY<200d -2.64 (n=16, PF 0.32).
+| Variant (live size tilt) | Trades | Win % | PF | Ret % | DD % | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 4.81/3.92 | 1.94 | 7.63/.20/3.95/12.19/1.94 |
+| M replace gate with "not Bear" | 215 | 73.5 | 2.68 | 37.4 | 6.5 | 1.80/3.92 | 1.94 | 25.4/.28/4.31/12.19/1.94 |
+| M champion + skip Bear | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 4.81/3.92 | 1.94 | identical |
+| M champion + Rebound entries below 200d | 201 | 74.1 | 3.04 | 38.6 | 4.4 | 2.20/3.92 | 1.94 | 7.63/.11/3.95/12.19/1.94 |
+| M champion, only Bull | 146 | 80.1 | 4.84 | 35.1 | 2.4 | 8.17/4.33 | 2.20 | 18.9/.20/5.50/11.69/2.20 |
+| M champion, only Correction | 17 | 52.9 | 1.49 | 1.3 | 1.5 | 1.59/1.37 | 0.67 | - |
+| M 4th size flag Bull/Rebound up | 186 | 76.9 | 4.27 | 50.0 | 3.0 | 5.17/3.90 | 1.94 | 8.52/.20/4.37/12.16/1.94 |
+| M 4th flag reversed (Correction up) | 186 | 76.9 | 3.85 | 32.8 | 2.0 | 3.86/3.84 | 1.89 | 7.63/.20/2.69/12.04/1.89 |
+| D replace gate with "not Bear" | 203 | 74.4 | 3.23 | 39.9 | 2.9 | 2.48/3.92 | 1.94 | 18.6/.46/4.78/12.19/1.94 |
+| D champion + skip Bear | 185 | 77.3 | 4.26 | 44.6 | 2.5 | 5.06/3.92 | 1.94 | 7.63/.20/4.30/12.19/1.94 |
+| D champion + Rebound entries below 200d | 198 | 75.8 | 3.97 | 44.0 | 2.5 | 4.06/3.92 | 1.94 | 7.63/.34/4.03/12.19/1.94 |
+| D champion, only Bull | 111 | 77.5 | 2.60 | 14.4 | 2.4 | 1.47/3.22 | 1.43 | 8.26/.00/.85/11.99/1.43 |
+| D champion, only Correction | 46 | 67.4 | 3.79 | 13.7 | 2.4 | 3.93/3.74 | 2.00 | - |
+| D 4th size flag Bull/Rebound up | 186 | 76.9 | 3.98 | 43.4 | 3.0 | 4.68/3.68 | 1.78 | 7.32/.12/4.18/12.34/1.78 |
+| D 4th flag reversed | 186 | 76.9 | 4.12 | 37.5 | 2.2 | 4.11/4.12 | 2.09 | 7.85/.33/2.89/11.86/2.09 |
+Reading: the champion's SPY>200d gate already removes the Bear state, and loosening it with these states adds losing trades. The monthly 4th flag's extra return is mostly extra size (most trades are in Bull, so they are sized up), with a higher drawdown, no 2024 or 2025 gain. The monthly and daily forms disagree on Bull vs Correction ("only Bull" PF 4.84 vs 2.60), so the conditioner result is not stable.
+Multiple comparisons: 14 portfolio variants after about 141 earlier runs.
+Verdict: NOT A PROMOTION CANDIDATE. Idea CLOSED. Not added to challenger.py; no live change.
+Next run: own idea (B).
