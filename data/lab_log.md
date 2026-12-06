@@ -3732,3 +3732,9 @@ Sources searched: https://github.com/QuantCodeAutomata/asymmetric-reversals-2026
 Result: the asymmetric idiosyncratic reversal idea was already covered (NBER w35840 entry in this log, plus residual-reversal runs 14 and 30, regression-z filter now live). One-day-shock reversal is covered by the dip-size / overreaction runs (lab_dipsize.py, lab_overreact.py). Grep of ~150 earlier entries found no untested angle among the hits; no variants tried, so no multiple-comparison cost this run.
 Verdict: nothing added to challenger.py; no live change. Remaining honest gap: ideas needing intraday bars or earnings dates cannot be tested here.
 Next run: own idea (B) - only if a genuinely new angle appears; otherwise another duplicate check is a valid outcome.
+
+## 2026-12-06 (run 155) - web check, no new backtest (duplicate found)
+Sources searched (search hits only, not opened): https://www.arxiv.org/pdf/2511.12490 (drift-regime cross-sectional factor; marketed Sharpe, unverified), https://arxiv.org/pdf/2205.11122 (Hurst exponent + Q-learning), https://doc.stocksharp.com/en/api-examples/0228_Hurst_Exponent_Reversion (Hurst reversion template), https://mysimon.rochester.edu/novy-marx/research/RRLP.pdf (residual reversal), https://alphaarchitect.com/daily-stock-returns/.
+Result: Hurst / persistence-style per-stock mean-reversion selectors are covered by run 52 (half-life and variance ratio, lab_halflife.py) and the autocorrelation run (lab_autocorr.py); residual reversal by runs 14, 30 and the live regression-z filter; sign-entropy is a monotone cousin of those and would be a near-duplicate. No variants tried, so no multiple-comparison cost this run.
+Verdict: nothing added to challenger.py; no live change.
+Next run: own idea (B) only with a genuinely new angle (candidates not yet touched: lower-shadow/wick shape of the signal day, R-squared of the 60d trend); otherwise another duplicate check is valid.
