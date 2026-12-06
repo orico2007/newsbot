@@ -3656,3 +3656,34 @@ FIX (bug exception, with tests): bot.stale_symbols drops any symbol whose last d
 Champion: unchanged (the backtest already ends SQ at its last bar). No strategy variants tried; nothing added to challenger.py.
 NOTE FOR THE DAILY ROUND (not done here, it changes what the bot may trade): decide whether to replace SQ with XYZ in market.py. XYZ is not in the bars cache, so it is untested here; after a rename the fetch-bars job has to run, and check how far back Alpaca serves XYZ history.
 Next run: web idea (A).
+
+## 2026-12-06 (run 151) - the macro-announcement premium: CPI, jobs-report and FOMC days (web idea: Savor & Wilson). Script: lab_macroday.py (`followup()` = section D)
+Sources: https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Draft20111128p_edited.pdf (claim: 11.4 bp market excess return on announcement days vs 1.1 bp other days, 1958-2009) and https://www.bls.gov/bls/news-release/cpi.htm (CPI release dates). FOMC dates from lab_fomc.py (typed from memory); jobs-report dates also typed from memory. Not tested before (run 21b covered only the FOMC cycle on champion entries).
+Rules (A-C fixed before the first run): A = union of CPI, jobs and FOMC sessions (155 of 1,245 sessions 2021-25). Sleeve P: buy at the close of the session BEFORE an A day the highest 120d-beta stocks, sell at the A day's close, 10% x 12, 4/day, 0.05% slippage per side. 126 stocks, 2026 sealed, L12 = 2025.
+Daily returns, announcement / other sessions (bp, before costs): SPY +6.8 / +5.2 (t 0.14); equal-weight stocks +6.7 / +6.1; high-beta fifth +30.4 / +9.3 (t 0.93); low-beta fifth -8.5 / +4.0; high minus low +38.9 / +5.2 (t 1.58, higher on A days in all 5 years). FOMC high-beta fifth +77, CPI +47, jobs -14. The market-wide premium in the paper did NOT show up in 2021-25.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P high beta, A days | 616 | 51.3 | 1.09 | 8.8 | 12.9 | 1.37 | 1.11/1.06 | 1.07/.93/1.57/.81/1.37 |
+| V1 SPY>200d only | 468 | 52.8 | 1.26 | 15.1 | 6.0 | 1.93 | 1.36/1.16 | 1.07/1.39/1.62/.81/1.93 |
+| V2 low beta | 620 | 45.2 | 0.60 | -14.8 | 15.5 | 0.42 | 0.77/0.37 | .69/.88/.71/.31/.42 |
+| V3 CPI only | 231 | 51.5 | 1.11 | 4.2 | 13.5 | 2.32 | 0.97/1.43 | .71/.76/2.22/.85/2.32 |
+| V3 jobs only | 230 | 46.1 | 0.79 | -9.1 | 12.3 | 0.51 | 0.88/0.65 | 1.00/.55/1.57/.86/.51 |
+| V3 FOMC only | 159 | 59.7 | 1.82 | 15.9 | 4.6 | 3.73 | 2.05/1.50 | 2.43/3.06/.97/.87/3.73 |
+| V4 P, 12 new per day | 1,009 | 52.5 | 1.17 | 27.4 | 17.1 | 1.32 | 1.18/1.15 | 1.24/.92/1.75/.97/1.32 |
+| P, zero slippage | 616 | 52.4 | 1.16 | 15.7 | 12.8 | 1.46 | 1.17/1.13 | 1.18/.96/1.67/.87/1.46 |
+| V5 SPY at 100% size, A days | 157 | 55.4 | 1.11 | 7.0 | 11.3 | 0.71 | 1.31/0.85 | 1.66/.88/2.33/1.04/.71 |
+| champion + P (shared 12 slots) | 780 | 57.1 | 1.38 | 49.1 | 12.9 | 1.63 | 1.31/1.50 | 1.68/.92/1.84/1.37/1.63 |
+Placebos for P: 300 x same number of random non-A days: PF beats 67%, return 70% (inside chance). 300 x random stocks on A days: PF beats 89%, return 99% (high beta matters, the day choice barely does).
+C. Champion signals (flat size; all 186 trades PF 3.44, ret 38.1): next session is A: 35 trades, PF 1.55; A within next 3 sessions: 83, PF 2.40, ret 13.2 (return beats only 5% of random thinnings); entry day is A: 27, PF 2.98; no A in next 3: 114, PF 4.54, ret 23.4 (PF beats 98%).
+D. Follow-up on top of the live tilt (added AFTER seeing C, not pre-registered):
+| Variant | PF | Ret % | DD % | avg size | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|
+| champion | 4.20 | 44.4 | 2.5 | 1.00 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| size 0.75 if A in next 3 else 1.25 (clip .5-1.5) | 4.31 | 42.9 | 1.8 | 0.96 | 4.79/4.06 | 8.05/.14/3.90/11.17/2.15 |
+| skip if A in next 3 (114 trades) | 4.84 | 24.8 | 1.4 | 1.00 | 4.46/5.16 | 9.72/.00/3.63/8.76/3.71 |
+Neighbours (next 1/2/4/5 sessions): PF 4.30-4.48, ret 42.3-48.9. One event type only: CPI 4.04/48.6, jobs 4.27/46.7, FOMC 4.40/50.4. Placebos: 20 shifted calendars: PF beats 20/20 but return only 3/20 (smaller average size); 1000 entry-day shuffles: PF 82.6%, return 38.7%. Flat average trade by year (A ahead / not): 2021 +1.89/+2.02, 2022 -.25/-2.14, 2023 -.60/+1.22, 2024 +2.52/+2.46, 2025 +.58/+.50: the whole split in C comes from 2023.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or conditioner. The sleeve is a costly, low-PF stream that does not beat random days; the champion split is a one-year effect and the size version loses return. Idea CLOSED. The high-minus-low-beta spread on FOMC/CPI days is noted but is not tradeable here after costs. Nothing added to challenger.py; no live change.
+Limits: today's stock universe (survivorship), jobs/FOMC dates from memory, PPI not included, unscheduled FOMC moves excluded, 2025 shutdown dates are the actual (rescheduled) ones.
+Variants: 10 sleeve rows + 4 conditioners + 9 size/skip rows, after about 150 earlier runs; nothing selected.
+Next run: own idea (B).
