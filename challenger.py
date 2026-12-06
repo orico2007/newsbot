@@ -181,6 +181,9 @@ VARIANTS = [   # name, rules, portfolio kwargs
     ("lab run44: vol60>=1.75% setup, 20d regression-residual z < -1.5", ruleset(), DEF_PORT, "live_vol175_zreg"),
     # lab run 52: live vol60>=1.75% setup + volatility-contraction Donchian-20 breakout sleeve (COMPLEMENT candidate; see data/lab_log.md)
     ("lab run52b: live vol60>=1.75% setup + contraction D20 breakout sleeve (r10<=0.8*r60, vol>1.5x, hold 10)", ruleset(), DEF_PORT, "live_vol175_vcb"),
+    # lab run 152 (watch items): fresh = none of A/E/F fired for that stock in the previous 2 sessions (see data/lab_log.md)
+    ("lab run152: live setup, only fresh signals (no A/E/F trigger in prior 2 sessions)", ruleset(), DEF_PORT, "fresh_only"),
+    ("lab run152: live setup, size 1.25x if fresh signal else 0.75x, clipped with the live tilt (PF size-weighted)", ruleset(), DEF_PORT, "fresh_tilt"),
 ]
 
 def vol60(A, i):
@@ -207,6 +210,9 @@ def run():
         name, rules, kw = v[:3]; T0 = PT.gen(AS, ctx, rules)
         if len(v) > 3 and v[3] in ("live_like", "live_like_flat"):
             T0 = live_like(AS, ctx, tilt=v[3] == "live_like")
+        elif len(v) > 3 and v[3] in ("fresh_only", "fresh_tilt"):
+            import lab_confluence
+            T0 = lab_confluence.variant(AS, ctx, v[3])
         elif len(v) > 3 and v[3] == "bear_sleeve":
             import lab_bear
             T0 = T0 + lab_bear.bear_long(AS, ctx)

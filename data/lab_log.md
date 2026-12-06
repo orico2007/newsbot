@@ -3687,3 +3687,22 @@ Verdict: NOT A PROMOTION CANDIDATE, as sleeve or conditioner. The sleeve is a co
 Limits: today's stock universe (survivorship), jobs/FOMC dates from memory, PPI not included, unscheduled FOMC moves excluded, 2025 shutdown dates are the actual (rescheduled) ones.
 Variants: 10 sleeve rows + 4 conditioners + 9 size/skip rows, after about 150 earlier runs; nothing selected.
 Next run: own idea (B).
+
+## 2026-12-06 (run 152, daily round) - signal shape: trigger confluence and "fresh vs repeat" signals (own idea). Script: lab_confluence.py
+Rules fixed before the first run (see the script docstring): k = how many of A/E/F fire; repeat = the stock fired one of them (raw trigger, other filters not applied) in the previous 2 sessions. Entries/exits 2021..2025, 2026 sealed, L12 = 2025. Cache through 12-02.
+| Variant | Trades | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| flat size, all | 186 | 3.44 | 38.1 | 2.5 | 1.90 | 2.70/4.02 | 4.11/.12/2.27/12.06/1.90 |
+| flat, fresh only | 167 | 3.91 | 37.4 | 2.5 | 2.79 | 2.53/5.44 | 4.11/.12/1.99/11.63/2.79 |
+| flat, repeat only | 62 | 1.72 | 5.1 | 3.7 | 0.51 | 2.04/1.54 | 5.67/-/1.41/12.90/0.51 |
+| only k>=2 (tilt) | 118 | 4.86 | 26.6 | 2.3 | 1.87 | 7.66/3.55 | 8.81/-/6.91/10.39/1.87 |
+| only fresh (tilt) | 167 | 4.99 | 43.5 | 2.0 | 3.09 | 4.15/5.62 | 7.63/.20/2.99/11.73/3.09 |
+| only repeat (tilt) | 62 | 1.44 | 3.4 | 4.7 | 0.33 | 2.36/1.09 | 9.33/-/1.58/17.20/0.33 |
+| size up if k>=2 | 186 | 4.39 | 43.1 | 2.0 | 2.08 | 4.99/4.09 | 8.01/.33/3.97/12.15/2.08 |
+| size up if k=1 | 186 | 3.71 | 39.1 | 3.0 | 1.78 | 3.77/3.68 | 6.11/.12/3.05/12.06/1.78 |
+| size up if fresh (avg size 1.06) | 186 | 4.33 | 50.2 | 2.1 | 2.20 | 4.38/4.31 | 7.09/.20/3.50/11.94/2.20 |
+| size up if repeat (avg size 0.79) | 186 | 3.67 | 32.4 | 3.0 | 1.63 | 4.29/3.41 | 6.83/.20/3.49/12.34/1.63 |
+Placebos: "only fresh" vs 1000 random thinnings (flat): PF beats 87%, return 100%; "only repeat": PF 1.5%, return 0.5%. "only k>=2": PF 81%, return 45%. Size up if fresh vs 1000 shuffled flags: PF 86%, return 100% (the shuffle keeps the count of up-sized trades, not which held positions block others). k>=2 size: PF 89%, return 75%. Lookback 1/3/5 gives the same result as 2: "repeat" is essentially "also fired yesterday".
+Verdict: NOT A PROMOTION CANDIDATE. Confluence: higher PF with 3 rules (n=36) but no return gain; closed. Fresh: lower drawdown, better 2025, but on 2021-23 both the filter (4.15 vs 4.81) and the size rule (4.38 vs 4.81) are WORSE than the champion, so choosing on the early years would not have picked it; most of the edge comes from 2025 repeats. WATCH: both fresh rows added to challenger.py for weekly tracking (built on live_like). Verified through challenger.run() on data cut at 2025-12-31; the weekly job will include 2026.
+Variants: 4 filters + 4 size rules + 6 lookback neighbours, after about 150 earlier runs.
