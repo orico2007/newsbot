@@ -3726,3 +3726,9 @@ Reading: Fisher low half is close to the old "deeper oversold = better" finding 
 Verdict: NOT A PROMOTION CANDIDATE. Fisher and Aroon CLOSED. Nothing added to challenger.py; no live change.
 Variants: 6 filters + 6 size rules, after about 152 earlier runs; none selected (best row fails 2021-23 and return).
 Next run: own idea (B).
+
+## 2026-12-06 (run 154) - web check, no new backtest (duplicate found)
+Sources searched: https://github.com/QuantCodeAutomata/asymmetric-reversals-20261127-104213-527114 (fetched; README only, no numbers, the rules are residual-return reversal and "asymmetric" positive-vs-negative shocks), https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7636019 and https://paperswithbacktest.com/strategies/short-term-abnormal-returns-following-sharp-one-day-price-changes (search hits, not opened), https://arxiv.org/pdf/2611.09286 (end-of-day reversal; needs intraday bars, not testable on daily).
+Result: the asymmetric idiosyncratic reversal idea was already covered (NBER w35840 entry in this log, plus residual-reversal runs 14 and 30, regression-z filter now live). One-day-shock reversal is covered by the dip-size / overreaction runs (lab_dipsize.py, lab_overreact.py). Grep of ~150 earlier entries found no untested angle among the hits; no variants tried, so no multiple-comparison cost this run.
+Verdict: nothing added to challenger.py; no live change. Remaining honest gap: ideas needing intraday bars or earnings dates cannot be tested here.
+Next run: own idea (B) - only if a genuinely new angle appears; otherwise another duplicate check is a valid outcome.
