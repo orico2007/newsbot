@@ -3418,34 +3418,15 @@ Verdict: NOT A PROMOTION CANDIDATE. WATCH ITEM only. The unclipped tilt passes t
 Pre-registered follow-up (one time, a later run): on 2026 champion trades, compare "threshold < 0 at the signal close" on vs off, and the x1.25/0.75 tilt, same-day and previous-close; drop the idea unless same-day "on" beats "off" in average % per trade.
 Next run: own idea (B).
 
-## 2026-12-06 (run 141) - one-time 2026 check of run 140's pre-registered "rebalancing pressure" conditioner (own follow-up; run 140 was web). Script: lab_rebal26.py
-Source: none (follow-up of run 140; SSRN 5122748 idea, see run 140). Variants tried this run: 1 (rule frozen in run 140, no tuning). Data through 2026-12-02.
-Rule (frozen): "on" = 60/40 SPY/IEF threshold signal (bands 0..2.5%) < 0 at the signal day's close. Pass = same-day "on" beats "off" in average % per taken 2026 trade. 2026 champion (live-like, 10% x 12, 4/day): n 65, win 75.4%, PF 4.09, return 15.8%, DD 1.1%.
-| 2026 | on n / avg % / PF | off n / avg % / PF |
+## 2026-12-06 (run 141) - one-time 2026 check of run 140's rebalancing-pressure state (follow-up, no new idea, no web this run). Script: lab_rebal26.py
+Rule fixed in run 140: SPY/IEF 60/40 book, threshold signal averaged over bands 0..2.5%, "on" = stock weight < 60% at the signal day's close; drop the idea unless same-day "on" beats "off" in average % per trade on 2026 champion trades. Data through 2026-12-02. Variants: 1 (no tuning, 2 sample cuts reported).
+| 2026 (n) | on: n, avg %/trade, PF | off: n, avg %/trade, PF |
 |---|---|---|
-| same-day, taken trades | 16 / 2.72 / 4.64 | 49 / 2.12 / 3.90 |
-| same-day, ALL signals (flat size) | 22 / 1.49 / 2.44 | 72 / 2.08 / 4.11 |
-| previous close, taken trades | 6 / 2.06 / 3.57 | 59 / 2.29 / 4.15 |
-| previous close, ALL signals | 7 / 1.08 / 2.06 | 87 / 2.01 / 3.74 |
-Tilt x1.25 on / x0.75 off: PF 4.17 same-day vs champion 4.09 (previous close 4.05). State was "on" on 19.9% of 2026 signal days.
-Reading: the mechanical rule passes only on the 16 vs 49 taken trades (+0.6 pp per trade, noise-sized); on all signals it points the other way, the lagged (tradable) state is flat-to-negative, and the tilt changes PF by +0.08. Same pattern as 2021-25: the effect exists only in the signal day's own move, which the live bot cannot see 15 minutes before the close.
-Verdict: NOT A PROMOTION CANDIDATE. Idea closed (formally "pass", practically no evidence). Not added to challenger.py; no live change.
+| same-day, all flat signals | 22, 1.48, 2.44 | 72, 2.07, 4.11 |
+| same-day, trades the portfolio takes (n=65, champion PF 4.09) | 16, 2.72, 4.64 | 49, 2.12, 3.90 |
+| previous close, all flat signals | 7, 1.08, 2.06 | 87, 2.01, 3.74 |
+| previous close, taken trades | 6, 2.06, 3.57 | 59, 2.29, 4.15 |
+Reproduction 2021-25: champion n=189, PF 4.22, ret 45.4; same-day tilt x1.25/0.75 on taken trades PF 4.97, previous-close tilt PF 4.03 (matches run 140).
+2026 tilt on taken trades: same-day PF 4.17 vs champion 4.09, but size-weighted return 13.2 vs 14.7 (lower); previous-close PF 4.05, return 11.7 (lower). "On" days occurred in only 5 of 11 months (Mar, Jun, Oct, Nov mostly), so the sample is thin and clustered.
+Verdict: NOT CONFIRMED, drop. Mixed on the pre-registered metric (taken trades: on beats off 2.72 vs 2.12; all signals: on loses 1.48 vs 2.07), the tilt gives up return in 2026 and the lagged (tradable) version has no edge. Not a promotion candidate; nothing added to challenger.py; no live change. Idea closed; do not re-test.
 Next run: web idea (A).
-
-## 2026-12-06 (run 142) - jump vs continuous variation (bipower variation) as conditioner of the live setup (web idea, search-seeded). Script: lab_jump.py
-Source (search hits only, not fetched, unverified): https://pmc.ncbi.nlm.nih.gov/articles/PMC5542663 , https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022109013000513 . Idea: a drop driven by one jump day may revert differently than a gradual slide. Variants tried this run: 15 (3 features x 5 cuts) plus early/late splits; ~140 earlier runs, so discount any winner heavily. Data through 2026-12-02.
-Features at the signal close (20d window): RJ = max(0,(RV-BV)/RV) with BV = pi/2 * sum|r_t||r_t-1|; max-day share = largest single squared return / RV; today share = today's squared return / RV. Cuts = terciles of the live-setup signals (vol60>=1.75, zreg20<-1.5, breadth>=10%, 10% x 12, 4/day).
-| Variant | n | win % | PF | ret % | DD % | L12 n / PF | PF per year 21/22/23/24/25/26 |
-|---|---|---|---|---|---|---|---|
-| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 2.5 | 73 / 4.95 | 4.11/.12/2.70/11.74/3.10/4.27 |
-| RJ20 skip high third | 172 | 78.5 | 4.63 | 46.0 | 2.2 | 54 / 4.60 | 3.18/0/2.94/12.59/6.69/3.80 |
-| RJ20 skip low third | 170 | 78.8 | 4.35 | 41.0 | 2.3 | 47 / 5.70 | 4.81/.26/2.82/13.16/3.06/4.91 |
-| max-day share skip high third | 175 | 80.6 | 5.10 | 49.2 | 2.1 | 56 / 5.53 | 4.88/0/2.77/21.45/4.31/4.92 |
-| max-day share skip low third | 165 | 77.0 | 3.28 | 31.6 | 2.2 | 48 / 3.93 | 3.78/.26/1.22/10.11/2.79/3.25 |
-| max-day share HIGH third only | 86 | 69.8 | 2.24 | 9.9 | 2.2 | 18 / 3.41 | 4.09/.26/1.58/5.69/.92/2.60 |
-| today share skip high third | 178 | 78.7 | 3.83 | 36.5 | 2.0 | 52 / 4.64 | 3.65/.12/2.59/7.30/3.77/3.65 |
-| today share skip low third | 161 | 79.5 | 4.62 | 43.5 | 2.0 | 45 / 5.30 | 5.41/-/2.27/27.57/2.51/5.02 |
-Early (2021-23) / late (2024-26): max-day share skip high PF 3.11 vs ref 2.99 early, 6.49 vs 5.01 late. RJ20 and today share are non-monotone (mid third best or flat): noise.
-Reading: only the max-day share (a few extreme days dominating the 20d variance) shows a monotone gradient: low third PF 5.26, mid 3.65, high 2.24, with stocks whose weakness is one big spike reverting worst. But skipping the high third lowers return (49.2 vs 63.3) because it cuts 68 trades; PF gain is mostly in 2024 (21.45), early-period gain is only +0.12 PF, and 2022 stays at 0. After ~155 variants on this setup, one monotone feature at PF +0.8 is within multiple-comparison noise.
-Verdict: NOT A PROMOTION CANDIDATE (fails on total return and on early years). Optional WATCH item: "skip signals whose largest day in the last 20 is the top-third share of 20d squared returns". Not added to challenger.py; no live change.
-Next run: own idea (B).
