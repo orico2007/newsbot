@@ -60,6 +60,19 @@ def session_open_iso(now):
 def daily_start_iso(now):
     return (now - timedelta(days=900)).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+STALE_DAYS = 7      # a symbol whose last daily bar is this many calendar days behind the newest one is dead/halted (e.g. SQ, renamed XYZ in 2025)
+
+def stale_symbols(bars_by_sym, max_days=None):
+    """symbols whose daily history stopped: their old moves must not count as today's in breadth, peer ranking or signals."""
+    max_days = STALE_DAYS if max_days is None else max_days
+    last = {}
+    for s, b in bars_by_sym.items():
+        try: last[s] = date.fromisoformat(b[-1]["t"][:10])
+        except (IndexError, KeyError, ValueError): pass      # no usable date: cannot judge, keep it
+    if not last: return []
+    newest = max(last.values())
+    return sorted(s for s, d in last.items() if (newest - d).days > max_days)
+
 def weekdays_between(d1, d2):
     d1, d2, n = date.fromisoformat(d1), date.fromisoformat(d2), 0
     while d1 < d2:
@@ -394,6 +407,9 @@ class Engine:
                 if sig: sigs[sym] = sig
             except Exception as e:
                 log.warning("mr scan failed %s: %s", sym, e)
+        for sym in stale_symbols(bars):
+            log.warning("mr scan: %s ignored, last daily bar %s is stale", sym, bars[sym][-1]["t"][:10])
+            for d in (bars, r2s, sigs): d.pop(sym, None)
         if not sigs: return 0
         known = [v for v in r2s.values() if v is not None]
         breadth = (sum(1 for v in known if v < 10) / len(known)) if known else 0.0

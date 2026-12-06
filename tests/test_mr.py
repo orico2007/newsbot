@@ -277,3 +277,14 @@ def test_market_gate_veto_is_journaled(mk3, monkeypatch):
     monkeypatch.setattr(e, "_j", lambda now, sym, headline="", v=None, strategy="", side="", action="", detail="": rows.append((sym, action, detail)))
     assert e._mr_scan(NOW) == 0 and not b.orders
     assert rows == [("AAA", "blocked", "mr_A: against market/sector: XBI lagging")]
+
+def test_mr_scan_ignores_a_dead_ticker(mk3):
+    """lab run 150: SQ (renamed XYZ) kept its 2025 history in the scan; a symbol whose bars stopped must not signal or count."""
+    b, e = mk3(); _setup(b, e); e.mkt.regime = "bull"; e.mkt.spy_above200 = True
+    dead = [dict(x, t="2025-01-17T05:00:00Z") for x in uptrend_pullback()]
+    live = [dict(x, t="2026-11-04T05:00:00Z") for x in _calm()]
+    b.bar_data[("AAA", "1Day")] = dead; b.bar_data[("LIV", "1Day")] = live
+    e.r["swing"]["watchlist"] = ["AAA", "LIV"]
+    assert e._mr_scan(NOW) == 0 and not b.orders
+    b.bar_data[("AAA", "1Day")] = [dict(x, t="2026-11-04T05:00:00Z") for x in dead]
+    assert e._mr_scan(NOW) == 1

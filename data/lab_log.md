@@ -3643,3 +3643,16 @@ Reading: as a stock strategy the VIX Fix spike is just a weak "buy the dip" with
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Sleeve idea CLOSED. WATCH ITEM only: SPY-spike size flag; if checked on sealed 2026, check once, clipped 1.25/0.75 and the stock-count of flagged trades, decided in advance (expect very few trades).
 Variants: 6 sleeves + 2 combinations + 4 conditioners + 11 tilt rows + 1 control, after about 148 earlier runs.
 Next run: own idea (B).
+
+## 2026-12-06 (run 150) - dead tickers in the live scan: SQ -> XYZ (own idea, data audit). Script: lab_stale.py
+Sources: https://block.xyz/inside/block-announces-ticker-symbol-change-to-xyz (Block's ticker changed from SQ to XYZ, January 2025). Own idea; not tested before (run 114's parity replay drops symbols with no bar that day, so it could not see this).
+Found: the live universe (market.SECTOR_OF, XLF) still lists SQ. Its bars stop 2025-01-17, and Engine._mr_scan used them as current: frozen 3-day return +5.48% inside the XLF "sector 3d" peer average (mean error +0.41 points, max 1.52) and a frozen RSI2 of 90 in the breadth count. SQ itself could not signal. It would have stayed inside the 900-day window until about mid-2027.
+Test (guard off vs on, the real _mr_scan on every session 2025-01-21..2026-12-02; counts only, no returns used to choose anything):
+| Setting | Sessions with a signal | Qualified signals | Days with different signals | Different order | Different top 4 |
+|---|---|---|---|---|---|
+| old (SQ counted) | 86 (46 with 2+) | 164 | - | - | - |
+| stale symbols dropped | 86 | 164 | 0 | 0 | 0 |
+FIX (bug exception, with tests): bot.stale_symbols drops any symbol whose last daily bar is more than 7 calendar days behind the newest one, before signals, breadth and peer ranking. No threshold or rule changed. Measured effect on past picks: none; the sector number shown for financial stocks was wrong, and the guard also covers future halted, acquired or renamed names.
+Champion: unchanged (the backtest already ends SQ at its last bar). No strategy variants tried; nothing added to challenger.py.
+NOTE FOR THE DAILY ROUND (not done here, it changes what the bot may trade): decide whether to replace SQ with XYZ in market.py. XYZ is not in the bars cache, so it is untested here; after a rename the fetch-bars job has to run, and check how far back Alpaca serves XYZ history.
+Next run: web idea (A).
