@@ -3431,3 +3431,21 @@ Tilt x1.25 on / x0.75 off: PF 4.17 same-day vs champion 4.09 (previous close 4.0
 Reading: the mechanical rule passes only on the 16 vs 49 taken trades (+0.6 pp per trade, noise-sized); on all signals it points the other way, the lagged (tradable) state is flat-to-negative, and the tilt changes PF by +0.08. Same pattern as 2021-25: the effect exists only in the signal day's own move, which the live bot cannot see 15 minutes before the close.
 Verdict: NOT A PROMOTION CANDIDATE. Idea closed (formally "pass", practically no evidence). Not added to challenger.py; no live change.
 Next run: web idea (A).
+
+## 2026-12-06 (run 142) - jump vs continuous variation (bipower variation) as conditioner of the live setup (web idea, search-seeded). Script: lab_jump.py
+Source (search hits only, not fetched, unverified): https://pmc.ncbi.nlm.nih.gov/articles/PMC5542663 , https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022109013000513 . Idea: a drop driven by one jump day may revert differently than a gradual slide. Variants tried this run: 15 (3 features x 5 cuts) plus early/late splits; ~140 earlier runs, so discount any winner heavily. Data through 2026-12-02.
+Features at the signal close (20d window): RJ = max(0,(RV-BV)/RV) with BV = pi/2 * sum|r_t||r_t-1|; max-day share = largest single squared return / RV; today share = today's squared return / RV. Cuts = terciles of the live-setup signals (vol60>=1.75, zreg20<-1.5, breadth>=10%, 10% x 12, 4/day).
+| Variant | n | win % | PF | ret % | DD % | L12 n / PF | PF per year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 2.5 | 73 / 4.95 | 4.11/.12/2.70/11.74/3.10/4.27 |
+| RJ20 skip high third | 172 | 78.5 | 4.63 | 46.0 | 2.2 | 54 / 4.60 | 3.18/0/2.94/12.59/6.69/3.80 |
+| RJ20 skip low third | 170 | 78.8 | 4.35 | 41.0 | 2.3 | 47 / 5.70 | 4.81/.26/2.82/13.16/3.06/4.91 |
+| max-day share skip high third | 175 | 80.6 | 5.10 | 49.2 | 2.1 | 56 / 5.53 | 4.88/0/2.77/21.45/4.31/4.92 |
+| max-day share skip low third | 165 | 77.0 | 3.28 | 31.6 | 2.2 | 48 / 3.93 | 3.78/.26/1.22/10.11/2.79/3.25 |
+| max-day share HIGH third only | 86 | 69.8 | 2.24 | 9.9 | 2.2 | 18 / 3.41 | 4.09/.26/1.58/5.69/.92/2.60 |
+| today share skip high third | 178 | 78.7 | 3.83 | 36.5 | 2.0 | 52 / 4.64 | 3.65/.12/2.59/7.30/3.77/3.65 |
+| today share skip low third | 161 | 79.5 | 4.62 | 43.5 | 2.0 | 45 / 5.30 | 5.41/-/2.27/27.57/2.51/5.02 |
+Early (2021-23) / late (2024-26): max-day share skip high PF 3.11 vs ref 2.99 early, 6.49 vs 5.01 late. RJ20 and today share are non-monotone (mid third best or flat): noise.
+Reading: only the max-day share (a few extreme days dominating the 20d variance) shows a monotone gradient: low third PF 5.26, mid 3.65, high 2.24, with stocks whose weakness is one big spike reverting worst. But skipping the high third lowers return (49.2 vs 63.3) because it cuts 68 trades; PF gain is mostly in 2024 (21.45), early-period gain is only +0.12 PF, and 2022 stays at 0. After ~155 variants on this setup, one monotone feature at PF +0.8 is within multiple-comparison noise.
+Verdict: NOT A PROMOTION CANDIDATE (fails on total return and on early years). Optional WATCH item: "skip signals whose largest day in the last 20 is the top-third share of 20d squared returns". Not added to challenger.py; no live change.
+Next run: own idea (B).
