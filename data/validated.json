@@ -1,15 +1,15 @@
 {
- "updated": "2026-11-22T12:27:32.227664+00:00",
- "holdout_from": "2025-07-02",
+ "updated": "2026-12-06T12:53:52.354048+00:00",
+ "holdout_from": "2025-07-16",
  "patterns": {
   "avwap_reclaim:long": {
    "train": {
-    "alpha": 0.77,
+    "alpha": 0.798,
     "n": 52,
     "win": 53.8,
-    "avgR": 0.238,
+    "avgR": 0.251,
     "avg_pct": 0.809,
-    "pf": 1.58,
+    "pf": 1.63,
     "pf_pct": 1.34
    },
    "test": {
@@ -29,22 +29,22 @@
   },
   "base_breakout:long": {
    "train": {
-    "alpha": 0.416,
-    "n": 207,
-    "win": 61.8,
-    "avgR": 0.107,
-    "avg_pct": 0.715,
-    "pf": 1.35,
-    "pf_pct": 1.38
+    "alpha": 0.568,
+    "n": 205,
+    "win": 63.4,
+    "avgR": 0.142,
+    "avg_pct": 0.915,
+    "pf": 1.49,
+    "pf_pct": 1.51
    },
    "test": {
-    "alpha": -0.007,
-    "n": 104,
-    "win": 52.9,
-    "avgR": 0.06,
-    "avg_pct": 0.23,
-    "pf": 1.18,
-    "pf_pct": 1.11
+    "alpha": -0.062,
+    "n": 105,
+    "win": 53.3,
+    "avgR": 0.041,
+    "avg_pct": 0.177,
+    "pf": 1.12,
+    "pf_pct": 1.08
    },
    "regimes": [
     "bull",
@@ -55,22 +55,22 @@
   },
   "breakout_retest:long": {
    "train": {
-    "alpha": 0.341,
-    "n": 94,
-    "win": 57.4,
-    "avgR": 0.231,
-    "avg_pct": 0.934,
-    "pf": 1.61,
-    "pf_pct": 1.53
+    "alpha": 0.323,
+    "n": 95,
+    "win": 57.9,
+    "avgR": 0.236,
+    "avg_pct": 0.971,
+    "pf": 1.63,
+    "pf_pct": 1.55
    },
    "test": {
-    "alpha": 1.479,
-    "n": 37,
-    "win": 67.6,
-    "avgR": 0.446,
-    "avg_pct": 2.124,
-    "pf": 2.31,
-    "pf_pct": 2.38
+    "alpha": 1.476,
+    "n": 40,
+    "win": 67.5,
+    "avgR": 0.427,
+    "avg_pct": 2.18,
+    "pf": 2.24,
+    "pf_pct": 2.47
    },
    "regimes": [
     "bull",
@@ -80,22 +80,22 @@
   },
   "channel_bounce:long": {
    "train": {
-    "alpha": 0.104,
+    "alpha": 0.075,
     "n": 78,
     "win": 52.6,
-    "avgR": 0.143,
-    "avg_pct": 0.38,
-    "pf": 1.32,
+    "avgR": 0.149,
+    "avg_pct": 0.385,
+    "pf": 1.33,
     "pf_pct": 1.27
    },
    "test": {
-    "alpha": -0.768,
-    "n": 33,
-    "win": 48.5,
-    "avgR": 0.199,
-    "avg_pct": 0.091,
+    "alpha": -0.491,
+    "n": 36,
+    "win": 50.0,
+    "avgR": 0.196,
+    "avg_pct": 0.311,
     "pf": 1.42,
-    "pf_pct": 1.05
+    "pf_pct": 1.2
    },
    "regimes": [
     "bull",
@@ -105,48 +105,47 @@
   },
   "donchian55:long": {
    "train": {
-    "alpha": 0.396,
-    "n": 215,
-    "win": 62.3,
-    "avgR": 0.169,
-    "avg_pct": 1.144,
-    "pf": 1.7,
-    "pf_pct": 1.72
+    "alpha": 0.388,
+    "n": 213,
+    "win": 63.4,
+    "avgR": 0.185,
+    "avg_pct": 1.225,
+    "pf": 1.79,
+    "pf_pct": 1.78
    },
    "test": {
-    "alpha": -0.409,
-    "n": 113,
-    "win": 50.4,
-    "avgR": 0.046,
-    "avg_pct": 0.039,
-    "pf": 1.15,
-    "pf_pct": 1.02
+    "alpha": -0.502,
+    "n": 118,
+    "win": 50.8,
+    "avgR": 0.034,
+    "avg_pct": -0.021,
+    "pf": 1.11,
+    "pf_pct": 0.99
    },
    "regimes": [
     "bull",
-    "bear",
     "neutral"
    ],
    "mult": 0.75
   },
   "down_trendline_break:long": {
    "train": {
-    "alpha": 1.365,
-    "n": 61,
-    "win": 63.9,
-    "avgR": 0.254,
-    "avg_pct": 1.77,
-    "pf": 2.0,
-    "pf_pct": 2.17
+    "alpha": 1.246,
+    "n": 60,
+    "win": 66.7,
+    "avgR": 0.272,
+    "avg_pct": 1.89,
+    "pf": 2.06,
+    "pf_pct": 2.24
    },
    "test": {
-    "alpha": 0.16,
-    "n": 21,
-    "win": 52.4,
-    "avgR": 0.214,
-    "avg_pct": -0.264,
-    "pf": 1.5,
-    "pf_pct": 0.93
+    "alpha": 0.141,
+    "n": 22,
+    "win": 54.5,
+    "avgR": 0.218,
+    "avg_pct": -0.19,
+    "pf": 1.53,
+    "pf_pct": 0.94
    },
    "regimes": [
     "bull",
@@ -157,22 +156,22 @@
   },
   "fib_pullback:long": {
    "train": {
-    "alpha": 0.459,
+    "alpha": 0.564,
     "n": 46,
-    "win": 58.7,
-    "avgR": 0.227,
-    "avg_pct": 1.101,
-    "pf": 1.68,
-    "pf_pct": 1.68
+    "win": 60.9,
+    "avgR": 0.274,
+    "avg_pct": 1.24,
+    "pf": 1.89,
+    "pf_pct": 1.8
    },
    "test": {
-    "alpha": 0.438,
-    "n": 37,
-    "win": 59.5,
-    "avgR": 0.15,
-    "avg_pct": 0.766,
-    "pf": 1.39,
-    "pf_pct": 1.45
+    "alpha": 0.106,
+    "n": 34,
+    "win": 55.9,
+    "avgR": 0.095,
+    "avg_pct": 0.549,
+    "pf": 1.23,
+    "pf_pct": 1.3
    },
    "regimes": [
     "bull",
@@ -183,22 +182,22 @@
   },
   "golden_cross:long": {
    "train": {
-    "alpha": 1.534,
-    "n": 33,
-    "win": 66.7,
-    "avgR": 0.303,
-    "avg_pct": 2.177,
-    "pf": 2.32,
-    "pf_pct": 2.76
+    "alpha": 1.479,
+    "n": 34,
+    "win": 64.7,
+    "avgR": 0.257,
+    "avg_pct": 1.857,
+    "pf": 2.0,
+    "pf_pct": 2.28
    },
    "test": {
-    "alpha": 0.953,
-    "n": 19,
-    "win": 63.2,
-    "avgR": 0.276,
-    "avg_pct": 1.681,
-    "pf": 2.46,
-    "pf_pct": 2.76
+    "alpha": 0.892,
+    "n": 22,
+    "win": 63.6,
+    "avgR": 0.258,
+    "avg_pct": 1.68,
+    "pf": 2.24,
+    "pf_pct": 2.56
    },
    "regimes": [
     "bull",
@@ -206,53 +205,51 @@
    ],
    "mult": 1.25
   },
-  "momentum_burst:long": {
+  "keltner_thrust:long": {
    "train": {
-    "alpha": 0.661,
-    "n": 115,
-    "win": 52.2,
-    "avgR": 0.211,
-    "avg_pct": 0.985,
-    "pf": 1.44,
-    "pf_pct": 1.51
+    "alpha": -0.645,
+    "n": 65,
+    "win": 58.5,
+    "avgR": 0.124,
+    "avg_pct": 0.297,
+    "pf": 1.35,
+    "pf_pct": 1.14
    },
    "test": {
-    "alpha": -0.643,
-    "n": 52,
-    "win": 38.5,
-    "avgR": 0.028,
-    "avg_pct": -0.282,
-    "pf": 1.05,
-    "pf_pct": 0.89
+    "alpha": 0.276,
+    "n": 22,
+    "win": 59.1,
+    "avgR": 0.303,
+    "avg_pct": 1.233,
+    "pf": 2.08,
+    "pf_pct": 1.76
    },
    "regimes": [
     "bull",
-    "bear",
     "neutral"
    ],
-   "mult": 0.75
+   "mult": 1.25
   },
   "pocket_pivot:short": {
    "train": {
-    "alpha": 0.567,
+    "alpha": 0.527,
     "n": 193,
-    "win": 45.1,
-    "avgR": 0.136,
-    "avg_pct": 0.653,
-    "pf": 1.25,
-    "pf_pct": 1.26
+    "win": 44.0,
+    "avgR": 0.11,
+    "avg_pct": 0.547,
+    "pf": 1.2,
+    "pf_pct": 1.22
    },
    "test": {
-    "alpha": 0.457,
-    "n": 72,
-    "win": 41.7,
-    "avgR": 0.055,
-    "avg_pct": 0.295,
-    "pf": 1.1,
-    "pf_pct": 1.14
+    "alpha": 0.51,
+    "n": 73,
+    "win": 42.5,
+    "avgR": 0.069,
+    "avg_pct": 0.333,
+    "pf": 1.13,
+    "pf_pct": 1.16
    },
    "regimes": [
-    "bull",
     "bear",
     "neutral"
    ],
@@ -260,22 +257,22 @@
   },
   "pullback_reversal_day:long": {
    "train": {
-    "alpha": 0.837,
-    "n": 58,
-    "win": 55.2,
-    "avgR": 0.171,
-    "avg_pct": 1.139,
-    "pf": 1.51,
-    "pf_pct": 1.67
+    "alpha": 1.075,
+    "n": 62,
+    "win": 58.1,
+    "avgR": 0.226,
+    "avg_pct": 1.506,
+    "pf": 1.73,
+    "pf_pct": 1.95
    },
    "test": {
-    "alpha": 1.163,
-    "n": 32,
-    "win": 62.5,
-    "avgR": 0.304,
-    "avg_pct": 2.107,
-    "pf": 1.99,
-    "pf_pct": 2.7
+    "alpha": 0.787,
+    "n": 26,
+    "win": 61.5,
+    "avgR": 0.258,
+    "avg_pct": 1.68,
+    "pf": 1.72,
+    "pf_pct": 2.16
    },
    "regimes": [
     "bull",
@@ -284,49 +281,49 @@
    ],
    "mult": 1.25
   },
-  "stoch_overbought_cross:short": {
+  "runaway_gap:long": {
    "train": {
-    "alpha": 0.765,
-    "n": 173,
-    "win": 46.8,
-    "avgR": 0.156,
-    "avg_pct": 1.339,
-    "pf": 1.32,
-    "pf_pct": 1.58
+    "alpha": -0.069,
+    "n": 60,
+    "win": 45.0,
+    "avgR": 0.115,
+    "avg_pct": 0.637,
+    "pf": 1.18,
+    "pf_pct": 1.32
    },
    "test": {
-    "alpha": 0.445,
-    "n": 96,
-    "win": 44.8,
-    "avgR": 0.029,
-    "avg_pct": 0.032,
-    "pf": 1.05,
-    "pf_pct": 1.01
+    "alpha": -0.061,
+    "n": 33,
+    "win": 33.3,
+    "avgR": 0.376,
+    "avg_pct": 0.096,
+    "pf": 1.58,
+    "pf_pct": 1.05
    },
    "regimes": [
-    "bear",
+    "bull",
     "neutral"
    ],
-   "mult": 0.75
+   "mult": 1.25
   },
   "tight_closes_breakout:long": {
    "train": {
-    "alpha": -0.239,
-    "n": 191,
-    "win": 53.9,
-    "avgR": 0.105,
-    "avg_pct": 0.318,
-    "pf": 1.26,
-    "pf_pct": 1.17
+    "alpha": -0.241,
+    "n": 196,
+    "win": 54.1,
+    "avgR": 0.118,
+    "avg_pct": 0.355,
+    "pf": 1.3,
+    "pf_pct": 1.2
    },
    "test": {
-    "alpha": 0.294,
-    "n": 101,
-    "win": 48.5,
-    "avgR": 0.139,
-    "avg_pct": 0.522,
-    "pf": 1.35,
-    "pf_pct": 1.3
+    "alpha": 0.285,
+    "n": 98,
+    "win": 49.0,
+    "avgR": 0.114,
+    "avg_pct": 0.469,
+    "pf": 1.28,
+    "pf_pct": 1.27
    },
    "regimes": [
     "bull"
@@ -335,51 +332,27 @@
   },
   "level_bounce:long": {
    "train": {
-    "alpha": 0.816,
-    "n": 75,
-    "win": 53.3,
-    "avgR": 0.271,
-    "avg_pct": 0.538,
-    "pf": 1.7,
-    "pf_pct": 1.32
+    "alpha": 0.686,
+    "n": 73,
+    "win": 53.4,
+    "avgR": 0.24,
+    "avg_pct": 0.484,
+    "pf": 1.59,
+    "pf_pct": 1.27
    },
    "test": {
-    "alpha": 1.031,
-    "n": 39,
-    "win": 56.4,
-    "avgR": 0.19,
-    "avg_pct": 0.99,
-    "pf": 1.39,
-    "pf_pct": 1.56
+    "alpha": 1.022,
+    "n": 38,
+    "win": 55.3,
+    "avgR": 0.178,
+    "avg_pct": 0.865,
+    "pf": 1.38,
+    "pf_pct": 1.49
    },
    "regimes": [
     "bull",
     "bear",
     "neutral"
-   ],
-   "mult": 1.0
-  },
-  "stoch_oversold:long": {
-   "train": {
-    "alpha": 1.97,
-    "n": 21,
-    "win": 66.7,
-    "avgR": 0.913,
-    "avg_pct": 2.132,
-    "pf": 3.77,
-    "pf_pct": 2.46
-   },
-   "test": {
-    "alpha": 0.623,
-    "n": 15,
-    "win": 46.7,
-    "avgR": 0.188,
-    "avg_pct": 0.738,
-    "pf": 1.31,
-    "pf_pct": 1.33
-   },
-   "regimes": [
-    "bull"
    ],
    "mult": 1.0
   }
