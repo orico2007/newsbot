@@ -3706,3 +3706,23 @@ Rules fixed before the first run (see the script docstring): k = how many of A/E
 Placebos: "only fresh" vs 1000 random thinnings (flat): PF beats 87%, return 100%; "only repeat": PF 1.5%, return 0.5%. "only k>=2": PF 81%, return 45%. Size up if fresh vs 1000 shuffled flags: PF 86%, return 100% (the shuffle keeps the count of up-sized trades, not which held positions block others). k>=2 size: PF 89%, return 75%. Lookback 1/3/5 gives the same result as 2: "repeat" is essentially "also fired yesterday".
 Verdict: NOT A PROMOTION CANDIDATE. Confluence: higher PF with 3 rules (n=36) but no return gain; closed. Fresh: lower drawdown, better 2025, but on 2021-23 both the filter (4.15 vs 4.81) and the size rule (4.38 vs 4.81) are WORSE than the champion, so choosing on the early years would not have picked it; most of the edge comes from 2025 repeats. WATCH: both fresh rows added to challenger.py for weekly tracking (built on live_like). Verified through challenger.run() on data cut at 2025-12-31; the weekly job will include 2026.
 Variants: 4 filters + 4 size rules + 6 lookback neighbours, after about 150 earlier runs.
+
+## 2026-12-06 (run 153) - Ehlers Fisher Transform and Aroon(25) as conditioners / size tilts of the champion (web idea). Script: lab_fisher.py
+Sources: https://c.mql5.com/forextsd/forum/68/ehlers._fisher_transform.pdf (formula only) and https://www.traders.com/Documentation/FEEDbk_docs/2022/02/TradersTips.html (indicator code; no usable backtest). Search also returned TradingView scripts with no verifiable results. Not tested before (Keltner/CCI/Williams %R were runs 46 and similar; no Fisher or Aroon).
+Rules (fixed before the first run): Fisher(10) on median price, 0.33/0.67 smoothing, clipped +-0.999; Aroon-up/down(25). Splits of the 186 champion signals: Fisher below/above median (-0.27); Aroon-down==100 vs <100; Aroon-up >=50 vs <50. Used as filters (live tilt) and as 1.25x/0.75x size rules (clip 0.5-1.5). Entries/exits through 2025, 2026 sealed, L12 = 2025.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| only Fisher low half | 113 | 83.2 | 4.22 | 27.3 | 2.4 | 1.91 | 6.80/3.14 | 62.4/-/3.67/9.28/1.91 |
+| only Fisher high half | 102 | 71.6 | 3.20 | 17.4 | 2.4 | 1.36 | 1.83/4.38 | 2.63/.20/1.66/19.8/1.36 |
+| only Aroon-down<100 | 174 | 76.4 | 4.26 | 42.1 | 2.5 | 1.95 | 5.27/3.82 | 10.6/.20/3.95/11.1/1.95 |
+| only Aroon-down==100 | 19 | 73.7 | 2.43 | 2.0 | 1.0 | 0.78 | 1.24/2.80 | too few |
+| only Aroon-up>=50 | 160 | 74.4 | 3.66 | 34.6 | 2.8 | 1.65 | 4.74/3.21 | 8.87/.20/3.79/9.76/1.65 |
+| only Aroon-up<50 | 31 | 90.3 | 21.5 | 8.1 | 0.3 | none | 5.66/- | 4.53/-/10.8/-/- |
+| size up Fisher low | 186 | 76.9 | 4.19 | 42.2 | 3.0 | 1.93 | 5.35/3.71 | 8.75/.20/4.16/11.1/1.93 |
+| size up Aroon-up<50 | 186 | 76.9 | 4.34 | 36.3 | 1.8 | 2.10 | 4.40/4.31 | 6.79/.20/3.51/13.1/2.10 |
+Thinning placebos (flat size): Fisher low half PF beats 93.5%, return 91.0% (return still 27 vs 44, because it drops 73 trades); Aroon-up<50 PF 97%, return 85%. Size-flag shuffle placebos: Fisher low 66%/72%, Aroon-up<50 98%/97% (but 2021-23 PF 4.40 < champion 4.81, return 36.3 < 44.4), Aroon-up>=50 1.7%/2.5%.
+Reading: Fisher low half is close to the old "deeper oversold = better" finding and costs 40% of return. Aroon-up<50 (stock no longer near a 25d high, i.e. a deeper, older decline) looks great but is 31 trades, absent in 3 of 5 years, and lowers return; it restates earlier depth / age-of-decline results (runs 64, 70).
+Verdict: NOT A PROMOTION CANDIDATE. Fisher and Aroon CLOSED. Nothing added to challenger.py; no live change.
+Variants: 6 filters + 6 size rules, after about 152 earlier runs; none selected (best row fails 2021-23 and return).
+Next run: own idea (B).
