@@ -3547,3 +3547,22 @@ Average +0.18% per signal after costs (n=1050, no portfolio limits). Monthly P&L
 Reading: gross edge is thin (PF 1.05-1.19), below 1 in 2021-23 and in 2022 for every row. An inside day and low volume add almost nothing to a plain pullback in an uptrend. The sleeve dilutes the champion: combined PF 1.47 vs 4.22 alone, drawdown 8.3% vs 2.5%, for +8 points of return.
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (inside-day / volume dry-up exhaustion triggers).
 Next run: web idea (A), not a conditioner or another daily-bar pullback trigger; those families all land at PF 1.0-1.3 against the champion's 4.
+
+## 2026-12-07 (run 164) - Clenow "Stocks on the Move" regression momentum as a weekly-rebalanced long sleeve, and combined with the champion (web idea; run 163 was own). Script: lab_clenow.py
+Sources (rules fetched from the first; others are search hits only, claims unverified): https://turingtrader-com.web.app/portfolios/clenow-stocks-on-the-move , https://www.quantconnect.com/forum/discussion/3136/andreas-f-clenow-momentum/p1 , https://chrischow.github.io/dataandstuff/2018-11-10-how-not-to-invest-clenow-momentum . The page gives no performance numbers.
+Rules (PRIMARY fixed before the first run): score = (exp(90d slope of ln close)^252 - 1) x R^2; eligible = close > SMA100 and no |daily move| > 15% in the last 90 sessions. Every week on the first session on/after Wednesday: sell holdings that are no longer eligible or have dropped out of the top 20% by score; if SPY > SMA200, fill up to K=10 holdings with the best-ranked eligible names. Trades at that day's close; 0.05% slip per side; equal weight (Clenow's ATR sizing not modelled). Each holding spell = one trade, run through the same simulator (10% x 12, 4/day, sector cap 2). Entries 2021-2025, 2026 sealed; data through 2026-12-02. 7 sleeve variants + 1 combined row = 8 variants; discount any winner.
+| Variant | n | win % | PF | ret % | DD % | PF 21-23 / 24-25 | L12 (2025) PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| PRIMARY 90d, K10, keep top 20%, weekly, SPY gate | 134 | 46.3 | 2.31 | 106.3 | 16.0 | 1.89/2.80 | 7.58 | 3.91/.20/1.94/.85/7.58 |
+| lookback 60d | 185 | 40.5 | 1.33 | 28.1 | 19.0 | .96/2.09 | 2.55 | 1.18/.67/.90/1.75/2.55 |
+| lookback 125d | 130 | 41.5 | 1.50 | 33.4 | 14.6 | 1.30/1.76 | 3.83 | 1.01/.29/2.63/.91/3.83 |
+| strict: keep only the top K | 214 | 48.1 | 2.06 | 91.8 | 11.8 | 1.61/2.57 | 5.68 | 2.37/.27/1.78/.97/5.68 |
+| biweekly rebalance | 123 | 46.3 | 2.17 | 78.9 | 15.6 | 1.78/2.63 | 4.04 | 4.28/.20/1.43/1.41/4.04 |
+| no SPY gate | 179 | 46.9 | 2.14 | 126.8 | 13.6 | 1.78/2.68 | 5.71 | 2.21/.80/2.89/.85/5.71 |
+| K=5 | 90 | 44.4 | 2.28 | 79.4 | 11.4 | 1.55/3.17 | 10.26 | 2.73/.38/1.49/.69/10.26 |
+| champion (tilted) reference | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| champion + Clenow sleeve (champion first) | 242 | 59.9 | 1.80 | 67.6 | 12.4 | 1.97/1.63 | 2.39 | 3.36/.19/2.26/1.14/2.39 |
+Other checks: monthly P&L correlation with the champion 0.33. SPY buy-and-hold 2021-2025 +84.8% (the sleeve is ~fully invested, so +106% is only ~20 points above holding the index, with a 16% drawdown measured at exit dates, so the true intra-trade drawdown is larger). Concentration: of the PRIMARY sleeve's net +1215 trade-%, MU (entered 2025-10-22, +304%) and the top 5 spells give 48%; without the top 5, PF 1.79. Leak: spells entered in late 2025 (MU, AMAT, LRCX) are closed in 2026 or at the last bar, so 2025's PF of 7.6 partly uses sealed-2026 prices.
+Reading: the edge depends on the lookback (60d PF 1.33, 125d PF 1.50, 90d PF 2.31: the published 90d is a lucky point here), on a few semiconductor winners, and on 2021/2025; 2022 and 2024 are below 1 in almost every row. The cached universe is today's names (survivorship bias), which flatters any momentum book. Combined with the champion it takes slots and drawdown: PF 1.80 vs 4.22, DD 12.4% vs 2.5%, for +22 points of return. This matches the earlier momentum sleeves (12-1m xsmom run 25, rotation, 52wh): momentum on this universe is a near-index beta book, not an edge.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (Clenow regression momentum).
+Next run: own idea (B). Momentum sleeves keep losing to the champion; prefer something that uses idle cash without taking champion slots, or an audit.
