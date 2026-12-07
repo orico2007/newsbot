@@ -15,3 +15,5 @@ closed,symbol,strategy,pattern,side,entry,exit,pnl_pct,R,held_days,entry_slip_pc
 2026-12-03T14:35:52.931891+00:00,F,swing,fib_pullback,long,12.32,11.34,-7.955,-1.01,2,0.041,stop/target/other
 2026-12-03T20:47:28.757276+00:00,ABBV,swing,higher_low_breakout,long,293.96,285.73,-2.8,-0.58,21,0.01,stop/target/other
 2026-12-03T20:51:22.891799+00:00,IBIT,day,vwap_reclaim_15m,long,29.9643,29.559,-1.353,-0.37,0,0.115,stop/target/other
+2026-12-07T20:47:10.361998+00:00,V,swing,donchian55_W,long,423.6,433.81,2.41,0.21,21,-0.006,stop/target/other
+2026-12-07T20:47:10.776240+00:00,AMZN,swing,breakout_retest,long,260.26,254.65,-2.156,-0.42,21,-0.031,stop/target/other

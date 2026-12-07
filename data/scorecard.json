@@ -1,14 +1,14 @@
 {
  "stats": {
   "ALL": {
-   "n": 16,
-   "win_rate": 25.0,
-   "avg_pnl_pct": -3.129,
-   "avg_win": 3.61,
-   "avg_loss": -5.38,
-   "profit_factor": 0.22,
-   "avg_R": -0.39,
-   "avg_slippage_pct": 0.071
+   "n": 18,
+   "win_rate": 27.8,
+   "avg_pnl_pct": -2.767,
+   "avg_win": 3.37,
+   "avg_loss": -5.13,
+   "profit_factor": 0.25,
+   "avg_R": -0.36,
+   "avg_slippage_pct": 0.058
   },
   "strategy": {
    "crypto": {
@@ -22,14 +22,14 @@
     "avg_slippage_pct": null
    },
    "swing": {
-    "n": 9,
-    "win_rate": 22.2,
-    "avg_pnl_pct": -3.207,
-    "avg_win": 5.54,
-    "avg_loss": -5.71,
-    "profit_factor": 0.28,
-    "avg_R": -0.43,
-    "avg_slippage_pct": 0.08
+    "n": 11,
+    "win_rate": 27.3,
+    "avg_pnl_pct": -2.601,
+    "avg_win": 4.5,
+    "avg_loss": -5.26,
+    "profit_factor": 0.32,
+    "avg_R": -0.37,
+    "avg_slippage_pct": 0.062
    },
    "day": {
     "n": 3,
@@ -152,6 +152,26 @@
     "profit_factor": 0.0,
     "avg_R": -0.37,
     "avg_slippage_pct": 0.115
+   },
+   "donchian55_W": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_pnl_pct": 2.41,
+    "avg_win": 2.41,
+    "avg_loss": 0,
+    "profit_factor": null,
+    "avg_R": 0.21,
+    "avg_slippage_pct": -0.006
+   },
+   "breakout_retest": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_pnl_pct": -2.156,
+    "avg_win": 0,
+    "avg_loss": -2.16,
+    "profit_factor": 0.0,
+    "avg_R": -0.42,
+    "avg_slippage_pct": -0.031
    }
   }
  },
