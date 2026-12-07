@@ -3448,3 +3448,21 @@ Early (2021-23) / late (2024-26): CMF5 skip-high PF 2.49 vs ref 2.99 early, 5.36
 Reading: CMF5 shows a gradient (low 5.90 > mid 3.60 > high 3.15), i.e. stocks closing weak on heavy volume revert best, but it is the same "capitulation" information already carried by vol60/zreg/RSI2, and any cut halves trades and cuts return by 60-70% (20.6 vs 63.3). Early years are worse for the CMF5 filters, 2024 falls from 11.7 to 5.1 for low third. CMF20 is noise.
 Verdict: NOT A PROMOTION CANDIDATE (fails on total return and early years). Optional WATCH item: size tilt toward CMF5 low third (untested as a tilt). Not added to challenger.py; no live change.
 Next run: web idea (A).
+
+## 2026-12-07 (run 157) - Ulcer index (14d drawdown depth x duration) and days-since-20d-closing-low (Aroon-style) as conditioners of the live setup (web-seeded by search hits only, not fetched, unverified: https://en.wikipedia.org/wiki/Ulcer_index , https://www.arxiv.org/pdf/1403.8125). Script: lab_ulcer.py
+Rules: ulcer14 = sqrt(mean over 14d of (100*(close/rolling-14d-max-close - 1))^2); lowage20 = days since the 20d closing low. Cuts = terciles of live-setup signals (vol60>=1.75, zreg20<-1.5, breadth>=10%, 10% x 12, 4/day). Variants tried: 2 features x 5 cuts = 10 (+ early/late splits); ~156 earlier runs on this setup, discount any winner heavily. Data through 2026-12-02.
+| Variant | n | win % | PF | ret % | DD % | L12 n / PF | PF per year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 2.5 | 73 / 4.95 | 4.11/.12/2.70/11.74/3.10/4.27 |
+| ulcer14 low third | 83 | 78.3 | 3.46 | 12.3 | 1.0 | 17 / 3.87 | 1.38/-/3.89/5.65/2.82/3.58 |
+| ulcer14 mid third | 93 | 74.2 | 3.28 | 17.6 | 2.1 | 22 / 3.83 | 6.18/.12/1.43/98/2.06/2.76 |
+| ulcer14 high third | 100 | 83.0 | 5.72 | 29.5 | 1.4 | 42 / 5.09 | -/-/-/19.8/2.67/4.47 |
+| ulcer14 skip low third | 177 | 78.5 | 4.81 | 50.6 | 2.0 | 59 / 5.13 | 12.9/.12/2.26/35.0/3.13/4.39 |
+| lowage20 low third | 84 | 79.8 | 4.60 | 19.2 | 1.0 | 25 / 3.69 | 6.15/-/4.42/15.4/2.93/3.40 |
+| lowage20 mid third | 104 | 76.9 | 3.60 | 20.1 | 2.3 | 31 / 7.02 | 2.81/.26/1.39/21.8/1.91/5.60 |
+| lowage20 high third | 79 | 78.5 | 3.89 | 16.5 | 1.1 | 22 / 5.69 | 3.67/0/2.75/7.56/2.66/4.98 |
+| lowage20 skip low / skip high | 168 / 184 | 77.4 / 77.7 | 4.04 / 3.92 | 38.3 / 41.7 | 2.7 / 2.4 | 51 / 6.19, 55 / 5.00 | non-monotone |
+Early (2021-23) / late (2024-26): ulcer14 skip-low PF 3.53 vs ref 2.99 early, 5.43 vs 5.01 late (better in both, but return 50.6 < 63.3). lowage20 is non-monotone (low 4.60, mid 3.60, high 3.89), noise.
+Reading: ulcer14 high third (deep, persistent drawdowns) has the best PF (5.72) but is a subset that also carries the same capitulation information as vol60/zreg; the skip-low-third filter lifts PF only mildly and cuts total return by 20%. No cut passes on total return.
+Verdict: NOT A PROMOTION CANDIDATE (fails on return; gradient mostly redundant with live filters). Nothing added to challenger.py; no live change. Idea closed.
+Next run: own idea (B).
