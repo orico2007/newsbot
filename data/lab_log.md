@@ -3483,3 +3483,18 @@ Rules: grid step = $10 (close>=50), $5 (>=20), $1 (below); feature 1 = position 
 Reading: non-monotone (the middle third of pctabove is best, PF 5.79, both ends worse), which is the signature of noise, not an effect. Every skip variant cuts return by 30% and more (44-45% vs 63%); the PF lifts (4.3-4.5) are small. 2022 stays ~0 in all cuts.
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea closed.
 Next run: web idea (A), pick a non-conditioner topic (the last four runs were all feature filters on the same 243 signals; they keep cutting return; consider sleeves/sizing instead).
+
+## 2026-12-07 (run 160) - "drift regime" gate (share of up days in the prior 63 sessions) as conditioner of the live setup (web idea, fetched: https://arxiv.org/html/2511.12490v1 ; its claims, Sharpe 13 on survivorship-biased S&P 500, 3 OOS years, are not trusted). Script: lab_drift.py
+Rules: UpFrac63 = fraction of up closes in sessions t-63..t-1 (paper regime = UpFrac > 0.60). Applied to the 243 live vol60+zreg signals (PF 4.29, return 63.3%). 8 variants + early (2021-23) / late (2024-26) splits; data through 2026-12-02. Discount any winner.
+| Variant | n | win % | PF | ret % | L12 n / PF | PF per year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|
+| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 73 / 4.95 | 4.11/.12/2.70/11.74/3.10/4.27 |
+| UpFrac>0.60 (paper) | 38 | 76.3 | 6.57 | 8.1 | 11 / 30.98 | 4.26/-/-/3.17/6.47/28.46 |
+| UpFrac<=0.60 | 212 | 78.3 | 4.00 | 52.1 | 63 / 4.50 | 4.09/0/2.64/13.92/2.24/3.84 |
+| UpFrac>0.55 | 119 | 74.8 | 4.40 | 29.3 | 35 / 6.53 | 4.35/.26/.83/13.42/3.66/5.63 |
+| high third | 82 | 76.8 | 5.40 | 23.0 | 24 / 9.65 | 2.44/-/1.34/24.25/2.78/8.27 |
+| low third | 91 | 78.0 | 2.82 | 15.9 | 30 / 4.02 | 4.79/0/2.70/14.29/.75/3.82 |
+| skip low third | 171 | 76.6 | 4.46 | 42.2 | 48 / 6.78 | 4.31/.26/1.33/11.15/3.88/5.55 |
+Reading: PF rises with UpFrac (2.8 / 3.1 / 5.4 by third) but only in 2024-26 (high third late PF 6.94, early PF 1.84 on 18 trades); in 2021-23 the high third is the weakest. Every cut loses 30-85% of the return (the paper regime keeps only 38 trades, 8.1%). 2022 stays ~0. Direction is not stable across eras.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Watch item only: late-period high-UpFrac PF.
+Next run: own idea; avoid more conditioners on the same 243 signals (they keep cutting return); try sleeves/sizing.
