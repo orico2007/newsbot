@@ -3512,3 +3512,21 @@ Thirds alone (PF): downside beta low / mid / high = 4.48 / 2.28 / 4.86; CS sprea
 Reading: both features are U-shaped (low and high thirds good, middle third weak), the signature of noise rather than a monotone effect. The only visible lift (beta top third, +0.5 PF, +9 pts return) comes entirely from 2024-26 (2024 PF 16 on a handful of trades) and is absent in 2021-23 (2023 worse). The PF gain is below what a placebo tilt on 243 trades typically shows (see run 70 placebo).
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea closed.
 Next run: web idea (A); prefer a non-conditioner family (sleeve or exit) since conditioners/tilts on these 243 signals are exhausted.
+
+## 2026-12-07 (run 162) - PCA-eigenportfolio residual reversion (Avellaneda & Lee PCA variant): long-only sleeve, champion ranker and conditioner (web idea; ETF variant was run 138). Script: lab_pca.py
+Sources (search hits, paper not re-fetched this run): https://math.nyu.edu/~avellane/AvellanedaLeeStatArb071008.pdf , https://www.tandfonline.com/doi/abs/10.1080/14697680903124632 , https://www.quantconnect.com/research/15355/mean-reversion-statistical-arbitrage-strategy-in-stocks/p1 (claims unverified).
+Rules (PRIMARY fixed before the first run): each day, PCA (SVD) of the 126-stock universe's standardised 252d returns; top K=10 PCs as factors; 60d OLS of each stock on them; z = 3-day sum of residuals / (residual sd x sqrt3). Long when z < -2.0 and close > SMA200; exit at the first close above the prior high or after 5 sessions; entry at signal close; 0.05% slip per side; 10% x 12, 4/day; entries 2021-2025, 2026 sealed; data through 2026-12-02. 13 variants/rows; discount any winner.
+| Variant | n | win % | PF | ret % | DD % | PF 21-23 / 24-25 | L12 (2025) PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| PRIMARY z<-2, >SMA200, hold5/prior-high | 575 | 62.8 | 1.18 | 11.4 | 4.6 | 1.45/1.06 | 1.24 | 1.73/1.02/1.39/.93/1.24 |
+| z<-2.5 | 200 | 64.5 | 1.32 | 7.0 | 2.3 | 1.75/1.12 | 1.31 | 2.54/.89/1.53/.99/1.31 |
+| z<-1.5 | 1442 | 62.5 | 1.08 | 13.0 | 10.4 | 1.17/1.02 | 0.91 | 1.2/.7/1.38/1.13/.91 |
+| no trend filter | 1058 | 62.0 | 1.11 | 15.0 | 7.7 | 1.09/1.14 | 1.34 | 1.3/.84/1.25/.95/1.34 |
+| hold 3 | 586 | 56.0 | 1.02 | 0.9 | 6.1 | 1.09/.98 | 1.10 | 1.39/.49/1.11/.89/1.10 |
+| hold 10, no prior-high exit | 495 | 52.3 | 1.30 | 30.3 | 6.4 | 1.50/1.17 | 0.92 | 1.16/1.34/1.77/1.42/.92 |
+| champion (tilted) reference | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| champion + PCA sleeve | 724 | 66.0 | 1.55 | 47.3 | 6.1 | 1.95/1.36 | 1.25 | 2.63/.94/1.79/1.46/1.25 |
+Champion conditioner (flat size, 163 signals with a z, PF 3.47): keep z<-1 n=48 PF 3.05 ret 9.3 (complement PF 3.26); rank by lowest z PF 3.19 ret 32.4 DD 3.8 (worse than 3.47 / 34.2). Avg per sleeve signal +0.195% after costs (n=585). Monthly P&L correlation with the champion 0.13.
+Reading: gross edge is thin (PF 1.0-1.3, 2024 below 1 in most rows), the same as the ETF version (run 138). It is only weakly correlated with the champion but adds no return worth the extra drawdown: combined PF 1.55 vs champion alone 4.22. As a ranker or conditioner it does nothing.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (residual-reversion stat-arb, ETF and PCA, both dead on this universe).
+Next run: own idea (B); a sleeve or exit family, not another conditioner.
