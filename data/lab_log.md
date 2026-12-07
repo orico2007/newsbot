@@ -3498,3 +3498,17 @@ Rules: UpFrac63 = fraction of up closes in sessions t-63..t-1 (paper regime = Up
 Reading: PF rises with UpFrac (2.8 / 3.1 / 5.4 by third) but only in 2024-26 (high third late PF 6.94, early PF 1.84 on 18 trades); in 2021-23 the high third is the weakest. Every cut loses 30-85% of the return (the paper regime keeps only 38 trades, 8.1%). 2022 stays ~0. Direction is not stable across eras.
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Watch item only: late-period high-UpFrac PF.
 Next run: own idea; avoid more conditioners on the same 243 signals (they keep cutting return); try sleeves/sizing.
+
+## 2026-12-07 (run 161) - downside beta (60d, on SPY down days) and Corwin-Schultz high-low spread (20d) as SIZE TILTS of the live setup (own idea; neither feature is in the log; previous run-160 advice was to try sizing, not more skip-filters). Script: lab_dbeta.py
+Rules: live vol60>=1.75 + zreg20<-1.5 + breadth>=10% setup (243 trades in the 10% x 12, 4/day simulator, before the live size tilt). Tilt = 1.25x for the top (or bottom) third of the feature, else 0.75x, normalised to mean size 1. Variants: 4 tilts + 6 single thirds (+ early 2021-23 / late 2024-26 splits); ~160 earlier runs on this setup, discount any winner heavily. 2026 not held out separately (included in the data through 2026-12-02; per-year PF shown).
+| Variant | n | win % | PF | ret % | DD % | L12 PF | PF per year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 2.5 | 4.95 | 4.11/.12/2.70/11.74/3.10/4.27 |
+| downside-beta tilt, top third 1.25x | 243 | 78.2 | 4.77 | 72.7 | 2.8 | 5.63 | 4.24/.12/2.39/16.28/3.44/4.86 |
+| downside-beta tilt, bottom third 1.25x | 243 | 78.2 | 4.30 | 61.1 | 2.3 | 5.03 | 4.36/.12/2.82/9.51/3.27/4.37 |
+| CS-spread tilt, top third 1.25x | 243 | 78.2 | 4.46 | 70.4 | 2.9 | 5.36 | 5.65/.14/2.49/13.11/2.98/4.63 |
+| CS-spread tilt, bottom third 1.25x | 243 | 78.2 | 4.42 | 61.5 | 2.1 | 4.53 | 3.81/.09/3.17/12.38/3.40/3.83 |
+Thirds alone (PF): downside beta low / mid / high = 4.48 / 2.28 / 4.86; CS spread low / mid / high = 4.49 / 2.67 / 4.62. Early (2021-23) / late (2024-26): beta top-third tilt PF 2.92 vs ref 2.99 early (no help), 5.95 vs 5.01 late; CS top-third tilt 3.17 vs 2.99 early, 5.15 vs 5.01 late.
+Reading: both features are U-shaped (low and high thirds good, middle third weak), the signature of noise rather than a monotone effect. The only visible lift (beta top third, +0.5 PF, +9 pts return) comes entirely from 2024-26 (2024 PF 16 on a handful of trades) and is absent in 2021-23 (2023 worse). The PF gain is below what a placebo tilt on 243 trades typically shows (see run 70 placebo).
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea closed.
+Next run: web idea (A); prefer a non-conditioner family (sleeve or exit) since conditioners/tilts on these 243 signals are exhausted.
