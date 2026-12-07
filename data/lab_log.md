@@ -3430,3 +3430,21 @@ Reproduction 2021-25: champion n=189, PF 4.22, ret 45.4; same-day tilt x1.25/0.7
 2026 tilt on taken trades: same-day PF 4.17 vs champion 4.09, but size-weighted return 13.2 vs 14.7 (lower); previous-close PF 4.05, return 11.7 (lower). "On" days occurred in only 5 of 11 months (Mar, Jun, Oct, Nov mostly), so the sample is thin and clustered.
 Verdict: NOT CONFIRMED, drop. Mixed on the pre-registered metric (taken trades: on beats off 2.72 vs 2.12; all signals: on loses 1.48 vs 2.07), the tilt gives up return in 2026 and the lagged (tradable) version has no edge. Not a promotion candidate; nothing added to challenger.py; no live change. Idea closed; do not re-test.
 Next run: web idea (A).
+
+## 2026-12-07 (run 156) - Chaikin money flow (CLV x volume; 5d and 20d) as conditioner of the live setup (own idea; no CMF/accumulation-distribution feature in the log; OBV was run 79). Script: lab_cmf.py
+Rules: CMF(n) = sum(CLV*volume)/sum(volume) over n days at the signal close, CLV=(2c-h-l)/(h-l). Cuts = terciles of the live-setup signals (vol60>=1.75, zreg20<-1.5, breadth>=10%, 10% x 12, 4/day). Variants tried: 2 features x 5 cuts (+ early/late splits) = 10; ~155 earlier runs on this setup, so discount any winner heavily. Data from the bars-cache (through 2026-12-02).
+| Variant | n | win % | PF | ret % | DD % | L12 n / PF | PF per year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 2.5 | 73 / 4.95 | 4.11/.12/2.70/11.74/3.10/4.27 |
+| CMF5 low third only | 82 | 81.7 | 5.90 | 20.6 | 0.7 | 27 / 6.56 | 82/-/6.05/5.07/6.10/4.31 |
+| CMF5 mid third | 96 | 77.1 | 3.60 | 19.5 | 1.7 | 30 / 5.31 | 2.51/.28/1.67/31.6/2.58/5.14 |
+| CMF5 high third | 97 | 73.2 | 3.15 | 16.7 | 1.8 | 23 / 2.44 | 5.39/0/3.11/21.7/.63/2.34 |
+| CMF5 skip high third | 168 | 78.6 | 4.26 | 40.7 | 1.8 | 54 / 5.64 | 3.74/.50/1.94/9.43/4.19/4.73 |
+| CMF20 low third only | 88 | 78.4 | 3.76 | 16.6 | 1.0 | 32 / 3.85 | 6.61/-/1.44/16.5/3.12/2.47 |
+| CMF20 mid third | 99 | 74.7 | 3.43 | 19.8 | 2.6 | 27 / 5.53 | 1.69/.22/.81/8.32/41.1/5.24 |
+| CMF20 high third | 83 | 79.5 | 4.77 | 20.2 | 1.9 | 20 / 6.79 | 50.3/0/4.27/13.95/.53/6.79 |
+| CMF20 skip low third | 167 | 77.8 | 4.27 | 41.3 | 2.6 | 46 / 5.73 | 3.51/.12/2.39/10.93/2.74/5.54 |
+Early (2021-23) / late (2024-26): CMF5 skip-high PF 2.49 vs ref 2.99 early, 5.36 vs 5.01 late (early worse). CMF20 is non-monotone (low 3.76, mid 3.43, high 4.77).
+Reading: CMF5 shows a gradient (low 5.90 > mid 3.60 > high 3.15), i.e. stocks closing weak on heavy volume revert best, but it is the same "capitulation" information already carried by vol60/zreg/RSI2, and any cut halves trades and cuts return by 60-70% (20.6 vs 63.3). Early years are worse for the CMF5 filters, 2024 falls from 11.7 to 5.1 for low third. CMF20 is noise.
+Verdict: NOT A PROMOTION CANDIDATE (fails on total return and early years). Optional WATCH item: size tilt toward CMF5 low third (untested as a tilt). Not added to challenger.py; no live change.
+Next run: web idea (A).
