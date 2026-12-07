@@ -3466,3 +3466,7 @@ Early (2021-23) / late (2024-26): ulcer14 skip-low PF 3.53 vs ref 2.99 early, 5.
 Reading: ulcer14 high third (deep, persistent drawdowns) has the best PF (5.72) but is a subset that also carries the same capitulation information as vol60/zreg; the skip-low-third filter lifts PF only mildly and cuts total return by 20%. No cut passes on total return.
 Verdict: NOT A PROMOTION CANDIDATE (fails on return; gradient mostly redundant with live filters). Nothing added to challenger.py; no live change. Idea closed.
 Next run: own idea (B).
+
+## 2026-12-07 (run 158) - Lo-MacKinlay variance ratio VR(5) over 60d and 120d (mean-reverting character of the stock) as conditioner of the live setup (own idea; no variance-ratio/Hurst feature in the log). Script: lab_vratio.py
+Live vol60+zreg setup, 243 signals, PF 4.29, return 63.3%. Thirds of VR60 / VR120 and skip-low / skip-high versions, with early (2021-23) / late (2024-26) splits.
+Result: no candidate. Every skip variant cuts return by 30-45% (34-43% vs 63%); skipping the low (most mean-reverting) VR60 third gives PF 3.94 (worse), skipping the high third PF 4.00 (worse). VR120 skip-low gives PF 4.52 but is driven by one 2021 year (PF 23.6 on 48 early trades) and falls to 4.48 vs 5.01 in the late split. Direction is not stable between early and late. Not added to challenger.py (10 variants, selection noise only). Idea closed.
