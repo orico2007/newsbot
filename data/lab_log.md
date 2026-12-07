@@ -3530,3 +3530,20 @@ Champion conditioner (flat size, 163 signals with a z, PF 3.47): keep z<-1 n=48 
 Reading: gross edge is thin (PF 1.0-1.3, 2024 below 1 in most rows), the same as the ETF version (run 138). It is only weakly correlated with the champion but adds no return worth the extra drawdown: combined PF 1.55 vs champion alone 4.22. As a ranker or conditioner it does nothing.
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (residual-reversion stat-arb, ETF and PCA, both dead on this universe).
 Next run: own idea (B); a sleeve or exit family, not another conditioner.
+
+## 2026-12-07 (run 163) - inside-day / volume-dry-up "selling exhaustion" reversal after a pullback: long-only sleeve and combined with the champion (own idea; no inside-day or volume-dry-up trigger in the log; run 162 was web). Script: lab_inside.py
+Rules (PRIMARY fixed before the first run): stock close > SMA200 and SPY > SPY SMA200; close[t] < close[t-3] with >=2 down closes in the last 3 sessions; day t is an inside day (high < prior high, low > prior low) and volume < 0.7 x 20d mean; entry at the signal close; exit at first close above the prior high or after 5 sessions; 0.05% slip per side; 10% x 12, 4/day; entries 2021-2025, 2026 sealed; data through 2026-12-02. No web source this run. 8 sleeve variants + 2 combined rows = 10 variants; discount any winner.
+| Variant | n | win % | PF | ret % | DD % | PF 21-23 / 24-25 | L12 (2025) PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| PRIMARY inside + vol<0.7 + pullback | 895 | 68.5 | 1.17 | 14.9 | 9.0 | 0.98/1.39 | 1.40 | 1.27/.44/.90/1.38/1.40 |
+| no volume condition (= inside day only) | 1811 | 66.2 | 1.08 | 13.6 | 14.9 | 1.02/1.12 | 1.14 | 1.26/.35/1.09/1.11/1.14 |
+| volume dry-up only, no inside day | 2227 | 65.2 | 1.09 | 20.7 | 13.6 | 1.05/1.12 | 1.06 | 1.24/.59/1.04/1.18/1.06 |
+| vol < 0.5 | 325 | 67.4 | 1.19 | 6.0 | 4.2 | 1.07/1.35 | 1.83 | 1.62/.47/.87/1.19/1.83 |
+| hold 3 / hold 8 | 924 / 874 | 62.2 / 70.7 | 1.05 / 1.16 | 4.1 / 14.5 | 8.4 / 10.0 | - | 1.01 / 1.25 | - |
+| no SPY gate | 1022 | 68.8 | 1.17 | 17.5 | 9.6 | 1.10/1.25 | 1.08 | 1.27/1.10/.98/1.38/1.08 |
+| champion (tilted) reference | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| champion + inside-day sleeve | 1008 | 69.8 | 1.47 | 53.1 | 8.3 | 1.24/1.71 | 1.50 | 1.64/.43/1.15/1.89/1.50 |
+Average +0.18% per signal after costs (n=1050, no portfolio limits). Monthly P&L correlation with the champion 0.34.
+Reading: gross edge is thin (PF 1.05-1.19), below 1 in 2021-23 and in 2022 for every row. An inside day and low volume add almost nothing to a plain pullback in an uptrend. The sleeve dilutes the champion: combined PF 1.47 vs 4.22 alone, drawdown 8.3% vs 2.5%, for +8 points of return.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (inside-day / volume dry-up exhaustion triggers).
+Next run: web idea (A), not a conditioner or another daily-bar pullback trigger; those families all land at PF 1.0-1.3 against the champion's 4.
