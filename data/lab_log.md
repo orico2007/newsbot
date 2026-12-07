@@ -3470,3 +3470,16 @@ Next run: own idea (B).
 ## 2026-12-07 (run 158) - Lo-MacKinlay variance ratio VR(5) over 60d and 120d (mean-reverting character of the stock) as conditioner of the live setup (own idea; no variance-ratio/Hurst feature in the log). Script: lab_vratio.py
 Live vol60+zreg setup, 243 signals, PF 4.29, return 63.3%. Thirds of VR60 / VR120 and skip-low / skip-high versions, with early (2021-23) / late (2024-26) splits.
 Result: no candidate. Every skip variant cuts return by 30-45% (34-43% vs 63%); skipping the low (most mean-reverting) VR60 third gives PF 3.94 (worse), skipping the high third PF 4.00 (worse). VR120 skip-low gives PF 4.52 but is driven by one 2021 year (PF 23.6 on 48 early trades) and falls to 4.48 vs 5.01 in the late split. Direction is not stable between early and late. Not added to challenger.py (10 variants, selection noise only). Idea closed.
+
+## 2026-12-07 (run 159) - round-number proximity of the signal close as conditioner of the live setup (own idea; no round-number/price-grid feature in the log). Script: lab_roundnum.py
+Rules: grid step = $10 (close>=50), $5 (>=20), $1 (below); feature 1 = position inside the step (frac), feature 2 = % above the round number below. Thirds of the live-setup signals (vol60>=1.75, zreg20<-1.5, breadth>=10%, 10% x 12, 4/day), skip-low/skip-high, early (2021-23) / late (2024-26) splits. 10 variants + splits; ~158 earlier runs, discount any winner heavily. Data through 2026-12-02.
+| Variant | n | win % | PF | ret % | DD % | L12 n / PF |
+|---|---|---|---|---|---|---|
+| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 2.5 | 73 / 4.95 |
+| frac low / mid / high third | 95 / 97 / 95 | 75.8 / 80.4 / 76.8 | 3.63 / 4.14 / 3.53 | 17.8 / 21.2 / 19.4 | 2.1 / 3.0 / 1.5 | 35 / 25 / 28 |
+| frac skip low | 173 | 80.3 | 4.47 | 44.7 | 2.8 | 48 / 5.25 |
+| pctabove low / mid / high | 98 / 100 / 87 | 73.5 / 81.0 / 77.0 | 3.02 / 5.79 / 2.65 | 14.6 / 27.8 / 13.5 | 1.9 / 1.5 / 2.2 | 39 / 30 / 12 |
+| pctabove skip low / skip high | 169 / 182 | 80.5 / 76.9 | 4.55 / 4.32 | 44.8 / 43.6 | 2.8 / 2.8 | 40 / 5.77, 64 / 5.33 |
+Reading: non-monotone (the middle third of pctabove is best, PF 5.79, both ends worse), which is the signature of noise, not an effect. Every skip variant cuts return by 30% and more (44-45% vs 63%); the PF lifts (4.3-4.5) are small. 2022 stays ~0 in all cuts.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea closed.
+Next run: web idea (A), pick a non-conditioner topic (the last four runs were all feature filters on the same 243 signals; they keep cutting return; consider sleeves/sizing instead).
