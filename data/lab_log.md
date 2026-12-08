@@ -3629,3 +3629,36 @@ Rules: live vol60>=1.75% + zreg20<-1.5 trades (breadth>=10%, weakest-peer rank, 
 | skip bottom-third upper shadow (early pick) | 170 | 3.59 | 34.5 | 3.41 | 4.87 |
 | skip top-third upper shadow | 186 | 4.02 | 44.1 | 2.27 | 6.40 |
 Verdict: REJECTED. Both early-period picks reverse on 2024-25 and every skip rule loses 30-47% of return; the direction flips between halves, so the effect is noise. Not added to challenger.py. Live files untouched. Test: tests/test_lab_shadow.py.
+
+## 2026-12-08 (run 168) - McClellan breadth oscillator and summation index (built from the universe's advances/declines) as size tilt and skip filter of the live setup, plus a SPY next-week diagnostic (web idea; run 167 was own; no McClellan entry in the log before). Scripts: lab_mcclellan.py (pre-registered rows), lab_mcclellan2.py (post-hoc robustness)
+Sources: https://www.cxoadvisory.com/technical-trading/testing-the-mcclellan-oscillator-and-summation-index (fetched: NYSE A/D 1965-2012 vs SPY 1993-2012; no useful prediction; oscillator vs next-5d return correlation -0.08, i.e. faintly contrarian; "buy above zero" signals did WORSE than sell periods). Search hits only, not fetched: https://sentimentrader.com/blog/the-mcclellan-indicators-join-the-breadth-parade , https://capital.com/en-gb/learn/technical-analysis/mcclellan-oscillator . Prior from the web was negative; tested as a contrarian (oversold) conditioner, which fits our mean-reversion setup.
+Rules: RANA = (advancers - decliners)/(advancers + decliners) x 1000 over cached universe stocks (close vs prior close); oscillator = EMA19 - EMA39 of RANA (alpha 0.10 / 0.05); summation = running sum. Live setup = challenger.live_like (all live filters incl. breadth>=10%, vol60, zreg, weakest-peer rank, live size tilt), 10% x 12, 4/day. PRIMARY fixed before the first run: extra size factor 1.25x if oscillator < 0 on the signal day else 0.75x, multiplied with the live tilt and clipped 0.5-1.5x. Entries 2021-2025 only; 2026 sealed; data through 2026-12-02 (so "L12" = the 2025-12 trades only, tiny n). 81% of live signals already have oscillator < 0 (median -30). Early-period (2021-23) terciles of the oscillator on signals: -47 / -19.
+Pre-registered rows (lab_mcclellan.py):
+| Variant | trades | win % | PF | ret % | DD % | L12 n/PF | PF 21-23/24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 12/13.9 | 4.81/3.95 | 7.63/0.2/3.95/12.19/2.02 |
+| PRIMARY tilt 1.25x if osc<0 else 0.75x | 189 | 76.7 | 4.16 | 50.6 | 3.0 | 12/16.31 | 4.49/4.0 | 7.66/0.33/3.32/12.64/2.07 |
+| tilt 1.25x if osc in early bottom third | 189 | 76.7 | 4.59 | 42.3 | 1.8 | 12/13.9 | 4.78/4.49 | 8.91/0.2/3.38/11.82/2.34 |
+| skip osc in early top third (> -19) | 131 | 80.9 | 7.88 | 40.8 | 1.3 | 3/5.91 | 9.47/7.14 | 89.87/-/5.0/11.87/4.48 |
+| skip summation index < 0 | 189 | identical to champion (the summation index never goes negative on this survivor universe; useless as built) |
+| placebo tilt 1.25x if osc>=0 | 189 | 76.7 | 3.91 | 33.9 | 2.2 | 12/11.33 | 4.15/3.79 | 6.16/0.12/3.75/11.47/1.91 |
+SPY next-5-session mean return by oscillator quintile 2021-25 (low -> high): +0.68 / +0.35 / -0.04 / -0.05 / +0.40 % (U-shaped; only the most oversold fifth stands out).
+Post-hoc robustness (lab_mcclellan2.py; 13 more variants, so 18 total this run):
+| Variant | trades | win % | PF | ret % | DD % | L12 n/PF | PF 21-23/24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| skip osc > 0 | 164 | 79.3 | 4.32 | 43.3 | 2.9 | 8/22.7 | 5.63/3.84 | 12.55/-/3.39/14.73/1.89 |
+| skip osc > -10 | 157 | 80.9 | 6.10 | 46.8 | 2.5 | 7/22.65 | 7.46/5.53 | 12.73/-/4.96/13.72/3.12 |
+| skip osc > -15 | 144 | 80.6 | 6.48 | 43.3 | 1.9 | 3/5.91 | 7.44/6.0 | 12.73/-/4.96/13.24/3.21 |
+| skip osc > -25 | 127 | 80.3 | 7.88 | 40.8 | 1.3 | 3/5.91 | 9.68/7.03 | 93.71/-/5.0/11.87/4.31 |
+| skip osc > -30 | 116 | 79.3 | 9.03 | 38.4 | 0.9 | 3/5.91 | 9.25/8.88 | 90.44/-/4.73/10.51/7.29 |
+| skip osc > -40 | 91 | 79.1 | 9.23 | 31.2 | 0.4 | 3/5.91 | 10.2/8.77 | 97.07/-/2.35/9.98/7.54 |
+| tilt 0.75x if osc>-19 else 1.25x | 189 | 76.7 | 4.66 | 48.2 | 1.8 | 12/11.72 | 4.98/4.49 | 9.49/0.2/3.58/11.62/2.42 |
+| tilt 0.5x if osc>-19 else 1.25x | 189 | 76.7 | 4.91 | 46.6 | 1.6 | 12/9.54 | 4.91/4.91 | 9.47/0.14/3.52/11.09/2.75 |
+| skip summation 20d change > 0 | 89 | 75.3 | 7.06 | 29.3 | 1.0 | 2/5.29 | 4.38/9.75 | 9.74/-/0.59/15.22/6.55 |
+| skip RSI2-breadth < 15% (for comparison) | 166 | 78.9 | 5.92 | 47.2 | 1.8 | 12/15.74 | 5.64/6.09 | 11.31/0.43/4.15/11.97/3.65 |
+| skip RSI2-breadth < 20% | 140 | 80.7 | 6.31 | 40.8 | 1.8 | 11/15.71 | 9.14/5.21 | 95.47/0.43/5.29/8.05/3.91 |
+| same count as breadth<20% but lowest osc | 153 | 81.7 | 6.93 | 47.6 | 1.9 | 7/22.65 | 7.46/6.66 | 12.73/-/4.96/13.69/3.95 |
+Correlation of oscillator with the live RSI2-breadth on signal days: -0.56.
+Reading: the pre-registered PRIMARY fails (PF 4.16 < 4.22; it adds return only by sizing up almost every trade, since 81% of signals already have osc < 0). The real effect is in the deep tail: requiring a more oversold market raises PF smoothly and in BOTH halves (21-23 and 24-25) as the threshold deepens, cuts DD, removes all 2022 trades, and the placebo (size up when osc >= 0) is worst, so the direction is real. But it is the same smooth PF-for-return trade-off that run 99 found for a stricter RSI2-breadth filter (breadth 15-20%: higher PF, fewer trades, failed the bar because it lost in 2023/2024/2026), and at matched trade counts the oscillator and a stricter breadth are about equal (osc slightly better at the 20% match, worse at 15%). "skip osc > -10" is the only row that passes every promotion test on 2021-25 (PF 6.10, ret 46.8 vs 45.4, DD equal, better in 2021/23/24/25, L12 7 trades PF 22.7), but it was picked after seeing 7 thresholds, its return edge (+1.4 pts) is noise-sized, and the same-family breadth-15% filter already failed on 2026 in run 99. With 18 variants this run, treat it as a hypothesis, not a finding.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. WATCH: "skip live signals when the universe McClellan oscillator > -10" (or, equivalently, a stricter washout requirement). Follow-up for a later run: ONE-TIME 2026 check of exactly that rule (no re-tuning) against the champion, like runs 133/135; if it beats the champion on 2026 PF and return, then add it to challenger.py for weekly tracking. Tests: tests/test_lab_mcclellan.py.
+Next run: own idea (B).
