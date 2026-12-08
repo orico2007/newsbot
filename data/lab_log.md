@@ -3566,3 +3566,33 @@ Other checks: monthly P&L correlation with the champion 0.33. SPY buy-and-hold 2
 Reading: the edge depends on the lookback (60d PF 1.33, 125d PF 1.50, 90d PF 2.31: the published 90d is a lucky point here), on a few semiconductor winners, and on 2021/2025; 2022 and 2024 are below 1 in almost every row. The cached universe is today's names (survivorship bias), which flatters any momentum book. Combined with the champion it takes slots and drawdown: PF 1.80 vs 4.22, DD 12.4% vs 2.5%, for +22 points of return. This matches the earlier momentum sleeves (12-1m xsmom run 25, rotation, 52wh): momentum on this universe is a near-index beta book, not an edge.
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (Clenow regression momentum).
 Next run: own idea (B). Momentum sleeves keep losing to the champion; prefer something that uses idle cash without taking champion slots, or an audit.
+
+## 2026-12-08 (run 165) - park the champion's IDLE CASH in SPY OVERNIGHT only (buy at the close, sell at the next open), with SPY close-location filters (own idea; run 164 was web; no earlier run held SPY overnight on idle cash: run 5 was per-stock overnight, run 47's cashspy held SPY full days). Script: lab_ovnspy.py
+Rules (PRIMARY fixed before the first run): on day i, if SPY > its 200d SMA and SPY's day IBS = (close-low)/(high-low) < 0.3, put the cash the champion is not using (1 - 10% x open positions) into SPY at the close and sell at the next open. Cost 0.05% per side (lab default); 0.01% per side shown as a low-cost check (SPY spread ~1bp, zero commission, MOC/MOO orders). Champion = challenger.live_like (live filters + size tilt), 10% x 12, 4/day, P&L booked on exit date. Nights and entries 2021-2025; 2026 sealed; data through 2026-12-02. Opens are from the cached (IEX-feed) bars. 7 conditions x 2 cost levels = 14 variants; discount any winner.
+Overlay alone (100% of capital, per night):
+| Condition | cost/side | nights | win % | PF | avg % | ret % | DD % | PF 21-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| always | 0.05 | 1166 | 46.3 | 0.72 | -0.073 | -58.5 | 59.8 | .65/.83 | .77/.62/.66/.93/.75 |
+| SPY>200d | 0.05 | 885 | 47.3 | 0.73 | -0.055 | -39.3 | 40.2 | .61/.86 | .77/.30/.61/.93/.77 |
+| PRIMARY IBS<0.3 & SPY>200d | 0.05 | 229 | 55.5 | 0.95 | -0.011 | -2.7 | 10.4 | .86/1.04 | 1.10/.26/.86/1.23/.85 |
+| IBS<0.2 & SPY>200d (post hoc) | 0.05 | 162 | 59.3 | 1.19 | 0.033 | 5.3 | 4.6 | 1.05/1.40 | 1.46/.28/.97/1.73/.99 |
+| always | 0.01 | 1166 | 54.5 | 1.03 | 0.007 | 5.5 | 25.7 | .92/1.23 | 1.24/.79/1.01/1.47/1.07 |
+| SPY>200d | 0.01 | 885 | 56.5 | 1.15 | 0.025 | 23.2 | 14.3 | .97/1.36 | 1.24/.45/.95/1.47/1.23 |
+| PRIMARY IBS<0.3 & SPY>200d | 0.01 | 229 | 61.6 | 1.43 | 0.069 | 16.9 | 5.5 | 1.31/1.56 | 1.55/.42/1.43/1.87/1.27 |
+| IBS<0.3, no gate | 0.01 | 327 | 58.1 | 1.15 | 0.036 | 11.6 | 11.3 | 1.10/1.25 | 1.55/.92/1.31/1.87/.95 |
+| IBS<0.2 & SPY>200d (post hoc) | 0.01 | 162 | 64.8 | 1.79 | 0.113 | 19.9 | 2.3 | 1.57/2.14 | 2.01/.44/1.56/2.71/1.48 |
+| SPY down day & SPY>200d | 0.01 | 370 | 58.9 | 1.19 | 0.035 | 13.0 | 10.4 | 1.09/1.28 | 1.29/.20/1.32/1.27/1.30 |
+| placebo IBS>0.7 & SPY>200d | 0.01 | 389 | 53.0 | 0.96 | -0.006 | -2.9 | 10.5 | .76/1.28 | .90/.50/.77/1.49/1.08 |
+Combined with the champion (daily series, 2021-2025; monthly PF because overlay P&L is not per trade):
+| Variant | ret % | DD % | Sharpe (monthly) | monthly PF | return 2021/22/23/24/25 | corr(overlay, champion) |
+|---|---|---|---|---|---|---|
+| champion alone | 44.3 | 2.5 | 1.76 | 9.11 | 7.8/-0.2/6.7/18.5/6.1 | - |
+| + PRIMARY, 0.05% | 39.4 | 6.5 | 1.33 | 3.46 | 8.4/-2.7/5.5/20.5/4.0 | 0.02 |
+| + PRIMARY, 0.01% | 64.2 | 5.6 | 1.93 | 6.85 | 12.0/-1.8/9.8/26.0/7.9 | 0.07 |
+| + IBS<0.2 (post hoc), 0.05% | 50.4 | 3.3 | 1.68 | 5.20 | 10.7/-2.1/6.5/23.4/5.5 | 0.10 |
+| + IBS<0.2 (post hoc), 0.01% | 68.5 | 2.9 | 2.10 | 8.78 | 13.7/-1.4/9.9/27.5/7.3 | 0.15 |
+| + SPY>200d every night, 0.01% | 68.1 | 12.9 | 1.37 | 3.11 | 13.6/-6.5/4.2/35.3/12.3 | 0.23 |
+SPY buy-and-hold 2021-2025: +82.4%, DD 25.4%.
+Reading: the effect is real in direction (weak SPY closes are followed by better nights than strong closes: placebo IBS>0.7 PF 0.96 vs IBS<0.3 PF 1.43 at the same cost; dose-response 0.3 -> 0.2 improves), and the overlay is nearly uncorrelated with the champion (0.02-0.15). But the whole edge is about the size of the trading cost: the PRIMARY's gross gain is ~0.09% per night, so it breaks even at ~0.045% per side and LOSES at the lab's standard 0.05% (PF 0.95; combined return 39.4 vs 44.3 alone, DD 6.5 vs 2.5). Only at 0.01% per side does it add (+20 pts return, but DD 2.5 -> 5.6 and lower monthly PF). The better IBS<0.2 cut was picked after seeing 7 conditions. 2022 is below 1 in every row. Caveats: opens are IEX-feed bars (official open auction may differ); live would need MOC orders sent before 15:50 ET, so IBS would be estimated ~15:45, not at the true close; nothing on 2026.
+Verdict: NOT A PROMOTION CANDIDATE (fails at standard costs; does not beat the champion's PF or drawdown at any cost). WATCH only: "IBS<0.2 & SPY>200d overnight on idle cash" if real MOC/MOO fills on paper ever show <=0.01% per side slippage vs the bar close/open. Cannot be added to challenger.py (its simulator tracks per-trade lists, not a cash overlay). No live change.
+Next run: web idea (A).
