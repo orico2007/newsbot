@@ -3678,3 +3678,28 @@ Reading: the out-of-sample year repeats run 168's pattern exactly: a higher PF a
 Verdict: FAIL (pre-registered). NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Watch item CLOSED (McClellan oscillator skip filter). Note for the improvement round: if Ori ever prefers smoother returns over total return (higher PF, lower DD at equal capital), "oscillator <= -10" or a stricter breadth washout is the family to revisit, but neither raises return.
 Test: tests/test_lab_mcclellan26.py (locks the pre-registered verdict rule).
 Next run: web idea (A).
+
+## 2026-12-08 (run 170) - Larry Williams "Oops!" gap-reversal entry on single stocks (gap open below the prior low, buy stop back at the prior low): long-only sleeve and combined with the champion (web idea; run 169 was own; no "Oops"/Larry Williams entry in the log; nearest earlier tests: run 5 gap-down-then-close-above-open bought at the CLOSE, run 67 signal-day gap as conditioner). Script: lab_oops.py (`posthoc` = post-hoc rows)
+Sources (fetched, claims unverified): https://ungeracademy.com/?p=7737 (DAX futures 2010-2025, long side stronger, equity curve falling since late 2022; no costs stated); https://cn.tradingview.com/script/7Gqs0Sqn-Larry-Williams-Oops-Strategy (rules: prior bar bearish, open beyond prior low, buy stop at prior low, exit at session close). Search hits only: https://roguequant.substack.com/p/i-backtested-larry-williams-trading , https://oxfordstrat.com/?p=4503 .
+Rules (PRIMARY fixed before the first run): prior bar bearish (close < open), stock close[i-1] > SMA200, SPY close[i-1] > SPY SMA200; day i opens below the prior low AND its high reaches the prior low; buy at the prior low x (1+0.05%); exit at the first later open above the entry ("first profitable open", Williams), else at the close of session i+5; no stop; 0.05%/side; 10% x 12, 4/day, deeper gap (in ATR14) first. Entries 2021-2025; 2026 sealed; data through 2026-12-02. Caveat: opens come from the cached IEX-feed bars, which can misstate the true opening print. 9 pre-registered + 6 post-hoc = 15 variants this run; discount any winner.
+| Variant | trades | win % | PF | avg % | ret % | DD % | PF 21-23 / 24-25 | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| PRIMARY oops, first profitable open, cap 5 | 2195 | 73.2 | 1.14 | 0.11 | 25.8 | 12.1 | 1.02/1.26 | 1.39 | 1.25/.67/1.00/1.16/1.39 |
+| exit same-day close (published day trade) | 2357 | 47.1 | 0.76 | -0.13 | -26.7 | 27.0 | 0.78/0.74 | 0.83 | .77/.62/.82/.66/.83 |
+| champion-style exit (close > prior high, cap 7) | 1967 | 64.7 | 1.12 | 0.14 | 29.7 | 13.9 | 1.09/1.16 | 1.31 | 1.25/.64/1.11/1.04/1.31 |
+| no bearish-prior-bar condition | 2438 | 73.5 | 1.13 | 0.11 | 28.0 | 11.4 | 1.05/1.22 | 1.16 | 1.24/.65/1.06/1.28/1.16 |
+| gap >= 0.5 ATR below prior low | 309 | 79.0 | 1.50 | 0.36 | 11.7 | 4.2 | 1.57/1.45 | 1.17 | 2.21/1.12/1.47/1.88/1.17 |
+| no SPY gate | 2650 | 73.8 | 1.10 | 0.09 | 24.6 | 16.7 | 1.06/1.16 | 1.16 | 1.25/1.01/1.01/1.16/1.16 |
+| no SMA200 trend filter | 2568 | 73.3 | 1.10 | 0.08 | 22.9 | 13.3 | 1.07/1.13 | 1.17 | 1.17/.56/1.18/1.10/1.17 |
+| champion (tilted) reference | 189 | 76.7 | 4.22 | 1.99 | 45.4 | 2.5 | 4.81/3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| champion + oops PRIMARY (champion first) | 2221 | 73.8 | 1.28 | 0.22 | 60.5 | 10.0 | 1.11/1.46 | 1.47 | 1.42/.70/1.05/1.45/1.47 |
+| post hoc: gap >= 0.25 ATR | 929 | 74.1 | 1.28 | 0.20 | 19.8 | 8.9 | 0.98/1.70 | 1.68 | 1.39/.54/.99/1.71/1.68 |
+| post hoc: gap >= 0.75 ATR | 90 | 76.7 | 1.20 | 0.18 | 1.6 | 3.2 | 3.87/0.87 | 0.54 | 32.5/.18/2.49/1.41/.54 |
+| post hoc: gap >= 1.0 ATR | 38 | 81.6 | 1.43 | 0.38 | 1.4 | 1.7 | 425/1.04 | 1.02 | 140/-/-/1.06/1.02 |
+| post hoc: gap >= 0.5 ATR, champion-style exit | 306 | 64.7 | 1.32 | 0.39 | 12.2 | 5.6 | 1.26/1.38 | 1.21 | 1.52/.33/1.72/1.58/1.21 |
+| post hoc: gap >= 0.5 ATR, no SPY gate | 389 | 78.7 | 1.36 | 0.29 | 11.7 | 7.9 | 1.63/1.18 | 0.88 | 2.21/1.52/1.53/1.88/.88 |
+| post hoc: champion + oops gap>=0.5 ATR (champion first) | 472 | 78.4 | 2.32 | 0.92 | 53.9 | 5.9 | 2.16/2.41 | 1.60 | 3.93/.78/1.75/4.23/1.60 |
+Other checks: all 4658 PRIMARY signals average +0.24% per trade (win 76.4%) before slot limits; monthly P&L correlation with the champion 0.25 (PRIMARY) / 0.18 (gap >= 0.5 ATR); only 7 of 401 gap>=0.5 ATR signals are also champion entries, so it is a genuinely different entry.
+Reading: the published rule (buy the recovery to the prior low, sell at the close) LOSES on US single stocks 2021-25 (PF 0.76 every year below 1), matching the DAX source's own finding that the day-trade edge has decayed. Holding to the first profitable open turns it into a high-win-rate (73%), thin-edge reversion (+0.11% per taken trade, PF 1.14, 2022 PF 0.67, 2023 PF 1.00) with 12% drawdown. The only good-looking row, gap >= 0.5 ATR (PF 1.50, all years > 1 incl. 2022), fails its own robustness check: 0.25 ATR (PF 1.28, 2021-23 < 1), 0.75 ATR (PF 1.20, 2025 PF 0.54) and 1.0 ATR (38 trades) do not rise with gap depth, so 0.5 is a lucky threshold among 15 variants. Combined with the champion, every version raises total return (53.9-60.5 vs 45.4) only by filling idle slots with weak trades: PF falls 4.22 -> 1.28-2.32, DD rises 2.5 -> 5.9-10.0, and 2025 PF falls 2.02 -> 1.47-1.60. Fails the bar on PF, last 12 months and drawdown.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (Larry Williams Oops, long side; short side not tested, shorts unproven). Test: tests/test_lab_oops.py.
+Next run: own idea (B).
