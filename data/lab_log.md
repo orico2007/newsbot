@@ -3743,3 +3743,23 @@ Other checks: monthly P&L correlation of the TD9 sleeve with the champion 0.26; 
 Reading: the completed, perfected TD buy setup LOSES on US single stocks 2021-25 (PF 0.88; 2022 0.19, 2023 0.44) - nine slow lower closes are a grinding downtrend, not a washout, and the reversion bounce is too weak. Dropping perfection or the trend filter is worse; only the no-SPY-gate row (PF 1.05) and the 13-in-a-row row (PF 1.37, 131 trades, 2022 PF 0.00, +4% in 5 years) get above 1, both far below the champion and the latter a best-of-11 pick. Combining with the champion fills idle slots with losers (PF 4.22 -> 1.50, return 45 -> 30, DD 2.5 -> 7.5). As a tilt the TD count lowers PF and 2021-23 PF; longer down-runs at the champion signal are not better.
 Verdict: REJECTED. Not a promotion candidate; nothing added to challenger.py; live files untouched. Idea CLOSED (TD Sequential setup 9 / count as sleeve or tilt; the 13-bar countdown was not tested). Test: tests/test_lab_td.py.
 Next run: own idea (B).
+
+## 2026-12-08 (run 173) - the stock's CORRELATION WITH SPY (60d and 250d daily returns, signal day excluded) as skip filter / size tilt of the live champion (own idea; run 172 was web; no stock-vs-SPY correlation / R^2 feature in the log: run 42 was correlation between open positions, beta runs mixed correlation with volatility). Script: lab_spycorr.py
+Hypothesis: a dip in a stock that normally moves with the market is market-driven and reverts; a dip in a stock that moves on its own is stock-specific news that may persist.
+Rules (fixed before the first run): on the tilted champion trade list (challenger.live_like), rho60 / rho250 = Pearson correlation of the stock's and SPY's daily close-to-close returns over sessions i-N..i-1 (dates aligned, >= 90% coverage). 4 skip rules (skip low / high tercile of rho60 and rho250), picked on 2021-23 PF, confirmed on 2024-25; the pick then tried as a 1.25x/0.75x size tilt multiplied into the live tilt and clipped 0.5-1.5x. 2026 not used for the choice. Terciles rho60 0.392/0.573, rho250 0.455/0.596. 239 of 253 champion portfolio trades have both features (short history for the rest), so the reference below is the 239-trade subset. 5 variants this run (4 skip + 1 tilt); 10% x 12, 4/day.
+| Variant | n | win % | PF | ret % | DD % | L12 PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted, subset with features) | 239 | 76.2 | 4.22 | 64.9 | 2.5 | 4.52 | 5.26 | 3.95 | 18.64/.20/3.95/12.19/2.02 |
+| bucket: rho60 low third | 86 | 70.9 | 2.12 | 9.5 | 4.7 | 3.09 | - | - | 43.99/.00/2.36/26.14/.27 |
+| bucket: rho60 mid | 94 | 73.4 | 5.29 | 27.5 | 1.6 | 4.16 | - | - | 40.85/.00/1.66/9.06/18.49 |
+| bucket: rho60 high third | 84 | 82.1 | 4.46 | 19.4 | 2.2 | 5.50 | - | - | 4.51/-/8.97/24.68/2.05 |
+| bucket: rho250 low third | 89 | 71.9 | 3.27 | 15.8 | 2.2 | 4.27 | - | - | 72.49/.00/.60/6.10/.31 |
+| bucket: rho250 high third | 81 | 82.7 | 7.92 | 22.1 | 0.9 | 9.19 | - | - | .28/-/8.49/8.05/9.97 |
+| skip low rho60 | 164 | 78.7 | 4.98 | 48.8 | 2.3 | 4.81 | 4.56 | 5.73 | 9.22/.36/4.23/11.41/3.43 |
+| skip high rho60 | 172 | 71.5 | 3.32 | 37.6 | 3.4 | 3.46 | 3.69 | 3.27 | 58.39/.00/1.71/10.29/1.36 |
+| skip low rho250 = EARLY PICK | 156 | 78.2 | 4.16 | 41.0 | 2.6 | 5.02 | 5.04 | 4.01 | 8.96/-/4.46/16.75/2.07 |
+| skip high rho250 | 162 | 72.2 | 3.35 | 36.2 | 4.2 | 3.81 | 4.04 | 2.89 | 70.30/.00/1.29/11.38/.53 |
+| TILT early pick (rho250 > 0.455 1.25x else 0.75x) | 239 | 76.2 | 4.19 | 66.7 | 3.0 | 4.54 | 4.76 | 4.13 | 14.56/.33/3.71/12.86/2.17 |
+Reading: in the early years NO skip rule beats the early reference (best 5.04 vs 5.26), so the pre-registered selection fails before confirmation; low-correlation signals were the best ones in 2021 (PF 44-72) and the worst in 2023-25. Over the whole period the hypothesis direction does show (high-correlation signals win 82-83% vs 71-72%; rho250 high third PF 7.9), which is the familiar "2024-25 favours semis/tech that move with the index" pattern from run 41, not a stable effect. Every skip rule cuts return by 16-29 points; the tilt is flat (PF 4.22 -> 4.19, ret +1.8, DD 2.5 -> 3.0) and lowers 2021-23 PF.
+Verdict: REJECTED. Not a promotion candidate; nothing added to challenger.py; live files untouched. Idea CLOSED (stock-vs-SPY return correlation, 60d/250d, as skip or tilt). Test: tests/test_lab_spycorr.py.
+Next run: web idea (A).
