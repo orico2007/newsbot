@@ -129,6 +129,11 @@ class Engine:
         return False if f["rev_yoy"] > 25 else (True if f["rev_yoy"] < 5 else None)
 
     def _j(self, now, sym, headline="", v=None, strategy="", side="", action="", detail=""):
+        if action == "EXIT":                                # remember why the bot closed it, for trades.csv
+            try:
+                m = self.state.get("meta", {}).get(sym)
+                if m is not None: m["exit_reason"] = (detail or "")[:60]
+            except Exception: pass
         if action in ("ENTER", "EXIT") or (action == "error" and "order failed" in detail):
             alerts.send(f"{action} {sym} {strategy} {side}\n{(headline or '')[:80]} {detail[:100]}", "NewsBot")
         journal([now.isoformat(), sym, headline, v.score if v else "", v.direction if v else "", v.event if v else "",
@@ -790,7 +795,7 @@ class Engine:
             risk = abs(fill - m["stop0"]) if m.get("stop0") else 0
             r = ((exit_px - fill) if long else (fill - exit_px)) / risk if risk else ""
             held = weekdays_between(m["entry_date"], str(date.today())) if m.get("entry_date") else ""
-            reason = "stop/target/other"
+            reason = m.get("exit_reason") or "stop/target/other"
             scorecard.append_trade(DATA / "trades.csv", {"closed": datetime.now(timezone.utc).isoformat(), "symbol": sym, "strategy": m["strategy"],
                                    "pattern": m.get("pattern", ""), "side": m["side"], "entry": round(fill, 4), "exit": round(exit_px, 4),
                                    "pnl_pct": round(pnl, 3), "R": round(r, 2) if r != "" else "", "held_days": held,

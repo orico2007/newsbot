@@ -147,3 +147,21 @@ def test_other_asset_lookup_failure_still_error(mk, tmp_path):
     b.asset = asset
     e.step()
     assert not b.orders and ",error," in journal_text(tmp_path)
+
+def test_exit_reason_recorded_in_trades_csv(mk, tmp_path, monkeypatch):
+    import scorecard
+    monkeypatch.setattr(bot, "DATA", tmp_path)
+    b, e = mk(news_items=[])
+    e.state["meta"] = {"AAA": {"strategy": "swing", "side": "long", "entry": 50, "fill": 50, "last": 52, "qty": 1, "ts": 1e12}}
+    e._j(datetime.now(), "AAA", strategy="swing", side="long", action="EXIT", detail="time stop 21d")
+    assert e.state["meta"]["AAA"]["exit_reason"] == "time stop 21d"
+    e._record_trade("AAA", e.state["meta"]["AAA"])
+    t = scorecard.read_trades(tmp_path / "trades.csv")
+    assert t[-1]["reason"] == "time stop 21d"
+
+def test_broker_exit_keeps_default_reason(mk, tmp_path, monkeypatch):
+    import scorecard
+    monkeypatch.setattr(bot, "DATA", tmp_path)
+    b, e = mk(news_items=[])
+    e._record_trade("AAA", {"strategy": "swing", "side": "long", "fill": 50, "last": 48, "qty": 1})
+    assert scorecard.read_trades(tmp_path / "trades.csv")[-1]["reason"] == "stop/target/other"

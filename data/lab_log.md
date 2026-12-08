@@ -3618,3 +3618,14 @@ Other checks: all 2121 PRIMARY signals average +0.39% per trade before the slot 
 Reading: R3 is a plain RSI(2) pullback with a "three falling RSI days" pattern; on this universe it behaves like the earlier unfiltered RSI(2) sleeves: PF ~1.2, early years (2021-23) at or below 1, 2022 PF 0.10-0.22 in every gated row, drawdowns 11-21% vs the champion's 2.5%. Adding the live vol60 and breadth filters does not rescue it (PF 1.17-1.32). Combined with the champion it takes the free slots with weak trades and cuts PF 4.22 -> 1.32 with DD 2.5 -> 16.4. The "no SPY gate" row looking better (2022 PF 0.80) only reflects that the gated version trades the few 2022 bull-gate days, which were bad; it is not a reason to drop the gate. No variant comes close to the champion's PF or drawdown, so the multiple-comparison discount does not matter here.
 Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Idea CLOSED (Connors R3).
 Next run: own idea (B).
+
+## 2026-12-08 (run 167, daily round) - signal-day lower and upper shadow (intraday rejection of the low / high) as conditioners of the live setup (own idea; no shadow/hammer feature in the log; run 30 tested lower-low, inside day, body, range). Script: lab_shadow.py
+Rules: live vol60>=1.75% + zreg20<-1.5 trades (breadth>=10%, weakest-peer rank, flat size, hold 7, stop 4 ATR, 10% x 12), split by lower shadow (min(o,c)-low)/range and upper shadow (high-max(o,c))/range terciles. Pre-registered: pick on 2021-23 PF, confirm on 2024-25, 2026 not used. 4 skip rules.
+| Variant | n | PF | Return % | 21-23 PF | 24-25 PF |
+|---|---|---|---|---|---|
+| reference | 243 | 4.29 | 63.3 | 2.99 | 5.59 |
+| skip top-third lower shadow (early pick) | 156 | 3.92 | 33.7 | 3.92 | 3.08 |
+| skip bottom-third lower shadow | 183 | 3.69 | 38.3 | 1.91 | 5.80 |
+| skip bottom-third upper shadow (early pick) | 170 | 3.59 | 34.5 | 3.41 | 4.87 |
+| skip top-third upper shadow | 186 | 4.02 | 44.1 | 2.27 | 6.40 |
+Verdict: REJECTED. Both early-period picks reverse on 2024-25 and every skip rule loses 30-47% of return; the direction flips between halves, so the effect is noise. Not added to challenger.py. Live files untouched. Test: tests/test_lab_shadow.py.
