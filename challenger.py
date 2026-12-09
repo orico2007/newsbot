@@ -184,6 +184,8 @@ VARIANTS = [   # name, rules, portfolio kwargs
     # lab run 152 (watch items): fresh = none of A/E/F fired for that stock in the previous 2 sessions (see data/lab_log.md)
     ("lab run152: live setup, only fresh signals (no A/E/F trigger in prior 2 sessions)", ruleset(), DEF_PORT, "fresh_only"),
     ("lab run152: live setup, size 1.25x if fresh signal else 0.75x, clipped with the live tilt (PF size-weighted)", ruleset(), DEF_PORT, "fresh_tilt"),
+    # lab run 177: skip signals when SPY Ultimate Oscillator(7/14/28) is in its top third (>55.956); see data/lab_log.md
+    ("lab run177: live setup, skip signals when SPY Ultimate Oscillator > 55.956", ruleset(), DEF_PORT, "spy_uo_skip"),
 ]
 
 def vol60(A, i):
@@ -210,6 +212,9 @@ def run():
         name, rules, kw = v[:3]; T0 = PT.gen(AS, ctx, rules)
         if len(v) > 3 and v[3] in ("live_like", "live_like_flat"):
             T0 = live_like(AS, ctx, tilt=v[3] == "live_like")
+        elif len(v) > 3 and v[3] == "spy_uo_skip":
+            import lab_uofi
+            T0 = lab_uofi.variant(AS, ctx)
         elif len(v) > 3 and v[3] in ("fresh_only", "fresh_tilt"):
             import lab_confluence
             T0 = lab_confluence.variant(AS, ctx, v[3])
