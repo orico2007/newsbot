@@ -1,30 +1,25 @@
-# Daily report 2026-12-07
+# Daily report 2026-12-09
 
-- Equity: $99,438.44  |  Day P&L: **+52.13 (+0.05%)**
-- Entries: 0  |  Exits: 2  |  Trailing-stop raises: 0  |  Blocked ideas: 4  |  Errors: 0
+- Equity: $99,421.78  |  Day P&L: **-27.78 (-0.03%)**
+- Entries: 1  |  Exits: 1  |  Trailing-stop raises: 0  |  Blocked ideas: 0  |  Errors: 0
 
 ## Market
-Regime: **bear**. Leading: XLP (9.32), XBI (8.43), XLV (8.31). Lagging: XLE (1.17), XLK (-6.21), SMH (-11.49)
+Regime: **bear**. Leading: XBI (7.92), XLP (7.44), ITA (7.41). Lagging: XLE (0.47), XLK (-4.79), SMH (-10.33)
 
 ## Open positions
 | Symbol | Side | Qty | Unrealized P&L |
 |---|---|---|---|
-| COST | long | 1 | -2.10 |
-| DIS | long | 17 | +28.20 |
-| LLY | long | 1 | +15.12 |
-| MA | long | 2 | +0.96 |
-| WMT | long | 14 | -22.75 |
-| XOM | long | 8 | -64.24 |
+| COST | long | 1 | -17.99 |
+| DIS | long | 17 | +35.26 |
+| LLY | long | 1 | -0.06 |
+| MA | long | 2 | +5.00 |
+| WMT | long | 14 | -18.55 |
+| XOM | long | 8 | -54.88 |
+
+## Entries
+| Time (UTC) | Symbol | Strategy | Side | Why |
+|---|---|---|---|---|
+| 20:02 | NVDA | day | short | DAY ema9_pullback_5m: pullback to EMA20 in 5m uptrend sell qty=22 stop=131.69 tp=129.73 conf=63.0 x1.01 bear marke |
 
 ## Exits
-- 20:45 V (swing): time stop 21d
-- 20:45 AMZN (swing): time stop 21d
-
-## Why ideas were blocked
-- 1x kill switch: SPY -2.0% - no new longs
-- 1x chart: no uptrend {"close": 31.78, "sma20": 32.66, "sma50": 
-- 1x not shortable / hard to borrow
-- 1x already dropped (chasing)
-
-## Crypto
-Entries: 0, exits: 0
+- 20:13 NVDA (day): stop/target/other -0.36%
