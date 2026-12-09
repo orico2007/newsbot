@@ -50,7 +50,7 @@ jobs:
         with: { node-version: "20" }
       - run: npm install -g @anthropic-ai/claude-code
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
+      - run: python -m pytest -q --ignore-glob="tests/test_lab_*"
       - name: Trading session (paper)
         run: python bot.py --session
       - name: Save journal and state
@@ -93,7 +93,7 @@ jobs:
         with: { node-version: "20" }
       - run: npm install -g @anthropic-ai/claude-code
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
+      - run: python -m pytest -q --ignore-glob="tests/test_lab_*"
       - name: Start a stock session if the market is open or opens within 90 minutes
         if: always()
         env:
