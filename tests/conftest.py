@@ -15,15 +15,20 @@ def _isolate_data(tmp_path, monkeypatch):
 
 # Lab-only dependencies (numpy) are not installed in CI / on the live bot. A lab test that needs them must not break the trading
 # workflows (their pytest step gates every session): skip such test files when numpy is missing.
-def _needs_numpy(path):
+def _needs_numpy(path, _seen=None):
+    """True if this file, or any repo module it imports (recursively), imports numpy."""
     import re
-    try: text = pathlib.Path(path).read_text(encoding="utf-8")
+    _seen = _seen if _seen is not None else set()
+    path = pathlib.Path(path)
+    if path in _seen: return False
+    _seen.add(path)
+    try: text = path.read_text(encoding="utf-8")
     except OSError: return False
-    if re.search(r"^\s*(import|from)\s+numpy", text, re.M): return True
-    root = pathlib.Path(__file__).parent.parent
-    for m in re.finditer(r"^\s*(?:import|from)\s+(lab_\w+|sweep\w*|portfolio_test\w*)", text, re.M):
+    if re.search(r"^\s*(import|from)\s+(numpy|scipy|pandas)\b", text, re.M): return True
+    root = pathlib.Path(__file__).resolve().parent.parent
+    for m in re.finditer(r"^\s*(?:import|from)\s+([A-Za-z_]\w*)", text, re.M):
         f = root / f"{m.group(1)}.py"
-        if f.exists() and re.search(r"^\s*(import|from)\s+numpy", f.read_text(encoding="utf-8"), re.M): return True
+        if f.exists() and _needs_numpy(f, _seen): return True
     return False
 
 def pytest_ignore_collect(collection_path, config):
