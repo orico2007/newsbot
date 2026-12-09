@@ -3870,3 +3870,26 @@ Rules (fixed before the first run): at the signal bar, kj = (close - Kijun26)/me
 Reading: no feature separates winners from losers consistently (tercile PFs 2.3-4.9 with n about 100, non-monotone for kj). The early pick (skip low sb) wins on 2021-23 (PF 5.51 vs 4.81) but fails confirmation on 2024-25 (3.32 vs 3.95) and every skip rule cuts return from 68% to 38-41%. Its better full-sample PF/L12 (6.96) comes from 2021/2026 small-n years and is within what 4 tries at ~250 trades produce by chance. Ichimoku midpoints also overlap runs 171/176 (range position).
 Verdict: REJECTED, no promotion, no challenger row. Live files untouched. Test: tests/test_lab_ichi.py.
 Next run: web idea (A), pick something other than a conditioner (new sleeve family).
+
+## 2026-12-09 (run 180) - OVERNIGHT-INTRADAY REVERSAL: buy the biggest overnight losers at the open, sell at the same close; long, hedged and short versions (web idea; no open-to-close strategy in the log before). Script: lab_ovnrev.py
+Sources (fetched, claims unverified): https://www.mcgill.ca/desautels/files/desautels/dkw_2016.pdf (Della Corte & Kosowski, US 1993-2014: gross 0.43%/day on S&P 500 stocks long-short, no net-of-cost figures, profit falls to 0.11%/day if trading starts one minute after the open) ; https://www.cxoadvisory.com/technical-trading/overnightintraday-return-reversal-trading/ . Also read, not tested: https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ (ETF 3-down-days, 1-day hold; overlaps runs 56/127).
+Rules (PRIMARY fixed before the first run): single stocks; gap = open/prior close - 1; z = (gap - universe median gap that day) / 60d std of daily returns (through the day before); z <= -1; up to 4/day, lowest z first, 10% each; buy at the open, sell at that day's close; 0.05%/side. Entries 2021-2025; 2026 sealed; data through 2026-12-02 (IEX daily bars). The signal uses the same open it buys at, so even these numbers are an optimistic upper bound. 7 variants (plus cost / data-quality diagnostics).
+Last 12m column = calendar 2025 (2026 sealed).
+| Variant | n | win % | PF | ret % | DD % | last 12m PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| PRIMARY long z<=-1 | 2293 | 48.6 | 0.91 | -19.3 | 23.2 | 0.86 | .63/1.06/1.01/.86/.86 |
+| z<=-2 | 747 | 45.9 | 0.82 | -16.0 | 19.2 | 0.67 | .71/.83/1.14/.78/.67 |
+| raw gap, not market-adjusted | 2235 | 48.3 | 0.91 | -19.0 | 22.7 | 0.92 | .61/1.00/1.07/.82/.92 |
+| stock and SPY uptrend | 1346 | 47.6 | 0.78 | -24.5 | 28.3 | 0.75 | .50/.66/.95/.88/.75 |
+| only days SPY gaps <= -0.5% | 409 | 46.2 | 1.04 | 1.9 | 6.4 | 1.05 | .79/1.17/.91/1.04/1.05 |
+| hedged with SPY intraday short | 2293 | 45.1 | 0.77 | -40.0 | 42.8 | 0.74 | .54/.89/.83/.78/.74 |
+| SHORT gap-ups z>=+1 | 2193 | 49.2 | 0.88 | -23.5 | 24.8 | 0.93 | .72/1.04/.71/.97/.93 |
+| PRIMARY, zero slippage | 2293 | 51.2 | 1.01 | 1.4 | 13.2 | 0.95 | .71/1.16/1.14/.98/.95 |
+| PRIMARY, 0.10% per side | 2293 | 46.4 | 0.81 | -35.8 | 38.2 | 0.78 | .55/.97/.90/.75/.78 |
+| PRIMARY, liquid half | 1346 | 51.1 | 1.04 | 4.8 | 9.8 | 1.12 | .69/1.09/1.17/.99/1.12 |
+| champion (tilted, 2021-25) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| champion first + PRIMARY, shared slots | 2392 | 51.0 | 1.11 | 25.4 | 12.6 | 1.02 | .93/1.06/1.24/1.25/1.02 |
+Combined as separate books: monthly correlation 0.08, but the sleeve loses (-20.7 sum of monthly %), so it only adds drawdown (1.9 -> 12.6).
+Reading: no edge in this 126-stock large-cap universe, even before costs (PF 1.01 at zero slippage), on the long, short or hedged side, in any year consistently. The published effect does not show up on these names and years.
+Verdict: REJECTED. No challenger row, live files untouched. Idea CLOSED (open-to-close reversal on the overnight gap; do not retry with other thresholds). Test: tests/test_lab_ovnrev.py.
+Next run: own idea (B).
