@@ -3857,3 +3857,16 @@ Overlap of skipped sets with UO's (Jaccard): RSI14 0.52, close/SMA20 0.50, range
 Reading: UO has no special information. Every "SPY already extended / overbought" feature gives the same result (PF 5.2-6.0 vs 4.17, L12 PF 5.5-7.4, better in nearly every non-2022 year), which is one family of evidence, not five confirmations. Run 177's PF 5.47 is not an outlier of the family; RSI14 is nominally higher on PF and L12 but all of them lose or tie the champion on return (60-69% vs 68.0%) because they skip 25-30% of trades that are still profitable at PF ~2-3. UO adds nothing beyond the others (incremental PF change within +-0.4 at lower return). Nothing here is more than the same finding as runs 38/40/176/177: signals taken while SPY is stretched upward are weaker. The 2021 "227" PF is a few tiny losers removed, not meaningful. 2022 has no trades left in any skip row (champion 0.20), so the 2022 improvement is trade removal, as in run 177.
 Verdict: NO NEW PROMOTION. Recommendation to the daily round: do not stack several SPY-extension skips; if this family is ever promoted, use ONE simple feature (SPY RSI14 or close/SMA20 are simpler than UO and no worse) as a size tilt, not a hard skip, since hard skips cut return. The run 177 challenger row stays tracked but its "needs review" note should say it is interchangeable with simpler variants. Live files untouched. Test: tests/test_lab_uooverlap.py.
 Next run: web idea (A).
+
+## 2026-12-09 (run 179) - Ichimoku distance (Kijun26 and Senkou-B52 proxy) as skip filters of the live setup (own idea; the web search this run returned only generic short-term-reversal pages, nothing new to translate). Script: lab_ichi.py
+Rules (fixed before the first run): at the signal bar, kj = (close - Kijun26)/mean 14d true range, sb = (close - SenkouB52)/close (Kijun = midpoint of 26d high/low, SenkouB = midpoint of 52d high/low, unshifted). Skip the low or high tercile of each (4 rules), choose on 2021-23 PF, confirm on 2024-25, 2026 not used. 4 variants tried, 10% x 12, 4/day, on the tilted champion list (396 signals, 253 traded).
+| Variant | n | win % | PF | ret % | DD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/.20/3.95/12.19/2.02/4.05 |
+| skip low kj | 178 | 75.3 | 3.67 | 38.5 | 2.6 | 4.24 | 6.55/.20/3.56/9.60/1.47/3.67 |
+| skip high kj | 183 | 77.0 | 3.17 | 39.2 | 4.0 | 4.47 | 10.65/-/2.37/12.20/1.56/3.89 |
+| skip low sb (early pick) | 166 | 77.7 | 4.37 | 40.9 | 2.5 | 6.96 | 15.45/.36/3.71/14.10/1.21/6.64 |
+| skip high sb | 190 | 74.7 | 3.46 | 40.3 | 3.6 | 3.39 | 5.47/.20/4.42/8.08/2.21/2.82 |
+Reading: no feature separates winners from losers consistently (tercile PFs 2.3-4.9 with n about 100, non-monotone for kj). The early pick (skip low sb) wins on 2021-23 (PF 5.51 vs 4.81) but fails confirmation on 2024-25 (3.32 vs 3.95) and every skip rule cuts return from 68% to 38-41%. Its better full-sample PF/L12 (6.96) comes from 2021/2026 small-n years and is within what 4 tries at ~250 trades produce by chance. Ichimoku midpoints also overlap runs 171/176 (range position).
+Verdict: REJECTED, no promotion, no challenger row. Live files untouched. Test: tests/test_lab_ichi.py.
+Next run: web idea (A), pick something other than a conditioner (new sleeve family).
