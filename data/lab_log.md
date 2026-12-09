@@ -3893,3 +3893,22 @@ Combined as separate books: monthly correlation 0.08, but the sleeve loses (-20.
 Reading: no edge in this 126-stock large-cap universe, even before costs (PF 1.01 at zero slippage), on the long, short or hedged side, in any year consistently. The published effect does not show up on these names and years.
 Verdict: REJECTED. No challenger row, live files untouched. Idea CLOSED (open-to-close reversal on the overnight gap; do not retry with other thresholds). Test: tests/test_lab_ovnrev.py.
 Next run: own idea (B).
+
+## 2026-12-09 (run 181) - DIP-BUYING THERMOMETER: has buying pullbacks been paying across the whole universe lately? (own idea; no web source). Script: lab_dipthermo.py
+Difference from runs 21/44 (equity-curve / self-timing): those used the live setup's own few trades; this uses EVERY raw A/E/F trigger day in the universe (stock trend filter only, no market/breadth/vol/z filters; 1672 closed trades), with the live exit.
+Rules (fixed before the first run): thermo(d, W) = mean pnl of raw trades that closed in the W sessions strictly before d (>= 10 trades), W = 20 and 60. Skip live signals in the low or high tercile, or when thermo < 0 (6 rules). Pick on 2021-23 PF, confirm 2024-25, 2026 not used to choose. Terciles from 2021-25: W20 0.11% / 1.70%.
+One handling fix after the first run: 60 signals with no W20 reading had been dropped, which changed the champion baseline; they are now kept at neutral (as a live bot would). Same pick before and after. Data through 2026-12-02; 10% x 12, 4/day; champion = tilted live_like (396 signals).
+| Variant | n | win % | PF | ret % | DD % | L12 PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02/4.05 |
+| skip low W20 = EARLY PICK | 187 | 78.6 | 5.76 | 55.7 | 1.1 | 5.03 | 10.52 | 5.82 | 19.12/.20/11.11/13.85/2.80/4.25 |
+| skip high W20 | 206 | 76.7 | 4.18 | 58.2 | 2.5 | 4.47 | 5.22 | 3.88 | 7.05/-/4.12/15.11/1.91/3.94 |
+| skip W20 < 0 | 190 | 76.3 | 5.19 | 53.4 | 1.1 | 4.79 | 6.34 | 5.55 | 4.97/.20/11.11/13.85/2.53/4.25 |
+| skip low W60 | 166 | 78.3 | 4.66 | 43.9 | 2.4 | 3.77 | 9.06 | 4.93 | -/.20/11.49/16.92/1.93/3.09 |
+| skip high W60 | 165 | 74.5 | 3.88 | 40.1 | 2.7 | 9.28 | 3.68 | 3.29 | 7.63/-/1.65/8.88/2.00/7.98 |
+| skip W60 < 0 | 182 | 76.4 | 4.17 | 44.9 | 2.4 | 3.47 | 5.61 | 4.64 | 2.87/.20/11.41/12.19/2.02/2.85 |
+| TILT on early pick (1.25x/0.75x, clipped with live tilt) | 253 | 76.3 | 4.36 | 73.0 | 2.0 | 4.59 | | | 8.17/.16/3.94/12.31/2.24/4.03 |
+Diagnostics (not candidates): same skip rule with W = 10/15/20/30/40 gives PF 3.79/4.41/5.76/6.11/4.76, return 53.2/53.5/55.7/47.4/44.3, DD 2.6/2.4/1.1/1.1/2.6. Circular-shift placebo (500 draws, same autocorrelated series on wrong dates): only 2.4% reach PF 5.76 (median 4.03); 24% reach return 55.7.
+Reading: the first conditioner in a while that is about the strategy's own environment rather than "SPY is extended": when dips across the universe have recently paid little or lost (W20 <= 0.11%), live signals are weaker (PF 2.17 vs 7.21 middle and 4.20 high third). It holds in both halves for the skip rules on W20. But: (1) the removed trades are still profitable on average in 2021, 2024, 2025 and 2026 (+1.5%, +4.0%, +1.0%, +0.3%; only 2023 -0.7%), so a hard skip loses 12 points of return; (2) the buckets are not monotone and W60 does not clearly confirm; W10 is worse than the champion; (3) placebo p 0.024 times 6 rules is about 0.14 after a multiple-comparison discount, before counting 180 earlier runs; (4) the tilt adds only +0.19 PF / +5 return and is marginally lower in 2023 and 2026.
+Verdict: NOT a promotion candidate (skip loses return; tilt gain too small). No challenger row; live files untouched. WATCH: "W20 <= 0.11% = weaker signals"; do not retune window or threshold, re-check only with new data (about 6+ months). Test: tests/test_lab_dipthermo.py. 462 tests pass.
+Next run: web idea (A).
