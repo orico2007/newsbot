@@ -4084,3 +4084,1277 @@ Findings: the paper's sign does not appear here; the primary sleeve lags the uni
 Data note: the cache has one bad print, ticker T 2021-06-11 with low = 0. No champion trade touches it, but any other T position held that day in a backtest would be stopped falsely, and T's ATR is inflated for some weeks after. lab_leverage skips windows containing it; the shared loader was not changed.
 Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune windows, estimators or the sign). 2026 was not looked at.
 Next run: own idea (B).
+
+## RESTORED ENTRIES (2) - recovered 2026-12-10 (run 189) from git history
+These 76 entries were committed and later dropped from this file, most likely by `git pull --rebase -X theirs` conflicts (in a rebase, 'theirs' is the local commit being replayed, so a stale local copy wins). Text is verbatim, sorted by date; run numbers repeat across sessions. Read them before calling an idea untested.
+
+## 2026-11-10 (run 21) - pullback depth in ATR units, distance under SMA10, relative strength vs SPY as conditioners of the LIVE vol60>=1.75% setup (web-inspired, no fetch)
+Source: general Connors/Alvarez-style claim that deeper pullbacks revert harder, and residual-reversal / relative-strength literature (Quantpedia short-term reversal pages already cited in runs 14/19); unverified, search-level knowledge only. Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day) filtered by signal-day features: 3-day drop in ATR units, close's distance under SMA10 in ATR, 20d/60d return relative to SPY. Script: lab_depth.py. 8 variants tried (multiple-comparison discount; thresholds picked a priori, not tuned, 2026 not used to select).
+
+| Variant | Trades | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE (vol175) ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| 3d drop >= 1.5 ATR | 183 | 73.8 | 3.15 | 38.4 | 2.3 | 59 / 3.11 | 4.71/.26/1.49/6.8/2.08/3.12 |
+| 3d drop >= 2.5 ATR | 38 | 68.4 | 2.46 | 5.5 | 1.9 | 12 / 3.10 | thin |
+| 3d drop < 2.5 ATR | 286 | 74.5 | 2.61 | 50.0 | 4.7 | 93 / 3.41 | 2.17/.75/1.53/4.37/2.01/3.61 |
+| close >= 2 ATR under SMA10 | 61 | 80.3 | 3.80 | 12.7 | 2.1 | 25 / 3.89 | 10.5/-/5.62/-/2.16/3.18 |
+| close < 2 ATR under SMA10 | 275 | 73.1 | 2.62 | 46.5 | 4.4 | 87 / 3.11 | 2.12/.75/1.49/4.46/2.12/3.31 |
+| RS 60d vs SPY > 0 | 263 | 74.1 | 2.78 | 52.3 | 4.2 | 85 / 3.46 | 2.4/.87/1.59/4.42/2.71/3.35 |
+| RS 60d vs SPY <= 0 | 56 | 71.4 | 3.18 | 6.5 | 0.6 | 16 / 2.92 | thin |
+| RS 20d vs SPY < -5% | 70 | 67.1 | 1.77 | 6.3 | 2.1 | 18 / 1.52 | 0.89/-/.99/4.0/9.85/1.59 |
+
+Verdict: NOT a promotion candidate. Deeper pullbacks only slightly raise PF while shrinking return (38% vs 61% for >=1.5 ATR) and 2022 collapses (0.26); the >=2 ATR-under-SMA10 subset has the best PF (3.8, 80% win) but just 61 trades / 12.7% return, so it is a sample-shrinking filter whose gain over 308 trades is within noise after 8 comparisons. Relative strength vs SPY is irrelevant (PF 2.78 vs 2.83) and weak 20d RS is worse. Confirms earlier runs: the vol60 filter already captures most of the selectable edge; further conditioning mostly removes trades. No change to challenger.py. Next: true PEAD with earnings dates, exposure cap for the 15% x 8 sizing candidate, pairs within sector.
+
+## 2026-11-11 (run 22) - scaling in (half at signal close, add next close only if lower) on the LIVE vol60>=1.75% setup (web hint, own rules)
+Source: https://quantifiedstrategies.substack.com/p/market-timing-scaling-in-and-the (fetched; gives NO exact rules or numbers, only the claim that scaling in raises average profit per trade but lowers total return because less capital works; a general RSI2/pullback search also returned only marketing-grade pages, unverified). Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day); leg 1 = 50% at signal close, leg 2 at next close, same exit price and stop as the live trade (emulated from the live trade's exit; trades exiting on day 1 get leg 1 only). PF/return are size-weighted. Script: lab_scalein.py. 4 variants tried (multiple-comparison discount; 2026 not used to select).
+
+| Variant | Trades | Win % | PF | Ret % | MaxDD | Sharpe | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE (vol175) ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| 50% + 50% next close if lower close | 308 | 74.4 | 3.00 | 39.9 | 3.3 | 2.37 | 100 / 4.02 | 2.38/2.01/1.43/4.92/2.76/4.18 |
+| 50% + 50% next close always (control) | 308 | 74.4 | 2.93 | 50.1 | 3.4 | 2.25 | 100 / 3.74 | 2.28/1.99/1.69/4.65/2.49/3.74 |
+| 50% + 75% next close if lower | 308 | 74.4 | 3.02 | 46.9 | 3.8 | 2.33 | 100 / 4.13 | 2.36/4.14/1.37/4.91/2.78/4.36 |
+| full size only on next close, only if lower | 137 | 55.5 | 2.88 | 22.0 | 2.4 | 1.97 | 52 / 4.55 | thin |
+
+Verdict: NOT a promotion candidate. The source's claim reproduces qualitatively (lower return, because less capital is deployed; per-dollar efficiency slightly up), but the improvement in Sharpe is 2.28 -> 2.37, inside noise after 4 comparisons, and the 2022 PF jump (0.87 -> 2.0) comes from a handful of trades. The "always add" control gets most of the PF gain, so the "only if lower" condition adds little. Scaling in would also add a second order per trade (more execution complexity) for no clear edge; net return per unit of average capital is not better than the live 1x entry. No change to challenger.py. Next ideas: sector-concentration cap on simultaneous positions, VIX/term-structure proxy via ETFs, true PEAD with earnings dates.
+
+## 2026-11-11 (run 23) - sector-concentration cap (max simultaneous positions per sector) on the LIVE vol60>=1.75% setup (own idea, from run 22 follow-up list)
+Source: none (own idea). Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day); only the simulator's per-sector open-position cap varies (sector = ETF bucket in market.SECTOR_OF). Script: lab_seccap.py. 5 variants (multiple-comparison discount; 2026 not used to select). Live rules.yaml already has sector_cap: 2.
+
+| Cap | Trades | Win % | PF | Ret % | Max DD % | Sharpe | L12 n / PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| none | 336 | 73.5 | 2.72 | 65.8 | 5.8 | 2.26 | 106 / 3.65 | 2.58/.87/1.54/4.68/1.98/3.70 |
+| 1 | 240 | 71.7 | 2.44 | 35.5 | 3.9 | 1.89 | 75 / 2.34 | 1.76/.12/1.38/7.06/2.62/1.95 |
+| 2 (LIVE) | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| 3 | 328 | 74.1 | 2.75 | 63.6 | 5.0 | 2.26 | 106 / 3.54 | 2.58/.87/1.61/4.83/1.97/3.55 |
+| 4 | 333 | 73.3 | 2.68 | 64.2 | 5.8 | 2.21 | 106 / 3.65 | 2.58/.87/1.47/4.59/1.98/3.70 |
+
+Sector mix of the filtered signals is heavily SMH (166) and XLK (132) of 566 candidate trades, as expected from a high-volatility filter.
+
+Verdict: NOT a promotion candidate; live cap 2 is already the best on PF and Sharpe. Cap 1 clearly hurts (return 35%, 2022 PF 0.12); caps 3-4 and none add ~3-5 return points but raise drawdown (4.3 -> 5.0-5.8%) and lower PF in 2023/2025. Differences between 2, 3 and none are within noise. No change to challenger.py or live rules. Next ideas: VIX/term-structure proxy via ETFs, true PEAD with earnings dates, web research on pairs/relative value (next run should be a WEB run).
+
+## 2026-11-11 (run 24) - stop distance and max-hold re-check on the LIVE vol60>=1.75% setup (own idea; lab_stopvol.py)
+Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, 10% x 12, 4/day); only stop (ATR) or hold varies. 6 variants (multiple-comparison discount; 2026 not used to select).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | Sharpe | L12 PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE stop4 hold7 | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| stop 3 | 308 | 74.4 | 2.66 | 57.9 | 4.3 | 2.17 | 3.16 | worse in 4 yrs |
+| stop 5 / 6 | 308 | 74.4 | 2.81 / 2.79 | 60.3 / 60.0 | 4.3 | 2.27 / 2.25 | 3.37 | ~equal |
+| hold 5 | 311 | 70.7 | 2.39 | 50.0 | 5.5 | 1.86 | 2.63 | worse |
+| hold 10 | 306 | 75.8 | 2.91 | 62.0 | 5.0 | 2.27 | 3.86 | 2.75/.87/1.55/5.58/2.00/4.34 |
+| hold 12 | 306 | 75.8 | 2.87 | 61.3 | 5.0 | 2.25 | 3.68 | similar |
+
+Verdict: NOT a promotion candidate. Stops beyond 4 ATR almost never trigger on this set (plateau), 3 ATR is worse. Hold 10 gives PF 2.91 / return 62.0 but 2023 and 2025 PF are lower (1.55 vs 1.62, 2.00 vs 2.51), max DD rises 4.3 -> 5.0, and Sharpe is flat: fails the all-but-one-year bar and is within noise. Live parameters (stop 4, hold 7) sit on a plateau. Not added to challenger.py. Next: VIX/term-structure ETF proxy, true PEAD with earnings dates.
+
+## 2026-11-11 (run 25) - trend strength (ADX14, Kaufman efficiency ratio) as conditioner of the LIVE vol60>=1.75% setup (web idea)
+Sources: https://quantifiedstrategies.substack.com/p/rsi-and-adx-trading-strategies-backtest , https://algotr.substack.com/p/stop-trading-in-chop-start-using (search listing only, not fetched; the common web claim is that mean reversion works best in low-ADX "chop" and trend-following in high ADX; unverified). Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day); keep only signals whose signal-day ADX(14, Wilder) or 10d efficiency ratio (|c-c10| / sum |dc|) falls in a bucket. ADX quartiles of live signals: 22 / 28 / 35. Script: lab_adx.py. 6 variants + 4 repeats without the vol filter (multiple-comparison discount; 2026 not used to select).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | Sharpe | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE (vol175) | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| ADX<20 | 72 | 68.1 | 1.47 | 4.3 | 3.3 | 0.72 | 17 / 3.84 | .62/0/.49/5.36/2.52/2.08 |
+| ADX 20-30 | 146 | 72.6 | 2.65 | 22.0 | 2.4 | 2.44 | 49 / 2.71 | 7.86/-/1.54/4.71/2.11/2.51 |
+| ADX>=25 | 192 | 75.0 | 3.66 | 45.6 | 2.5 | 2.27 | 64 / 3.81 | 27.7/1.89/2.67/4.69/1.65/4.45 |
+| ADX>=30 | 126 | 75.4 | 3.89 | 29.1 | 1.8 | 1.92 | 41 / 4.03 | 22.8/1.89/2.99/4.75/1.49/6.92 |
+| ER10<0.5 | 259 | 75.3 | 3.22 | 56.6 | 3.6 | 2.27 | 83 / 4.94 | 1.61/.75/2.01/6.96/2.13/5.82 |
+| ER10>=0.5 | 82 | 73.2 | 1.92 | 7.6 | 1.8 | 1.38 | 26 / 1.04 | -/-/1.54/1.58/2.19/.69 |
+| (no vol filter) ADX>=25 | 384 | 71.4 | 2.25 | 46.0 | 3.5 | 2.00 | 83 / 3.38 | 3.28/.19/1.77/2.22/1.78/3.58 |
+
+Finding: the web claim is the OPPOSITE of what the data show here. Pullbacks inside a well-established trend (high ADX) revert better than those in low-ADX chop: ADX<20 has PF 1.47 (and 0.62/0.49 in 2021/2023), ADX>=25 has PF 3.66 and beats the live PF in 2021, 2022, 2023, 2026 and L12, ties 2024 (4.69 vs 4.74) and loses 2025 (1.65 vs 2.51). The same direction holds without the vol filter (PF 1.88 -> 2.25), so it is not just volatility in disguise. The efficiency ratio (choppy last 10 days, ER<0.5) is also a mild improvement (PF 3.22, L12 4.94) but keeps 84% of trades and is not a clear gain in return (56.6 vs 60.6).
+Verdict: NOT a promotion candidate as a hard filter: ADX>=25 raises PF 2.83 -> 3.66 but cuts return 60.6 -> 45.6 (fewer trades fill fewer slots) and loses 2025; PF-only gains from trade-removal filters are exactly what the log already treats as weak. The low-ADX bucket (ADX<20, 72 trades, 4% return) is consistently poor and is the useful hint. Not added to challenger.py. Next: test "skip ADX<20" (removes only the weak tail) and ADX>=25 as a 15% size tier vs 10% (two-tier sizing), then VIX/term-structure ETF proxy and true PEAD. Next run should be an own-idea run.
+
+## 2026-11-11 (run 26) - ADX tail-skip, ADX-tiered sizing and ADX ranking on the LIVE vol60>=1.75% setup (own idea; follow-up to run 25; lab_adxtier.py)
+Source: none (own follow-up). Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day); signal-day ADX(14, Wilder) decides skip / size multiplier / rank. Tier sizing emulated by scaling each trade's pnl_pct (PF and return are size-weighted; exposure is higher than 10% x 12, so return is not free). 5 variants (multiple-comparison discount; 2026 not used to select).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | Sharpe | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE (vol175) | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| skip ADX<20 | 249 | 75.5 | 3.24 | 53.8 | 3.2 | 2.39 | 84 / 3.33 | 12.4/1.89/1.94/4.79/1.78/3.79 |
+| ADX>=25 at 1.5x, else 1x | 308 | 74.4 | 3.01 | 92.3 | 5.6 | 2.28 | 100 / 3.47 | 3.18/1.06/1.79/4.58/2.35/3.64 |
+| ADX>=25 1.5x, 20-25 1x, <20 0.5x | 308 | 74.4 | 3.18 | 87.9 | 5.0 | 2.29 | 100 / 3.44 | 5.06/1.36/1.92/4.56/2.13/3.79 |
+| skip <20 + ADX>=25 at 1.5x | 249 | 75.5 | 3.32 | 83.7 | 4.5 | 2.32 | 84 / 3.46 | 14.8/1.89/2.08/4.62/1.74/3.96 |
+| rank by highest ADX first | 307 | 73.3 | 2.80 | 59.5 | 4.3 | 2.26 | 100 / 3.33 | 2.41/.87/1.45/5.43/2.22/3.37 |
+
+Verdict: NOT a promotion candidate. Skipping ADX<20 lifts PF 2.83 -> 3.24 and trims drawdown 4.3 -> 3.2, but return falls (53.8 vs 60.6), L12 PF is flat (3.33 vs 3.37) and 2025 is worse (1.78 vs 2.51); the 2021 PF of 12 rests on very few losers. Tiered sizing raises return only by taking more exposure (max DD 4.3 -> 5.0-5.6) with Sharpe unchanged (2.28-2.32), i.e. leverage, not edge. Ranking by ADX does nothing. ADX conditioning is therefore a weak-tail trim worth about +0.1 Sharpe, inside noise after 5 + 10 comparisons across runs 25-26. Not added to challenger.py. Next run should be a WEB run: pairs/relative value or overnight-vs-intraday drift; own ideas still open: VIX/term-structure ETF proxy, true PEAD with earnings dates.
+
+## 2026-11-11 (run 27) - SPY regime conditioners (drawdown from 252d high, 20d realized vol, SPY vs SMA50/SMA200) on the LIVE vol60>=1.75% setup (own idea; a web search for RSI2 exit/ETF-sleeve write-ups only returned marketing-grade listings such as https://backtest.substack.com/p/the-2-period-rsi-a-simple-system , not fetched; exit rules and pairs were already tested in earlier runs)
+Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day) filtered by SPY features on the signal day. Script: lab_spyreg.py. 8 variants (multiple-comparison discount; 2026 not used to select).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | Sharpe | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE (vol175) | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| SPY within 3% of 252d high | 230 | 76.1 | 2.94 | 43.8 | 3.4 | 2.27 | 84 / 3.65 | 1.97/.87/1.13/5.71/3.92/3.09 |
+| SPY >=3% below 252d high | 84 | 67.9 | 2.29 | 11.6 | 2.4 | 1.74 | 18 / 2.95 | thin |
+| SPY 20d vol < 15% | 270 | 75.2 | 2.94 | 54.9 | 4.3 | 2.50 | 91 / 3.28 | 1.96/-/1.52/5.63/2.94/3.28 |
+| SPY 20d vol >= 15% | 38 | 68.4 | 2.14 | 3.8 | 1.8 | 1.66 | 9 / 6.32 | thin |
+| SPY > SMA50 | 236 | 76.3 | 3.20 | 48.3 | 2.9 | 2.15 | 72 / 4.06 | 1.93/0/2.24/5.71/3.29/3.84 |
+| SPY < SMA50 (still >200d) | 86 | 65.1 | 1.85 | 8.9 | 2.7 | 1.49 | 33 / 2.54 | thin, 2023 0.29 |
+| SPY within 5% of SMA200 | 45 | 71.1 | 2.04 | 4.3 | 1.2 | 1.08 | 10 / 1.37 | thin |
+
+Verdict: NOT a promotion candidate. Every SPY-regime split removes trades and return (best: SPY>SMA50 PF 3.20 but return 48 vs 61 and 2022 PF 0.0; low-SPY-vol Sharpe 2.50 vs 2.28 but return 55 vs 61). Trades taken when SPY is weaker (below SMA50, in a 3%+ drawdown) are somewhat worse (PF 1.9-2.3) yet still profitable, so skipping them gives up about 10-12 return points for a small PF gain: the same trade-removal pattern as runs 21, 25, 26. The live breadth + SPY>200d gates already capture the regime information. No change to challenger.py. Next: true PEAD with earnings dates (earnings.py), or a high-vol-only sleeve on non-universe symbols (needs new data, so not testable here).
+
+## 2026-11-11 (run 28) - robustness audit of the LIVE vol60>=1.75% filter: random symbol halves, drop-top-contributors, placebo (own idea; lab_robust.py)
+Source: none (overfitting audit; no new strategy). Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day). Checks: (1) 200 random half-splits of the 126-symbol universe, does the vol filter raise per-trade PF inside each half; (2) remove the top 3/5/10 contributing symbols and re-run the portfolio; (3) even/odd symbol halves; (4) placebo: random same-size subsets of the unfiltered raw trades. No parameter selection, so no multiple-comparison discount beyond the earlier runs that chose 1.75%.
+
+| Check | Result |
+|---|---|
+| Random symbol halves (200) | vol filter raises per-trade PF in 200/200; median +1.01, 5th percentile +0.58 |
+| Placebo (638 random of 1437 raw trades), per-trade PF | mean 1.84, 95th pct 2.10, max 2.42 vs live 2.86 |
+| LIVE (all symbols) | n=308, PF 2.83, ret 60.6%, DD 4.3, L12 PF 3.37 |
+| minus top 3 (NVDA, KLAC, CRWD) | n=286, PF 2.23, ret 39.2, DD 4.7, L12 PF 2.96 |
+| minus top 5 | n=271, PF 2.16, ret 35.0, L12 PF 3.14 |
+| minus top 10 | n=248, PF 1.74, ret 20.5, L12 PF 2.40, 2022 PF 0, 2023 PF 0.98 |
+| even-index symbols / odd-index symbols | PF 2.35 / 3.10; ret 21.1 / 35.1; L12 PF 3.00 / 4.15 |
+
+Findings: the vol60 effect is not a lucky-sample artifact: it holds in every random half of the universe and the live per-trade PF (2.86) is far above the placebo maximum (2.42). BUT the dollar return is concentrated: the top 5 symbols (NVDA, KLAC, CRWD, AVGO, AMD) supply about a third of total P&L, and without the top 10 the return falls from 60.6% to 20.5% (PF 1.74, 2023 PF 0.98). Those names are ex-post winners from a hand-picked, hindsight-biased universe (survivorship), so live expectancy is probably closer to the "minus top 5/10" rows than to the headline 60%. The filter still helps there (PF 1.74-2.16 vs ~1.4-1.9 unfiltered).
+Verdict: confirms the vol60>=1.75% rule is real, but advises sizing expectations on the PF 1.7-2.2 / return 20-35% range, not 2.83 / 60%. This weighs against the 15% x 8 sizing candidate (it would amplify concentration in the same few names); a per-symbol exposure view would be worth adding to the daily review. Not added to challenger.py. Next: true PEAD with earnings dates (needs data), VIX/term-structure proxy, or a universe-extension test if more symbols can be cached.
+
+## 2026-11-11 (run 29) - earnings-proximity proxy: does the live earnings blackout/exit cost edge? (own idea; follow-up to the "true PEAD needs earnings data" note; lab_earnproxy.py)
+Source: none fetched. Earnings dates are not available in the sandbox, so earnings days are inferred from daily bars: volume >= 2.5x the prior 20d average AND (open gap >= 3% or day move >= 5%), clusters merged within 15 bars (avg 13.8 spikes per symbol over 6.3 years, i.e. roughly quarterly plus other news). "Predicted" flag: a spike 60-67 trading days before a day inside entry+1..entry+8 (usable live). "Real" flag: spike inside entry+1..entry+7 (look-ahead, upper bound on effect). Same trade list and simulator (gap-open stop fills), no parameters tuned: 4 splits x 2 trade sets viewed.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE vol175 | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| skip predicted-earnings | 269 | 73.2 | 2.79 | 48.5 | 3.3 | 94 / 3.38 | 2.75/.87/1.82/3.94/2.52/3.21 |
+| only predicted-earnings | 49 | 79.6 | 3.24 | 10.0 | 1.3 | 7 / 4.07 | .88/-/2.08/7.0/2.97/- |
+| skip real-earnings (look-ahead) | 283 | 73.1 | 2.41 | 41.0 | 4.3 | 96 / 2.96 | 2.88/1.6/1.15/3.24/2.48/2.86 |
+| only real-earnings (look-ahead) | 35 | 80.0 | 5.98 | 14.8 | 1.1 | 5 / n/a | 1.15/0/5.03/24.9/1.41/- |
+| no-vol base (breadth+rank) | 604 | 69.0 | 1.88 | 59.6 | 5.9 | 136 / 2.65 | 1.89/.13/1.42/2.19/1.92/2.68 |
+| base, skip predicted-earnings | 543 | 68.1 | 1.73 | 43.2 | 5.0 | 128 / 2.59 | 1.83/.13/1.41/1.75/1.83/2.51 |
+| base, only predicted-earnings | 87 | 77.0 | 2.87 | 13.0 | 2.1 | 11 / 6.44 | 1.3/-/1.54/4.2/4.1/- |
+| base, skip real-earnings (look-ahead) | 572 | 68.0 | 1.68 | 40.9 | 5.6 | 131 / 2.37 | 1.92/.13/1.07/1.78/2.13/2.29 |
+
+Findings: in this backtest, oversold-pullback trades whose hold window spans an earnings report do BETTER than the rest (PF 3.2-6.0, win 77-80%), in both trade sets and in 4 of 5 testable years; excluding them cuts return 60.6 -> 41-49 with no PF gain. The backtest has no earnings blackout, while the live bot does (bot.py earnings blackout + exit-before-report), so live likely forgoes roughly 10-20 return points of backtest edge (and the live PF/return will be lower than the backtest headline, in addition to the survivorship caveat from run 28). Caveats: the proxy is noisy (misses reports without a spike, includes non-earnings news spikes); the universe is hindsight-picked growth names whose post-report drift was strongly positive 2023-2025; positive skew from a few huge gap-ups (2024 PF 25 on ~10 trades); gap-down risk on a 10% position is real, and stops fill at the gap open here, so the loss tail is already counted.
+Verdict: NOT a promotion candidate (nothing to add to challenger.py) and no live change from the lab. FLAG FOR THE DAILY IMPROVEMENT TASK: the earnings blackout/flatten rule appears to cost backtest return; a test with REAL dated earnings (earnings.py cache or a Nasdaq-calendar history, not reachable from here) would settle whether relaxing it for vol60>=1.75% names is worth the gap risk. Next: build a real earnings-date history from live runs' logs, or try an equal-weight sector ETF filter / VIXY-term proxy.
+
+## 2026-11-11 (run 30) - signal-day candle structure (lower low, close below prior low, range expansion, red body) on the LIVE vol60>=1.75% setup (web-seeded; lab_candle.py)
+Source: web search surfaced only generic reversal/"consecutive down days" pages (https://quantifiedstrategies.substack.com/p/turnaround-tuesday-strategy-backtest , https://quantpedia.com/strategies/short-term-reversal-in-stocks); Turnaround-Tuesday/weekday was already covered by run 18 (lab_dow.py), so the lower-low / close-below-prior-low variant of Connors-style pullbacks was tested instead. Unverified, rules are my own. Same trade list and simulator as the live setup (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). 10 split variants + ref (heavy multiple-comparison discount; splits are not tuned thresholds). Note: sim re-runs each subset, so subset n values do not sum to 308.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| close < prior-day low | 282 | 75.9 | 3.27 | 62.1 | 2.4 | 95 / 3.35 | 2.48/.87/2.93/5.67/2.51/3.40 |
+| close >= prior-day low | 56 | 66.1 | 1.50 | 3.1 | 3.3 | 11 / 6.32 | 1.47/-/.82/2.35/1.58/8.45 |
+| close < min low of prior 3d | 274 | 75.9 | 3.25 | 60.5 | 2.4 | 94 / 3.39 | 2.48/.87/2.91/5.60/2.40/3.45 |
+| not (close >= 3d min low) | 66 | 68.2 | 1.61 | 4.0 | 3.2 | 13 / 5.46 | 1.47/-/.84/2.41/2.81/5.98 |
+| lower low today | 297 | 74.1 | 2.86 | 58.8 | 4.3 | 97 / 3.32 | no change vs ref |
+| range >= 1.5x avg20 | 78 | 67.9 | 2.84 | 15.2 | 2.5 | 22 / 2.71 | 4.29/-/4.67/5.42/1.28/2.47 |
+| red body >= 2% | 135 | 67.4 | 2.73 | 27.1 | 3.1 | 48 / 4.70 | 5.51/.50/.96/3.66/2.03/4.44 |
+| red body < 2% | 213 | 76.1 | 2.39 | 26.7 | 3.4 | 62 / 2.25 | 1.70/1.63/1.61/5.39/1.68/2.63 |
+
+Findings: almost every live signal already makes a lower low (96%) so that split is empty. The one informative cut is a close BELOW the prior day's low (92% of signals): excluding the 8-18% that close inside the prior range lifts PF 2.83 -> 3.27, return 60.6 -> 62.1 and cuts max drawdown 4.3 -> 2.4, with PF better in 2021/2023/2024, equal in 2022/2025/2026. But the excluded trades are few (56 / 66) and earn only ~3-4% return in 6 years, and the L12 PF is flat (3.35 vs 3.37), so it fails the "beats on last 12 months" test; it is a trimming of a weak tail, not a new edge. Range expansion and red-body size are not monotonic (body>=2% has 2023 PF 0.96, body<2% has 2022 PF 1.63), i.e. noise.
+Verdict: NOT a promotion candidate; not added to challenger.py. Possible low-priority note for the daily task: "close < prior-day low" is a nearly free drawdown trimmer (DD 4.3 -> 2.4) but needs its own out-of-sample confirmation (not enough trades to trust). Next run: own idea (B) per alternation, e.g. real-earnings-date test if live logs now contain dated reports, or an equal-weight sector-ETF breadth filter.
+
+## 2026-11-12 (run 31) - two-tier vol60 sizing: reduced-size trades for the lower-vol signals the live filter discards (own idea; lab_voltier.py)
+Source: none (own idea, follows run 9/12 hint that vol is a conviction tier rather than a hard cut). Rules: live trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, hold 7, stop 4 ATR, 10% x 12, 4/day). vol60>=1.75 signals keep full size; signals with vol60 in [lo,1.75) are added at 0.5x or 0.33x size (pnl scaled; they still use a slot and rank after all full-size signals). 5 variants + 2 refs (small multiple-comparison discount; lo and k not tuned beyond this grid).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE vol>=1.75 | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| no vol filter | 604 | 69.0 | 1.88 | 59.6 | 5.9 | 136 / 2.65 | 1.89/.13/1.42/2.19/1.92/2.68 |
+| lo 1.25 at 0.5x | 485 | 69.5 | 2.27 | 57.0 | 5.0 | 130 / 3.07 | 2.19/.17/1.44/3.06/2.23/2.97 |
+| lo 1.0 at 0.5x | 559 | 68.9 | 2.24 | 59.8 | 5.0 | 137 / 3.08 | 2.26/.19/1.44/2.78/2.31/2.98 |
+| lo 0 at 0.5x | 608 | 69.2 | 2.23 | 61.1 | 5.0 | 138 / 3.07 | 2.19/.19/1.36/2.93/2.31/2.98 |
+| lo 1.25 at 0.33x | 485 | 69.5 | 2.41 | 57.1 | 4.8 | 130 / 3.16 | 2.29/.24/1.46/3.39/2.30/3.10 |
+| lo 0 at 0.33x | 608 | 69.2 | 2.39 | 60.2 | 4.8 | 138 / 3.16 | 2.35/.25/1.40/3.32/2.36/3.11 |
+
+Findings: adding the discarded low-vol signals at reduced size never raises return (57-61% vs 60.6%) and always lowers PF (2.2-2.4 vs 2.83), Sharpe (2.0-2.1 vs 2.28) and last-12m PF, and raises drawdown (4.8-5.0 vs 4.3). 2022 reverts from 0.87 to 0.17-0.25, so the low-vol trades are what makes the bear-year loss in the unfiltered setup. The low-vol signals have so little positive expectancy that they displace nothing useful and only add risk. Hard cut at 1.75 remains better than any tier.
+Verdict: NOT a promotion candidate; not added to challenger.py. Confirms runs 8/9/12/28: vol60>=1.75% is a hard filter, not a sizing tier. Next: web run (pairs/relative value, overnight-vs-intraday drift), or true earnings-date test if data appears.
+
+## 2026-11-12 (run 32) - breadth trend (washout deepening vs easing), breadth depth split and SPY signal-day direction on the LIVE vol60>=1.75% setup (web-seeded breadth-thrust/capitulation idea, unverified, rules my own; lab_breadthtrend.py)
+Source: no page fetched; general breadth-thrust/capitulation literature framing (e.g. https://quantpedia.com/ search results), treated as an unverified hypothesis. Same trade list and simulator as the live setup (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). 10 split variants + ref (heavy multiple-comparison discount; binary splits, no tuned thresholds). Subset sims are re-run, so subset n values do not sum to 308.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| breadth rising vs yesterday | 249 | 73.9 | 3.06 | 50.0 | 3.7 | 79 / 3.56 | 3.8/.12/1.49/5.03/3.04/3.18 |
+| breadth falling vs yesterday | 94 | 72.3 | 1.85 | 9.1 | 2.8 | 32 / 3.74 | .41/-/1.0/2.63/1.81/6.48 |
+| breadth 3d change > 0 | 272 | 72.8 | 2.65 | 47.9 | 3.5 | 90 / 3.18 | 2.26/.12/1.62/4.06/2.18/3.43 |
+| breadth >= 20% | 187 | 76.5 | 3.45 | 38.0 | 2.4 | 52 / 4.16 | 7.05/.26/1.93/4.35/2.95/4.64 |
+| breadth 10-20% | 150 | 70.7 | 1.91 | 17.3 | 4.4 | 55 / 3.11 | 1.15/1.38/.96/4.48/.56/3.22 |
+| SPY up on signal day | 92 | 67.4 | 1.69 | 7.6 | 3.0 | 31 / 4.04 | .55/0/.58/3.61/.57/4.83 |
+| SPY down on signal day | 242 | 75.2 | 3.04 | 49.3 | 4.2 | 75 / 3.19 | 7.57/1.89/1.56/4.29/2.93/2.97 |
+| SPY 3d < -1% | 155 | 77.4 | 3.84 | 39.1 | 2.5 | 49 / 4.17 | 103.8/-/1.39/8.43/2.33/5.27 |
+| SPY 3d >= -1% | 175 | 71.4 | 2.05 | 18.8 | 2.5 | 57 / 2.89 | 1.54/.75/1.53/3.16/1.38/2.74 |
+
+Findings: the pattern is a dose-response in market stress, consistent with runs 12, 19, 20: deeper washout (breadth >=20%) and a falling SPY (3d < -1%) give PF 3.4-3.8 with lower drawdown, while shallow-stress signals give PF 1.7-2.1. But every restrictive filter cuts return heavily (38-50% vs 60.6%) because cash sits idle, and 2022 gets worse (breadth rising: 0.12 vs 0.87). The new dimension tested, breadth trend (easing vs deepening), is not stable: "deepening" is poor in 2021/2023 but excellent in 2026 (PF 6.5), so it is noise on small n (94). No variant improves return or all non-2022 years vs the live setup.
+Verdict: NOT a promotion candidate; not added to challenger.py. Confirms that stress depth is a risk-adjusted tilt, not a new edge; size tilts were already tested in runs 19/20 without a promotion. Next: web run on pairs/relative value or a real earnings-date test if dated report data becomes available.
+
+## 2026-11-12 (run 33) - no-bounce time stop (exit at day-k close if still below entry) on the LIVE vol60>=1.75% setup (own idea; lab_nobounce.py)
+Same trade list/simulator as live (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day, stop 4 ATR, hold 7, exit close>prior high). 4 variants + ref.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| day 2 close < entry -> exit | 331 | 59.2 | 1.83 | 33.4 | 4.9 | 106 / 1.99 | 2.78/.34/1.27/2.31/1.59/1.96 |
+| day 3 close < entry -> exit | 326 | 65.6 | 2.07 | 42.8 | 4.7 | 102 / 2.17 | 2.21/.69/1.46/3.18/1.64/2.17 |
+| day 4 close < entry -> exit | 314 | 67.8 | 2.31 | 47.6 | 4.5 | 101 / 2.19 | 3.35/.72/1.47/3.58/2.12/2.02 |
+| day 3 close < entry-1% -> exit | 323 | 68.4 | 2.06 | 43.1 | 4.5 | 102 / 2.17 | 2.21/.69/1.54/2.91/1.66/2.18 |
+
+Findings: every early-cut variant is worse on PF, return, drawdown and the last 12 months; the later the cut, the less damage. Positions still under water at day 2-4 recover often enough (the edge sits in the late bounce) that cutting them converts future winners into small losses. Consistent with run 24 (hold 5 worse) and run 28 (trailing/breakeven exits worse).
+Verdict: NOT a promotion candidate; not added to challenger.py. Exit side of the live setup remains on a plateau. Next: pairs/relative value, or a real earnings-date test if dated data appears.
+
+## 2026-11-12 (run 34) - weekly short-term reversal sleeve: buy last-week losers on the last session of the week (web-seeded, own rules; lab_weekly.py)
+Source (unverified hypothesis, search results only, no page fetched): https://www.quantconnect.com/learning/articles/investment-strategy-library/short-term-reversal-strategy-in-stocks , https://quantpedia.com/strategies/momentum-and-reversal-combined-with-volatility-effect-in-stocks . Rules: last session of each ISO week, SPY>200d gate (live gate2), stock above SMA50>SMA200 (except one variant), 5-day return <= -5% (or -8%), vol60>=1.75% (except one variant), ATR/close<=8%; rank by most negative 5d return; enter at close, hold 5 (or 10) sessions, stop 4 ATR; live portfolio simulator (10% x 12, 4/day). 5 variants tried (multiple-comparison discount applies; all lost anyway). LIVE ref here = live trade list without the F-score ranking tweak (PF 2.88 vs logged 2.83, immaterial).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| weekly r5<=-5%, vol60>=1.75, hold5 | 206 | 56.8 | 1.27 | 13.0 | 8.0 | 69 / 1.39 | 1.04/.77/.55/1.70/1.47/1.34 |
+|   + live combined | 429 | 66.9 | 1.77 | 58.2 | 7.7 | 136 / 2.01 | 1.59/.78/1.01/2.23/2.00/1.93 |
+| weekly r5<=-8% | 78 | 47.4 | 0.85 | -4.0 | 6.2 | 30 / 0.84 | .77/-/1.28/.55/1.22/.73 |
+|   + live combined | 348 | 70.1 | 2.04 | 50.9 | 4.3 | 116 / 1.92 | 1.96/.87/1.63/2.80/2.39/1.69 |
+| weekly r5<=-5%, no vol filter | 247 | 57.1 | 1.27 | 14.5 | 9.4 | 77 / 1.48 | 1.09/.54/.48/1.81/1.30/1.44 |
+|   + live combined | 468 | 66.5 | 1.75 | 61.4 | 8.1 | 144 / 2.09 | 1.59/.56/.93/2.34/1.87/2.02 |
+| weekly r5<=-5%, vol60>=1.75, no trend filter | 592 | 51.0 | 1.30 | 42.3 | 14.1 | 178 / 1.45 | 1.48/.08/2.14/.78/1.34/1.78 |
+|   + live combined | 809 | 57.8 | 1.52 | 101.0 | 9.9 | 244 / 1.66 | 2.08/.12/1.98/1.18/1.35/2.01 |
+| weekly r5<=-5%, vol60>=1.75, hold10 | 191 | 50.8 | 1.13 | 8.5 | 18.6 | 63 / 1.54 | .67/.07/.31/1.31/1.40/1.80 |
+|   + live combined | 405 | 65.9 | 1.50 | 44.8 | 9.8 | 127 / 2.05 | 1.16/.07/.79/1.62/2.04/2.06 |
+
+Findings: a fixed weekly calendar entry on last-week losers has almost no edge on daily bars of this universe (PF 0.85-1.30, win 47-57%, 2023 PF 0.31-0.55). Combining it with the live setup always lowers PF (1.5-2.0 vs 2.88), Sharpe and raises drawdown; the only combined line with higher return (no trend filter, 101%) pays for it with 2022 PF 0.12 and drawdown 9.9%. The live edge comes from the event trigger (washout/breadth + multi-day pullback + vol60), not from generic one-week reversal; waiting for a calendar day removes the timing that makes the live trades work.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: true earnings-date PEAD test if dated data appears; otherwise sector-relative momentum rotation as a standalone with a lower-correlation filter, or cross-asset (TLT/GLD/UUP daily) risk filters if those symbols exist in the cache.
+
+## 2026-11-12 (run 35) - defensive-sector leadership (mean XLP/XLU return minus SPY) as a cross-asset risk-off conditioner of the LIVE vol60>=1.75% setup (own idea from the cross-asset filter seed list; only XLP/XLU/VIXY exist in the cache, no TLT/GLD/UUP; lab_defens.py)
+Source: none (own idea). Same trade list and simulator as live (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). Binary split on sign, no tuned thresholds; 4 variants (mild multiple-comparison discount). Subset sims are re-run, so n values do not sum to 308.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| defensives lead SPY, 5d | 200 | 79.0 | 3.92 | 49.7 | 3.0 | 53 / 3.76 | 8.71/.87/2.30/13.25/2.61/4.18 |
+| defensives lag SPY, 5d | 127 | 65.4 | 1.64 | 9.5 | 2.6 | 52 / 3.09 | 1.15/-/.71/2.08/.71/3.13 |
+| defensives lead SPY, 20d | 98 | 76.5 | 3.51 | 19.9 | 1.8 | 30 / 2.68 | 5.24/.87/4.02/18.47/2.50/2.50 |
+| defensives lag SPY, 20d | 222 | 73.0 | 2.61 | 36.2 | 3.9 | 73 / 3.66 | 1.93/-/1.18/3.98/2.44/4.33 |
+
+Findings: the 5-day split is the interesting one: when defensives are outperforming SPY on the signal day (a risk-off tape), signals have PF 3.9 vs 1.6 when they are not, and the "lag" group has PF <1 in 2023 and 2025. But the filter keeps only 49.7% return vs 61.7% (idle cash), the last-12m PF is about equal (3.76 vs 3.39), 2022 is unchanged, and the 20d version is worse on return and L12. It restates the dose-response in market stress found in runs 12, 19, 20 and 32 (more fear means a better bounce) through a different proxy, so it is not a new independent edge. Skip-the-lag-group as a hard filter does not raise return; as a size tilt it would repeat runs 19/20.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: web run (pairs/relative value, overnight vs intraday drift on the single-stock universe) or true earnings-date test if dated data appears.
+
+## 2026-11-12 (run 36) - liquidity tier (20d dollar volume percentile) as conditioner of the LIVE vol60>=1.75% setup (web-seeded; lab_dvol.py)
+Source: https://www.dimensional.com/us-en/insights/q-and-a-on-short-run-reversals-with-mamdouh-medhat-and-robert-novy-marx (Medhat & Novy-Marx: short-run reversal is a liquidity-provision premium, claimed stronger in smaller / less liquid / more volatile stocks; unverified hypothesis, other universe). Rules: 20d average dollar volume (close x volume), cross-sectional percentile among the cached universe on the signal day; split the LIVE trade list (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). 7 variants tried (4 splits + 3 follow-ups), so discount lucky winners.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| low liquidity half | 108 | 72.2 | 1.40 | 4.6 | 2.5 | 36 / 1.15 | 2.43/-/.71/2.50/1.16/1.20 |
+| high liquidity half | 218 | 73.4 | 3.45 | 53.2 | 2.7 | 66 / 5.83 | 2.40/.87/2.02/5.84/2.43/5.97 |
+| bottom third | 64 | 64.1 | 1.17 | 1.2 | 1.7 | 18 / 0.88 | 1.59/-/.47/3.02/.29/.93 |
+| top third | 170 | 73.5 | 3.81 | 41.1 | 2.8 | 52 / 8.06 | 83.7/1.60/1.83/5.95/1.81/9.52 |
+| skip bottom third | 256 | 76.2 | 3.38 | 59.5 | 3.4 | 84 / 4.54 | 2.71/.87/2.22/5.44/2.40/5.14 |
+| rank by liquidity pct (high first) | 307 | 73.3 | 2.70 | 57.9 | 4.3 | 100 / 3.53 | 2.41/.87/1.42/5.25/1.87/3.65 |
+| size 1.5x top half / 0.5x low half (post-processor, PF size-weighted, exceeds 10% cap) | 308 | 74.4 | 3.41 | 97.7 | 4.8 | 100 / 4.60 | 2.40/.87/2.02/5.51/2.96/4.70 |
+
+Findings: the paper's direction does NOT hold here. Inside this (large-cap, survivor-biased) universe the LEAST liquid third is the weak spot: PF 1.2 and L12 PF 0.9, with PF <1 in 2023 and weak in 2025/2026, while the top half has PF 3.5 and L12 PF 5.8. Dropping the bottom third raises PF 2.88 -> 3.38 and L12 3.39 -> 4.54, is better in 5/5 non-2022 years (2022 equal), cuts max drawdown 4.3 -> 3.4, but total return is slightly lower (59.5 vs 61.7, 52 fewer trades, idle cash). Ranking by liquidity does not help; the size tilt raises return but is a leverage-like post-processor (15% positions) like run 19, so I do not count it. Caveats: only 64 trades in the bottom third, so the evidence is thin; single-factor split chosen after seeing the half-split (mild snooping); today's survivors.
+Verdict: WATCHLIST / conditional, not a clean PROMOTION CANDIDATE (misses the strict "return higher" bar by 2 points; improves risk-adjusted quality only). Added to challenger.py as "lab run36: ... skip bottom-third 20d dollar volume" (PF 3.29, ret 57.9, L12 PF 4.51 vs the old-champion row in that file) so the weekly job tracks it. Next: confirm on future out-of-sample months before any live change; web run next (industry-adjusted reversal signal, per the same source, or pairs/relative value).
+
+## 2026-11-12 (run 37) - overnight vs intraday decomposition of the signal-day drop as conditioner of the LIVE vol60>=1.75% setup (web-seeded; lab_ovnintra.py)
+Sources: https://quantpedia.com/short-term-return-reversals-and-intraday-transactions/ , https://personal.lse.ac.uk/polk/research/TugOfWar.pdf (Lou-Polk-Skouras: intraday and overnight returns behave differently; unverified, only search snippets read, rules are my own). Rules: on the signal day, overnight = open/prev close - 1, intraday = close/open - 1; split the LIVE trade list (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day) by which part dominates the drop, by a gap-down cut at -0.5%, and by close vs open. 6 variants tried, no tuned thresholds (mild multiple-comparison discount). Subset sims re-run.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| overnight part dominates | 132 | 72.0 | 2.23 | 16.4 | 3.7 | 36 / 1.92 | 5.66/1.63/.60/6.41/1.30/2.64 |
+| intraday part dominates | 216 | 72.7 | 2.76 | 40.3 | 2.5 | 73 / 4.07 | 2.00/.50/2.33/3.38/2.49/3.58 |
+| gap down < -0.5% | 178 | 73.6 | 2.68 | 29.5 | 4.1 | 53 / 2.55 | 6.46/1.63/1.43/6.17/1.08/3.45 |
+| no gap | 168 | 72.0 | 2.47 | 26.2 | 3.2 | 52 / 4.91 | 1.57/.50/1.42/3.09/3.92/3.58 |
+| closed below open | 277 | 73.6 | 2.80 | 55.0 | 4.2 | 92 / 3.36 | 2.14/.12/1.86/4.89/2.16/3.46 |
+| closed above open | 54 | 74.1 | 2.30 | 5.2 | 1.5 | 15 / 2.46 | -/-/.61/2.55/4.57/1.86 |
+
+Findings: no stable split. Year-by-year PF flips sign of the difference between the overnight and intraday groups (overnight better in 2021/2022/2024, worse in 2023/2025/2026), and the gap/no-gap split does the same, so there is no consistent conditioner; every subset has lower return than the live set (idle cash). The medians (overnight -0.6%, intraday -1.6%) say most of the drop is intraday in this universe, consistent with the dip being bought after weakness building during the session, but the live rules already capture that. Nothing beats the live row on PF, return, L12 and years together.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: pairs/relative-value or a true earnings-date test if dated data appears; own-idea run next (e.g. cooldown after a stopped-out trade in the same symbol).
+
+## 2026-11-12 (run 38) - same-symbol re-entry memory re-tested on the NEW live vol60>=1.75% setup (own idea; follow-up of run 23's old-baseline test; lab_reentry2.py)
+Source: none (own idea). Rules: LIVE trade list (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day); skip a signal if the same symbol's previous signal-trade exited within N days (any, or only if it lost). History = unfiltered live list (path-independent approximation). 3 variants (the "only after loss" variant is degenerate: it keeps 1 signal, since it drops all first entries; discarded).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| skip if prev trade lost <=20d | 307 | 73.3 | 2.75 | 58.5 | 4.3 | 100 / 3.31 | 2.41/.87/1.47/4.63/2.50/3.35 |
+| skip if prev trade lost <=60d | 301 | 73.4 | 2.82 | 58.3 | 3.8 | 99 / 3.27 | 2.71/.87/1.51/4.63/2.47/3.29 |
+| skip any re-entry <=20d | 283 | 73.1 | 2.70 | 51.5 | 3.6 | 92 / 3.19 | 2.27/.87/1.67/4.37/2.57/3.05 |
+
+Findings: a stock that bounced-or-lost recently is not a worse candidate; every skip variant lowers PF, return and L12 PF (return -3 to -10 points) for at most a 0.5-point drawdown gain. Consistent with run 23: no same-symbol memory effect. Live re-entries are fine as is.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: web run (industry-adjusted reversal or pairs/relative value).
+
+## 2026-11-12 (run 39) - beta-adjusted residual shock z-score (Asymmetric Idiosyncratic Reversal) as conditioner of the LIVE vol60>=1.75% setup (web-seeded; lab_resz.py)
+Source: https://www.nber.org/papers/w35840 (Asymmetric Reversals: negative idiosyncratic shocks reverse more than positive ones; only the abstract was read, claim unverified, rules are my own). Rules: residual = stock daily return - beta x SPY return (beta from a 120d window ending ~60d before the signal); z3 = sum of the last 3 residuals / (residual stdev over the prior ~60d x sqrt 3). Split/rank the LIVE trade list (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). 6 variants tried, no tuned thresholds (median/tertiles). Subset sims re-run.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| z3 below median (idiosyncratic drop) | 169 | 71.6 | 2.78 | 31.4 | 2.7 | 59 / 3.64 | 4.13/.12/1.21/4.81/1.79/3.54 |
+| z3 above median (market-driven drop) | 173 | 74.6 | 2.70 | 26.5 | 2.8 | 48 / 3.08 | 1.28/-/2.23/3.82/2.32/3.55 |
+| z3 bottom tertile (most idiosyncratic) | 109 | 65.1 | 2.05 | 13.6 | 2.9 | 40 / 2.35 | 2.35/.26/1.59/4.16/1.05/2.15 |
+| z3 top tertile | 123 | 73.2 | 2.39 | 14.9 | 2.1 | 31 / 3.49 | 1.01/-/1.70/3.18/2.88/5.41 |
+| skip top tertile | 217 | 73.7 | 3.01 | 44.3 | 2.9 | 77 / 3.39 | 3.46/.87/1.55/5.53/2.26/3.21 |
+| rank by most negative z3 | 308 | 73.7 | 2.79 | 59.2 | 4.3 | 100 / 3.48 | 2.41/.87/1.38/5.46/2.21/3.58 |
+
+Findings: the literature direction (bigger negative idiosyncratic shock = stronger reversal) does not hold: the most idiosyncratic tertile is the WORST (PF 2.05, win 65%), the two halves have near-equal PF, and the effect is non-monotone and flips by year. Ranking by z3 slightly lowers PF and return. Within vol60>=1.75% candidates the residual size adds no information (consistent with runs 14, 21, 35: stock-specific vs market-wide does not matter once the breadth/peer/vol filters are applied).
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: own-idea run (e.g. correlation of the candidate with the held book, or max positions per signal-day cluster) or a true earnings-date test if dated data appears.
+
+## 2026-11-13 (run 40) - industry-adjusted reversal (stock 3d return minus same-sector peer mean 3d return) as conditioner of the LIVE vol60>=1.75% setup (web-seeded; lab_indadj.py)
+Source: https://www.dimensional.com/us-en/insights/q-and-a-on-short-run-reversals-with-mamdouh-medhat-and-robert-novy-marx (industry-adjusted reversal claimed stronger; unverified, other universe, rules are my own; earlier "pairs" idea was already tested in run 17). Rules: idio = stock 3d % minus mean 3d % of its sector peers (lab_sector.feats); split/rank the LIVE trade list (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). 6 variants tried, no tuned thresholds (median/tertiles); mild multiple-comparison discount.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| idio below median (lags sector) | 179 | 77.7 | 3.12 | 37.2 | 3.2 | 59 / 3.38 | 11.2/-/1.11/5.23/2.22/3.59 |
+| idio above median | 158 | 70.3 | 2.48 | 21.0 | 2.3 | 50 / 3.74 | 1.25/.75/1.95/3.74/3.53/3.30 |
+| idio bottom tertile | 125 | 74.4 | 3.21 | 27.7 | 2.4 | 47 / 3.24 | 160/-/1.42/5.95/1.62/3.35 |
+| idio top tertile | 115 | 67.8 | 2.59 | 14.4 | 1.2 | 39 / 3.18 | 1.09/0/2.43/4.35/3.24/2.94 |
+| skip idio bottom tertile | 209 | 71.3 | 2.05 | 22.5 | 3.4 | 62 / 2.87 | 1.10/.87/1.34/3.27/2.29/2.93 |
+| rank by most negative idio | 308 | 73.7 | 2.70 | 58.5 | 4.3 | 100 / 3.37 | 2.41/.87/1.38/5.69/1.89/3.43 |
+
+Findings: direction mildly matches the literature (stocks lagging their sector win 77.7% vs 70.3%, PF 3.1 vs 2.5), but the gain is small, L12 PF is unchanged (3.38 vs 3.37), 2023 and 2025 are worse than live, and the 2021 PF is tiny-sample noise (few losers). Return falls 60.6 -> 37.2 because half the trades are dropped. Ranking by idio instead of peer weakness lowers PF and return. The live peer-weakness rank already captures the sector component.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: own-idea run (e.g. correlation of candidate with held book / per-day cluster cap) or earnings-date test if dated data appears.
+
+## 2026-11-13 (run 41) - signal-day cluster size, per-day cap and position cap on the LIVE vol60>=1.75% setup (own idea; follow-up listed in runs 39-40; lab_cluster.py)
+Source: none (own idea). Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day). Cluster = number of base signals on the signal date (84 days with 1, 68 with 2, 26 with 3, then a long tail up to 24). Variants: per_day 1/2/3/6, max_pos 8/16, subsets by cluster size and by 3-signal-day trailing heat (median split). 10 variants tried; discount accordingly.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| per_day 1 | 208 | 70.7 | 2.22 | 25.4 | 3.3 | 66 / 2.63 | 2.79/.87/1.25/3.44/1.51/2.61 |
+| per_day 2 | 281 | 73.3 | 2.67 | 49.8 | 4.2 | 91 / 3.27 | 2.25/.87/1.43/4.20/2.58/3.17 |
+| per_day 3 | 300 | 73.7 | 2.76 | 56.8 | 4.3 | 98 / 3.20 | 2.29/.87/1.63/4.57/2.23/3.44 |
+| per_day 6 | 311 | 74.0 | 2.84 | 61.8 | 4.3 | 100 / 3.39 | 2.41/.87/1.60/4.75/2.51/3.44 |
+| max_pos 8 or 16 | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | identical to LIVE |
+| cluster 1-2 signals only | 160 | 69.4 | 2.31 | 22.4 | 3.6 | 55 / 2.87 | 2.03/.75/.98/3.74/2.14/3.13 |
+| cluster 3+ signals only | 177 | 75.7 | 2.82 | 31.3 | 3.1 | 55 / 3.79 | 2.67/-/2.39/3.97/2.06/3.62 |
+| cluster 5+ signals only | 103 | 82.5 | 4.53 | 25.3 | 1.8 | 38 / 4.98 | 2.26/-/91/10.4/2.92/4.11 |
+| 3-day heat <= median | 156 | 67.3 | 1.84 | 14.7 | 4.6 | 41 / 1.80 | 1.80/.87/.58/7.20/.97/1.94 |
+
+Findings: (1) The position cap never binds on this filtered setup (8, 12 and 16 slots give identical results), so 12 slots is more than needed and nothing is gained by tuning it. (2) The 4/day cap barely matters (6/day adds 3 trades and nothing else; 1-3/day cuts return and PF), so live 4 is fine. (3) Isolated signals (1-2 per day) are clearly weaker (PF 2.3, win 69%) than clustered ones (3+: PF 2.8, win 76%; 5+: PF 4.5, win 82%), the same market-wide washout effect already captured by the breadth>=10% gate and the SPY-dip sizing tests (runs 19-20, 32). Skipping the sparse days would halve return (61.7 -> 31) for a small PF gain and 2023 is worse in the 3+ subset only by sample size, so it is not worth a rule. The 5+ subset PF is inflated by years with almost no losers (2023 PF 91).
+Verdict: NOT a promotion candidate; not added to challenger.py; no live change suggested. Next: web-research run (e.g. VIX proxy via VIXY term structure, true PEAD if dated earnings data appears, or a short-hold overnight sleeve variant).
+
+## 2026-11-13 (run 42) - exit rules (RSI2>70, close>SMA5/SMA10, prior-high OR RSI2>70, prior-high AND SMA5) re-tested on the LIVE vol60>=1.75% setup (own idea; run 25 was on the old setup; lab_exit2.py)
+5 variants vs live (n=308, win 74.4, PF 2.83, ret 60.6, DD 4.3, L12 PF 3.37). rsi70: PF 2.04, ret 47.3; prior-high OR rsi70: PF 2.78, ret 58.1, L12 3.30 (2024 better, 2021/2023/2025 worse); ma5: PF 2.33, ret 51.2; ma10: PF 1.70, ret 39.1; prior-high AND ma5: PF 2.32, ret 54.2. Every variant is below live on PF, return and last 12 months.
+Verdict: NOT a promotion candidate; not added to challenger.py. The live "close > prior high" exit stays.
+
+## 2026-11-13 (run 43) - own-stock same-calendar-month seasonality (Heston-Sadka 12-month cycle) as conditioner of the LIVE vol60>=1.75% setup (web-seeded; lab_seas.py)
+Sources: https://www.nber.org/papers/w20815.pdf , https://quantpedia.com/strategies/12-month-cycle-in-cross-section-of-stocks-returns , https://rhsmith.umd.edu/news/seasonality-stock-market-returns (search snippets only; claim unverified, rules are my own). Rules: seasonal = mean return of the stock in the same calendar month over the prior 2-5 completed years (needs >=2 years, so only 261 of 308 live trades, 2023+, qualify). Split/rank the LIVE trade list (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). 7 variants tried, no tuned thresholds (median/tertiles).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref (all) | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 1.72/4.70/2.51/3.44 |
+| LIVE ref (with feature) | 261 | 74.7 | 3.00 | 53.0 | 4.3 | 100 / 3.39 | 1.72/4.70/2.51/3.44 |
+| seasonal >= median | 142 | 75.4 | 3.06 | 30.4 | 2.3 | 59 / 3.15 | 1.93/4.27/2.40/3.36 |
+| seasonal < median | 138 | 72.5 | 2.59 | 18.6 | 2.9 | 44 / 4.01 | 1.80/5.11/1.30/3.65 |
+| seasonal top tertile | 101 | 73.3 | 2.66 | 19.2 | 1.9 | 39 / 2.43 | 1.06/5.86/1.74/2.76 |
+| seasonal bottom tertile | 92 | 72.8 | 2.50 | 11.5 | 2.0 | 24 / 3.28 | 1.76/6.20/1.45/2.94 |
+| skip bottom tertile | 187 | 74.9 | 2.99 | 38.7 | 3.3 | 79 / 3.44 | 1.94/4.31/2.04/3.67 |
+| rank by highest seasonal | 258 | 74.0 | 2.89 | 50.5 | 4.3 | 100 / 3.39 | 1.50/4.73/2.33/3.44 |
+
+Findings: no seasonal effect inside the live setup. Win rate and PF are flat across halves/tertiles (73-75% win), the top tertile is not better than the bottom, L12 PF flips sign of the difference (top tertile 2.43 vs below-median 4.01), and ranking by seasonal leaves PF unchanged while lowering return. Only ~3.5 years of eligible trades, so power is low, but nothing points the right way.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: own-idea run (e.g. gap between signal close and next open as entry-timing check, or true PEAD if dated earnings data appears).
+
+## 2026-11-13 (run 44) - strategy self-timing: skip/favour new entries by the LIVE setup's own last K closed trades (own idea; untested meta-filter; lab_meta.py)
+Source: none (own idea; "trade the equity curve" concept, rules are my own). Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day). History = trades of the LIVE ref portfolio closed strictly before the signal date (needs K closed trades, otherwise allowed). 6 variants tried, thresholds not tuned beyond the single round value each; mild multiple-comparison discount.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| skip if last10 win%<50 | 291 | 75.3 | 3.18 | 63.6 | 2.4 | 100 / 3.39 | 2.41/.87/2.54/4.70/2.75/3.44 |
+| skip if last10 mean pnl<0 | 274 | 74.8 | 3.12 | 58.8 | 2.4 | 95 / 3.36 | 1.93/.87/2.54/4.70/2.88/3.41 |
+| skip if last20 mean pnl<0 | 275 | 73.5 | 2.88 | 56.9 | 4.9 | 100 / 3.39 | 2.41/.87/1.52/4.67/2.72/3.44 |
+| only if last10 win%<=70 (after weak stretch) | 121 | 70.2 | 2.07 | 13.6 | 2.6 | 38 / 3.86 | 2.66/-/.58/2.58/2.16/3.01 |
+| only if last10 mean pnl<=1% | 125 | 70.4 | 2.19 | 14.5 | 2.6 | 29 / 3.12 | 2.18/-/1.47/4.50/2.41/2.01 |
+| skip if last5 has >=2 stops (pnl<-3%) | 280 | 75.7 | 3.18 | 62.2 | 3.4 | 96 / 3.35 | 2.18/.87/2.19/4.70/2.75->3.50/3.44 |
+
+Findings: no "hot hand" (the "only after weak/cool stretch" variants are clearly worse), and the cold-streak skip is mildly protective: skipping after a last-10 win rate below 50% removes 17 trades, lifts PF 2.88 -> 3.18, nearly halves max drawdown (4.3 -> 2.4), no year is worse, but it only changes 2023 and 2025, L12 is identical (the gate never fired in the last 12 months) and the effect rests on ~17 trades in 2 years. The 20-trade window does nothing. Important implementation caveat: the gate was computed from the hypothetical LIVE-ref history; live, skipped periods produce no closed trades, so the gate would freeze unless shadow (paper-only) trades of skipped signals are tracked.
+Verdict: NOT a promotion candidate (L12 not improved, tiny sample, needs shadow-trade bookkeeping); not added to challenger.py. Watch-list idea: revisit when more data accumulates. Next: web-research run (VIXY term structure / true PEAD if dated earnings data appears).
+
+## 2026-11-13 (run 45) - stock-specific reversion tendency (trailing lag-1 autocorrelation; the stock's own earlier signal results) as conditioner of the LIVE vol60>=1.75% setup (web-seeded; lab_stockmem.py)
+Sources: web search for RSI2/gap entry-timing write-ups returned mostly marketing-grade pages; the one fetched, https://www.quantrocket.com/blog/buy-or-sell-down-gaps/ (large down-gaps in stocks keep falling intraday, small gaps in uptrends recover; 2014-2020, 1-min data, no multi-day test), only confirmed that next-open/gap entry timing was already covered by runs 5/7/22, so I switched to a new idea with my own rules (Lo-MacKinlay style autocorrelation; unverified). Rules: (a) lag-1 autocorrelation of daily returns over the trailing 252 sessions on the signal day (negative = mean-reverting stock); (b) mean pnl of the same symbol's earlier closed rule signals (all-universe signal list, closed strictly before the signal date, needs >=3). Split/rank the LIVE trade list (breadth>=10%, weakest-peer rank, vol60>=1.75, 10% x 12, 4/day). 8 variants tried, median/tertile cuts only, no tuning.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref (all) | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| LIVE ref (with autocorr) | 290 | 74.5 | 3.02 | 60.0 | 4.3 | 100 / 3.39 | 3.83/.87/1.72/4.70/2.51/3.44 |
+| autocorr < median | 157 | 73.2 | 2.84 | 25.1 | 2.2 | 60 / 3.89 | 2.59/.12/1.64/6.59/2.17/3.76 |
+| autocorr >= median | 154 | 74.0 | 2.75 | 28.5 | 3.2 | 42 / 3.02 | -/-/1.57/4.37/1.56/3.22 |
+| autocorr bottom tertile | 108 | 73.1 | 2.49 | 13.1 | 1.7 | 48 / 2.99 | 2.56/.26/.77/5.92/1.82/2.87 |
+| autocorr top tertile | 99 | 69.7 | 2.42 | 15.8 | 3.7 | 28 / 3.51 | -/-/.86/5.84/1.18/3.34 |
+| rank by lowest autocorr | 291 | 74.2 | 2.96 | 59.0 | 4.3 | 100 / 3.39 | 3.83/.87/1.45/5.85/2.18/3.46 |
+| LIVE ref (with own history) | 245 | 76.3 | 3.70 | 60.5 | 2.6 | 100 / 3.39 | tiny-n 2021 / 0 / 3.36/5.70/2.51/3.44 |
+| own-history mean pnl > 0 | 179 | 74.3 | 3.76 | 42.4 | 2.3 | 68 / 3.55 | 2021 n tiny/0/2.75/7.04/2.43/3.68 |
+| own-history mean pnl <= 0 | 78 | 76.9 | 2.90 | 12.3 | 1.2 | 37 / 2.95 | -/0/2.01/3.38/3.77/2.91 |
+| rank by own-history pnl | 246 | 76.4 | 3.77 | 60.7 | 2.7 | 100 / 3.52 | 2021 n tiny/0/2.99/6.11/2.51/3.63 |
+
+Findings: no stock-level reversion memory. Low-autocorrelation ("mean-reverting") stocks do not beat high-autocorrelation ones (PF 2.84 vs 2.75; tertiles go the wrong way: bottom 2.49 vs top 2.42, win rate 73 vs 70), ranking by autocorrelation leaves PF/return flat. Own-history sign gives PF 3.76 vs 2.90 but the comparison base (with-history subset, PF 3.70) already shows the gain is a sample-selection effect (early 2021 trades drop out because they have no history), so the positive group is no better than its parent; returns fall to 42%. Years with real counts do not agree (2025: 2.43 vs 3.77).
+Verdict: NOT a promotion candidate; not added to challenger.py. Per-stock memory adds nothing beyond vol60>=1.75. Next: own-idea run (e.g. true PEAD if dated earnings data appears; VIXY-based term-structure proxy is limited by the cache).
+
+## 2026-11-13 (run 46) - "4% momentum burst" continuation sleeve: buy big up-days on volume, short hold (web-seeded, own rules; lab_burst.py)
+Sources: https://tikamalma.substack.com/p/4-momentum-burst-detailed-research , https://www.thepatternsite.com/Volume.html (search-result titles only, not fetched; claims unverified). Rules: stock close >= +X% vs prior close, volume > 1.5x 20d avg (variants), close in top 25% of day range, SMA50>200 trend, SPY>200d, ATR%<6%, 5-day cooldown per symbol; enter like other sleeves, stop 4 ATR, fixed hold 3/5/10 days; 10% x 12, 4/day. Compared alone and added to the LIVE vol60>=1.75% trade list. 6 variants tried, none tuned beyond the round values.
+
+| Variant (alone) | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| burst 4%, vol1.5x, hold5 | 504 | 51.4 | 1.13 | 13.1 | 13.2 | 119 / 0.88 | 2.65/.63/1.35/.82/1.06/.90 |
+| burst 4%, vol1.5x, hold3 | 527 | 51.4 | 1.09 | 7.3 | 14.8 | 123 / 0.99 | 2.69/.65/1.07/.74/1.13/1.01 |
+| burst 4%, vol1.5x, hold10 | 449 | 50.1 | 1.20 | 28.0 | 16.3 | 108 / 1.14 | 2.92/.57/1.21/.86/1.18/1.11 |
+| burst 6%, vol1.5x, hold5 | 288 | 50.3 | 1.09 | 5.1 | 9.9 | 69 / 0.87 | 2.02/.15/1.44/.92/1.15/.93 |
+| burst 4%, no vol filter, hold5 | 856 | 51.2 | 1.26 | 60.3 | 22.5 | 223 / 1.58 | 1.70/.66/1.13/1.01/1.03/1.70 |
+| burst 4%, vol2x, close top 10%, hold5 | 170 | 50.0 | 1.12 | 3.9 | 8.5 | 35 / 0.60 | 2.54/.12/1.70/1.18/.92/.68 |
+
+Combined with LIVE (same simulator, 12 slots shared): every variant lowers PF (2.88 -> 1.45-1.80) and raises drawdown (4.3 -> 6-18%); the best combined return is 144% for the no-volume variant but with PF 1.44 and 17.7% drawdown, i.e. it is just more risk taken; 2022 gets much worse in all.
+Findings: no continuation edge after big up-days on daily bars in this universe; win rate ~50%, PF ~1.1, and only 2021 looks good (bull-market beta). The sleeve is not diversifying: it is long-only, regime-gated by the same SPY>200d filter, and takes slots from the high-PF live trades.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: own-idea run (e.g. sizing by per-stock realized downside, or true PEAD if dated earnings data appears).
+
+## 2026-11-13 (run 47) - idle-cash overlay: park unused capital of the LIVE setup in SPY (own idea; portfolio-level; lab_cashspy.py)
+Source: none (own idea; motivated by runs 9/32/35/36 repeatedly noting that restrictive filters leave cash idle). Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day). Each day the cash fraction = 1 - 10% x open positions; overlay earns cash fraction x SPY daily return, either only when the prior SPY close > SMA200 or always, at 100% or 50% of cash. Daily series with trade pnl booked on exit date (so MaxDD is realised-only, same basis for all rows). 4 variants tried; no tuning.
+
+| Variant | Ret % | MaxDD | Monthly Sharpe | Last 12m ret % | Return by year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|
+| LIVE alone | 61.6 | 4.3 | 1.96 | 21.2 | 5.7/-0.1/4.2/18.1/5.8/17.3 |
+| cash->SPY if SPY>200d, 100% | 127.7 | 19.1 | 1.32 | 25.8 | 18.7/-15.1/13.9/38.3/14.4/25.3 |
+| cash->SPY if SPY>200d, 50% | 93.1 | 9.5 | 1.65 | 23.6 | 12.1/-7.8/9.1/28.0/10.2/21.4 |
+| cash->SPY always, 50% | 111.5 | 13.1 | 1.58 | 26.3 | 12.1/-9.6/16.1/28.0/13.1/24.0 |
+| cash->SPY always, 100% | 167.7 | 25.3 | 1.24 | 31.3 | 18.7/-19.3/28.8/38.3/19.9/30.8 |
+| SPY buy&hold (same window) | 83.1 | 25.4 | 0.83 | 12.0 | 13.0/-19.5/24.3/23.3/16.3/12.9 |
+
+Findings: the overlay is just SPY beta added on top. Return rises, but Sharpe falls (1.96 -> 1.24-1.65), drawdown grows 2-6x, and 2022 turns from flat (-0.1%) to -8..-19% (the SPY>200d gate does not avoid the 2022 bear, it lags). The live setup's value is its near-zero market exposure (~uncorrelated, PF 2.9, DD 4.3%); diluting that with index beta contradicts the goal. A user who wants more return should use the already-logged size-up (15% x 8) or run the sleeve next to a separately held index position by choice, not inside the bot.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: web-research run (e.g. sector-level washout / VIXY term-structure proxy, or true PEAD if dated earnings data appears).
+
+## 2026-11-13 (run 48) - overbought-fade SHORT sleeve in bear regimes (Connors-style RSI2 short; web-seeded topic, own rules; lab_short.py)
+Sources: search only (https://www.quantconnect.com/research/15367/short-term-reversal/, https://quantifiedstrategies.substack.com/p/turnaround-tuesday-strategy-backtest; result titles, not fetched; claims unverified). Rules: stock RSI2 > 95 (or 98) at close, stock < SMA200, SPY < SMA200 (or sweep "bear" regime, or no gate, or no stock trend), short at close, stop 4 ATR, fixed hold 5 (or 3) days, 5-day cooldown per symbol; 10% x 12, 4/day; compared alone and added to the LIVE vol60>=1.75% list. 6 variants, no tuning.
+
+| Variant (alone) | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF by year |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| short r2>95, SPY<200d, stk<200d, hold5 | 288 | 42.7 | 0.92 | -5.9 | 21.5 | 9 / 0.30 | -/1.25/.28/-/.41/.30 |
+| short r2>98, same | 135 | 46.7 | 0.99 | -0.6 | 8.1 | 3 / 0.0 | -/1.06/.38/-/.91/0 |
+| short r2>95, "bear" regime gate | 161 | 37.9 | 0.71 | -11.4 | 19.2 | 9 / 0.30 | -/.95/.05/-/.52/.30 |
+| short r2>95, no market gate | 1140 | 47.2 | 0.89 | -22.3 | 38.2 | 193 / 0.65 | .59/1.51/.74/.79/.88/.57 |
+| short r2>95, SPY<200d, no stock trend | 468 | 44.2 | 0.95 | -4.8 | 26.2 | 29 / 0.47 | -/1.25/.33/-/.70/.47 |
+| short r2>95, hold3 | 325 | 47.1 | 0.90 | -6.3 | 18.0 | 9 / 0.84 | -/1.19/.23/-/.46/.84 |
+
+Combined with LIVE: every variant lowers PF (2.88 -> 1.09-1.89) and raises drawdown (4.3 -> 7.7-16.5%); the least-bad (r2>98) gives 60.7% return / PF 1.89, i.e. nothing gained.
+Findings: shorting overbought stocks in bear regimes has no edge on this universe; win rate 38-47%, PF <=1, only 2022 (the one sustained bear) is above 1 and even that is thin; 2023 and 2025 bear-gate bounces destroy it. Confirms the standing skepticism on shorts (violent bear-market rallies in a survivor universe of large caps).
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: own-idea run (e.g. sizing by per-stock realized downside; true PEAD if dated earnings data appears).
+
+## 2026-11-14 (run 49) - downside semi-deviation, up/down vol asymmetry and worst-day crash history as selectors on the LIVE setup (own idea; follow-up listed in run 48; lab_downvol.py)
+Source: none (own idea). Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, hold 7, stop 4 ATR, 10% x 12, 4/day). Features over the last 60 daily returns: downside semi-deviation sqrt(mean(min(r,0)^2)), upside semi-deviation, worst single-day return. Variants: (a,b) drop the vol60 filter and require downside dev >=1.3 / >=1.5; (c,d) inside LIVE split by down/up ratio <1 vs >=1; (e,f) inside LIVE split by worst day > -8% vs <= -8%. 6 variants, thresholds not tuned (one pass), so a luck discount of roughly 1-in-6 applies to any "winner".
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF by year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| breadth only (no vol filter) | 605 | 68.6 | 1.79 | 52.3 | 5.6 | 137 / 2.59 | 2.04/.13/1.35/1.93/1.71/2.66 |
+| no vol filter, downside dev >=1.3 | 180 | 73.3 | 2.84 | 36.4 | 3.7 | 55 / 3.75 | 6.29/0.0/1.22/3.36/1.90/4.81 |
+| no vol filter, downside dev >=1.5 | 131 | 74.8 | 3.32 | 31.4 | 2.7 | 43 / 5.21 | 3.58/-/1.51/3.59/2.80/5.98 |
+| LIVE & down/up ratio <1 | 289 | 74.0 | 2.69 | 53.4 | 4.7 | 96 / 3.11 | 2.43/.87/1.55/4.76/2.32/3.06 |
+| LIVE & down/up ratio >=1 | 26 | 76.9 | 5.07 | 5.1 | 0.5 | 5 / n.a. | 0/-/.87/6.08/5.04/- |
+| LIVE & worst day > -8% | 269 | 72.9 | 2.62 | 42.6 | 3.8 | 88 / 2.86 | 3.18/.87/1.53/5.62/1.46/3.13 |
+| LIVE & worst day <= -8% | 55 | 70.9 | 2.25 | 9.7 | 2.2 | 16 / 5.01 | .44/-/.55/2.48/3.83/4.20 |
+
+Findings: downside semi-deviation is just another face of the vol60 filter (it selects the same high-vol names); it reaches PF 2.8-3.3 but at roughly half the trades and half the return (31-36% vs 61.7%), with 2023 weaker (1.2-1.5 vs 1.72) and 2021 wildly unstable. Splitting LIVE by down/up asymmetry or by crash history gives no usable improvement: the "bad" halves (ratio<1, worst day > -8%) hold most of the return, the other halves are tiny samples (26 and 55 trades, 5 and 16 in the last 12 months) with erratic yearly PF. No monotone, stable pattern, so no edge beyond vol60 itself.
+Verdict: NOT a promotion candidate; not added to challenger.py. Live vol60>=1.75% remains the better selector (same PF band, double the return). Next: web-research run (e.g. sector-level washout / VIXY proxy, or true PEAD if dated earnings data appears).
+
+## 2026-11-14 (run 50) - sector-level washout (share of same-sector peers with RSI2<10 on the signal day) as conditioner of the LIVE setup (web-seeded; lab_secwash.py)
+Source: search only (https://sentimentrader.com/blog/massive-capitulation-in-the-utilities-sector; result titles only, not fetched; claims unverified). Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day); peer RSI2<10 share computed per signal over same-sector symbols (>=3 peers). Variants tried: 6 (thresholds 10/20/35/50% plus a rank variant); all post-hoc, so any winner is discounted for multiple comparisons.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF by year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| sector washout >=20% | 216 | 71.8 | 2.73 | 37.8 | 3.8 | 67 / 3.87 | 2.45/.12/1.09/4.85/2.16/4.79 |
+| sector washout <20% | 112 | 75.9 | 2.29 | 15.3 | 2.4 | 39 / 2.56 | 2.49/-/2.07/4.52/1.63/2.14 |
+| sector washout >=35% | 158 | 71.5 | 2.50 | 22.4 | 2.8 | 50 / 3.89 | 2.46/0/1.03/5.37/1.54/4.78 |
+| sector washout <10% | 63 | 76.2 | 1.83 | 4.9 | 1.4 | 22 / 1.34 | .65/-/4.19/10.07/1.16/1.38 |
+| sector washout >=50% | 115 | 72.2 | 2.70 | 18.4 | 2.0 | 33 / 4.07 | 3.56/0/1.57/5.38/1.49/5.10 |
+| rank by highest sector washout | 308 | 74.0 | 2.82 | 60.6 | 4.3 | 100 / 3.39 | 2.41/.87/1.58/4.67/2.51/3.44 |
+
+Findings: no useful separation. Every washout threshold has lower PF than the live reference over the full period and about half the return; the high-washout buckets look better only in the last 12 months (PF 3.9-4.1 on 33-67 trades) while 2022 and 2023 get worse (2022 PF 0-0.12). Ranking by sector washout changes nothing (already captured by peer-weakness rank and the market breadth gate). Sector washout is just a thinner copy of the market breadth filter.
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: own-idea run (e.g. VIXY/vol-term proxy, or true PEAD if dated earnings data appears).
+
+## 2026-11-14 (run 51) - cross-sectional return dispersion (universe stdev of 1d returns, trailing-250d percentile) as conditioner of the LIVE setup (own idea; lab_disp.py)
+Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day); dispersion percentile uses only prior 250 days. Variants tried: 4 (split at 0.5 and 0.8); post-hoc, discount for multiple comparisons.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF by year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| dispersion pct >= 0.5 | 167 | 74.3 | 3.79 | 40.2 | 2.1 | 67 / 4.76 | 4.97/.87/1.78/7.28/2.49/4.63 |
+| dispersion pct < 0.5 | 168 | 74.4 | 2.13 | 19.2 | 3.9 | 42 / 2.12 | 2.31/-/1.10/3.54/2.54/2.08 |
+| dispersion pct >= 0.8 | 82 | 73.2 | 3.78 | 21.0 | 2.1 | 39 / 4.04 | 115.9/0/.23/11.45/1.83/4.01 |
+| dispersion pct < 0.8 | 239 | 74.5 | 2.47 | 35.5 | 3.6 | 65 / 3.05 | 1.87/-/1.95/3.27/2.17/3.23 |
+
+Findings: the upper-half bucket has higher PF in every year (>= live in all 6) and lower drawdown, but halves the trade count so total return falls (40.2 vs 61.7%, capital sits idle); win rate is identical (74%), so the gain is in loss size, not hit rate. The top-quintile cut is unstable by year. The ">=0.5" effect is likely partly the same stress information as the breadth gate.
+Verdict: NOT a promotion candidate (fails total-return bar); not added to challenger.py. Possible follow-up: use it as a size tilt (1.5x above median / 0.75x below) rather than a filter.
+
+## 2026-11-14 (run 52) - dispersion SIZE TILT (follow-up of run 51) and prior-21d-return conditioning of the LIVE setup (web-inspired, unverified: https://alphaarchitect.com/how-volatility-and-turnover-affect-return-reversals/ and https://quantpedia.com/short-term-return-reversals-and-intraday-transactions/ , titles only, not fetched; rules my own; lab_dsz.py)
+Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day). Size tilt scales pnl_pct (PF/return size-weighted) by hi when the universe 1d-return dispersion percentile (prior 250d, no look-ahead) >= 0.5, else lo. Same trades taken, only size changes. 6 variants this run (threshold 0.5 reused from run 51, not tuned, but run 51 looked at the same data, so the discount is real: ~4 dispersion looks in total).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF by year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| tilt 1.5x / 0.75x | 308 | 74.4 | 3.25 | 85.3 | 4.2 | 100 / 3.91 | 2.84/.87/1.93/5.49/2.57/3.87 |
+| tilt 1.25x / 0.75x (avg size ~1.0) | 308 | 74.4 | 3.16 | 70.2 | 3.9 | 100 / 3.78 | 2.71/.87/1.87/5.28/2.55/3.77 |
+| tilt 1.5x / 1.0x | 308 | 74.4 | 3.10 | 91.7 | 5.0 | 100 / 3.70 | 2.65/.87/1.84/5.16/2.54/3.70 |
+| prior 21d ret < -10% | 15 | 60.0 | 1.61 | 1.6 | 1.7 | 3 / 9.62 | too few trades |
+| prior 21d ret >= -10% | 296 | 75.0 | 3.01 | 59.2 | 3.6 | 97 / 3.21 | 3.26/.87/1.97/4.53/2.62/3.20 |
+| prior 21d ret >= 0% | 195 | 76.4 | 3.41 | 41.1 | 3.7 | 65 / 5.94 | 3.99/.12/1.45/4.50/3.09/7.91 |
+
+Findings: the tilt beats LIVE on PF, return, last-12-months PF and in every year (2022 ties; no trades differ, 2022 has little signal), with equal or lower drawdown for 1.25/0.75, whose average size is about 1x so the gain is not just extra leverage (+8.5 pts return, PF 2.88 -> 3.16, DD 4.3 -> 3.9). Mechanism is plausible (reversals pay more in high-dispersion stress, consistent with run 51's split) and it uses a size rule rather than a filter, so no trades are lost. Caveats: the dispersion feature was found on this same data in run 51, the size uplift per year (+6 to +17% PF) is modest, and execution slippage at larger size is not modelled. The prior-21d-return split is noise (15 trades below -10%; the >=0% bucket is unstable in 2022/2023 and halves return).
+Verdict: PROMOTION CANDIDATE (size rule only, modest; recommend 1.25x / 0.75x). Added to challenger.py as "lab run52". Prior-21d-return: NOT a candidate. Next: web-research run on something other than conditioners (e.g. true PEAD if dated earnings data appears), or re-check the tilt on next month's data.
+
+## 2026-11-14 (run 53) - correlated-stress regime (universe average correlation with the equal-weight index, 20d, trailing-250d percentile) as filter / size tilt on the LIVE setup (web-seeded: https://quantpedia.com/short-term-correlated-stress-reversal-trading/ , title only, not fetched, claims unverified; rules my own; lab_corr.py)
+Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day). Corr = mean over universe stocks of the 20d correlation of daily returns with the equal-weight universe return; percentile uses prior 250 days only. Variants tried: 7 (splits at 0.5 / 0.8, two size tilts); discount any winner.
+
+| Variant | n | Win % | PF | Ret % | MaxDD | L12 n / PF | PF by year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| corr pct >= 0.5 | 77 | 70.1 | 2.58 | 9.9 | 1.8 | 19 / 6.81 | 4.94/0/1.06/1.93/2.76/2.84 |
+| corr pct < 0.5 | 238 | 74.4 | 2.86 | 46.5 | 4.4 | 82 / 3.13 | 1.49/1.89/1.73/6.94/2.38/3.49 |
+| corr pct >= 0.8 | 19 | 57.9 | 2.67 | 2.7 | 1.2 | 2 / 0.88 | too few |
+| corr pct < 0.8 | 289 | 75.4 | 2.90 | 57.5 | 4.3 | 98 / 3.41 | 1.89/.87/1.72/5.75/2.63/3.48 |
+| tilt 1.25x if corr>=.5 else 0.75x | 308 | 74.4 | 2.83 | 50.0 | 3.3 | 100 / 3.53 | 2.74/.64/1.71/3.88/2.56/3.41 |
+| inverse tilt 1.25x if corr<.5 else 0.75x | 308 | 74.4 | 2.92 | 74.2 | 5.4 | 100 / 3.29 | 2.15/1.11/1.73/5.60/2.47/3.46 |
+
+Findings: no edge. Only 25% of live signals occur in high-correlation regimes (breadth gate already selects stress days), the split gives no PF difference (2.58 vs 2.86), and tilting toward high correlation lowers PF and return (2.83 / 50%) while the inverse tilt only adds return via leverage (avg size ~1.0 but DD 5.4 vs 4.3) with PF flat. Unlike dispersion (run 51/52), correlation level carries no usable information beyond the breadth gate.
+Verdict: NOT a promotion candidate; not added to challenger.py. Run 52 dispersion tilt remains the only open candidate. Next: own-idea robustness check of the run-52 tilt (threshold 0.4/0.6, early/late halves) or a different web family.
+
+## 2026-11-14 (run 54) - inverse-volatility (equal-risk) trade sizing on the LIVE setup (own idea; web search for volatility-scaled reversal returned only title-level hits, e.g. https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/, not fetched; lab_invvol.py)
+Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day). Size multiplier = clip(target/vol60, lo, hi), emulated by scaling pnl (PF size-weighted). Controls: the opposite (direct) vol tilt. 5 variants tried (discount any winner).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | Sharpe | L12 PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| inv-vol 2.5, clip .5-1.5 | 308 | 74.4 | 2.70 | 54.7 | 3.8 | 2.27 | 3.15 | 2.02/.67/1.65/5.03/2.60/2.90 |
+| inv-vol 2.5, clip .75-1.25 | 308 | 74.4 | 2.71 | 56.1 | 4.2 | 2.29 | 3.18 | 2.16/.68/1.58/4.87/2.57/3.02 |
+| inv-vol 3.0, clip .5-1.5 | 308 | 74.4 | 2.72 | 67.3 | 4.6 | 2.29 | 3.18 | 2.15/.68/1.62/5.00/2.61/2.94 |
+| DIRECT tilt v/2.5, clip .5-1.5 | 308 | 74.4 | 2.94 | 70.6 | 4.9 | 2.16 | 3.51 | 2.78/1.14/1.67/4.47/2.36/3.88 |
+| DIRECT tilt v/2.5, clip .75-1.25 | 308 | 74.4 | 2.97 | 66.2 | 4.6 | 2.22 | 3.54 | 2.73/1.14/1.65/4.66/2.45/3.82 |
+
+Findings: equal-risk sizing does not help: PF falls 2.83 -> 2.70, L12 PF falls, Sharpe flat (2.27-2.29 vs 2.28); the return rise in the 3.0 version is only added exposure. The direct tilt (bigger on more volatile names) lifts PF/return but Sharpe falls (2.16-2.22) and drawdown rises (4.6-4.9 vs 4.3) - it is mostly extra leverage, consistent with runs 9/31 (vol60 dose-response already captured by the live filter).
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: web-sourced idea on cross-asset/sector-ETF reversion sleeve, or robustness of the run-52 dispersion tilt (threshold/halves).
+
+## 2026-11-14 (run 55) - robustness of the run-52 dispersion size tilt: threshold 0.3-0.7, smooth tilts, early/late halves (own idea; lab_dsz2.py)
+Rules: LIVE trade list (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75, hold 7, stop 4 ATR, 10% x 12, 4/day). Size x1.25 if universe 1d-return dispersion percentile (prior 250d) >= thr else x0.75; two smooth linear tilts. 7 new variants (cumulative dispersion looks now ~11, so discount). No web source this run (own robustness check).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | Sharpe | L12 PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 2.32 | 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| thr 0.3 | 308 | 74.4 | 3.08 | 76.9 | 4.4 | 2.41 | 3.49 | 2.94/.87/1.89/5.23/2.27/3.75 |
+| thr 0.4 | 308 | 74.4 | 3.08 | 72.9 | 3.9 | 2.37 | 3.61 | 2.74/.87/1.94/5.00/2.29/3.86 |
+| thr 0.5 (run 52) | 308 | 74.4 | 3.16 | 70.2 | 3.9 | 2.35 | 3.78 | 2.71/.87/1.87/5.28/2.55/3.77 |
+| thr 0.6 | 308 | 74.4 | 3.21 | 67.1 | 3.9 | 2.39 | 3.74 | 3.10/.57/1.66/5.25/2.80/3.71 |
+| thr 0.7 | 308 | 74.4 | 3.05 | 59.6 | 3.9 | 2.40 | 3.35 | 3.02/.52/1.56/5.42/2.64/3.37 |
+| smooth 0.75+0.5*pct | 308 | 74.4 | 3.05 | 67.8 | 4.1 | 2.38 | 3.53 | 2.74/.74/1.78/5.11/2.45/3.63 |
+| smooth 0.5+1.0*pct | 308 | 74.4 | 3.22 | 74.0 | 3.9 | 2.40 | 3.66 | 3.16/.65/1.84/5.54/2.40/3.80 |
+| Early half (to 2024-06-13): ref vs thr .5 tilt | 138 | 74.6 | 2.52 vs 2.83 | 19.4 vs 20.9 | 4.3 vs 3.9 | 1.77 vs 1.86 | - | |
+| Late half: ref vs thr .5 tilt | 170 | 74.1 | 3.17 vs 3.39 | 35.5 vs 40.8 | 2.6 vs 2.6 | 2.77 vs 2.71 | 3.39 vs 3.78 | |
+
+Findings: the tilt is not a threshold artifact: every threshold 0.3-0.7 and both smooth forms beat LIVE on PF (+0.17 to +0.34), return (except 0.7: 59.6 vs 61.7), and L12 PF, with equal or lower drawdown at 0.4+. It helps in both halves on PF. Weak points: 2022 PF falls at thr 0.6/0.7 (few trades), 2025 PF dips at thr 0.3/0.4, Sharpe gain is small (2.32 -> 2.35-2.41) and 2nd-half Sharpe is flat (2.77 vs 2.71), so the gain is modest sizing efficiency, not a new edge. Slippage at 1.25x size not modelled.
+Verdict: run-52 PROMOTION CANDIDATE stands as modest and robust to threshold choice; keep 0.5 / 1.25-0.75 (middle of a flat plateau, no tuning). No new challenger variant added. Next: web-sourced new family (e.g. sector-ETF reversion sleeve) since conditioner ideas on the live setup are saturated.
+
+## 2026-11-14 (run 56) - sector/index ETF short-term reversion sleeve, standalone and added to the LIVE setup (web-seeded; lab_etf.py)
+Sources (search-result titles only, not fetched; claims unverified): https://quantifiedstrategies.substack.com/p/best-etf-for-mean-reversion-strategies , https://concretumgroup.substack.com/p/a-mean-reversion-model-for-us-sectors . Rules my own.
+Rules: 15 ETFs (XLB/XLC/XLE/XLF/XLI/XLK/XLP/XLRE/XLU/XLV/XLY, QQQ, IWM, DIA, XBI); long when close>SMA200, SPY>200d gate, trigger in {RSI2<10, RSI2<5, down-3-days & RSI2<20, RSI2<5 & IBS<0.25}; exit prior-high close, hold 7, stop 4 ATR, 10% size. Standalone: max 6 pos, 2/day. Combined: added to the LIVE trade list in the shared 10% x 12, 4/day simulator. 9 variants tried (discount any winner).
+
+| Variant | n | Win % | PF | Ret % | MaxDD | Sharpe | L12 PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| ETF alone RSI2<10 | 450 | 68.4 | 1.45 | 13.2 | 3.7 | 0.86 | 2.54 | .98/.06/1.77/1.39/2.27/2.23 |
+| LIVE + ETF RSI2<10 | 790 | 68.7 | 1.81 | 60.1 | 6.5 | 1.56 | 2.57 | 1.37/.11/1.49/2.17/2.18/2.50 |
+| ETF alone RSI2<5 | 240 | 64.6 | 1.20 | 3.5 | 3.8 | 0.35 | 3.11 | .92/.13/1.88/.99/1.90/2.39 |
+| LIVE + ETF RSI2<5 | 545 | 68.4 | 1.94 | 53.2 | 5.7 | 1.60 | 2.98 | 1.52/.16/1.53/2.55/2.03/2.89 |
+| ETF alone down3 & RSI2<20 | 422 | 65.9 | 1.26 | 7.5 | 4.4 | 0.56 | 2.06 | 1.01/.03/1.39/1.21/1.75/1.99 |
+| LIVE + ETF down3 & RSI2<20 | 779 | 67.4 | 1.85 | 63.2 | 6.1 | 1.71 | 2.61 | 1.52/.09/1.58/2.17/2.00/2.66 |
+| ETF alone RSI2<5 & IBS<.25 | 169 | 60.4 | 1.01 | 0.0 | 4.9 | 0.01 | 3.81 | .56/.19/1.55/.77/1.25/2.72 |
+| LIVE + ETF RSI2<5 & IBS<.25 | 479 | 67.6 | 1.96 | 50.0 | 6.2 | 1.64 | 3.15 | 1.48/.21/1.46/2.50/1.87/3.08 |
+| ETF alone RSI2<10, no SPY gate | 500 | 68.6 | 1.33 | 11.9 | 4.1 | 0.68 | 2.62 | .98/.56/1.33/1.39/1.91/2.31 |
+
+Daily-pnl correlation LIVE vs ETF RSI2<10: 0.27 (moderate; they share the SPY>200d regime).
+Findings: ETF reversion is a weak, low-return edge here (PF 1.0-1.45, return 0-13% at 10% size; flat or losing in 2021, strongly losing in 2022, only decent in 2023/2025/2026). Adding it to the LIVE list cuts PF (2.83 -> 1.8-1.96), Sharpe (2.28 -> 1.56-1.71) and raises drawdown (4.3 -> 5.7-6.5); returns are no better (50-63 vs 61). The sleeve competes for the 12 slots and 4/day with the far better vol60-filtered stock signals. Low-vol index ETFs fail the same vol60>=1.75 logic that makes the stock filter work (consistent with runs 8-9).
+Verdict: NOT a promotion candidate; not added to challenger.py. Next: stock-selection ideas are saturated; remaining untested families are multi-day pairs/relative value inside sectors (pair spreads rather than single-stock drops) and intraday-data-dependent ideas that daily bars cannot test.
+
+## 2026-11-16 (run 21) - exit overlays on the LIVE setup: early cut of non-working trades, profit lock, breakeven stop (web hint + own idea)
+Source: https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ (ETF pullbacks; claims shorter holds raise Sharpe; unverified, other asset class). Also checked https://quantifiedstrategies.substack.com/p/a-simple-stochastic-pullback-strategy (not used). Script: lab_earlycut.py (re-simulates each live trade; base reproduces live exactly). Live trade list: A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, exit close>prior high, 10% x 12, 4/day. 10 variants tried (multiple-comparison discount; none won, so discount is moot).
+
+| Variant | Trades | Win % | PF | Ret % | Max DD % | Sharpe | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE (vol175) | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| cut at day 3 close if below entry | 326 | 65.6 | 2.07 | 42.8 | 4.7 | 1.72 | 2.17 | 2.21/.69/1.46/3.18/1.64/2.17 |
+| cut at day 2 if below entry | 331 | 59.2 | 1.83 | 33.4 | 4.9 | 1.54 | 1.99 | 2.78/.34/1.27/2.31/1.59/1.96 |
+| cut at day 4 if below entry-1% | 313 | 70.3 | 2.36 | 49.6 | 4.2 | 1.92 | 2.20 | 3.47/.72/1.60/3.58/2.17/2.03 |
+| cut at day 5 if below entry | 311 | 70.7 | 2.40 | 50.8 | 5.3 | 1.90 | 2.63 | 2.71/.87/1.42/4.39/1.93/2.48 |
+| profit lock +1.5 ATR close | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 3.37 | identical (never triggers before prior-high exit) |
+| profit lock +1.0 ATR close | 308 | 74.4 | 2.76 | 57.7 | 4.3 | 2.22 | 3.32 | slightly worse |
+| breakeven stop after +1 ATR close | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 3.37 | identical (never binds) |
+| hold 5 (control) | 311 | 70.7 | 2.39 | 50.0 | 5.5 | 1.86 | 2.63 | worse |
+| hold 10 (control) | 306 | 75.8 | 2.91 | 62.0 | 5.0 | 2.27 | 3.86 | better 2021/25... worse 2023/25; DD up, Sharpe flat |
+
+Verdict: NOT a promotion candidate; strongly negative for the web hint. Cutting trades that are not working yet destroys edge: the losers at day 2-5 are the ones that mean-revert later (win% falls 74 -> 59-70, PF down in nearly every year). Profit locks and breakeven stops either never bind (the prior-high exit already fires first) or slightly hurt. Faster holds (5d) are worse; hold 10 is a wash (PF/return up marginally, DD 4.3 -> 5.0, Sharpe flat, mixed by year). Takeaway: the live exit (prior-high close, 4 ATR stop, 7-day time stop) is near a local optimum; do not add exit overlays. Not added to challenger.py. No live files touched.
+
+## 2026-11-16 (run 22) - liquidity (20d dollar volume) and price-level conditioners on the LIVE setup (web hint + own idea)
+Source: https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (only a liquidity/price universe screen is described; results paywalled, nothing verified). Other pages seen, not used: Quantified Strategies new-low / 3-down-day pullback posts (already covered by runs 4, 15). Script: lab_liq.py. Live trade list (A+E+F, SPY>200d, breadth>=10%, peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day) filtered by (a) the stock's 20-day median dollar volume as a percentile among the 126 universe stocks ON THE SAME DATE (time-neutral; a first version using raw dollar-volume terciles was rejected because dollar volume drifts up over time and the "top" bucket had no 2022 trades), (b) share price. 8 variants + base (multiple-comparison discount).
+
+| Variant | Trades | Win % | PF | Ret % | Max DD % | Sharpe | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|---|
+| LIVE (vol175) | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 2.28 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| dollar-vol percentile top 2/3 | 257 | 75.9 | 3.32 | 58.5 | 3.4 | 2.46 | 4.63 | 2.71/.87/2.11/4.80/2.46/5.56 |
+| dollar-vol bottom 2/3 | 164 | 72.0 | 1.72 | 13.3 | 2.4 | 1.27 | 1.50 | 1.24/-/.99/3.23/2.10/1.47 |
+| dollar-vol top 1/3 | 169 | 74.0 | 3.89 | 40.9 | 3.0 | 2.40 | 9.10 | 76/.87/1.68/6.83/1.83/11.95 |
+| dollar-vol bottom 1/3 | 62 | 66.1 | 1.31 | 2.1 | 1.5 | 0.60 | 0.82 | 1.59/-/.31/3.92/5.84/.82 |
+| price >= $20 | 302 | 74.2 | 2.85 | 59.2 | 3.6 | 2.36 | 3.31 | ~same as live |
+| price < $50 | 45 | 68.9 | 1.78 | 4.6 | 2.7 | 0.88 | 2.27 | weak |
+| price top 2/3 | 227 | 73.1 | 2.87 | 40.8 | 2.9 | 2.26 | 3.81 | 2.04/.75/2.34/3.37/2.43/3.93 |
+| price bottom 2/3 | 206 | 72.8 | 2.47 | 34.9 | 4.1 | 1.64 | 3.13 | 2.12/1.60/1.38/4.63/1.68/3.62 |
+
+Verdict: NOT a promotion candidate, but a consistent gradient worth watching: reversion works better on the more liquid stocks and the least liquid third of the universe is poor (PF 1.31, 0.82 last 12m, only +2% return). Excluding the bottom third lifts PF 2.83 -> 3.32, Sharpe 2.28 -> 2.46, last-12m PF 3.37 -> 4.63, max DD 4.3 -> 3.4, and wins 4 of 5 non-2022 years (2025 is a hair lower, 2.46 vs 2.51), but total return is slightly LOWER (58.5 vs 60.6) because it drops 51 trades, so it fails the "beats on return" bar; with 9 variants tried the PF gain is within what selection could produce, and the 2026 sealed year is part of the last-12m number so it is not a clean holdout. Price level adds nothing beyond the dollar-volume effect (price>=$20 identical to live). Possible follow-up for the daily improvement task: a size tilt (e.g. 1.25x for top-2/3 dollar volume, 0.75x for bottom third) instead of a hard filter, and re-check when bars-cache has more history. Caveat: the universe is only 126 large stocks, so "least liquid" is still liquid in absolute terms.
+
+## 2026-11-18 (run 41) - ticker / sector JACKKNIFE of the vol60>=1.75% LIVE setup (own idea; follow-up named in run 40; no web source this run, run 40 was web). Script: lab_jackknife.py
+Question: is the live edge concentrated in a few tickers or one sector? LIVE trades (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day; data through 2026-10-29) are generated once, then names/sectors are removed and the portfolio simulator is re-run (freed slots go to next-ranked signals; breadth/peer features are NOT recomputed, an approximation). 24 variants tried (3 adversarial, 8 random, 13 sector).
+
+| Variant | Trades | Win % | PF | Ret % | Max DD % | L12 n / PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| drop top-5 ex-post winners (NVDA, CRWD, KLAC, PLTR, MU) | 275 | 70.9 | 2.04 | 31.4 | 3.9 | 93 / 2.60 | 1.8/.87/1.48/2.89/1.45/2.8 |
+| drop top-10 ex-post winners | 249 | 69.9 | 1.72 | 19.9 | 3.9 | 88 / 2.40 | 1.3/.12/.95/2.84/1.34/2.37 |
+| drop top-20 ex-post winners | 191 | 69.6 | 1.40 | 8.4 | 2.7 | 70 / 1.61 | 1.33/0/.94/2.09/1.29/1.51 |
+| random drop 20% of universe (8 seeds) | 234-270 | 72.3-76.8 | 2.34-3.01 | 34.6-54.3 | 2.4-4.6 | 67-86 / 2.7-5.1 | 2022 .0-1.63, 2023 .81-2.31 |
+| leave out SMH (166 trades) | 233 | 71.7 | 2.16 | 29.4 | 3.1 | 79 / 2.55 | 1.56/0/1.42/3.52/1.68/2.64 |
+| leave out XLK (132 trades) | 246 | 73.6 | 2.59 | 38.9 | 3.6 | 84 / 3.14 | 1.85/1.89/1.47/3.66/4.58/2.54 |
+| leave out XLF / XLY / XBI / XLI | 273-294 | 74.4-75.7 | 2.97-3.15 | 57-61 | 3.1-4.3 | PF 3.3-4.2 | all years >=1.4 except 2022 .87 |
+| other 8 sectors left out one at a time | 295-306 | ~74.5 | 2.77-2.90 | 55-61 | 4.1-4.6 | PF 3.1-3.7 | ~ LIVE |
+
+Findings: (1) 89 symbols traded, but the top 10 (NVDA 12 trades, CRWD, KLAC, PLTR, MU, SNOW, TSLA, META, QCOM, AMD) carry ~60% of summed trade P&L. Removing the best ex-post names is a deliberately biased test (any strategy loses its best names), yet PF stays 1.4-2.0 with no loss in 2024-2026, so the edge is not a handful of lucky tickers. (2) Random 20% universe removal keeps PF 2.34-3.01 and return 35-54% in all 8 draws; 2022 is the unstable year (0.12-1.63, only a few trades), as already known. (3) Semis and tech are the engine: ~half of trades are SMH/XLK names and removing SMH cuts return 60.6 -> 29.4 (PF 2.16); removing XLK gives PF 2.59, return 38.9. The strategy therefore carries a large, correlated AI/semis-beta exposure inside the high-vol60 filter (the vol filter naturally selects these names). No sector removal makes it unprofitable. (4) Removing financials/consumer/biotech/industrials slightly RAISES PF, but with ~25-30 trades each that is within noise; no sector exclusion is suggested.
+Verdict: NOT a promotion candidate; no challenger.py change. Risk note for the daily improvement round: live performance depends on semis/tech participation; a semis drawdown regime (as in 2022: XLK removal flips 2022 PF to 1.89 while SMH removal makes it 0) is the main concentration risk, so a per-sector position cap was already tested in lab_seccap.py (see earlier log) and is the right lever if the user wants to reduce it. Follow-ups untested: TLT/IEF/GLD/HYG (not in bars cache), true PEAD (no earnings data), scale-in second tranche.
+
+## 2026-11-18 (run 42) - stock-level trend conditioner (close vs SMA50, SMA50 vs SMA200) on the vol60>=1.75% LIVE setup (own idea). Script: lab_sma50.py
+Result: degenerate. Every live signal already has close > SMA50 and SMA50 > SMA200 (the A/E/F rules embed an uptrend), so "above50" and "50>200" keep all 308 trades (identical to LIVE: PF 2.83, ret 60.6%) and "below50" / "50<200" are empty (0 signals). The earlier "trend filter: only close > SMA200" challenger is a different, looser rule. Nothing to promote; not added to challenger.py. Implication: pullbacks in downtrending stocks are never traded, so a deeper-trend relaxation (stock below SMA50) would be a new sleeve, not a filter.
+
+## 2026-11-18 (run 43) - stock-specific mean-reverting character (lag-1 autocorrelation, variance ratio) as conditioner of the vol60>=1.75% LIVE setup (web-seeded hypothesis; a search for stock-level autocorrelation / variance-ratio filters for RSI2 only returned blog and index pages, e.g. https://harbourfrontquant.substack.com/p/understanding-mean-reversion-to-enhance , https://business.columbia.edu/sites/default/files-efs/pubfiles/11568/str1.pdf , not fetched, unverified). Script: lab_autocorr.py
+Hypothesis: reversion trades should work better on stocks whose own daily returns have been negatively autocorrelated (ac1<0) or with variance ratio VR5<1. Rules: the 308 LIVE trades (data through 2026-10-29), split by ac1 of daily returns over 60/120/250 days and VR5 over 120/250 days at the signal date. Same simulator (10% x 12, 4/day). 10 variants tried (5 complementary pairs; multiple-comparison discount applies).
+
+| Variant | Trades | Win % | PF | Ret % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 3.39 | 2.41/.87/1.72/4.7/2.51/3.44 |
+| ac1(60d) < 0 | 161 | 72.0 | 2.04 | 19.4 | 3.32 | 1.44/.22/.86/4.16/1.51/3.74 |
+| ac1(60d) >= 0 | 169 | 74.6 | 3.23 | 34.7 | 3.38 | 7.7/1.63/1.89/5.9/2.14/3.12 |
+| ac1(120d) < 0 | 169 | 72.2 | 2.01 | 17.3 | 1.96 | 1.37/.22/1.6/6.05/1.96/1.65 |
+| ac1(120d) >= 0 | 159 | 74.2 | 3.53 | 38.3 | 7.44 | 25/1.63/1.37/4.41/1.96/7.04 |
+| ac1(250d) < 0 / >= 0 | 158 / 153 | 73.4 / 73.9 | 2.87 / 2.70 | 25.5 / 27.8 | 3.89 / 3.02 | no difference |
+| VR5(120d) < 1 / >= 1 | 141 / 189 | 73.8 / 72.0 | 2.37 / 2.77 | 15.9 / 38.5 | 2.11 / 4.34 | mixed |
+| VR5(250d) < 1 / >= 1 | 130 / 183 | 73.1 / 73.8 | 2.60 / 3.07 | 18.0 / 37.4 | 2.86 / 4.13 | mixed |
+
+Findings: the hypothesis is not supported. Stocks that recently mean-reverted (ac1<0, VR<1) are NOT better; the short windows even show the opposite (ac1>=0: PF 3.2-3.5), but the sign flips at 250d and the per-year pattern is erratic (2021 PF 7.7-49 on a handful of trades, 2023 not consistently better), so the "trending stocks revert better" direction is noise-level and not usable. Splitting also halves trades and return in every cell. No consistent monotone effect across windows. Verdict: NOT a promotion candidate; not added to challenger.py. Do not revisit stock-level autocorrelation / variance-ratio conditioners.
+
+## 2026-11-18 (run 44) - 20d linear-regression residual z-score (distance below the fitted trend line) as conditioner of the vol60>=1.75% LIVE setup (web-seeded: https://algomatictrading.substack.com/p/strategy-4-a-mean-reversion-strategy , search hit only, not fetched, claims unverified). Scripts: lab_zscore.py, lab_zscore2.py
+Rules: the 308 LIVE trades (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day); keep a signal only if the z-score of the signal-day close versus the least-squares line through the last N closes (residual / residual std) is below a threshold. Also tested Bollinger z20 (close vs 20d mean/std). 24 variants tried (8 in lab_zscore.py, 16 plateau grid in lab_zscore2.py; multiple-comparison discount applies).
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| Bollinger z20 < -1.5 | 127 | 70.1 | 2.41 | 18.8 | 1.9 | 2.55 | worse than live, halves return |
+| zreg20 < -1.5 | 238 | 78.6 | 4.41 | 63.6 | 2.5 | 5.03 | 4.11/.12/2.70/11.74/3.10/4.75 |
+| zreg20 < -1.75 | 201 | 78.1 | 4.91 | 57.8 | 2.0 | 6.34 | 6.39/.12/2.47/14.19/3.33/5.59 |
+| zreg20 < -1.25 | 271 | 76.4 | 3.38 | 62.0 | 3.6 | 3.29 | 4.66/.87/1.81/7.85/2.46/3.47 |
+| zreg20 >= -1.5 (complement) | 98 | 64.3 | 1.07 | 0.9 | 3.0 | 1.40 | no edge |
+| zreg30 < -1.5 | 240 | 77.9 | 4.24 | 61.0 | 1.8 | 3.43 | 11.96/-/3.08/7.77/2.62/3.38 |
+| zreg10 < -1.0 | 239 | 77.8 | 3.96 | 58.6 | 2.8 | 4.83 | 3.63/.87/2.19/9.56/2.70/4.72 |
+| zreg60 < -1.5 | 171 | 74.9 | 3.43 | 35.7 | 1.7 | 3.49 | 4.31/-/1.75/4.97/4.00/2.84 |
+
+Findings: Bollinger z20 (distance from the mean) does nothing useful, but distance below the regression LINE does: the 98 trades whose close is NOT clearly below trend have PF 1.07 (no edge), and removing them lifts PF from 2.83 to ~4.4 with equal return (63.6% vs 60.6%) and drawdown 2.5% vs 4.3%. It is a plateau, not a spike: windows 20-30 with thresholds -1.25..-1.75 all give PF 3.4-4.9 and beat the live champion in every non-2022 year for the 20d/-1.5 setting (2021 4.11 vs 2.41, 2023 2.70 vs 1.62, 2024 11.7 vs 4.74, 2025 3.10 vs 2.51, 2026 4.75 vs 3.41). Early-vs-late check: the filter helps in 2021-23 and again in 2024-26 independently. Caveats: threshold/window were chosen on the full sample (2026 not sealed, in L12); 2022 PF is 0.12 vs 0.87 (few trades, but worse); 24 variants tried, so the headline PF 4.4-4.9 is optimistic, expect maybe 3.3-3.8 live; mechanism (buy dips that break below the recent trend line, not dips that are just a flat range) is plausible but unproven; this overlaps partly with earlier dip-depth tests (run 27/28) yet was not previously found.
+Verdict: PROMOTION CANDIDATE (z20-regression residual < -1.5, vol60>=1.75% setup). Added to challenger.py as "lab run44". Needs the daily task's review; suggested next test: walk-forward re-selection of window/threshold (like lab_wfvol.py) before going live.
+
+## 2026-11-18 (run 45) - walk-forward re-selection of the regression-residual z filter (window, threshold) on the vol60>=1.75% LIVE setup (own idea; the follow-up named in run 44; no web source this run, run 44 was web). Script: lab_wfz.py
+Rules: the 308 LIVE trades; for each year Y, choose (window in 10/20/30/60, threshold in -1.0/-1.25/-1.5/-1.75) on trades from years before Y only (objective PF or return of the portfolio simulator, min 40 trades), apply to year Y; first year unfiltered. 16-cell grid per fold x 2 objectives; 2026 is not sealed (inside L12).
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| fixed zreg20 < -1.5 (run 44) | 238 | 78.6 | 4.41 | 63.6 | 2.5 | 5.03 | 4.11/.12/2.70/11.74/3.10/4.75 |
+| walk-forward, objective PF | 220 | 78.2 | 3.74 | 52.2 | 2.4 | 5.53 | 2.41/-/3.08/7.77/1.00/5.59 |
+| walk-forward, objective return | 258 | 76.0 | 3.35 | 55.9 | 2.4 | 3.43 | 2.41/-/2.96/5.81/2.62/3.38 |
+
+Chosen settings by year (PF objective): 2022-24 (30,-1.5), 2025 (10,-1.75), 2026 (20,-1.75); (return objective): (30,-1.5/-1.25) throughout. The selection is stable (window 20-30, threshold -1.25..-1.75), consistent with the run-44 plateau.
+Findings: out of sample the filter keeps most of its edge: PF 3.35-3.74 vs live 2.83 (fixed in-sample 4.41, so about 15-25% of the headline PF was selection optimism), drawdown 2.4% vs 4.3%, return 52-56% vs 60.6% (slightly lower: fewer trades). Per year it is >= live in 2023, 2024, 2026 and about equal in 2021; the PF-objective walk-forward hurts 2025 (1.00 vs 2.51) because it switched to a tight (10,-1.75) setting after a thin year, which the return objective avoids. Return is the weaker spot: the filter trades less, and the benefit is mainly lower drawdown and higher PF, not higher return. 2022 stays untestable (7 live trades).
+Verdict: supports run 44's PROMOTION CANDIDATE (already in challenger.py as "lab run44"; no change this run). Realistic live expectation PF about 3.3-3.7, not 4.4. Suggest the daily round prefers a plateau setting (window 20-30, threshold -1.25..-1.5) over the sharpest one. 32+ variants tried across runs 44-45.
+
+## 2026-11-18 (run 46) - 60d return skewness and share-price level as conditioners of the vol60>=1.75% LIVE setup (web-seeded: lottery/idiosyncratic-skewness literature; search returned only paper index pages, e.g. https://www.quantconnect.com/research/15260/expected-idiosyncratic-skewness/p1 , https://cba.lmu.edu/media/lmucollegeofbusinessadministration/undergrad/Stocks as Lotteries.pdf , not fetched, unverified). Script: lab_skew.py
+Rules: the 308 LIVE trades; skewness of the last 60 daily returns and the signal-day close price split at the sample median / fixed cuts (median splits full-sample, mild look-ahead). Same simulator (10% x 12, 4/day). 8 variants tried (multiple-comparison discount).
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| skew60 < median (0.68) | 166 | 75.3 | 2.87 | 31.7 | 2.3 | 4.71 | 2.48/0/1.34/3.89/3.72/3.61 |
+| skew60 >= median | 166 | 72.3 | 2.50 | 24.0 | 3.2 | 2.62 | 2.92/1.89/1.84/5.21/1.28/3.49 |
+| skew60 < 0 | 67 | 77.6 | 4.09 | 15.4 | 1.2 | 39.2 (19 trades) | 41.5/-/1.29/3.09/3.2/64.1 |
+| skew60 >= 0.5 | 186 | 72.6 | 2.60 | 29.0 | 3.2 | 2.37 | 4.32/1.89/1.94/4.70/1.55/2.64 |
+| price < median ($135) | 157 | 74.5 | 2.69 | 26.1 | 3.1 | 3.31 | 2.63/.22/1.25/9.23/1.47/2.75 |
+| price >= median | 173 | 73.4 | 2.63 | 27.9 | 2.1 | 3.48 | 2.05/1.63/1.97/2.38/2.32/3.65 |
+| price >= $50 | 276 | 75.4 | 3.04 | 55.6 | 3.1 | 3.46 | 3.14/.87/1.74/4.62/2.64/3.39 |
+| price < $50 | 45 | 68.9 | 1.78 | 4.6 | 2.7 | 2.27 | thin |
+
+Findings: nothing usable. Low skew (no recent upside lottery spikes) is directionally better in the last 12 months but is inconsistent by year (2023, 2024 worse; 2022 has no trades) and the sharpest cut (skew<0) is 67 trades with year PFs of 41 and 64 on a handful of trades, i.e. noise. Both halves of the price split are about equal; excluding stocks under $50 gives PF 3.04 with return 55.6 vs 60.6 and L12 about equal, a small drawdown gain that is within selection noise after 8 variants. Return falls in every filter (fewer trades, idle slots), the same pattern as runs 42-45.
+Verdict: NOT a promotion candidate; not added to challenger.py. The live setup shows no dependence on skewness or price level.
+
+## 2026-11-18 (run 47) - exit-at-the-open variants on the vol60>=1.75% LIVE setup (own idea; no web source this run, run 46 was web). Script: lab_openexit.py
+Rules: the 308 LIVE trades (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day) re-simulated with a changed exit only. Live exit = close > prior day's high, filled at that close. Variants: exit at the day's OPEN when the open already gaps above the prior high (any size / >=0.25 ATR / >=0.5 ATR); exit at the next day's open after a trigger close. Same 0.05% slippage per side; re-sim of the live exit reproduces live PnL exactly (max diff 0.0). 4 variants tried (multiple-comparison discount).
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref (exit at trigger close) | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| open if gap above prior high | 319 | 74.0 | 3.05 | 55.4 | 3.5 | 3.31 | 2.66/.81/1.63/6.09/2.48/3.52 |
+| open if gap >= 0.25 ATR | 308 | 74.4 | 2.88 | 58.5 | 4.4 | 3.31 | 2.21/.87/1.66/5.59/2.56/3.40 |
+| open if gap >= 0.5 ATR | 308 | 73.7 | 2.84 | 59.8 | 4.3 | 3.43 | 2.46/.87/1.65/4.50/2.63/3.46 |
+| next-day open after trigger close | 305 | 71.8 | 2.79 | 63.1 | 3.9 | 3.20 | 2.38/.61/1.54/4.16/3.79/2.86 |
+
+Findings: no effect. Taking a gap-up exit at the open instead of waiting for the close lifts PF slightly (3.05) and trims drawdown (3.5%) but lowers return (55.4 vs 60.6) and L12 PF, and the PF gain comes mostly from 2024 (6.09 vs 4.74), one year; higher-threshold gap variants are indistinguishable from live. Holding one more day after the trigger (next open) is also a wash (return 63.1 but 2022 0.61, 2026 2.86). The live "act at the trigger close" exit is not leaving measurable money on the table.
+Verdict: NOT a promotion candidate; not added to challenger.py. Exit timing is exhausted alongside runs 25, 28, 32.
+
+## 2026-11-18 (run 48) - Kaufman efficiency ratio (straight vs choppy decline) as conditioner of the vol60>=1.75% LIVE setup (own idea after a web search on multi-day-down reversion pages, e.g. https://quantifiedstrategies.substack.com/p/3-days-down-overnight-trading-strategy-942 , https://articles.stockcharts.com/article/articles-arthurhill-2016-07-systemtrader---testing-a-basic-mean-reversion-system---catch-the-knife-or-wait-for-the-bounce-/ ; search snippets only, not fetched, unverified). Script: lab_er.py
+Rules: the 308 LIVE trades; ER(n) = (close - close[n days ago]) / sum of |daily close changes| over n days, n=5 and 10; split by full-sample terciles (mild look-ahead) plus e5 < -0.6. Same simulator. 8 variants tried.
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| e5 most straight-down third | 120 | 77.5 | 2.79 | 17.7 | 2.9 | 4.49 | 2.99/.28/2.35/2.61/1.72/10.0 |
+| e5 middle | 118 | 72.0 | 2.14 | 13.5 | 2.1 | 1.95 | 2.58/-/.77/8.42/1.35/1.64 |
+| e5 top (choppy) | 133 | 69.9 | 2.92 | 25.6 | 2.2 | 4.23 | 2.75/0/1.44/4.15/2.19/3.88 |
+| e10 most straight-down | 110 | 73.6 | 2.13 | 12.3 | 2.2 | 1.31 | 26.6/-/1.35/2.58/1.47/1.15 |
+| e10 middle | 127 | 76.4 | 3.86 | 24.5 | 1.4 | 3.57 | 3.15/-/5.88/4.68/3.32/3.13 |
+| e10 top (choppy) | 130 | 72.3 | 2.60 | 22.0 | 3.5 | 6.89 | 1.12/0/.77/6.94/1.66/11.7 |
+| e5 < -0.6 | 260 | 75.8 | 3.05 | 48.3 | 3.6 | 3.90 | 2.58/.87/2.02/5.00/2.51/3.98 |
+| e5 >= -0.6 | 74 | 63.5 | 2.01 | 9.0 | 1.9 | 1.56 | no edge |
+
+Findings: non-monotonic (e10 middle best, both extremes weaker; e5 extremes both good, middle weak), so no coherent mechanism and it looks like noise. The only mild signal is that the 74 trades where the 5d path was choppy/up-ish (e5 >= -0.6) are weaker (PF 2.0), but dropping them gives PF 3.05 with return down to 48 vs 60.6, the usual filter-trades-less pattern, within selection noise after 8 variants.
+Verdict: NOT a promotion candidate; not added to challenger.py. Path shape of the decline does not condition the live edge.
+
+## 2026-11-19 (run 49) - money-flow (MFI), OBV and down-volume-share conditioners of the vol60>=1.75% LIVE setup (web-seeded by a search on RSI2 scaling-in / volume-ladder pages, snippets only, not fetched: https://quantifiedstrategies.substack.com/p/market-timing-scaling-in-and-the , https://www.luxalgo.com/blog/mean-reversion-playbook-fade-scale-exit/ ; scale-in itself was already tested in lab_scalein.py, so I tested the untested volume-flow family instead). Script: lab_mfi.py
+Rules: the 308 LIVE trades (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day; data through 2026-10-29) split by MFI(3) at 20, MFI(5) at 30, 5d OBV net-flow share at -0.2, and share of 5d volume on down days at 0.7. Thresholds are round numbers chosen before looking. 8 variants tried (discount winners).
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 n / PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.88 | 61.7 | 4.3 | 100 / 3.39 | 2.41/.87/1.72/4.70/2.51/3.44 |
+| MFI3 < 20 | 244 | 73.4 | 2.70 | 42.9 | 4.4 | 74 / 3.42 | 2.77/.87/1.16/5.14/2.31/3.46 |
+| MFI3 >= 20 | 87 | 75.9 | 3.42 | 16.6 | 1.3 | 31 / 3.75 | 2.3/-/3.88/3.53/4.67/3.54 |
+| MFI5 < 30 | 244 | 73.0 | 2.38 | 35.8 | 4.9 | 76 / 3.56 | 1.58/.12/1.41/2.72/3.03/3.71 |
+| MFI5 >= 30 | 97 | 70.1 | 2.90 | 18.1 | 2.4 | 34 / 2.80 | 7.41/-/.94/10.76/.79/2.70 |
+| OBV5 flow < -0.2 | 288 | 74.3 | 2.80 | 54.1 | 4.6 | 94 / 3.74 | 2.10/.87/1.68/4.09/2.51/3.86 |
+| OBV5 flow >= -0.2 | 33 | 69.7 | 3.77 | 6.2 | 0.7 | 13 / 1.41 | 5.0/-/7.1/9.7/1.86/1.39 |
+| down-vol share > 0.7 | 264 | 73.9 | 2.80 | 48.7 | 4.5 | 82 / 4.22 | 2.30/.87/1.48/3.99/2.51/4.54 |
+| down-vol share <= 0.7 | 80 | 67.5 | 1.97 | 8.6 | 1.4 | 28 / 1.66 | 3.81/-/1.17/4.91/.84/1.69 |
+
+(Subsets overlap slightly in n because the simulator re-fills freed slots with other signals.)
+Findings: no coherent monotonic signal. High-MFI3 trades have higher PF (3.42) but on only 87 trades with return 16.6%; low-MFI5 is worse than live, high-MFI5 is erratic by year (7.4 / 10.8 / 0.8 / 0.9). The down-volume-share filter keeps most of the edge (264 of 308 trades) and lifts L12 PF to 4.22, but return drops 61.7 -> 48.7 and 2021/2023/2024 all fall; its complement (light-volume declines) is clearly weaker (PF 1.97, 2025 0.84), consistent with run 6's volume-conditioned reversal and the capitulation theme. Same pattern as runs 29-33, 42-48: conditioners idle capital without improving risk-adjusted return.
+Verdict: NOT a promotion candidate; not added to challenger.py. Volume-flow indicators add no information beyond the live trigger. The conditioner space (price shape, volume, vol regime, breadth, cross-asset, sector, calendar, own-history) now looks exhausted; remaining genuinely new directions need new data (earnings dates, TLT/HYG/GLD in the bars cache) or a new strategy family uncorrelated with the champion.
+
+## 2026-11-19 (run 50) - cross-sectional volatility-normalised short-term reversal (daily bottom-k by return / rolling stdev) as a long-only sleeve (web idea). Script: lab_nrank.py
+Source: https://quantpedia.com/liquidity-creation-in-short-term-reversal-strategies-and-volatility-risk/ (fetched; construction: daily deciles of vol-normalised return, long lowest / short highest, 5-day hold in large stocks, ~27 bps per 5 days, 2001-2016, reversal larger when VIX is high; no thresholds given; claims unverified, other era and long-short). Search also surfaced https://quantreturns.substack.com/p/overnight-mean-reversion and https://www.arxiv.org/pdf/2511.12490 (not fetched; overnight and pullback topics already covered by runs 18/30).
+Rules: each day rank all cached stocks (SPY excluded) by z = N-day return / (60d daily stdev * sqrt(N)); long the bottom k that day, enter at close, stop 4 ATR, same simulator (10% x 12, 4/day, 0.05% slip), per-symbol 5-bar cooldown; gate SPY>200d; optional breadth>=10%, SMA50>SMA200 trend, vol60>=1.75%. Data through 2026-10-29. 6 variants tried.
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 n / PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| z5 bottom3, hold 5 time exit, trend, vol, breadth | 683 | 52.1 | 1.19 | 26.7 | 17.9 | 183 / 1.24 | 1.27/.14/.98/2.04/1.11/1.25 |
+| z5 bottom3, hold 7 prior-high exit | 701 | 65.0 | 1.26 | 28.9 | 15.7 | 192 / 1.97 | 1.26/.20/.76/1.82/1.23/2.19 |
+| z1 bottom3, hold 3 | 947 | 51.7 | 1.19 | 30.2 | 14.0 | 280 / 1.49 | 1.41/.19/.95/1.38/1.25/1.41 |
+| z5 bottom3, no trend filter | 719 | 52.2 | 1.21 | 30.0 | 20.6 | 194 / 1.90 | 1.67/.15/1.17/.76/1.28/2.11 |
+| z5 bottom3, no breadth gate | 1175 | 51.7 | 1.17 | 42.7 | 24.2 | 263 / 1.20 | 1.36/.18/1.00/1.58/1.18/1.20 |
+| z5 bottom6, vol60>=1.0 | 1126 | 50.4 | 1.02 | 1.6 | 20.2 | 287 / 1.17 | 1.21/.15/.97/1.15/.96/1.24 |
+Combined with LIVE (shared slots): PF 1.13-1.35, return 26-68%, max DD 10.6-20%, every combination far below LIVE PF 2.83 / DD 4.3.
+
+Findings: the plain "most oversold by vol-normalised return" rule has no real edge in this universe after costs (PF 1.0-1.3, ~52% win, drawdown 14-24%); the live RSI2 + IBS/extension triggers plus breadth, peer rank and vol60 do the selecting, and a pure cross-sectional rank adds nothing and dilutes the champion. The paper's VIX-dependence claim is already covered by the VIXY / SPY realized-vol / breadth tests (runs 19, 24, 38).
+Verdict: NOT a promotion candidate; not added to challenger.py. The conditioner and trigger-variant space is exhausted; remaining untested directions need new data (historical earnings dates, TLT/HYG/GLD in the bars cache).
+
+## 2026-11-19 (run 51) - Monte Carlo risk audit of the vol60>=1.75% LIVE setup: month-block bootstrap of portfolio trades + cost stress (own idea; no web source this run, run 50 was web). Script: lab_mc.py
+Rules: the 308 LIVE portfolio trades (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, hold 7, stop 4 ATR, 10% x 12, 4/day; data through 2026-10-29). Each trade's contribution = pnl% x 10% of equity, grouped by exit month (65 months, 14 with no trades); 5000 resamples of 65 months with replacement; extra per-trade cost haircut on top of the backtest's 0.05%/side slippage. Also a trade-level iid bootstrap of PF. 1 configuration, 3 cost levels (no variant search, so no winner-discount; but the underlying live setup itself was chosen after many tests, so these intervals are optimistic).
+
+| Scenario | Return 5th / median / 95th % | Max DD median / 95th / 99th % | P(total return < 0) | P(some 12-month block loses) |
+|---|---|---|---|---|
+| As backtested | 35.1 / 61.0 / 91.7 | 2.3 / 4.8 / 6.0 | 0.000 | 0.09 |
+| +0.2% round-trip cost per trade | 27.8 / 51.0 / 80.6 | 2.5 / 5.5 / 7.0 | 0.000 | 0.17 |
+| +0.5% round-trip cost per trade | 17.4 / 37.6 / 62.8 | 3.3 / 6.6 / 8.6 | 0.000 | 0.33 |
+
+Trade-level bootstrap PF 5th / median / 95th = 2.17 / 2.84 / 3.80 (P(PF<1.5) = 0, P(PF<1) = 0). Realised equity contribution by year (pct of equity): 2021 5.6, 2022 -0.1, 2023 3.8, 2024 16.7, 2025 5.7, 2026 15.9 (2024 and 2026 carry 54% of the total).
+
+Findings: the edge survives a heavy cost stress (even +0.5% extra round trip, about 10x the assumed slippage, still gives median +37.6% and 99th-percentile drawdown under 9%). Caveats: bootstrap assumes months are exchangeable (regime clustering such as a 2022-style bear is only represented by the one 2022 block, where the strategy was flat), only 308 trades come from a universe of cached survivors, and the live parameters were selected on this same history after dozens of tests, so the intervals understate true uncertainty; treat them as a floor on sampling noise, not a forecast. Return is concentrated: 2024 and 2026 produce over half of it.
+Verdict: audit only, no strategy change; NOT a promotion candidate and not added to challenger.py. Useful for sizing: realistic drawdown is 5-9% at 10% x 12, so the 15% x 8 sizing variant (earlier run: ret 103%, DD 6.4%) would plausibly see 9-14% drawdowns in a bad draw.
+
+## 2026-11-19 (run 52) - volatility-contraction Donchian-20 breakout continuation sleeve, alone and combined with LIVE (web idea). Script: lab_vcb.py
+Sources: https://quantifiedstrategies.substack.com/p/donchian-breakout-strategy (search result only), https://anupshindedotcom.pages.dev/breakout-continuation-backtested/ (fetched: plain 20-bar Donchian breakout, futures NQ/GC, PF 1.08-1.56, DD 40%+; unverified, other market). Contraction idea is a Minervini-VCP / NR-type proxy of my own.
+Rules (long only, enter at close of breakout day): close > highest high of prior 20 bars; close>SMA50>SMA200; SPY>200d gate; ATR/close<6%; 10-bar per-symbol cooldown; hold 10 (or 20), stop 4 ATR, 0.05% slip; contraction = avg(high-low) of prior 10 days <= 0.8 x prior-60-day avg; optional breakout-day volume > 1.5x 20d avg; optional 126d return >= 20%. Same simulator (10% x 12, 4/day). Data through 2026-10-29. 5 variants tried (discount winners).
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 n / PF | PF 2021/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | 2.41/.87/1.62/4.74/2.51/3.41 |
+| D20 plain, hold 10 | 1123 | 53.0 | 1.16 | 44.9 | 19.9 | 267 / 0.94 | 1.51/.37/1.29/1.38/1.48/.84 |
+| D20 + contraction, hold 10 | 326 | 54.6 | 1.55 | 38.6 | 5.1 | 58 / 1.18 | 2.93/.90/2.53/1.42/1.63/1.15 |
+| D20 + contraction + vol>1.5x, hold 10 | 133 | 58.6 | 1.94 | 25.7 | 3.3 | 27 / 1.46 | 1.90/1.30/3.66/1.81/2.03/1.54 |
+| D20 + contraction + 6m RS>=20%, hold 10 | 185 | 58.4 | 1.71 | 29.2 | 3.7 | 36 / 1.38 | 5.04/2.08/1.53/1.43/3.00/1.41 |
+| D20 + contraction, hold 20 | 259 | 54.8 | 1.87 | 73.8 | 7.7 | 46 / 1.34 | 4.42/.62/2.63/2.18/2.23/1.13 |
+Combined with LIVE (shared slots):
+| Combo | Trades | Win % | PF | Ret % | MDD % | L12 n / PF | PF per year 2021-2026 |
+|---|---|---|---|---|---|---|---|
+| LIVE + contraction | 602 | 63.6 | 1.89 | 110.5 | 7.5 | 154 / 1.76 | 2.58/.93/2.03/2.19/1.89/1.66 |
+| LIVE + contraction + vol>1.5x | 429 | 69.0 | 2.32 | 92.9 | 4.4 | 125 / 2.36 | 2.33/1.25/2.08/2.80/2.31/2.29 |
+| LIVE + contraction + RS>=20% | 478 | 68.0 | 2.11 | 97.7 | 6.9 | 134 / 2.16 | 2.92/1.83/1.42/2.25/2.67/2.06 |
+| LIVE + contraction, hold 20 | 518 | 63.5 | 2.00 | 142.3 | 7.4 | 138 / 1.84 | 3.15/.65/1.95/2.53/2.25/1.64 |
+
+Findings: plain breakout continuation again fails (PF 1.16, DD 20%, L12 0.94, matches run 1). Adding the volatility-contraction condition is what turns it positive: PF 1.5-1.9 with DD 3-5%, and the volume-confirmed version is above 1.3 in every year including 2022 (the champion's weak year), the first non-reversion sleeve so far to do that. It is a different mechanism (trend continuation after compression) so it fills slots when oversold signals are scarce: LIVE + sleeve lifts return 60.6 -> 92.9% at the same max DD (4.4%), L12 PF 2.36 and a flat-to-positive 2022 (1.25 vs 0.87). But combined PF falls (2.32 vs 2.83) and L12 PF is lower than LIVE's 3.37, so it does NOT meet the strict promotion rule. Caveats: standalone vol>1.5x variant is only 133 trades / 27 in L12 (thin), 5 variants were tried and the 0.8 / 1.5x thresholds are round numbers but the contraction idea itself was chosen after seeing plain-breakout fail (some selection), 2026 is not sealed in this table, and survivor universe flatters breakout strategies.
+Verdict: COMPLEMENT CANDIDATE (not a PROMOTION CANDIDATE): worth tracking as a return/2022 diversifier. Added to challenger.py as "lab run52b" (live + contraction D20 sleeve, r10<=0.8*r60, vol>1.5x, hold 10). Next steps: out-of-sample check as new bars arrive; test the contraction filter with a longer 20d lookback and a 2-tier size; walk-forward the 0.8 threshold.
+
+## 2026-11-19 (run 53) - robustness / sensitivity audit of the run-52b contraction-breakout sleeve (threshold, breakout length, volume multiple, hold) (own idea; follow-up named in run 52, run 52 was web). Script: lab_vcb2.py
+Rules: sleeve = Donchian-N close breakout, SMA50>SMA200, SPY>200d, ATR/close<=6%, prior-10d avg range <= c x prior-60d avg range, volume > v x 20d avg, stop 4 ATR, hold H; combined with LIVE (vol60>=1.75% setup) in the same simulator (10% x 12, 4/day, 0.05% slip). Data through 2026-10-29. 9 variants tried around the base (one-at-a-time changes), so any winner is discounted.
+
+| Variant (standalone) | Trades | Win % | PF | Ret % | MDD % | L12 n / PF | Combined w/ LIVE: PF / Ret % / MDD % / L12 PF |
+|---|---|---|---|---|---|---|---|
+| base c0.8 v1.5 n20 h10 | 133 | 58.6 | 1.94 | 25.7 | 3.3 | 27 / 1.46 | 2.32 / 92.9 / 4.4 / 2.36 |
+| c0.6 | 9 | 66.7 | 1.70 | 1.1 | 1.0 | 3 / 1.55 | 2.75 / 61.6 / 4.3 / 3.16 (too few trades) |
+| c0.7 | 42 | 54.8 | 1.58 | 4.9 | 3.1 | 11 / 0.80 | 2.47 / 65.3 / 4.3 / 2.42 |
+| c0.9 | 305 | 53.1 | 1.43 | 30.8 | 7.4 | 57 / 1.38 | 1.71 / 86.0 / 7.0 / 1.97 |
+| v1.25 | 186 | 53.8 | 1.71 | 29.9 | 5.0 | 35 / 1.36 | 2.07 / 95.5 / 5.6 / 2.13 |
+| v2.0 | 63 | 55.6 | 2.13 | 14.7 | 2.0 | 13 / 2.09 | 2.55 / 79.6 / 4.2 / 2.99 |
+| n55 | 88 | 59.1 | 1.89 | 15.0 | 3.0 | 18 / 1.94 | 2.37 / 76.7 / 3.8 / 2.78 |
+| n10 | 156 | 57.1 | 1.92 | 28.7 | 3.8 | 31 / 1.80 | 2.27 / 97.0 / 4.4 / 2.53 |
+| hold 5 | 138 | 60.1 | 1.85 | 16.1 | 2.0 | 29 / 1.62 | 2.38 / 82.0 / 4.5 / 2.65 |
+| hold 15 | 131 | 62.6 | 2.29 | 38.8 | 3.2 | 26 / 1.47 | 2.45 / 109.8 / 4.7 / 2.36 |
+
+PF per year, base standalone 2021-2026: 1.90/1.30/3.66/1.81/2.03/1.54 (positive every year). LIVE ref: 308 trades, PF 2.83, ret 60.6%, DD 4.3, L12 PF 3.37.
+
+Findings: standalone PF stays 1.4-2.3 for every neighbouring setting (breakout length 10/20/55, volume 1.25-2.0x, hold 5/10/15) and every year of the base is above 1, including 2022, so the sleeve is not a single lucky parameter point. But the contraction threshold itself is lumpy: trade count goes 9 / 42 / 133 / 305 for c = 0.6 / 0.7 / 0.8 / 0.9 and c0.7 has a bad L12 (PF 0.80, 11 trades) and 2021/2022 about zero, which is small-sample noise, not a trend. Looser contraction (c0.9) dilutes: combined PF 1.71, DD 7.0. No variant lifts combined PF above LIVE's 2.83 (best 2.75 only because the sleeve almost never trades); every one raises return (65-110% vs 60.6%) at similar DD, which is the diversification value only. Sample sizes are thin (L12 11-57 trades), survivor universe flatters breakouts, and 2026 is not sealed here.
+Verdict: sleeve is moderately robust as a return diversifier but NOT a PROMOTION CANDIDATE (combined PF and L12 PF stay below LIVE). Keep the existing "lab run52b" tracker unchanged; no new variant added to challenger.py (no variant is clearly better than base after discounting 9 comparisons; v2.0 / n55 look better on L12 but only 13-18 trades). Next: wait for new bars to out-of-sample the base; the remaining untested directions still need new data (historical earnings dates, TLT/HYG/GLD).
+
+## 2026-11-19 (run 54) - slow-oscillator (RSI14) trend-pullback sleeve, alone and combined with LIVE (web idea). Script: lab_pb14.py
+Sources: https://quantifiedstrategies.substack.com/p/rsi-pullback-strategy (fetched: SPY only, rules paywalled, claims PF 2.8 / 78% win / 8% exposure; unverified, index not stocks), search also surfaced https://stockcharts.com/articles/arthurhill/2016/07/systemtrader---testing-a-basic-mean-reversion-system---catch-the-knife-or-wait-for-the-bounce-.html (not fetched). Exact rules were not available, so the rules below are my own translation.
+Rules (long only, enter at signal close): Wilder RSI14 < X; close>SMA50>SMA200 (sweep trend_ok s50_200); SPY>200d; ATR/close<=6%; optional close >= p% below prior 20d high; optional vol60>=1.75; 10-bar cooldown; stop 4 ATR, hold 10 (or 5), 0.05% slip; same simulator (10% x 12, 4/day). Data through 2026-10-29. 7 variants tried (discount any winner).
+
+| Variant | Trades | Win % | PF | Ret % | MDD % | L12 n / PF | Combined w/ LIVE: PF / Ret % / MDD % / L12 PF |
+|---|---|---|---|---|---|---|---|
+| LIVE ref | 308 | 74.4 | 2.83 | 60.6 | 4.3 | 100 / 3.37 | - |
+| RSI14<40, hold 10 | 37 | 37.8 | 0.63 | -3.6 | 4.8 | 9 / 1.19 | 2.21 / 50.6 / 4.8 / 3.17 |
+| RSI14<35 (3 variants) | 0 | - | - | - | - | - | no signals (uptrend filter makes RSI14<35 almost impossible) |
+| RSI14<40 + vol60>=1.75 | 16 | 50.0 | 0.97 | -0.1 | 2.0 | 8 / 1.78 | 2.59 / 56.6 / 4.6 / 3.35 |
+| RSI14<45 + 8% off 20d high | 204 | 52.9 | 1.43 | 22.8 | 7.6 | 62 / 1.80 | 1.82 / 59.9 / 6.5 / 2.45 |
+| RSI14<50 + 10% off 20d high | 240 | 49.2 | 1.01 | -0.2 | 19.0 | 79 / 1.55 | 1.22 / 19.6 / 12.2 / 1.61 |
+
+PF per year of the best standalone (RSI14<45 + 8% off high) 2021-2026: 1.39/0.0/1.45/1.71/1.29/1.56 (2022 PF 0.0, i.e. losing).
+
+Findings: a slower oscillator pullback inside an uptrend has no edge here. Strict versions barely fire (37 trades, PF 0.63); loosening to get volume of signals gives PF 1.0-1.4 with a 50% win rate and large drawdown, far below the RSI2 triggers. Combining with LIVE always lowers combined PF (1.2-2.6 vs 2.83) and does not raise return meaningfully (best 59.9% vs 60.6%). The RSI2 short-horizon extreme, not the generic "dip in an uptrend", carries the edge. Sources' SPY claims do not transfer to single stocks.
+Verdict: REJECTED; not a promotion or complement candidate; not added to challenger.py. Rules for the source's exact version were paywalled, so a different parameterisation is not ruled out, but the family looks dead.
+
+## 2026-11-24 (run 80) - day-of-month buckets (payday / mid-month) as conditioner of the live vol60+zreg setup (own idea; web searches this run only returned index pages and a Novy-Marx reversal/liquidity paper list, e.g. https://mysimon.rochester.edu/novy-marx/research/RRLP.pdf , https://alphaarchitect.com/how-volatility-and-turnover-affect-return-reversals/ ; volatility/turnover/industry-adjusted reversal already tested in earlier runs, nothing new testable). Script: lab_dom.py
+Rules: live setup (238 trades, 10% x 12, 4/day); entries bucketed by calendar day of month of the signal (1-7, 8-14, 15-21, 22-31, payday 13-17). Bars end 2026-10-29. 11 variants tried, discount any winner.
+| Variant | Trades | Win % | PF | Ret % | L12 n / PF | PF by year (21/22/23/24/25/26) |
+|---|---|---|---|---|---|---|
+| LIVE ref | 238 | 78.2 | 4.43 | 64.9 | 78 / 5.05 | 4.11/.12/2.84/11.29/3.08/4.8 |
+| only d1-7 | 71 | 83.1 | 5.42 | 19.8 | 25 / 7.86 | -/.12/2.11/8.95/3.12/8.32 |
+| only d8-14 | 46 | 63.0 | 1.76 | 4.3 | 19 / 2.71 | .69/-/1.08/1.42/2.84/2.86 |
+| only d15-21 | 82 | 79.3 | 4.57 | 17.2 | 24 / 6.45 | -/-/.61/17.1/2.71/5.5 |
+| only d22-31 | 47 | 83.0 | 7.42 | 12.0 | 12 / 4.14 | 18.5/-/-/23.4/1.46/2.8 |
+| skip d8-14 | 194 | 81.4 | 5.80 | 57.3 | 59 / 6.49 | 76/.12/3.11/12.8/3.18/6.0 |
+| skip d1-7 / d15-21 / d22-31 | 171/160/197 | 76.0/77.5/77.2 | 3.92/4.06/3.83 | 37.7/39.9/47.1 | 4.23/4.54/5.24 | all worse than ref |
+| payday d13-17 only / skip | 45 / 198 | 75.6 / 78.8 | 4.46 / 4.54 | 8.1 / 54.7 | 2.3 / 6.4 | no payday effect |
+Findings: the only deviation is the second week (d8-14: PF 1.76, 63% win, 46 trades) and it has no mechanism; neighbouring buckets (d1-7, d15-21, d22-31) are all strong, the "payday" bucket is flat, and skipping d8-14 gains PF 4.4 -> 5.8 while cutting return 64.9 -> 57.3. Picking the worst of four arbitrary buckets post hoc is exactly the multiple-comparison trap. Last-12-month d8-14 PF is 2.71 (still >1), so even there the edge is positive, just smaller.
+Verdict: NOT a promotion candidate; nothing added to challenger.py. Live files untouched.
+Next run: web, and only if a page with concrete testable rules is fetchable via WebFetch; the conditioner and calendar families are saturated. Consider adding TLT/HYG to the bars cache job (needs the live workflow, so a note for Ori) to enable a credit-risk filter.
+
+## 2026-11-24 (run 81) - rank by z depth: deepest-first PF 4.13/ret 61.9, shallowest-first PF 4.23/ret 63.2 vs live PF 4.43/ret 64.9. No edge. Script: lab_zrank.py
+
+## 2026-11-24 (run 82) - saturation audit, no new backtest (web search + log review)
+Web search ("short-term reversal ... consecutive down days / lowest close ... exit rules") returned only pages already covered: TradingView 3-Down-3-Up (= rule G / run 15 streak), Quantified Strategies reversal-day and 3-days-down-overnight (runs 5, 48), Tuesday Reversal (run 35), Connors Double 7 (lab_double7), Algomatic 5-day mean reversion (run 56), gap-down reversal (runs 5/7/67), Quantpedia AI pullback workflow (run 42/64). Not fetched, unverified. URLs: https://www.tradingview.com/script/jsDwv2Mp-3-Down-3-Up-Strategy , https://strategyquant.com/blog/larry-connors-double-7-strategy-tested-on-spy-and-8-other-markets/ , https://setup4alpha.substack.com/p/the-simplest-gap-down-reversal-trading
+Own-idea candidates reviewed against lab_*.py and rejected as duplicates: next-day-open gap filter (entry is at signal close, so unknowable; next-open entry is run 22), scale-in (lab_scalein), limit entry (lab_limit), targets/trailing (lab_target, lab_trail), earnings proxies (lab_earnproxy, run 74), correlation/cluster/sector caps (lab_corr, lab_cluster, lab_seccap), candle shape (lab_candle).
+Verdict: nothing tested, nothing promoted. Live files untouched. Conditioner, calendar and exit families are saturated (80+ runs, every winner failed early/late splits).
+Next run: only worthwhile directions are data-dependent: (1) TLT/HYG/VIX in the bars cache for a credit/vol filter (needs the cache workflow edit, a note for Ori); (2) real earnings dates for post-earnings-drift (earnings.py exists, check whether the history is cached); (3) a decay audit once 2026 Nov-Dec data exists (seal 2026 stays until the daily task decides).
+
+## 2026-11-24 (run 83) - decay audit of the live vol60+zreg setup (own idea; no web this run, run 82 was web). Script: lab_decay.py
+Rules: live setup exactly as in run 81 (A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, zreg20<-1.5, hold 7, stop 4 ATR, 10% x 12, 4/day). Descriptive only: split the 238 portfolio trades by half-year and quarter to see whether edge is decaying. No tuning, 0 variants tried. Data through 2026-10-29.
+Overall: n=238, win 78.2%, PF 4.43, ret 64.9%, max DD 2.5%, L12 n=78 PF 5.05. PF per year 2021/22/23/24/25/26 = 4.11/0.12/2.84/11.29/3.08/4.80.
+Half-year PF (n): 21H1 0.33 (6), 21H2 12.8 (26), 22H1 0.12 (3), 23H1 54 (24), 23H2 0.82 (17), 24H1 15.1 (29), 24H2 9.6 (28), 25H1 0.79 (13), 25H2 7.5 (35), 26H1 6.8 (30), 26H2 3.6 (27; to Oct).
+Quarter losers: 2021Q2, 2022Q1, 2023Q3 (PF 0.20, 11 trades, win 27%), 2025Q1 (PF 0.46, 7 trades). Every other quarter PF >= 2.3; the last 4 quarters are 7.8, 4.7, 8.5, 4.2, then 2.3 on 6 trades (2026Q4 so far).
+Reading: no monotonic decay (2026 PF 4.8 vs 2024 11.3, 2025 3.1 are within noise at n~25-35 per half). Losing windows are few, small (3-17 trades) and coincide with regime breaks (2022 bear, Aug-Oct 2023 rate spike, Q1 2025 tariff selloff), i.e. clusters of correlated stops, not slow erosion. Win rate per half-year has fallen from ~85% (2024) to 74-80% (2026) and 2026H2 PF 3.6 is the lowest non-loss half since 2025H2's start of the run, so keep watching, but it is not statistically distinguishable from 2024-25 variation.
+Verdict: no new idea promoted; nothing added to challenger.py. Live files untouched. Useful for the daily task: expect ~1 in 4 quarters to be a loser with PF<1 on <15 trades; a single bad quarter is not evidence of decay (a drop is only meaningful after ~30+ trades below PF 1.5).
+Next run: web only if a fetchable page has concrete testable rules; otherwise the data-dependent items listed in run 82 (TLT/HYG/VIX in cache, real earnings dates) remain the only open directions.
+
+## 2026-11-24 (run 84) - saturation audit, no new backtest (web search + log review)
+Web search ("new stock mean reversion filter backtest 2026 pullback ... profit factor") returned only pages mapping to already-tested families: stochastic pullback (lab_stoch), RSI drop / RSI pullback (runs 5/25, RSI2 core), Tuesday Reversal (run 35), Double 7 (lab_double7), Algomatic 5-day MR (run 56), volume strategy (lab_volx/volratio/obv), deep-pullback-by-drawdown (runs 24/26/62, lab_ddstack). Not fetched, unverified; all marketed backtests are index-level, not stock-level. URLs: https://quantifiedstrategies.substack.com/p/deep-pullback-strategy-only-14-drawdown , https://quantifiedstrategies.substack.com/p/a-simple-stochastic-pullback-strategy , https://quantifiedstrategies.substack.com/p/rsi-drop-trading-strategy , https://quantifiedstrategies.substack.com/p/volume-trading-strategy , https://algotr.substack.com/p/the-mean-reversion-portfolio-that
+Variants tried: 0. Verdict: nothing tested, nothing promoted; challenger.py and live files untouched.
+Next run: own idea only if it is not in the lab_*.py list; otherwise the data-dependent directions from run 82 (TLT/HYG/VIX in bars cache - note for Ori, real earnings dates) remain the only open ones.
+
+## 2026-11-24 (run 85) - exit-weekday alignment of the live vol60+zreg setup (own idea, suggested in run 79; no web this run). Script: lab_exitdow.py
+Rules: live setup exactly as run 83 (238 trades, 10% x 12, 4/day). Descriptive split of the portfolio trades by entry weekday, exit weekday and held days; "late" = entries from 2024. 0 variants tried (descriptive), data through 2026-10-29.
+| Bucket (Mon=0) | n | Win % | PF | late n / PF |
+|---|---|---|---|---|
+| exit Mon / Tue / Wed / Thu / Fri | 63/37/44/49/45 | 73.0/78.4/75.0/83.7/82.2 | 2.21/6.03/5.95/8.09/4.10 | PF 3.18/8.52/5.17/7.42/5.26 |
+| entry Mon / Tue / Wed / Thu / Fri | 20/63/60/47/48 | 60.0/79.4/80.0/78.7/81.2 | 3.13/4.01/5.68/3.01/7.10 | PF 1.52/4.9/6.78/4.45/8.23 |
+Held days: 1-2 day trades are almost all winners (quick snap-back); 4-5 day trades PF ~1.9; trades that run the full 7 days win 8% (PF 0.04) - i.e. the time exit mostly cuts losers, the edge is in the fast bounce. This matches earlier exit runs (lab_exit, lab_target, lab_trail); nothing new.
+Findings: Monday exits (PF 2.2, n=63) are the weakest bucket but still profitable in every sub-period, and with a fixed 7-day hold exit weekday is just entry weekday shifted by two days (already covered by lab_dow). No mechanism, 5 arbitrary buckets, picking the worst post hoc is the multiple-comparison trap.
+Verdict: NOT a promotion candidate; nothing added to challenger.py. Live files untouched.
+Next run: web, only with a fetchable page with concrete rules; otherwise data-dependent items from run 82 (TLT/HYG/VIX in the bars cache - note for Ori; real earnings dates).
+
+## 2026-12-04 (run 141) - one-time 2026 check of run 140's watch item: bigger size when stocks lag bonds (own follow-up). Script: lab_rebal26.py
+Sources: none new (idea source in run 140). Run 140 used the web, so this is the own-idea turn.
+Rule (pre-registered by run 140, one time): on 2026 champion trades compare "threshold < 0 at the signal close" on vs off, and the x1.25/0.75 tilt, same-day and previous-close; drop unless same-day "on" beats "off" in average % per trade. 10% x 12, 4/day; data through 12-02. 2021-25 numbers reproduce run 140.
+| 2026 | Trades | Win % | PF | Avg % (flat) | Ret % | DD % |
+|---|---|---|---|---|---|---|
+| champion (live tilt) | 65 | 75.4 | 4.09 | | 15.8 | 1.1 |
+| champion (flat) | 65 | 75.4 | 3.67 | | 14.4 | 0.7 |
+| same-day on (stocks lag) | 16 (9 days) | 68.8 | 4.17 | +2.18 | | |
+| same-day off | 49 (34 days) | 77.6 | 3.54 | +2.05 | | |
+| previous-close on | 6 (5 days) | 66.7 | 2.98 | +1.62 | | |
+| previous-close off | 59 | 76.3 | 3.75 | +2.12 | | |
+| champion + same-day tilt (avg size x0.87) | 65 | | 4.17 | | 14.1 | 0.9 |
+| champion + previous-close tilt (avg size x0.80) | 65 | | 4.05 | | 12.3 | 0.8 |
+Day bootstrap of the same-day on-off gap (diagnostic, added after the verdict): 2021-25 +1.96% (5..95% +0.84..+3.06, share<=0 0.00); 2026 +0.13% (-2.23..+2.48, share<=0 0.46).
+Verdict: by the letter of the pre-registered rule it SURVIVES (+2.18 vs +2.05), but this is NO CONFIRMATION: the gap shrank from about 2.0 points to 0.13, a coin flip on 9 signal days; win rate is lower when on; the previous-close form again points the wrong way; the tilted book returns less than the champion (14.1 vs 15.8), so it fails the promotion rule. NOT A PROMOTION CANDIDATE. I CLOSE the idea: 2026 is now used for it, and nothing implementable remains. Lesson for future follow-ups: pre-register a minimum margin and trade count, not only the sign.
+Nothing added to challenger.py; no live change.
+Variants: 1 pre-registered comparison (plus the 3 secondary forms it listed).
+Next run: web idea.
+
+## 2026-12-05 (run 142) - "momentum turning points" market states as gate / size rule (web idea: Goulding, Harvey & Mazzoleni). Script: lab_turnpoint.py
+Sources: https://benny.aeaweb.org/conference/2021/preliminary/paper/492Ds6fk (working paper, fetched, first 100k characters) and https://econpapers.repec.org/RePEc:eee:jfinec:v:149:y:2023:i:3:p:378-406 (abstract, JFE 2023). Claims there (US market 1969-2018, monthly, annualised next-month excess return): Bull +9.5%, Correction +6.5%, Bear -7.7%, Rebound +9.6%. Not tested here before.
+Rules (fixed before the first run): SPY price only. slow = sign of the average of the last 12 monthly returns, fast = sign of the last monthly return (zero counts as up). Bull(+,+), Correction(+,-), Bear(-,-), Rebound(-,+). MONTHLY (primary) uses month-end closes before the current month; DAILY (secondary) uses 252d / 21d returns at the signal close. Entries and exits 2021-2025 (monthly states start 2021-07, so earlier signals drop out of state-based rows), 2026 sealed, data through 12-02. 10% x 12, 4/day.
+SPY next-day return by state, 2021-25 (ann., no T-bill): monthly Bull +8%, Correction +28%, Bear +32%, Rebound -27%; daily +12 / +9 / +15 / +11%. Nothing like the paper's ordering; 4.5 years holds very few separate episodes.
+Mean-reversion signals with no SPY gate (all signals, flat size), avg % per trade: monthly Rebound & SPY<200d -2.20 (n=28, PF 0.19); Bear n=7 +1.75; daily Bear & SPY<200d -2.64 (n=16, PF 0.32).
+| Variant (live size tilt) | Trades | Win % | PF | Ret % | DD % | PF 21-23 / 24-25 | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 4.81/3.92 | 1.94 | 7.63/.20/3.95/12.19/1.94 |
+| M replace gate with "not Bear" | 215 | 73.5 | 2.68 | 37.4 | 6.5 | 1.80/3.92 | 1.94 | 25.4/.28/4.31/12.19/1.94 |
+| M champion + skip Bear | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 4.81/3.92 | 1.94 | identical |
+| M champion + Rebound entries below 200d | 201 | 74.1 | 3.04 | 38.6 | 4.4 | 2.20/3.92 | 1.94 | 7.63/.11/3.95/12.19/1.94 |
+| M champion, only Bull | 146 | 80.1 | 4.84 | 35.1 | 2.4 | 8.17/4.33 | 2.20 | 18.9/.20/5.50/11.69/2.20 |
+| M champion, only Correction | 17 | 52.9 | 1.49 | 1.3 | 1.5 | 1.59/1.37 | 0.67 | - |
+| M 4th size flag Bull/Rebound up | 186 | 76.9 | 4.27 | 50.0 | 3.0 | 5.17/3.90 | 1.94 | 8.52/.20/4.37/12.16/1.94 |
+| M 4th flag reversed (Correction up) | 186 | 76.9 | 3.85 | 32.8 | 2.0 | 3.86/3.84 | 1.89 | 7.63/.20/2.69/12.04/1.89 |
+| D replace gate with "not Bear" | 203 | 74.4 | 3.23 | 39.9 | 2.9 | 2.48/3.92 | 1.94 | 18.6/.46/4.78/12.19/1.94 |
+| D champion + skip Bear | 185 | 77.3 | 4.26 | 44.6 | 2.5 | 5.06/3.92 | 1.94 | 7.63/.20/4.30/12.19/1.94 |
+| D champion + Rebound entries below 200d | 198 | 75.8 | 3.97 | 44.0 | 2.5 | 4.06/3.92 | 1.94 | 7.63/.34/4.03/12.19/1.94 |
+| D champion, only Bull | 111 | 77.5 | 2.60 | 14.4 | 2.4 | 1.47/3.22 | 1.43 | 8.26/.00/.85/11.99/1.43 |
+| D champion, only Correction | 46 | 67.4 | 3.79 | 13.7 | 2.4 | 3.93/3.74 | 2.00 | - |
+| D 4th size flag Bull/Rebound up | 186 | 76.9 | 3.98 | 43.4 | 3.0 | 4.68/3.68 | 1.78 | 7.32/.12/4.18/12.34/1.78 |
+| D 4th flag reversed | 186 | 76.9 | 4.12 | 37.5 | 2.2 | 4.11/4.12 | 2.09 | 7.85/.33/2.89/11.86/2.09 |
+Reading: the champion's SPY>200d gate already removes the Bear state, and loosening it with these states adds losing trades. The monthly 4th flag's extra return is mostly extra size (most trades are in Bull, so they are sized up), with a higher drawdown, no 2024 or 2025 gain. The monthly and daily forms disagree on Bull vs Correction ("only Bull" PF 4.84 vs 2.60), so the conditioner result is not stable.
+Multiple comparisons: 14 portfolio variants after about 141 earlier runs.
+Verdict: NOT A PROMOTION CANDIDATE. Idea CLOSED. Not added to challenger.py; no live change.
+Next run: own idea (B).
+
+## 2026-12-05 (run 143) - data audit: unadjusted spin-off price steps in the cache and in live data (own idea). Script: lab_spinoff.py
+Sources (facts only): https://docs.alpaca.markets/us/reference/stockbars (adjustment = raw/split/dividend/spin-off/all, comma-separated, default raw) and https://docs.alpaca.markets/us/changelog/optionally-adjust-bars-after-spin-offs (spin-off option added 2025-10-28; coverage and method not documented). Search hits for event dates, not opened: https://www.geaerospace.com/news/press-releases/other-news-information/ge-completes-separation-ge-healthcare , https://investors.att.com/stock-information/historical-stock-information/historical-other-corporate-actions , https://investors.danaher.com/2023-08-25-Danaher-Declares-pro-Rata-Dividend-of-Veralto-Common-Stock-and-Announces-Expected-When-issued-Trading-of-Veralto-Common-Stock . The other event dates come from my own knowledge plus the price step in the cache.
+Finding: broker.py requests adjustment="split" for the research cache AND for live trading, so a spin-off looks like an overnight crash in the parent. Steps found (overnight gap relative to SPY): PFE 2020-11-17 -1.7%, MRK 2021-06-03 -3.1%, IBM 2021-11-04 -3.4%, T 2022-04-11 -21.1%, GE 2023-01-04 -20.2%, DHR 2023-10-02 -11.8%, GE 2024-04-02 -19.2%, HON 2025-10-30 -4.7%, CMCSA 2026-01-05 -6.6%, HON 2026-06-29 -48.5%. (The list may be incomplete; the gap also contains that night's real news.)
+Rules (fixed before the first run): back-adjust = multiply all earlier prices by (1+parent gap)/(1+SPY gap); volume untouched. Champion 10% x 12, 4/day, 2021-25. Synthetic stress (added after the first table): put a fake step of x% on EVERY stock-day of 2021-25 with SPY>200d and breadth>=10%, recompute the stock's features, apply the champion's triggers/filters, exit as live. Ex-date signals only; all signals, flat size, no slot limits.
+| Champion 2021-25 | Signals | Trades | Win % | PF | Ret % | DD % | L12 (2025) | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| cache (split only), live tilt | 299 | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 7.63/.20/3.95/12.19/1.94 |
+| spin-off adjusted, live tilt | 299 | 186 | 76.9 | 4.20 | 44.3 | 2.5 | 1.94 | 7.63/.20/3.95/12.17/1.94 |
+| either, flat size | 299 | 186 | 76.9 | 3.44 | 38.1 | 2.5 | 1.90 | 4.11/.12/2.27/12.06/1.90 |
+Historical effect: NONE. No champion signal differs in any year (2026 results not printed), none within 200 sessions of a spin-off, no trade held across an ex-date. Past backtests of the champion stand.
+| Fake step on the signal day | Stock-days | Qualify | Rate | Win % | PF | Avg % |
+|---|---|---|---|---|---|---|
+| none (real) | 43,499 | 273 | 0.63% | 76.9 | 2.89 | +1.46 |
+| 3% | 43,499 | 850 | 1.95% | 69.8 | 1.62 | +0.66 |
+| 5% | 43,499 | 1,098 | 2.52% | 67.2 | 1.43 | +0.47 |
+| 8% | 43,499 | 1,063 | 2.44% | 65.1 | 1.41 | +0.45 |
+| 12% | 43,499 | 589 | 1.35% | 67.9 | 1.45 | +0.54 |
+| 20% | 43,499 | 105 | 0.24% | 63.8 | 1.31 | +0.57 |
+(The qualifying columns for a fake step include stock-days that would have qualified anyway.)
+Reading: a 3-12% spin-off step makes the champion 2 to 4 times more likely to buy that stock that day, and such buys are much weaker (avg +0.5% vs +1.5%). But it is rare: about 10 events in six years here, and a 1-3% chance per event even on a day when the market conditions are on. Not a large expected cost.
+Second live risk (reasoning, not tested): a held parent that spins off gaps down; a step larger than the stop distance would fill the broker stop at an apparent loss, the book would not count the spun-off shares, and meta entry/stop/ATR stay unadjusted (same family as the split guard already open since run 109).
+Verdict: DATA / LIVE-ROBUSTNESS finding, not a strategy. Nothing for challenger.py; no live file changed.
+ACTION ITEM FOR THE DAILY ROUND (low priority): consider adjustment="split,spin-off" for daily bars in broker.py (it changes what the live signal sees, so it is that task's call). Check with real keys first that the IEX feed accepts it and actually adjusts, e.g. GE around 2024-04-02; it does not fix the held-position case, which needs a corporate-action or jump guard together with the split guard.
+Side note: SPY, CMCSA, CSCO, DIS, MDLZ, PSX and SO carry one stray bar dated 2018-2019 before their history starts on 2020-07-27 (one old price inside the first 200-day averages; not measured, expected to be tiny).
+Variants: 1 adjustment + 6 stress sizes; no parameters chosen, so no selection bias on performance.
+Next run: web idea.
+
+## 2026-12-05 (run 144) - "moving average distance" MAD = MA21/MA200: sleeve and conditioner (web idea: Avramov, Kaplanski & Subrahmanyam). Script: lab_mad.py
+Sources: https://anderson-review.ucla.edu/wp-content/uploads/2021/03/Avramov-Kaplanski-Subra_2018_SSRN-id3111334.pdf (fetched, first 100k characters) and https://alphaarchitect.com/moving-average-distance/ (fetched). Claim there (US 1977-2018, long-short, gross): high-MAD stocks (at least one cross-sectional sigma above 1) beat low-MAD ones; long side stronger. Not tested here before.
+Rules (fixed before the first run): month-end, 126 stocks; primary S = top MAD decile AND MAD >= 1+sigma, hold to next month-end, 4 ATR stop, SPY>200d, 10% x 10. Formations 2021-05 to 2025-11, exits through 2025; 2026 sealed. L12 = 2025. Cache through 12-02 or later.
+Next-month return minus equal-weight universe, % per month (no gate): S 21-23 +0.99 (t 1.2), 24-25 +0.40 (t 0.4), years +0.02/+1.63/+0.99/+0.78/-0.01. Bottom decile + sigma (the paper's SHORT leg) +0.80 / +0.40, so no long-short spread. 12-1m momentum, same count: +0.64 / +1.06. 52w-high proximity: -0.50 / -0.77.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion, same window | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81 / 3.92 | 7.63/.20/3.95/12.19/1.94 |
+| S top decile + sigma | 364 | 49.7 | 1.12 | 18.0 | 31.5 | 1.02 | 0.97 / 1.30 | 1.00/.21/1.16/1.54/1.02 |
+| V1 top decile, no sigma | 364 | 49.7 | 1.12 | 18.0 | 31.5 | 1.02 | same as S (sigma only binds with the gate off) | same |
+| V2 top quintile + sigma | 429 | 50.6 | 1.12 | 20.9 | 30.2 | 1.10 | 0.95 / 1.33 | .98/.38/1.09/1.51/1.10 |
+| V3 S without SPY gate | 432 | 51.6 | 1.23 | 49.5 | 23.8 | 1.05 | 1.19 / 1.29 | 1.00/1.06/1.45/1.54/1.05 |
+| C bottom decile (control) | 415 | 49.2 | 1.06 | 7.5 | 36.6 | 1.86 | 0.93 / 1.23 | 1.39/.07/1.58/.93/1.86 |
+| 12-1m momentum, same n | 360 | 51.7 | 1.19 | 31.1 | 33.8 | 0.77 | 0.85 / 1.73 | .76/.26/1.23/2.72/.77 |
+| 52w-high proximity, same n | 409 | 50.9 | 1.18 | 20.1 | 19.1 | 0.86 | 1.18 / 1.18 | 2.41/.56/.78/1.51/.86 |
+| champion + S (shared 12 slots) | 298 | 62.1 | 1.45 | 47.3 | 17.1 | 1.21 | 1.23 / 1.72 | 1.18/.22/1.68/2.19/1.21 |
+Placebo (500 random books, same months and counts): S PF 1.12 beats 55% (median 1.10), return beats 61%.
+Daily mark-to-market: champion ret 44.0, DD 2.8; S alone ret 11.4, DD 34.2; champion + S ret 44.6, DD 17.9. Monthly corr champion~S 0.18, S~SPY 0.53; SPY over the window +62.3%.
+Conditioner (champion, flat size): every champion stock signal already has MAD >= 1.0 (the SMA50>SMA200 trend filter implies it in practice). MAD>=1.1: n=166 PF 3.19, ret 32.5 vs all 186 / 3.44 / 38.1. MAD<1.1: only 25 trades (PF 6.52, avg +1.69% vs +1.50%). Rank split: 288 of 299 signals are above the median, nothing to split.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter. The sleeve is indistinguishable from random picking here and much worse than the champion on PF, drawdown and 2025; adding it multiplies drawdown about 6-7x for almost no extra return. Limits: 126 large caps with survivorship, long-only, 4.5 years; this does not refute the published long-short result. Idea CLOSED. Not added to challenger.py; no live change.
+Variants: 1 primary + 3 secondary + 3 controls + 1 combination + 4 conditioner splits, after about 143 earlier runs.
+Next run: own idea (B).
+
+## 2026-12-05 (run 145) - left-tail risk / "left-tail momentum": sleeve and conditioner (web idea: Atilgan, Bali, Demirtas & Gunaydin). Script: lab_lefttail.py
+Sources: https://alphaarchitect.com/left-tail-risk-and-left-tail-momentum/ (fetched) and https://research.sabanciuniv.edu/id/eprint/41624/ (abstract only). The paper itself was not read. Claim there (unverified): stocks with high left-tail risk earn lower later returns (long-short alpha -0.94% a month), driven by the SHORT side, stronger after recent large losses. Not tested here before (run 76 tested kurtosis and worst-day/sigma on dips).
+Rules (fixed before the first run; the VaR1 definition is the usual one from memory): VaR1 = minus the 1st percentile of the last 250 daily returns (min 120). TAILX = VaR1 / stdev of the same returns. RECENT = a daily loss worse than the VaR1 of 42 sessions ago within the last 21; PERSIST = in both the last 21 and the 21 before. Sleeve S (primary) = lowest VaR1 decile at month-end, hold to next month-end, 4 ATR stop, SPY>200d, 10% x 10. Conditioner: skip champion signals by rank among all 126 stocks. Formations 2021-01 to 2025-11, exits through 2025; 2026 sealed. L12 = 2025. Data through 12-02.
+Next-month return minus equal-weight universe, % per month: high VaR1 decile +0.56 (t 0.4) in 2021-23, +2.12 (t 1.6) in 24-25; low VaR1 decile -0.67 / -0.78. The OPPOSITE sign to the claim (not significant; today's-survivor large caps flatter the risky names). TAILX and breach flags: signs flip or near zero, all |t| <= 1.5.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81 / 3.92 | 7.63/.20/3.95/12.19/1.94 |
+| S low VaR1 decile | 442 | 50.0 | 1.14 | 12.2 | 15.0 | 1.03 | 1.07 / 1.24 | 1.55/.18/.93/1.40/1.03 |
+| V1 low TAILX decile | 460 | 48.9 | 1.08 | 12.0 | 34.5 | 0.97 | 0.85 / 1.39 | 1.23/.15/.86/1.91/.97 |
+| C high VaR1 decile (control) | 392 | 49.7 | 1.04 | 5.3 | 51.2 | 1.20 | 0.84 / 1.42 | .92/.11/1.31/1.64/1.20 |
+| C high TAILX decile (control) | 465 | 49.0 | 1.09 | 11.5 | 28.0 | 1.20 | 1.08 / 1.11 | 2.13/.34/.82/1.04/1.20 |
+| champion + S (shared 12 slots) | 362 | 65.5 | 2.10 | 57.7 | 4.9 | 1.90 | 1.68 / 2.60 | 2.04/.32/1.73/3.53/1.90 |
+Placebo (300 random books, same months and counts): S PF beats 36% (median 1.18), return beats 20% (median 26.2). S is worse than random picking.
+Champion + S returns more (57.7 vs 44.4) only because it adds exposure from a sleeve that is below random; PF halves and DD doubles.
+Conditioner (flat size; all signals 186 trades PF 3.44, ret 38.1):
+| Filter | Trades | PF | Ret % | DD % | 2025 PF | PF 21-23 / 24-25 | all-signal avg of the SKIPPED |
+|---|---|---|---|---|---|---|---|
+| skip VaR1 rank >= 0.8 | 105 | 3.02 | 14.5 | 1.8 | 2.95 | 1.48 / 4.80 | +1.61% (n=140) |
+| skip TAILX rank >= 0.8 | 167 | 3.11 | 32.3 | 3.7 | 1.25 | 2.90 / 3.24 | +1.05% (n=26) |
+| skip RECENT breach | 165 | 3.55 | 33.0 | 2.5 | 2.59 | 2.59 / 4.46 | +1.61% (n=34) |
+| skip PERSIST breach | 186 | 3.44 | 38.1 | 2.5 | 1.90 | unchanged | only 2 signals |
+Placebos (500 random thinnings of the same size): no filter is outside chance in the good direction in both windows; skipping high VaR1 beats only 3% of random thinnings in 2021-23.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter; the published effect does not appear in this universe (long-only, 126 survivor large caps, under 5 years, so this does not refute the paper). Idea CLOSED. Not added to challenger.py; no live change.
+Variants: 1 primary sleeve + 1 secondary + 2 controls + 1 combination + 4 conditioners, after about 144 earlier runs; nothing selected.
+Next run: own idea (B).
+
+## 2026-12-05 (run 146) - what do the LIVE earnings rules do to the champion? (own idea; open item from run 114). Script: lab_earnrule.py
+Sources: real report dates from https://alphaquery.com/stock/NVDA/earnings-history and https://www.alphaquery.com/stock/WFC/earnings-history (same path for AVGO, TSLA, DDOG, MU). Before-open/after-close timing is not on those pages (entered from memory). Background: https://quantpedia.com/strategies/reversal-during-earnings-announcements (summary of So & Wang, 1996-2011: short-term losers rebound around reports, 1.45% per 3 days long-short for all sizes vs 0.22% in random windows, no costs; the page says its own out-of-sample test is slightly negative; paper not read).
+Rules modelled (as coded in bot._earnings_block / swing_pass, which apply to mr entries): no entry when the report is 0-2 sessions away; close a held position the day before. Champion, entries/exits 2021-2025; 2026 sealed. PROXY dates (for all stocks): one day per 3-month block with the largest SPY-relative opening gap x volume surge. It finds 53% of the 121 real reactions of the 6 stocks exactly (56% within a session; chance about 1.6%), is chosen with hindsight, and favours big gaps whether or not they are earnings.
+Real dates, the 6 stocks' 51 champion signals: the rules refuse 2 entries (MU 2025-12-17, would have made +10.0%; NVDA 2024-02-21, +16.3%); no position was closed early. Average per signal +2.74% -> +2.32%.
+| Champion portfolio (live tilt) | Trades | Win % | PF | Ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| no earnings rule (what backtests assume) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 7.63/.20/3.95/12.19/1.94 |
+| real dates, 6 stocks only | 184 | 76.6 | 4.00 | 41.1 | 2.5 | 1.76 | 7.63/.20/3.95/11.44/1.76 |
+| proxy, all after-close, blackout only | 171 | 76.0 | 3.77 | 27.9 | 2.0 | 2.06 | 9.64/.20/2.47/7.31/2.06 |
+| proxy, all after-close, both rules | 171 | 76.6 | 3.81 | 27.9 | 2.0 | 2.06 | 12.58/.16/2.47/7.17/2.06 |
+| proxy, all before-open, blackout only | 171 | 77.2 | 3.61 | 31.6 | 2.4 | 1.63 | 9.64/.20/2.47/10.18/1.63 |
+| proxy, all before-open, both rules | 171 | 77.2 | 4.21 | 30.4 | 2.0 | 2.85 | 9.14/.20/2.47/7.48/2.85 |
+Flat size: champion PF 3.44, ret 38.1; proxy after-close both rules PF 3.06, ret 23.9.
+Proxy detail: refused entries n=18-19, avg +7.3% / +5.7% (champion average about +1.5%); early closes only 3-4 trades (the day-before exit hardly matters because trades are short).
+Placebo (flat, after-close, 300 draws of the same calendar shifted by a random 8-55 sessions per stock): refused avg median +1.56% (95th +2.65%) vs +7.26% with the proxy dates; return median 36.0 (5th 33.0) vs 23.9; PF median 3.34 vs 3.06.
+Reading: the rules remove few trades, but in this history those were unusually good ones. Treat the size of the effect as NOT established: the real-date evidence is 2 trades, and the proxy is picked from the same big gaps that make a trade's result large, so the random-phase placebo does not remove that bias (the proxy's refused trades are likely too good). The direction agrees between both and with the cited reversal literature. Past champion backtests probably overstate what live can do if the refused trades really are the best ones (real-date 6-stock estimate: about 3 return points and 0.2 PF; proxy upper-end: about 14-16 return points). The rules also protect against a gap through the stop, which five years of survivor large caps may under-show.
+Variants: 6 portfolio rows, 1 real-date subset, 1 placebo; no parameter searched or chosen.
+Verdict: NOT A PROMOTION CANDIDATE and not added to challenger.py (it is about a live safety rule, not a new strategy). No live file changed. No live earnings block appears in data/journal.csv so far.
+ACTION ITEM FOR THE DAILY ROUND (medium): do not drop the rule on this evidence. First get real dates for all stocks: the Nasdaq calendar URL in earnings.py takes a date, so a dispatch-only GitHub Actions job could cache 2021-2025 (about 1,300 weekday requests; historical coverage and timing field unverified). Then re-run lab_earnrule.py with them, comparing: both rules / no entry blackout for mr_* / blackout of 0 days. Pre-register that before looking.
+Next run: web idea, or this re-run if real dates have been cached.
+
+## 2026-12-05 (run 147) - intraday volatility breakout, Larry Williams style (web idea). Script: lab_lwbreak.py
+Sources: https://www.snappchart.app/blog/strategy-playbooks/larry-williams-trading-strategy (buy stop = open + k x prior-day range, k 0.25-0.5, not official; stop/exit unspecified) and https://mistakesoninvesting.substack.com/p/intraday-volatility-breakouts-an (open +/- 0.4 x ATR5, exit at close, 6 ETFs, 1-minute IEX data; claims PF 1.24-1.42 a year 2021-25, 0.93 in 2026, unverified). Not tested here before.
+Rules (fixed before the first run): long only; buy stop at today's open + k x (prior range, or prior ATR5); filled if the day's high reaches it; sell at the same close (V2: next open). Stock close > SMA200 and SPY > SMA200 on the prior close. No protective stop (daily bars cannot order stop vs entry). Slot order is unknowable from daily bars: random, median of 100 orderings. 126 stocks, entries 2021-05 to 2025, 2026 sealed. L12 = 2025. Data through 12-02.
+All signals, flat, 0.05% slippage each side:
+| Variant | Signals | Win % | PF | Avg % | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|
+| P 0.5 x range, exit close | 33,168 | 46.3 | 0.86 | -0.063 | .83/.60/.94/.87/.86 |
+| V1 0.4 x ATR5, exit close | 35,924 | 46.3 | 0.87 | -0.059 | .85/.64/.95/.86/.88 |
+| V2 0.5 x range, exit next open | 33,155 | 48.7 | 0.99 | -0.006 | 1.01/.59/.95/1.07/1.01 |
+| V3 P after an NR7 day | 6,828 | 48.2 | 0.96 | -0.018 | .99/.62/1.10/1.02/.80 |
+| V5 P, vol60>=1.75% stocks | 13,704 | 47.8 | 0.93 | -0.042 | .95/.60/1.03/.90/.93 |
+| control: open->close every day, no trigger | 76,006 | 47.6 | 0.85 | -0.087 | .87/.64/.93/.82/.85 |
+Slippage per side (P / V1 PF): 0% 1.09 / 1.10; 0.02% 0.99 / 1.00; 0.05% 0.86 / 0.87; 0.10% 0.68 / 0.69; 0.20% 0.43 / 0.44. Averaged by day, the gross (0% slippage) result is already slightly negative (-0.045% / -0.043%, t -2.1).
+| Portfolio 10% x 12, 4/day | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P | 3,534 | 43.3 | 0.70 | -41.4 | 41.5 | 0.73 | .67/.74 | .67/.55/.70/.74/.73 |
+| V1 | 3,540 | 43.2 | 0.72 | -39.6 | 39.9 | 0.73 | .71/.72 | .69/.67/.73/.72/.73 |
+| V2 | 3,530 | 46.5 | 0.85 | -27.9 | 30.1 | 0.88 | .79/.92 | .86/.56/.79/.95/.88 |
+| V3 | 2,928 | 46.3 | 0.83 | -20.2 | 21.4 | 0.71 | .88/.80 | .92/.56/.92/.87/.71 |
+| V5 | 3,494 | 43.4 | 0.71 | -49.4 | 49.9 | 0.73 | .71/.70 | .74/.51/.73/.68/.73 |
+Combined with the champion (separate capital, daily realized returns): champion ret 44.3, DD 2.5; + P ret -14.5, DD 19.8; + V1 -11.9 / 15.7; + V2 3.3 / 11.6. Daily correlation 0.01-0.08: uncorrelated, but a losing stream.
+Reading: the breakout trigger adds a few hundredths of a percent per trade at most over just holding open to close, far less than any realistic cost, and buy stops usually slip more than the 0.05% assumed. A 4-a-day cap turns it into about 3,500 trades, which compounds the loss. The ETF claim was not reproducible: the cache holds no index ETFs and has no intraday bars; the claim also uses shorts and a stop at the open. IEX daily opens/highs are an approximation of the consolidated tape.
+Verdict: NOT A PROMOTION CANDIDATE. Idea CLOSED for single stocks on daily bars. Nothing added to challenger.py; no live change.
+Variants: 5 rules + 1 control + 5 slippage levels, after about 146 earlier runs; nothing selected.
+Next run: own idea (B).
+
+## 2026-12-05 (run 148) - nearest-neighbour "analog" matching of recent price shapes (own idea). Script: lab_knn.py
+Sources: none (own idea). Not tested here before (no analog / nearest-neighbour entry in the log).
+Rules (fixed before the first run): shape = last 10 daily log returns / stdev of the last 60. Target = next 5-session return minus the equal-weight mean of all stocks that day. At the start of each month the library holds every (stock, day) whose target was already known (15,827 rows in 2021-05, 160,434 by 2025-12); prediction = mean target of the 200 closest shapes. Sleeve P (primary): prediction >= +0.5%, buy at that close, rank by prediction, hold 5, 4 ATR stop, SPY>200d, 10% x 12, 4/day. 126 stocks, entries/exits 2021-05..2025, 2026 sealed. L12 = 2025. Data through 12-02.
+Forecast skill (daily rank correlation, prediction vs realized 5d excess): P -0.003 (2021-23) / -0.004 (2024-25); k=50 +0.002 / +0.004; 5-day shape +0.002 / +0.009. No yearly value above +0.013. There is essentially none.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P | 2,131 | 51.3 | 0.98 | -8.8 | 34.3 | 0.93 | 1.02/0.94 | 1.25/.26/1.26/.95/.93 |
+| V1 prediction >= 1.0% | 288 | 53.1 | 1.13 | 5.6 | 7.5 | 1.23 | 1.17/1.07 | 2.01/.19/1.24/.94/1.23 |
+| V2 k=50 | 2,179 | 50.7 | 1.05 | 13.6 | 40.6 | 1.13 | 0.91/1.19 | 1.28/.11/1.20/1.24/1.13 |
+| V3 5-day shape | 2,158 | 51.2 | 1.05 | 14.6 | 32.1 | 1.28 | 0.97/1.17 | 1.17/.40/1.03/1.02/1.28 |
+| V4 P + close>SMA50>SMA200 | 1,672 | 52.0 | 1.00 | -2.1 | 32.9 | 1.15 | 0.94/1.06 | 1.32/.41/.85/.99/1.15 |
+| V5 P without SPY gate | 2,757 | 52.6 | 1.05 | 23.0 | 33.4 | 1.08 | 1.08/1.02 | 1.25/.87/1.30/.96/1.08 |
+| control: plain 5d reversal, same count per day | 1,929 | 50.3 | 1.06 | 15.0 | 26.4 | 1.40 | 1.01/1.11 | 1.15/.29/1.16/.92/1.40 |
+| champion + P (shared 12 slots) | 2,161 | 52.6 | 1.01 | 0.4 | 33.8 | 0.96 | 1.03/0.98 | 1.35/.26/1.23/1.01/.96 |
+Placebo (300 random books, same days and counts): P PF 0.98 beats 6% (median 1.07), return -8.8 beats 6% (median 21.1). Daily mark-to-market: champion ret 44.0, DD 2.8; P ret -25.8, DD 36.4; champion + P ret 4.1, DD 32.5. Monthly correlation champion~P 0.16.
+Conditioner on champion signals (flat size; all 186 trades PF 3.44, ret 38.1): keep prediction>0: 95 trades, PF 2.73, ret 15.4; keep rank>=0.5: 97 trades, PF 2.78, ret 15.5. The skipped halves did at least as well (PF 3.68 / 3.55); 500-draw thinning placebos put both filters inside chance.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or filter. Pooled price-shape matching finds nothing usable on these large caps. Idea CLOSED for this form (daily returns only; adding volume or market state would be a new, larger search with high overfit risk). Not added to challenger.py; no live change.
+Variants: 1 primary + 5 secondary + 1 control + 1 combination + 2 conditioners, after about 147 earlier runs; nothing selected.
+Next run: web idea (A).
+
+## 2026-12-05 (run 149) - Williams VIX Fix, a synthetic per-stock "fear spike" (web idea). Script: lab_wvf.py (`followup()` = section C)
+Sources: https://github.com/czarcrab/tv-indicators-strategies/blob/master/CM_Williams_Vix_Fix.tv (formula, defaults) and https://in.tradingview.com/script/wYbPyvTV-Williams-Vix-Fix-Bottoms-and-Tops/ (no backtest claims). Also read, not usable: a paywalled SPY volatility page and a crypto script with no results. Not tested here before.
+Rules (sections A and B fixed before the first run): WVF = (highest close 22 - low) / highest close 22 x 100; spike = WVF >= SMA20 + 2 stdev(20) or >= 0.85 x highest WVF(50). P (primary): spike day, close > SMA200, SPY>200d, exit close > prior high, max 7, 4 ATR stop, rank WVF/upper band, 10% x 12, 4/day. 126 stocks, entries/exits through 2025, 2026 sealed. L12 = 2025. Data through 2026-12-02.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P spike day | 2,231 | 64.9 | 1.05 | 12.0 | 15.0 | 1.05 | 1.01/1.09 | 1.15/.31/1.10/1.11/1.05 |
+| V1 first day after the spike | 1,898 | 68.8 | 1.21 | 46.2 | 12.6 | 1.44 | 1.15/1.26 | 1.43/.26/1.23/1.16/1.44 |
+| V2 P, hold 20, time exit | 584 | 50.7 | 1.18 | 33.2 | 21.2 | 1.57 | 1.12/1.47 | 1.80/.34/1.12/1.07/1.57 |
+| V3 P, close>SMA50>SMA200 | 1,540 | 64.0 | 1.00 | -1.4 | 17.3 | 0.81 | 0.98/1.02 | 1.13/.26/1.15/1.19/.81 |
+| V4 P, vol60>=1.75% | 1,222 | 68.1 | 1.25 | 49.9 | 15.1 | 0.88 | 1.43/1.13 | 1.77/.31/1.58/1.41/.88 |
+| V5 SPY spike: any stock >SMA200 | 448 | 70.1 | 1.42 | 22.3 | 10.8 | 0.85 | 1.33/1.50 | 3.62/.18/1.01/2.39/.85 |
+| champion + P (shared slots) | 2,248 | 65.1 | 1.10 | 25.1 | 14.6 | 1.09 | 1.02/1.15 | 1.21/.30/1.09/1.21/1.09 |
+| champion + V4 (shared slots) | 1,245 | 67.9 | 1.30 | 60.7 | 16.3 | 0.89 | 1.44/1.19 | 1.78/.28/1.61/1.55/.89 |
+Placebo (300 random books, same days/counts, stocks > SMA200): P PF 1.05 beats 38% (median 1.07), return beats 38%. Mark-to-market: champion ret 44.0 / DD 2.8, P 6.0 / 13.8, both 18.0 / 13.8. Monthly corr champion~P 0.24, P~SPY 0.57. 215 of 299 champion signals are also P signals.
+B. Champion signals split (flat size; all 186 trades PF 3.44, ret 38.1):
+| Subset | Trades | PF | Ret % | PF 2021-23 / 24-25 | L12 | vs 500 random thinnings (PF / ret) |
+|---|---|---|---|---|---|---|
+| stock in spike | 140 | 4.36 | 34.2 | 7.22/3.57 | 1.47 | 97% / 96% |
+| stock not in spike | 60 | 2.21 | 6.4 | 1.09/5.89 | 13.38 | 19% / 5% |
+| SPY in spike | 82 | 5.62 | 22.5 | 4.61/6.22 | 2.89 | 99% / 97% |
+| SPY not in spike | 118 | 2.37 | 15.3 | 2.17/2.53 | 1.07 | 2% / 1% |
+C. SPY-spike SIZE flag on top of the live tilt (added AFTER seeing B, so not pre-registered):
+| Variant | PF | Ret % | DD % | avg size | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|
+| champion | 4.20 | 44.4 | 2.5 | 0.96 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| 1.25/0.75, clip 0.5-1.5 | 4.46 | 41.7 | 1.8 | 0.89 | 4.56/4.41 | 8.28/.20/3.37/12.04/2.23 |
+| 1.25/0.75, no clip | 4.81 | 46.6 | 1.9 | 0.92 | 5.28/4.60 | 10.12/.20/3.77/12.73/2.32 |
+| 1.15/0.85, clipped | 4.35 | 42.8 | 2.0 | 0.92 | 4.67/4.19 | 7.99/.20/3.60/12.10/2.10 |
+| control: SPY 20d drawdown<=-2% instead | 4.45 | 42.6 | 1.8 | 0.91 | 4.73/4.32 | 8.20/.33/3.59/11.52/2.37 |
+8 indicator neighbours (clipped): PF 4.18-4.58, return 37.0-43.9, so none beats champion return. Placebo (1000 day shuffles of the flag): PF beats 92.5%, return 91.3%.
+Reading: as a stock strategy the VIX Fix spike is just a weak "buy the dip" with no edge over random uptrending stocks. As a champion conditioner it points the same way as earlier findings: buy harder when the whole market is washed out (live already sizes on SPY IBS, dispersion, SPY volume; spike days already get 1.04 vs 0.88 size, 63% of them also have SPY 20d drawdown <= -2%). The size flag adds about what the plain drawdown flag of runs 62-63 adds, which was not promoted. The no-clip row passes the formal criteria (PF, return, L12, all non-2022 years except 2023), but it is post hoc, one of 12 tilt variants, gets there by allowing larger single positions (up to 1.875x) and its 2023 is worse. Do not count it as a clear win.
+Verdict: NOT A PROMOTION CANDIDATE. Nothing added to challenger.py; no live change. Sleeve idea CLOSED. WATCH ITEM only: SPY-spike size flag; if checked on sealed 2026, check once, clipped 1.25/0.75 and the stock-count of flagged trades, decided in advance (expect very few trades).
+Variants: 6 sleeves + 2 combinations + 4 conditioners + 11 tilt rows + 1 control, after about 148 earlier runs.
+Next run: own idea (B).
+
+## 2026-12-06 (run 150) - dead tickers in the live scan: SQ -> XYZ (own idea, data audit). Script: lab_stale.py
+Sources: https://block.xyz/inside/block-announces-ticker-symbol-change-to-xyz (Block's ticker changed from SQ to XYZ, January 2025). Own idea; not tested before (run 114's parity replay drops symbols with no bar that day, so it could not see this).
+Found: the live universe (market.SECTOR_OF, XLF) still lists SQ. Its bars stop 2025-01-17, and Engine._mr_scan used them as current: frozen 3-day return +5.48% inside the XLF "sector 3d" peer average (mean error +0.41 points, max 1.52) and a frozen RSI2 of 90 in the breadth count. SQ itself could not signal. It would have stayed inside the 900-day window until about mid-2027.
+Test (guard off vs on, the real _mr_scan on every session 2025-01-21..2026-12-02; counts only, no returns used to choose anything):
+| Setting | Sessions with a signal | Qualified signals | Days with different signals | Different order | Different top 4 |
+|---|---|---|---|---|---|
+| old (SQ counted) | 86 (46 with 2+) | 164 | - | - | - |
+| stale symbols dropped | 86 | 164 | 0 | 0 | 0 |
+FIX (bug exception, with tests): bot.stale_symbols drops any symbol whose last daily bar is more than 7 calendar days behind the newest one, before signals, breadth and peer ranking. No threshold or rule changed. Measured effect on past picks: none; the sector number shown for financial stocks was wrong, and the guard also covers future halted, acquired or renamed names.
+Champion: unchanged (the backtest already ends SQ at its last bar). No strategy variants tried; nothing added to challenger.py.
+NOTE FOR THE DAILY ROUND (not done here, it changes what the bot may trade): decide whether to replace SQ with XYZ in market.py. XYZ is not in the bars cache, so it is untested here; after a rename the fetch-bars job has to run, and check how far back Alpaca serves XYZ history.
+Next run: web idea (A).
+
+## 2026-12-06 (run 151) - the macro-announcement premium: CPI, jobs-report and FOMC days (web idea: Savor & Wilson). Script: lab_macroday.py (`followup()` = section D)
+Sources: https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Draft20111128p_edited.pdf (claim: 11.4 bp market excess return on announcement days vs 1.1 bp other days, 1958-2009) and https://www.bls.gov/bls/news-release/cpi.htm (CPI release dates). FOMC dates from lab_fomc.py (typed from memory); jobs-report dates also typed from memory. Not tested before (run 21b covered only the FOMC cycle on champion entries).
+Rules (A-C fixed before the first run): A = union of CPI, jobs and FOMC sessions (155 of 1,245 sessions 2021-25). Sleeve P: buy at the close of the session BEFORE an A day the highest 120d-beta stocks, sell at the A day's close, 10% x 12, 4/day, 0.05% slippage per side. 126 stocks, 2026 sealed, L12 = 2025.
+Daily returns, announcement / other sessions (bp, before costs): SPY +6.8 / +5.2 (t 0.14); equal-weight stocks +6.7 / +6.1; high-beta fifth +30.4 / +9.3 (t 0.93); low-beta fifth -8.5 / +4.0; high minus low +38.9 / +5.2 (t 1.58, higher on A days in all 5 years). FOMC high-beta fifth +77, CPI +47, jobs -14. The market-wide premium in the paper did NOT show up in 2021-25.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| P high beta, A days | 616 | 51.3 | 1.09 | 8.8 | 12.9 | 1.37 | 1.11/1.06 | 1.07/.93/1.57/.81/1.37 |
+| V1 SPY>200d only | 468 | 52.8 | 1.26 | 15.1 | 6.0 | 1.93 | 1.36/1.16 | 1.07/1.39/1.62/.81/1.93 |
+| V2 low beta | 620 | 45.2 | 0.60 | -14.8 | 15.5 | 0.42 | 0.77/0.37 | .69/.88/.71/.31/.42 |
+| V3 CPI only | 231 | 51.5 | 1.11 | 4.2 | 13.5 | 2.32 | 0.97/1.43 | .71/.76/2.22/.85/2.32 |
+| V3 jobs only | 230 | 46.1 | 0.79 | -9.1 | 12.3 | 0.51 | 0.88/0.65 | 1.00/.55/1.57/.86/.51 |
+| V3 FOMC only | 159 | 59.7 | 1.82 | 15.9 | 4.6 | 3.73 | 2.05/1.50 | 2.43/3.06/.97/.87/3.73 |
+| V4 P, 12 new per day | 1,009 | 52.5 | 1.17 | 27.4 | 17.1 | 1.32 | 1.18/1.15 | 1.24/.92/1.75/.97/1.32 |
+| P, zero slippage | 616 | 52.4 | 1.16 | 15.7 | 12.8 | 1.46 | 1.17/1.13 | 1.18/.96/1.67/.87/1.46 |
+| V5 SPY at 100% size, A days | 157 | 55.4 | 1.11 | 7.0 | 11.3 | 0.71 | 1.31/0.85 | 1.66/.88/2.33/1.04/.71 |
+| champion + P (shared 12 slots) | 780 | 57.1 | 1.38 | 49.1 | 12.9 | 1.63 | 1.31/1.50 | 1.68/.92/1.84/1.37/1.63 |
+Placebos for P: 300 x same number of random non-A days: PF beats 67%, return 70% (inside chance). 300 x random stocks on A days: PF beats 89%, return 99% (high beta matters, the day choice barely does).
+C. Champion signals (flat size; all 186 trades PF 3.44, ret 38.1): next session is A: 35 trades, PF 1.55; A within next 3 sessions: 83, PF 2.40, ret 13.2 (return beats only 5% of random thinnings); entry day is A: 27, PF 2.98; no A in next 3: 114, PF 4.54, ret 23.4 (PF beats 98%).
+D. Follow-up on top of the live tilt (added AFTER seeing C, not pre-registered):
+| Variant | PF | Ret % | DD % | avg size | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|
+| champion | 4.20 | 44.4 | 2.5 | 1.00 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| size 0.75 if A in next 3 else 1.25 (clip .5-1.5) | 4.31 | 42.9 | 1.8 | 0.96 | 4.79/4.06 | 8.05/.14/3.90/11.17/2.15 |
+| skip if A in next 3 (114 trades) | 4.84 | 24.8 | 1.4 | 1.00 | 4.46/5.16 | 9.72/.00/3.63/8.76/3.71 |
+Neighbours (next 1/2/4/5 sessions): PF 4.30-4.48, ret 42.3-48.9. One event type only: CPI 4.04/48.6, jobs 4.27/46.7, FOMC 4.40/50.4. Placebos: 20 shifted calendars: PF beats 20/20 but return only 3/20 (smaller average size); 1000 entry-day shuffles: PF 82.6%, return 38.7%. Flat average trade by year (A ahead / not): 2021 +1.89/+2.02, 2022 -.25/-2.14, 2023 -.60/+1.22, 2024 +2.52/+2.46, 2025 +.58/+.50: the whole split in C comes from 2023.
+Verdict: NOT A PROMOTION CANDIDATE, as sleeve or conditioner. The sleeve is a costly, low-PF stream that does not beat random days; the champion split is a one-year effect and the size version loses return. Idea CLOSED. The high-minus-low-beta spread on FOMC/CPI days is noted but is not tradeable here after costs. Nothing added to challenger.py; no live change.
+Limits: today's stock universe (survivorship), jobs/FOMC dates from memory, PPI not included, unscheduled FOMC moves excluded, 2025 shutdown dates are the actual (rescheduled) ones.
+Variants: 10 sleeve rows + 4 conditioners + 9 size/skip rows, after about 150 earlier runs; nothing selected.
+Next run: own idea (B).
+
+## 2026-12-06 (run 152, daily round) - signal shape: trigger confluence and "fresh vs repeat" signals (own idea). Script: lab_confluence.py
+Rules fixed before the first run (see the script docstring): k = how many of A/E/F fire; repeat = the stock fired one of them (raw trigger, other filters not applied) in the previous 2 sessions. Entries/exits 2021..2025, 2026 sealed, L12 = 2025. Cache through 12-02.
+| Variant | Trades | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| flat size, all | 186 | 3.44 | 38.1 | 2.5 | 1.90 | 2.70/4.02 | 4.11/.12/2.27/12.06/1.90 |
+| flat, fresh only | 167 | 3.91 | 37.4 | 2.5 | 2.79 | 2.53/5.44 | 4.11/.12/1.99/11.63/2.79 |
+| flat, repeat only | 62 | 1.72 | 5.1 | 3.7 | 0.51 | 2.04/1.54 | 5.67/-/1.41/12.90/0.51 |
+| only k>=2 (tilt) | 118 | 4.86 | 26.6 | 2.3 | 1.87 | 7.66/3.55 | 8.81/-/6.91/10.39/1.87 |
+| only fresh (tilt) | 167 | 4.99 | 43.5 | 2.0 | 3.09 | 4.15/5.62 | 7.63/.20/2.99/11.73/3.09 |
+| only repeat (tilt) | 62 | 1.44 | 3.4 | 4.7 | 0.33 | 2.36/1.09 | 9.33/-/1.58/17.20/0.33 |
+| size up if k>=2 | 186 | 4.39 | 43.1 | 2.0 | 2.08 | 4.99/4.09 | 8.01/.33/3.97/12.15/2.08 |
+| size up if k=1 | 186 | 3.71 | 39.1 | 3.0 | 1.78 | 3.77/3.68 | 6.11/.12/3.05/12.06/1.78 |
+| size up if fresh (avg size 1.06) | 186 | 4.33 | 50.2 | 2.1 | 2.20 | 4.38/4.31 | 7.09/.20/3.50/11.94/2.20 |
+| size up if repeat (avg size 0.79) | 186 | 3.67 | 32.4 | 3.0 | 1.63 | 4.29/3.41 | 6.83/.20/3.49/12.34/1.63 |
+Placebos: "only fresh" vs 1000 random thinnings (flat): PF beats 87%, return 100%; "only repeat": PF 1.5%, return 0.5%. "only k>=2": PF 81%, return 45%. Size up if fresh vs 1000 shuffled flags: PF 86%, return 100% (the shuffle keeps the count of up-sized trades, not which held positions block others). k>=2 size: PF 89%, return 75%. Lookback 1/3/5 gives the same result as 2: "repeat" is essentially "also fired yesterday".
+Verdict: NOT A PROMOTION CANDIDATE. Confluence: higher PF with 3 rules (n=36) but no return gain; closed. Fresh: lower drawdown, better 2025, but on 2021-23 both the filter (4.15 vs 4.81) and the size rule (4.38 vs 4.81) are WORSE than the champion, so choosing on the early years would not have picked it; most of the edge comes from 2025 repeats. WATCH: both fresh rows added to challenger.py for weekly tracking (built on live_like). Verified through challenger.run() on data cut at 2025-12-31; the weekly job will include 2026.
+Variants: 4 filters + 4 size rules + 6 lookback neighbours, after about 150 earlier runs.
+
+## 2026-12-06 (run 153) - Ehlers Fisher Transform and Aroon(25) as conditioners / size tilts of the champion (web idea). Script: lab_fisher.py
+Sources: https://c.mql5.com/forextsd/forum/68/ehlers._fisher_transform.pdf (formula only) and https://www.traders.com/Documentation/FEEDbk_docs/2022/02/TradersTips.html (indicator code; no usable backtest). Search also returned TradingView scripts with no verifiable results. Not tested before (Keltner/CCI/Williams %R were runs 46 and similar; no Fisher or Aroon).
+Rules (fixed before the first run): Fisher(10) on median price, 0.33/0.67 smoothing, clipped +-0.999; Aroon-up/down(25). Splits of the 186 champion signals: Fisher below/above median (-0.27); Aroon-down==100 vs <100; Aroon-up >=50 vs <50. Used as filters (live tilt) and as 1.25x/0.75x size rules (clip 0.5-1.5). Entries/exits through 2025, 2026 sealed, L12 = 2025.
+| Variant | Trades | Win % | PF | Ret % | DD % | L12 | PF 2021-23 / 24-25 | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 186 | 76.9 | 4.20 | 44.4 | 2.5 | 1.94 | 4.81/3.92 | 7.63/.20/3.95/12.19/1.94 |
+| only Fisher low half | 113 | 83.2 | 4.22 | 27.3 | 2.4 | 1.91 | 6.80/3.14 | 62.4/-/3.67/9.28/1.91 |
+| only Fisher high half | 102 | 71.6 | 3.20 | 17.4 | 2.4 | 1.36 | 1.83/4.38 | 2.63/.20/1.66/19.8/1.36 |
+| only Aroon-down<100 | 174 | 76.4 | 4.26 | 42.1 | 2.5 | 1.95 | 5.27/3.82 | 10.6/.20/3.95/11.1/1.95 |
+| only Aroon-down==100 | 19 | 73.7 | 2.43 | 2.0 | 1.0 | 0.78 | 1.24/2.80 | too few |
+| only Aroon-up>=50 | 160 | 74.4 | 3.66 | 34.6 | 2.8 | 1.65 | 4.74/3.21 | 8.87/.20/3.79/9.76/1.65 |
+| only Aroon-up<50 | 31 | 90.3 | 21.5 | 8.1 | 0.3 | none | 5.66/- | 4.53/-/10.8/-/- |
+| size up Fisher low | 186 | 76.9 | 4.19 | 42.2 | 3.0 | 1.93 | 5.35/3.71 | 8.75/.20/4.16/11.1/1.93 |
+| size up Aroon-up<50 | 186 | 76.9 | 4.34 | 36.3 | 1.8 | 2.10 | 4.40/4.31 | 6.79/.20/3.51/13.1/2.10 |
+Thinning placebos (flat size): Fisher low half PF beats 93.5%, return 91.0% (return still 27 vs 44, because it drops 73 trades); Aroon-up<50 PF 97%, return 85%. Size-flag shuffle placebos: Fisher low 66%/72%, Aroon-up<50 98%/97% (but 2021-23 PF 4.40 < champion 4.81, return 36.3 < 44.4), Aroon-up>=50 1.7%/2.5%.
+Reading: Fisher low half is close to the old "deeper oversold = better" finding and costs 40% of return. Aroon-up<50 (stock no longer near a 25d high, i.e. a deeper, older decline) looks great but is 31 trades, absent in 3 of 5 years, and lowers return; it restates earlier depth / age-of-decline results (runs 64, 70).
+Verdict: NOT A PROMOTION CANDIDATE. Fisher and Aroon CLOSED. Nothing added to challenger.py; no live change.
+Variants: 6 filters + 6 size rules, after about 152 earlier runs; none selected (best row fails 2021-23 and return).
+Next run: own idea (B).
+
+## 2026-12-06 (run 154) - web check, no new backtest (duplicate found)
+Sources searched: https://github.com/QuantCodeAutomata/asymmetric-reversals-20261127-104213-527114 (fetched; README only, no numbers, the rules are residual-return reversal and "asymmetric" positive-vs-negative shocks), https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7636019 and https://paperswithbacktest.com/strategies/short-term-abnormal-returns-following-sharp-one-day-price-changes (search hits, not opened), https://arxiv.org/pdf/2611.09286 (end-of-day reversal; needs intraday bars, not testable on daily).
+Result: the asymmetric idiosyncratic reversal idea was already covered (NBER w35840 entry in this log, plus residual-reversal runs 14 and 30, regression-z filter now live). One-day-shock reversal is covered by the dip-size / overreaction runs (lab_dipsize.py, lab_overreact.py). Grep of ~150 earlier entries found no untested angle among the hits; no variants tried, so no multiple-comparison cost this run.
+Verdict: nothing added to challenger.py; no live change. Remaining honest gap: ideas needing intraday bars or earnings dates cannot be tested here.
+Next run: own idea (B) - only if a genuinely new angle appears; otherwise another duplicate check is a valid outcome.
+
+## 2026-12-06 (run 155) - web check, no new backtest (duplicate found)
+Sources searched (search hits only, not opened): https://www.arxiv.org/pdf/2511.12490 (drift-regime cross-sectional factor; marketed Sharpe, unverified), https://arxiv.org/pdf/2205.11122 (Hurst exponent + Q-learning), https://doc.stocksharp.com/en/api-examples/0228_Hurst_Exponent_Reversion (Hurst reversion template), https://mysimon.rochester.edu/novy-marx/research/RRLP.pdf (residual reversal), https://alphaarchitect.com/daily-stock-returns/.
+Result: Hurst / persistence-style per-stock mean-reversion selectors are covered by run 52 (half-life and variance ratio, lab_halflife.py) and the autocorrelation run (lab_autocorr.py); residual reversal by runs 14, 30 and the live regression-z filter; sign-entropy is a monotone cousin of those and would be a near-duplicate. No variants tried, so no multiple-comparison cost this run.
+Verdict: nothing added to challenger.py; no live change.
+Next run: own idea (B) only with a genuinely new angle (candidates not yet touched: lower-shadow/wick shape of the signal day, R-squared of the 60d trend); otherwise another duplicate check is valid.
+
+## 2026-12-06 (run 141) - one-time 2026 check of run 140's pre-registered "rebalancing pressure" conditioner (own follow-up; run 140 was web). Script: lab_rebal26.py
+Source: none (follow-up of run 140; SSRN 5122748 idea, see run 140). Variants tried this run: 1 (rule frozen in run 140, no tuning). Data through 2026-12-02.
+Rule (frozen): "on" = 60/40 SPY/IEF threshold signal (bands 0..2.5%) < 0 at the signal day's close. Pass = same-day "on" beats "off" in average % per taken 2026 trade. 2026 champion (live-like, 10% x 12, 4/day): n 65, win 75.4%, PF 4.09, return 15.8%, DD 1.1%.
+| 2026 | on n / avg % / PF | off n / avg % / PF |
+|---|---|---|
+| same-day, taken trades | 16 / 2.72 / 4.64 | 49 / 2.12 / 3.90 |
+| same-day, ALL signals (flat size) | 22 / 1.49 / 2.44 | 72 / 2.08 / 4.11 |
+| previous close, taken trades | 6 / 2.06 / 3.57 | 59 / 2.29 / 4.15 |
+| previous close, ALL signals | 7 / 1.08 / 2.06 | 87 / 2.01 / 3.74 |
+Tilt x1.25 on / x0.75 off: PF 4.17 same-day vs champion 4.09 (previous close 4.05). State was "on" on 19.9% of 2026 signal days.
+Reading: the mechanical rule passes only on the 16 vs 49 taken trades (+0.6 pp per trade, noise-sized); on all signals it points the other way, the lagged (tradable) state is flat-to-negative, and the tilt changes PF by +0.08. Same pattern as 2021-25: the effect exists only in the signal day's own move, which the live bot cannot see 15 minutes before the close.
+Verdict: NOT A PROMOTION CANDIDATE. Idea closed (formally "pass", practically no evidence). Not added to challenger.py; no live change.
+Next run: web idea (A).
+
+## 2026-12-06 (run 142) - jump vs continuous variation (bipower variation) as conditioner of the live setup (web idea, search-seeded). Script: lab_jump.py
+Source (search hits only, not fetched, unverified): https://pmc.ncbi.nlm.nih.gov/articles/PMC5542663 , https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0022109013000513 . Idea: a drop driven by one jump day may revert differently than a gradual slide. Variants tried this run: 15 (3 features x 5 cuts) plus early/late splits; ~140 earlier runs, so discount any winner heavily. Data through 2026-12-02.
+Features at the signal close (20d window): RJ = max(0,(RV-BV)/RV) with BV = pi/2 * sum|r_t||r_t-1|; max-day share = largest single squared return / RV; today share = today's squared return / RV. Cuts = terciles of the live-setup signals (vol60>=1.75, zreg20<-1.5, breadth>=10%, 10% x 12, 4/day).
+| Variant | n | win % | PF | ret % | DD % | L12 n / PF | PF per year 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| LIVE reference | 243 | 78.2 | 4.29 | 63.3 | 2.5 | 73 / 4.95 | 4.11/.12/2.70/11.74/3.10/4.27 |
+| RJ20 skip high third | 172 | 78.5 | 4.63 | 46.0 | 2.2 | 54 / 4.60 | 3.18/0/2.94/12.59/6.69/3.80 |
+| RJ20 skip low third | 170 | 78.8 | 4.35 | 41.0 | 2.3 | 47 / 5.70 | 4.81/.26/2.82/13.16/3.06/4.91 |
+| max-day share skip high third | 175 | 80.6 | 5.10 | 49.2 | 2.1 | 56 / 5.53 | 4.88/0/2.77/21.45/4.31/4.92 |
+| max-day share skip low third | 165 | 77.0 | 3.28 | 31.6 | 2.2 | 48 / 3.93 | 3.78/.26/1.22/10.11/2.79/3.25 |
+| max-day share HIGH third only | 86 | 69.8 | 2.24 | 9.9 | 2.2 | 18 / 3.41 | 4.09/.26/1.58/5.69/.92/2.60 |
+| today share skip high third | 178 | 78.7 | 3.83 | 36.5 | 2.0 | 52 / 4.64 | 3.65/.12/2.59/7.30/3.77/3.65 |
+| today share skip low third | 161 | 79.5 | 4.62 | 43.5 | 2.0 | 45 / 5.30 | 5.41/-/2.27/27.57/2.51/5.02 |
+Early (2021-23) / late (2024-26): max-day share skip high PF 3.11 vs ref 2.99 early, 6.49 vs 5.01 late. RJ20 and today share are non-monotone (mid third best or flat): noise.
+Reading: only the max-day share (a few extreme days dominating the 20d variance) shows a monotone gradient: low third PF 5.26, mid 3.65, high 2.24, with stocks whose weakness is one big spike reverting worst. But skipping the high third lowers return (49.2 vs 63.3) because it cuts 68 trades; PF gain is mostly in 2024 (21.45), early-period gain is only +0.12 PF, and 2022 stays at 0. After ~155 variants on this setup, one monotone feature at PF +0.8 is within multiple-comparison noise.
+Verdict: NOT A PROMOTION CANDIDATE (fails on total return and on early years). Optional WATCH item: "skip signals whose largest day in the last 20 is the top-third share of 20d squared returns". Not added to challenger.py; no live change.
+Next run: own idea (B).
+
+## Lab round 2026-11-16: down-close streak size tilt on live vol60>=1.75% setup (lab_streaksize.py)
+Tilts: streak>=3 x1.25/else x1.0; x1.25/x0.75; x1.5/x1.0 (3 variants). Ref n=308, PF 2.83, ret 60.6%, Sharpe 2.28. Tilts: PF 2.84-2.85, Sharpe 2.27-2.28, L12 PF 3.34-3.35 (ref 3.37), year PFs essentially unchanged; return rises 70-92% only through added exposure (maxDD 4.3 -> 5.2-6.3). Early 2021-23 vs late 2024-26 identical picture. Verdict: no edge beyond leverage; not promoted, not added to challenger.py.
+
+## 2026-12-10 (run 189) - AGE OF THE SPY>200d GATE and hysteresis bands (own idea; no web source). Script: lab_gateage.py
+Not tested before: run 16 swapped in other gates, run 78 looked at the stock's own trend age. Relevant now: SPY got back above its 200d on 2026-12-01 after 8 sessions below (cache ends 12-02, ratio 1.006).
+Rules (primary fixed before the first run): age = consecutive sessions SPY has closed above its SMA200, 1 = first. PRIMARY: skip live signals with age <= 10. Also: skip age <= 3/5/20/40, control "only age <= 20", and 5 replacement gates (enter above +1% or +2%; bands +/-1%, +/-2%; enter above 0 and leave at -2%). 11 variants. Same simulator (10% x 12, 4/day), 2026 sealed until the one-time check. My gate flag matches the live gate on all 15839 raw signals.
+| Variant (2021-25) | Trades | Win % | PF | Ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| skip age <= 3 or <= 5 (removes nothing) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | same |
+| skip age <= 10 PRIMARY | 186 | 76.3 | 4.17 | 44.6 | 2.8 | 1.97 | 7.63/.20/3.85/12.19/1.97 |
+| skip age <= 20 | 181 | 76.2 | 4.12 | 43.5 | 2.8 | 1.97 | 7.63/.20/3.56/12.19/1.97 |
+| skip age <= 40 | 153 | 76.5 | 4.00 | 35.4 | 3.1 | 1.99 | 25.42/.20/.83/12.19/1.99 |
+| control: only age <= 20 | 8 | 87.5 | 42.35 | 1.3 | 0.0 | - | too few to read |
+| enter > +1% or > +2% (identical to champion) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | same |
+| band +/-1% or +/-2% | 197 | 77.2 | 3.87 | 45.3 | 2.5 | 2.02 | 7.63/.35/4.31/12.19/2.02 |
+| enter > 0, leave <= -2% | 202 | 76.2 | 3.71 | 44.6 | 2.5 | 2.02 | 7.63/.25/4.40/12.19/2.02 |
+By period (champion vs primary): 2021-23 PF 4.81 vs 4.76; 2024-25 PF 3.95 vs 3.91. Placebo: the primary beats only 18% of random same-size day removals on PF.
+ONE-TIME 2026 CHECK (frozen primary): champion 65 trades PF 4.09 ret 15.8; primary 63 trades PF 4.26 ret 16.0. The 5 fresh signals averaged -0.81%. Too few to act on.
+Reading: the question hardly arises. The other live filters (uptrend, breadth, vol, zreg) leave only 3 signals within 10 sessions of a re-cross in five years, so there is no whipsaw problem to fix. Bands that let the gate stay on below the 200d add 9-16 trades in 2022-23 with a weak average and lower PF.
+Verdict: REJECTED. No challenger row; live files untouched; nothing to change for the current re-cross. Idea CLOSED (do not retune ages or band widths).
+LOG REPAIR (same run): 76 entries that had been committed were missing from this file (among them runs 142-155 and most of 11-11 to 11-19), most likely overwritten by `git pull --rebase -X theirs`. They are restored verbatim in the "RESTORED ENTRIES (2)" section above. Future runs: before pushing, `git diff origin/main -- data/lab_log.md` should show only added lines.
+Next run: web.
