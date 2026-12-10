@@ -3912,3 +3912,26 @@ Diagnostics (not candidates): same skip rule with W = 10/15/20/30/40 gives PF 3.
 Reading: the first conditioner in a while that is about the strategy's own environment rather than "SPY is extended": when dips across the universe have recently paid little or lost (W20 <= 0.11%), live signals are weaker (PF 2.17 vs 7.21 middle and 4.20 high third). It holds in both halves for the skip rules on W20. But: (1) the removed trades are still profitable on average in 2021, 2024, 2025 and 2026 (+1.5%, +4.0%, +1.0%, +0.3%; only 2023 -0.7%), so a hard skip loses 12 points of return; (2) the buckets are not monotone and W60 does not clearly confirm; W10 is worse than the champion; (3) placebo p 0.024 times 6 rules is about 0.14 after a multiple-comparison discount, before counting 180 earlier runs; (4) the tilt adds only +0.19 PF / +5 return and is marginally lower in 2023 and 2026.
 Verdict: NOT a promotion candidate (skip loses return; tilt gain too small). No challenger row; live files untouched. WATCH: "W20 <= 0.11% = weaker signals"; do not retune window or threshold, re-check only with new data (about 6+ months). Test: tests/test_lab_dipthermo.py. 462 tests pass.
 Next run: web idea (A).
+
+## 2026-12-10 (run 182) - KAKUSHADZE "101 FORMULAIC ALPHAS" price-volume signals as a long sleeve and as a filter of the live setup (web idea; new family, not in the log before). Script: lab_alpha101.py
+Source (fetched, claims unverified): https://arxiv.org/pdf/1601.00991 (Kakushadze 2015: formulas used in production; average holding 0.6-6.4 days; sample 2010-2013; performance is GROSS of all costs; universe not specified).
+Rules (fixed before the first run): alphas #4, #6, #12 (price change divided by close so stocks compare), #33, #54, #101 with published signs, cross-sectional percentiles each day over single stocks. PRIMARY = mean of the six. Sleeve: SPY>200d, buy the best ranked at the close, 0.05%/side, hold 5, stop 4 ATR, 10% x 12, 4/day. Entries 2021-2025, 2026 sealed, data to 2026-12-02. Last 12m column = calendar 2025. 10 variants (7 sleeves, next-open entry, 2 filters) plus a 300-draw random-ranking placebo and diagnostics.
+| Variant | n | win % | PF | ret % | DD % | last 12m PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted, 2021-25) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| PRIMARY composite | 2386 | 50.8 | 1.07 | 29.6 | 44.0 | 1.23 | 1.18/.18/.99/1.35/1.23 |
+| alpha 4 alone | 2389 | 51.9 | 1.14 | 61.8 | 30.6 | 1.19 | 1.25/.26/1.24/1.22/1.19 |
+| alpha 6 alone | 2384 | 50.7 | 1.11 | 40.0 | 23.8 | 1.30 | 1.43/.30/1.16/.90/1.30 |
+| alpha 12 alone | 2381 | 50.8 | 1.09 | 46.9 | 44.5 | 1.09 | 1.29/.19/1.22/1.15/1.09 |
+| alpha 33 alone | 2388 | 51.8 | 1.14 | 86.1 | 38.1 | 1.28 | 1.28/.26/1.21/1.15/1.28 |
+| alpha 54 alone | 2389 | 52.7 | 1.18 | 84.0 | 21.6 | 1.23 | 1.52/.35/1.35/1.02/1.23 |
+| alpha 101 alone | 2392 | 51.9 | 1.09 | 37.4 | 28.0 | 0.98 | 1.29/.48/1.13/1.21/.98 |
+| composite, next-open entry | 2386 | 49.8 | 1.03 | 10.5 | 42.4 | 1.15 | 1.15/.24/.99/1.21/1.15 |
+| RANDOM ranking (median of 300) | - | - | 1.12 | 46.3 | - | - | - |
+| champion, skip low composite third | 145 | 74.5 | 3.75 | 32.5 | 2.6 | 1.82 | 5.53/.20/4.01/14.86/1.82 |
+| champion, skip high composite third | 136 | 76.5 | 2.65 | 20.6 | 3.4 | 1.24 | 6.20/.43/2.20/7.22/1.24 |
+| shared slots: champion first + composite | 2414 | 51.5 | 1.11 | 50.8 | 39.1 | 1.41 | 1.20/.19/1.11/1.19/1.41 |
+Selection-skill check (top 4 minus universe mean, 5-day close-to-close, before costs): composite +0.12% (t 0.69), single alphas -0.06% to +0.07% (|t| <= 0.52); none positive in all five years.
+Reading: no stock-picking skill in this universe. Random ranking does as well or better than the composite (81% of random draws reach its PF, 74% its return); the best single alpha (#54, PF 1.18) is below the placebo 95th percentile (1.21) even before discounting 7 tries. The returns shown are just long exposure in an uptrend, with 22-45% drawdown. As separate books it only adds drawdown (1.9 -> 48.0 on monthly sums; monthly correlation 0.21). Skipping either composite tercile of live signals is worse than the champion. Only 6 of the 101 alphas were tried (the ones needing no VWAP/industry data and little nesting); mining the other 95 on 126 names would be pure multiple-comparison risk.
+Verdict: REJECTED. No challenger row, live files untouched. Idea CLOSED (do not retry other formulaic alphas on this universe). Test: tests/test_lab_alpha101.py.
+Next run: own idea (B).
