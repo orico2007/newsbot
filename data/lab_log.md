@@ -3994,3 +3994,26 @@ Exits of all 302 signals (champion): 278 close > prior high, 23 time, 1 stop. V1
 Reading: inside a 7-day hold the 4 ATR stop almost never triggers, so how it triggers cannot be measured and does not matter. It is disaster insurance, not part of the edge. 2021-25 on today's survivor universe has few collapses, so this is NOT evidence that the stop can be removed. What limits the tail in practice is position size (a -20% trade at 10-15% size costs 2-3% of equity).
 Verdict: NOT a promotion candidate; keep the resting stop. No challenger row; live files untouched. Idea CLOSED. Test: tests/test_lab_stopbasis.py.
 Next run: web idea (A).
+
+## 2026-12-10 (run 186) - RECENCY OF THE 52-WEEK HIGH: how long ago the high was made, not how far below it (web idea; new, not in the log before). Script: lab_recency.py
+Source (summary page fetched, full paper paywalled, claim unverified): https://ideas.repec.org/a/eee/jbfina/v37y2013i10p3773-3782.html (Bhootra & Hur, J. Banking & Finance 2013: recent 52-week highs beat old ones by about 0.70%/month). The page does not define the measure, so the definition below is mine.
+Rules (fixed before the first run): days = sessions since the highest CLOSE of the last 252. (a) skip live signals in the oldest or most recent third (cuts from 2021-23: <= 6 and > 29 sessions), (b) rank same-day signals by recent or old high instead of weakest peers, (c) monthly sleeve: top quintile of single stocks by recency, month-end close to next month-end close, 4 ATR stop, SPY>200d. 9 variants (2 filters, 1 tilt on the early pick, 2 rankers, 4 sleeves) plus 4 sleeve controls. Pick on 2021-23, confirm 2024-25. 2026 sealed (dropped). 10% x 12, 4/day (sleeves alone 10% x 10); data through 2026-12-02. Last 12m = calendar 2025.
+| Variant | n | win % | PF | ret % | DD % | last 12m PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted, 2021-25) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 |
+| skip old high | 145 | 73.8 | 3.56 | 31.9 | 4.6 | 1.56 | 3.78 | 3.48 | 9.06/.20/1.74/16.55/1.56 |
+| skip recent high = EARLY PICK | 142 | 78.2 | 3.53 | 27.3 | 2.4 | 1.52 | 4.65 | 2.85 | 7.26/.43/3.73/7.50/1.52 |
+| TILT on early pick | 189 | 76.7 | 4.07 | 44.9 | 3.0 | 1.93 | 4.77 | 3.73 | 6.98/.25/3.99/10.91/1.93 |
+| rank by recent high | 190 | 75.8 | 3.97 | 43.7 | 3.1 | 1.87 | 4.47 | 3.74 | 7.63/.20/3.48/11.83/1.87 |
+| rank by old high | 189 | 75.7 | 4.19 | 46.4 | 2.5 | 2.02 | 4.66 | 3.96 | 7.63/.20/3.81/12.21/2.02 |
+| sleeve recent high | 410 | 51.5 | 1.31 | 36.5 | 14.1 | 0.98 | - | - | 1.71/.80/1.05/2.01/.98 |
+| sleeve recent high among 12-1m winners | 410 | 50.7 | 1.26 | 33.5 | 19.6 | 1.17 | - | - | 1.48/.56/.99/1.85/1.17 |
+| sleeve recency net of distance below high | 410 | 43.4 | 0.74 | -42.8 | 58.9 | 0.87 | - | - | .85/.17/.99/.72/.87 |
+| sleeve recent high, no SPY gate | 530 | 50.4 | 1.28 | 45.1 | 16.4 | 0.84 | - | - | 1.71/1.04/1.31/2.01/.84 |
+| control: sleeve OLD high | 410 | 46.3 | 0.98 | -5.3 | 39.4 | 1.53 | - | - | 1.40/.03/.89/1.24/1.53 |
+| champion + recent-high sleeve (shared slots) | 320 | 64.1 | 1.58 | 34.3 | 9.7 | 1.14 | 1.25 | 1.88 | 2.67/1.44/.82/3.19/1.14 |
+Sleeve excess over the equal-weight universe, %/month (t): recent high +0.34 (1.04), early +0.88 (1.92), late -0.18 (-0.39); among winners +0.20 (0.54); net of distance -0.47 (-1.04); old high +0.05 (0.13); controls nearest-to-high +0.16 (0.60), plain 12-1m momentum -0.09 (-0.18). Monthly correlation with the champion 0.06-0.34.
+Placebo for the early pick filter: 64% of random day samples reach its PF.
+Reading: the paper's effect shows up weakly in 2021-23 and reverses in 2024-25. Once distance below the high is removed, recency is negative, so whatever it had was the 52-week-high proximity already tested (runs 1, 24). As a filter of the live setup both directions lose PF and return, and the buckets are not monotone (recent 3.54, middle 2.56, old 9.36 on only 51 trades). Rankers barely change anything. Adding a sleeve to the champion lowers PF, return and 2025.
+Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune windows or cuts). Test: tests/test_lab_recency.py. 481 tests pass.
+Next run: own idea (B).
