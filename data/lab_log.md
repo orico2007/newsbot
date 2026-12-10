@@ -3977,3 +3977,20 @@ Placebo for the early pick filter: 46% of random day samples reach its PF.
 Reading: as a filter or ranker CRO does nothing; the early pick's 2021-23 PF 11.0 falls to 2.7 in 2024-25, a textbook lucky cut. The CRO21 sleeve has the sign the papers predict (top beats bottom by about 1%/month) but is not significant, is the best of 5 sleeves, and mostly disappears once the 1-month return is removed (though plain 1-month losers do not earn here either). Adding a sleeve to the champion raises total return only by using idle cash: PF falls from 4.2 to 1.5-1.9 and drawdown roughly doubles or more.
 Verdict: NOT a promotion candidate. No challenger row; live files untouched. Idea CLOSED (do not retune windows or cuts). Test: tests/test_lab_cro.py. 475 tests pass.
 Next run: own idea (B).
+
+## 2026-12-10 (run 185) - STOP MECHANICS: what triggers the stop, not how far it is (own idea; no web source). Script: lab_stopbasis.py
+Difference from earlier runs: those varied stop distance, structural stops and profit locks; every one used a resting stop hit by any intraday print.
+Rules (fixed before the first run, V1 primary): live-like signals; only the stop changes. V1 sell only if the daily CLOSE is <= entry - 4 ATR; V2 close stop 3 ATR + resting 6 ATR; V3 close 4 + resting 6; V4 as V1 but fill next open; V5 resting 4 ATR active from day 2; V6 no stop (control). 6 variants. 2026 sealed (dropped). 10% x 12, 4/day, live size tilt; data through 2026-12-02. Last 12m = calendar 2025.
+| Variant | n | win % | PF | ret % | DD % | last 12m PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 | flat $100k marked daily ret / DD |
+|---|---|---|---|---|---|---|---|---|---|---|
+| champion: resting 4 ATR | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 | 37.6 / 2.9 |
+| V1 close-only 4 ATR (primary) | 189 | 76.7 | 4.40 | 46.1 | 2.0 | 2.18 | 4.81 | 4.20 | 7.63/.20/3.95/12.19/2.18 | 38.1 / 2.9 |
+| V2 close 3 + resting 6 | 189 | 76.7 | 4.04 | 44.6 | 2.8 | 1.92 | 4.60 | 3.78 | 6.66/.20/3.95/12.19/1.92 | 36.8 / 3.0 |
+| V3 close 4 + resting 6 | 189 | 76.7 | 4.40 | 46.1 | 2.0 | 2.18 | 4.81 | 4.20 | same as V1 | 38.1 / 2.9 |
+| V4 close-only 4, next open | 189 | 76.7 | 4.40 | 46.1 | 2.0 | 2.18 | 4.81 | 4.20 | same as V1 | 38.1 / 2.9 |
+| V5 resting 4 from day 2 | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | same as champion | 37.6 / 2.9 |
+| V6 no stop (control) | 189 | 76.7 | 4.40 | 46.1 | 2.0 | 2.18 | 4.81 | 4.20 | same as V1 | 38.1 / 2.9 |
+Exits of all 302 signals (champion): 278 close > prior high, 23 time, 1 stop. V1/V3/V4/V6 differ from the champion in exactly that one 2025 trade (-20.5% with the stop, -16.3% without), so their "gain" is one observation. V2's 3 ATR close stop changes 3 trades (1 better, 2 worse). Worst five champion trades: -20.5, -11.9, -9.0, -8.5, -8.2%.
+Reading: inside a 7-day hold the 4 ATR stop almost never triggers, so how it triggers cannot be measured and does not matter. It is disaster insurance, not part of the edge. 2021-25 on today's survivor universe has few collapses, so this is NOT evidence that the stop can be removed. What limits the tail in practice is position size (a -20% trade at 10-15% size costs 2-3% of equity).
+Verdict: NOT a promotion candidate; keep the resting stop. No challenger row; live files untouched. Idea CLOSED. Test: tests/test_lab_stopbasis.py.
+Next run: web idea (A).
