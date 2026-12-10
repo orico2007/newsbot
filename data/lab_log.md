@@ -3956,3 +3956,24 @@ Next run: web idea (A).
 
 ## 2026-12-10 (daily round, not a numbered run) - walk-forward check of run 177. Script: lab_uowf.py
 The 55.956 cut used 2024-26 signals. Cut from 2021-23 only: PF 5.24 / ret 63.5; expanding past-signal cut: 5.16 / 67.1; SPY trailing-252d tercile: 4.19 / 68.0; champion 4.17 / 68.0. No causal version beats the champion on return. 55.956 row is now reference only in challenger.py; the expanding-cut row is tracked.
+
+## 2026-12-10 (run 184) - CHRONOLOGICAL RETURN ORDERING (web idea; new, not in the log before). Script: lab_cro.py
+Sources: https://www.sciencedirect.com/science/article/abs/pii/S0378426621000224 (Mohrschladt, JBF 2021; abstract only), https://econpapers.repec.org/RePEc:eee:jbfina:v:125:y:2021:i:c:s0378426621000224 , https://www.evidenceinvestor.com/post/the-impact-of-recency-bias-on-equity-markets (summary of Cakici & Zaremba). Unverified claims: high CRO earns more, stronger after crashes and in high volatility.
+Rules (fixed before the first run): CRO_n = correlation, over the last n daily returns up to the signal close, between the return and how many days ago it happened (high = old days good, recent days weak). n = 21, 63, 252. (a) skip the low or high third of live signals (cuts from 2021-23), (b) rank same-day signals by high CRO instead of weakest peers, (c) monthly sleeve: top quintile of single stocks, month-end close to next month-end close, 4 ATR stop, SPY>200d gate. 15 variants (6 filters, 1 tilt on the early pick, 3 rankers, 5 sleeves incl. no-gate and CRO21 stripped of the 1-month return) plus 4 controls. 2026 sealed (dropped). 10% x 12, 4/day (sleeves alone 10% x 10); data through 2026-12-02. Last 12m = calendar 2025.
+| Variant | n | win % | PF | ret % | DD % | last 12m PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted, 2021-25) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 |
+| skip low CRO21 = EARLY PICK | 129 | 79.8 | 3.96 | 31.5 | 5.1 | 1.36 | 11.03 | 2.71 | 32.46/-/6.44/9.43/1.36 |
+| TILT on early pick | 189 | 76.7 | 4.18 | 45.3 | 3.1 | 1.97 | 5.06 | 3.79 | 8.79/.33/3.89/11.81/1.97 |
+| rank by CRO252 (best ranker) | 188 | 75.5 | 4.17 | 46.0 | 2.5 | 2.02 | 4.66 | 3.93 | 7.63/.20/3.78/11.59/2.02 |
+| sleeve top CRO21 | 410 | 52.7 | 1.33 | 44.6 | 18.2 | 1.48 | - | - | 1.66/.46/1.20/1.52/1.48 |
+| sleeve top CRO63 | 410 | 49.0 | 1.09 | 11.1 | 28.7 | 1.30 | - | - | .83/.08/1.45/1.37/1.30 |
+| sleeve top CRO252 | 409 | 49.9 | 1.25 | 36.0 | 21.1 | 1.34 | - | - | 1.29/.20/1.98/1.41/1.34 |
+| sleeve CRO21 without 1m return | 410 | 51.2 | 1.15 | 20.1 | 19.1 | 1.29 | - | - | 1.89/.71/.84/1.24/1.29 |
+| control: sleeve BOTTOM CRO21 | 410 | 49.5 | 1.00 | -2.2 | 27.1 | 1.07 | - | - | .67/.15/1.38/1.33/1.07 |
+| champion + sleeve CRO252 (shared slots) | 336 | 65.2 | 1.94 | 71.5 | 6.7 | 1.91 | 1.89 | 1.97 | 2.85/.37/2.68/2.03/1.91 |
+Sleeve excess over the equal-weight universe, %/month (t): CRO21 +0.62 (1.65), early +0.40 (0.84), late +0.83 (1.42); CRO63 -0.01; CRO252 +0.15 (0.41); CRO21 without 1m return +0.12 (0.36); bottom CRO21 -0.44 (-1.12). Plain 1-month losers (control) -0.34 (-0.77). Monthly correlation of the sleeves with the champion 0.15-0.29.
+Placebo for the early pick filter: 46% of random day samples reach its PF.
+Reading: as a filter or ranker CRO does nothing; the early pick's 2021-23 PF 11.0 falls to 2.7 in 2024-25, a textbook lucky cut. The CRO21 sleeve has the sign the papers predict (top beats bottom by about 1%/month) but is not significant, is the best of 5 sleeves, and mostly disappears once the 1-month return is removed (though plain 1-month losers do not earn here either). Adding a sleeve to the champion raises total return only by using idle cash: PF falls from 4.2 to 1.5-1.9 and drawdown roughly doubles or more.
+Verdict: NOT a promotion candidate. No challenger row; live files untouched. Idea CLOSED (do not retune windows or cuts). Test: tests/test_lab_cro.py. 475 tests pass.
+Next run: own idea (B).
