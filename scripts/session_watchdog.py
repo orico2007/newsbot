@@ -5,7 +5,7 @@ This runs in the background of the (near-continuous) crypto job: every few minut
 market is open or opens soon and, if no stock job is queued or running, dispatches one (stock_only=true).
 It places no orders and never prints keys."""
 import argparse, json, logging, os, subprocess, time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 import requests
 
 log = logging.getLogger("watchdog")
@@ -25,6 +25,21 @@ def stock_job_active(api):
                 if job["name"] == "trade" and job["status"] != "completed": return True
     return False
 
+def crypto_chain_dead(api, now, quiet_hours=2):
+    """True if no 'crypto' job (which runs this watchdog) is waiting or running and none started in the last quiet_hours.
+    The quiet period stops a restart loop when the crypto job itself keeps crashing."""
+    for status in ("in_progress", "queued", "pending", "waiting"):
+        for run in api(f"actions/workflows/trade.yml/runs?status={status}&per_page=20").get("workflow_runs", []):
+            for job in api(f"actions/runs/{run['id']}/jobs").get("jobs", []):
+                if job["name"] == "crypto" and job["status"] != "completed": return False
+    cutoff = now - timedelta(hours=quiet_hours)
+    t = lambda x: datetime.fromisoformat(x.replace("Z", "+00:00"))
+    for run in api("actions/workflows/trade.yml/runs?per_page=50").get("workflow_runs", []):     # newest first
+        if t(run["created_at"]) < cutoff: break
+        for job in api(f"actions/runs/{run['id']}/jobs").get("jobs", []):
+            if job["name"] == "crypto" and job.get("conclusion") != "skipped": return False
+    return True
+
 def tick(get_clock, api, dispatch):
     if not market_near(get_clock()): return "idle"
     if stock_job_active(api): return "running"
@@ -36,6 +51,7 @@ def _gh(*args):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--minutes", type=float, default=345); ap.add_argument("--every", type=float, default=10)
+    ap.add_argument("--revive-crypto", action="store_true", help="one check: restart the crypto chain if it is dead, then exit")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     repo = os.environ["GITHUB_REPOSITORY"]
@@ -44,8 +60,14 @@ def main():
                                                          "APCA-API-SECRET-KEY": os.environ["ALPACA_SECRET_KEY"]})
         r.raise_for_status(); return r.json()
     api = lambda path: json.loads(_gh(f"repos/{repo}/{path}"))
-    dispatch = lambda: _gh("-X", "POST", f"repos/{repo}/actions/workflows/trade.yml/dispatches", "-f", "ref=main",
-                           "-f", "inputs[stock_only]=true")
+    start = lambda stock_only: _gh("-X", "POST", f"repos/{repo}/actions/workflows/trade.yml/dispatches", "-f", "ref=main",
+                                   "-f", f"inputs[stock_only]={stock_only}")
+    if args.revive_crypto:
+        dead = crypto_chain_dead(api, datetime.now(timezone.utc))
+        if dead: start("false")
+        log.info("crypto chain: %s", "restarted" if dead else "alive or started recently")
+        return
+    dispatch = lambda: start("true")
     end = time.monotonic() + args.minutes * 60
     while time.monotonic() < end:
         try: log.info("watchdog: %s", tick(clock, api, dispatch))

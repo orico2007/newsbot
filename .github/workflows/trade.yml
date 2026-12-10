@@ -51,6 +51,11 @@ jobs:
       - run: npm install -g @anthropic-ai/claude-code
       - run: pip install -r requirements.txt
       - run: python -m pytest -q --ignore-glob="tests/test_lab_*"
+      - name: Restart the crypto/watchdog chain if it died
+        continue-on-error: true          # never blocks trading
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/session_watchdog.py --revive-crypto
       - name: Trading session (paper)
         run: python bot.py --session
       - name: Save journal and state

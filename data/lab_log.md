@@ -3953,3 +3953,6 @@ Placebo for the early pick (1000 draws of whole entry days, same signal count): 
 Reading: no clear edge. Hard skips all lose 9-17 points of return. The p50 buckets are not monotone (low 4.0, middle 5.92, high 2.02). The tilt improves PF, return, drawdown and 2025 but is worse in 2023 and 2024, so it misses the year bar, and it is the best of 7 tries. p50 correlates 0.60 with SPY's distance above its 20d average on signal days, so this is partly the "market already extended" family of runs 177-178. "SPY>200d AND p200>0.5" changes only 2 of 189 trades (noise); replacing the SPY gate with p200 adds trades mainly at lower quality in 2021-23. The live SPY>200d gate stays.
 Verdict: NOT a promotion candidate. No challenger row; live files untouched. Idea CLOSED (do not retune the cuts). Test: tests/test_lab_participation.py. 467 tests pass.
 Next run: web idea (A).
+
+## 2026-12-10 (daily round, not a numbered run) - walk-forward check of run 177. Script: lab_uowf.py
+The 55.956 cut used 2024-26 signals. Cut from 2021-23 only: PF 5.24 / ret 63.5; expanding past-signal cut: 5.16 / 67.1; SPY trailing-252d tercile: 4.19 / 68.0; champion 4.17 / 68.0. No causal version beats the champion on return. 55.956 row is now reference only in challenger.py; the expanding-cut row is tracked.

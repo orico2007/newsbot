@@ -120,7 +120,8 @@ def live_like(AS, ctx, tilt=True, **change):
 
 CHAMPION = "CHAMPION (live): A+E+F, SPY>200d, breadth>=10%, weakest-peer rank, vol60>=1.75%, zreg20<-1.5, size tilt, hold 7, stop 4 ATR, 10% x 12, no pre-filter cooldown"
 # rows whose trade list gets an advantage the live bot cannot have; never promotion candidates
-REFERENCE_ONLY = {"lab run44: vol60>=1.75% setup, 20d regression-residual z < -1.5": "pre-filter cooldown that live lacks, run 97"}
+REFERENCE_ONLY = {"lab run44: vol60>=1.75% setup, 20d regression-residual z < -1.5": "pre-filter cooldown that live lacks, run 97",
+                  "lab run177: live setup, skip signals when SPY Ultimate Oscillator > 55.956": "cut was set using the test years, see the walk-forward row"}
 
 VARIANTS = [   # name, rules, portfolio kwargs
     (CHAMPION, ruleset(), DEF_PORT, "live_like"),
@@ -186,6 +187,8 @@ VARIANTS = [   # name, rules, portfolio kwargs
     ("lab run152: live setup, size 1.25x if fresh signal else 0.75x, clipped with the live tilt (PF size-weighted)", ruleset(), DEF_PORT, "fresh_tilt"),
     # lab run 177: skip signals when SPY Ultimate Oscillator(7/14/28) is in its top third (>55.956); see data/lab_log.md
     ("lab run177: live setup, skip signals when SPY Ultimate Oscillator > 55.956", ruleset(), DEF_PORT, "spy_uo_skip"),
+    # same rule with a walk-forward cut (top third of earlier signals only); this is the row that can count toward promotion
+    ("lab run177 walk-forward: skip when SPY Ultimate Oscillator is in the top third of earlier signals", ruleset(), DEF_PORT, "spy_uo_wf"),
 ]
 
 def vol60(A, i):
@@ -215,6 +218,9 @@ def run():
         elif len(v) > 3 and v[3] == "spy_uo_skip":
             import lab_uofi
             T0 = lab_uofi.variant(AS, ctx)
+        elif len(v) > 3 and v[3] == "spy_uo_wf":
+            import lab_uowf
+            T0 = lab_uowf.variant(AS, ctx)
         elif len(v) > 3 and v[3] in ("fresh_only", "fresh_tilt"):
             import lab_confluence
             T0 = lab_confluence.variant(AS, ctx, v[3])
