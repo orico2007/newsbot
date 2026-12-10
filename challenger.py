@@ -189,6 +189,8 @@ VARIANTS = [   # name, rules, portfolio kwargs
     ("lab run177: live setup, skip signals when SPY Ultimate Oscillator > 55.956", ruleset(), DEF_PORT, "spy_uo_skip"),
     # same rule with a walk-forward cut (top third of earlier signals only); this is the row that can count toward promotion
     ("lab run177 walk-forward: skip when SPY Ultimate Oscillator is in the top third of earlier signals", ruleset(), DEF_PORT, "spy_uo_wf"),
+    # lab run 187: age of the market washout (consecutive sessions with >=10% of the universe at RSI2<10); see data/lab_log.md
+    ("lab run187: live setup, size 1.25x from the 2nd washout session else 0.75x, clipped with the live tilt (PF size-weighted)", ruleset(), DEF_PORT, "washage_tilt"),
 ]
 
 def vol60(A, i):
@@ -221,6 +223,9 @@ def run():
         elif len(v) > 3 and v[3] == "spy_uo_wf":
             import lab_uowf
             T0 = lab_uowf.variant(AS, ctx)
+        elif len(v) > 3 and v[3] == "washage_tilt":
+            import lab_washage2
+            T0 = lab_washage2.variant(AS, ctx)
         elif len(v) > 3 and v[3] in ("fresh_only", "fresh_tilt"):
             import lab_confluence
             T0 = lab_confluence.variant(AS, ctx, v[3])

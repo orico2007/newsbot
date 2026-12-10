@@ -4017,3 +4017,43 @@ Placebo for the early pick filter: 64% of random day samples reach its PF.
 Reading: the paper's effect shows up weakly in 2021-23 and reverses in 2024-25. Once distance below the high is removed, recency is negative, so whatever it had was the 52-week-high proximity already tested (runs 1, 24). As a filter of the live setup both directions lose PF and return, and the buckets are not monotone (recent 3.54, middle 2.56, old 9.36 on only 51 trades). Rankers barely change anything. Adding a sleeve to the champion lowers PF, return and 2025.
 Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune windows or cuts). Test: tests/test_lab_recency.py. 481 tests pass.
 Next run: own idea (B).
+
+## 2026-12-10 (run 187) - AGE OF THE MARKET WASHOUT: first day of a selloff vs later days (own idea; no web source). Scripts: lab_washage.py, lab_washage2.py
+Not tested before: run 32 looked at breadth deepening vs easing, run 152 at the age of the STOCK's own trigger. None asked how many sessions the market-wide washout has been running.
+Rules (primary fixed before the first run): washout day = at least 10% of the cached universe has RSI2<10 (the live breadth filter). age = consecutive washout sessions ending on the signal day (1 = first). PRIMARY: size 1.25x if age>=2 else 0.75x, multiplied into the live tilt and clipped 0.5-1.5x. Also tried: 7 skip filters (age 1; age>=2 as the opposite control; age>=3; high/low count of washout days in the prior 10; short/long calm stretch before the episode) and the tilt on the early pick. 9 portfolio variants. Same simulator (10% x 12, 4/day). Chosen/judged on 2021-23 and 2024-25; 2026 sealed until the one-time check below. Data through 2026-12-02.
+| Variant (2021-25) | Trades | Win % | PF | Ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| PRIMARY tilt (age>=2 up) | 189 | 76.7 | 4.74 | 50.7 | 1.9 | 2.62 | 8.88/.25/3.36/12.29/2.62 |
+| skip age 1 | 158 | 80.4 | 6.52 | 45.0 | 1.7 | 4.55 | 15.9/.43/3.73/11.66/4.55 |
+| skip age>=2 (opposite) | 50 | 68.0 | 1.33 | 2.1 | 4.1 | 0.44 | 2.47/0/80.2/10.29/.44 |
+| skip age>=3 | 79 | 73.4 | 1.86 | 6.5 | 4.2 | 0.48 | 3.35/0/26.7/20.45/.48 |
+| skip high 10-day washout count | 130 | 80.0 | 3.85 | 25.7 | 2.4 | 1.72 | 4.17/.20/6.94/12.75/1.72 |
+| skip low 10-day washout count | 123 | 77.2 | 3.67 | 30.8 | 3.0 | 1.83 | 100/-/2.10/11.05/1.83 |
+| skip short calm before | 93 | 80.6 | 3.98 | 20.8 | 2.4 | 1.13 | -/.20/9.41/13.41/1.13 |
+| skip long calm before | 107 | 73.8 | 4.53 | 25.3 | 1.9 | 2.78 | 6.46/-/4.39/10.34/2.78 |
+The 2021-23 PF pick ("skip short calm") FAILED confirmation (2024-25 PF 3.23 vs 3.95; its tilt 3.86 vs 4.22 over 2021-25), so the calm/count features are rejected. Only age survives, and it was the pre-set primary.
+
+Primary by period: 2021-23 PF 4.57 vs 4.81, ret 15.6 vs 14.8 (a wash); 2024-25 PF 4.84 vs 3.95, ret 30.4 vs 26.6, DD 1.8 vs 2.5.
+
+ONE-TIME 2026 CHECK (rule frozen, run after the above; not used to choose anything):
+| 2026 | Trades | Win % | PF | Ret % | DD % |
+|---|---|---|---|---|---|
+| champion | 65 | 75.4 | 4.09 | 15.8 | 1.1 |
+| primary tilt | 65 | 75.4 | 4.66 | 16.7 | 0.9 |
+| skip age 1 | 50 | 84.0 | 7.70 | 13.7 | 0.5 |
+2026 signals, flat size: age 1 n=30 (17 days) avg +0.77%, win 56.7; age 2+ n=64 (35 days) avg +2.48%, win 84.4.
+
+challenger.py run on all data (2021 to date): champion 253 trades, PF 4.17, ret 68.0, DD 2.5, last-12m PF 4.52; tilt 253, PF 4.70, ret 75.4, DD 1.9, last-12m PF 5.21; years 8.88/.25/3.36/12.29/2.62/4.60 vs 7.63/.20/3.95/12.19/2.02/4.05 (only 2023 worse). (challengers.md itself left for the weekly job.)
+
+Robustness (2021-25, diagnostics only):
+- Day-shuffled flags, 1000 draws: tilt PF p=.001, return p=.03, Sharpe p=.03; skip-age-1 PF p=.007. In 2021-23 alone NOT significant (p .14-.44).
+- Removing the 1-3 worst age-1 days from both lists shrinks the tilt's PF edge from +0.52 to +0.14..+0.35 (worst: 2025-07-29, one trade, -20.5%). The tilt stays ahead, but a good part of the headline is a few bad first days.
+- Episode dated with a 5/8/12/15% threshold: tilt PF 4.23 / 4.27 / 4.73 / 4.70 vs 4.22. Never worse, but the loose thresholds add almost nothing.
+- By year (flat avg, age 1 vs 2+): 2021 0.58/2.33, 2023 1.51/0.58 (wrong way), 2024 1.39/2.78, 2025 -1.25/1.34.
+- Wider pool (no vol60, no zreg): age 1 PF 1.20 (2021-23) and 1.35 (2024-25). It is clearly the weak bucket only in 2024-25; in 2021-23 ages 2+ were no better on average (age 2 PF 0.66, age 4+ 1.01).
+- The tilt raises average size by 10.7%, so the extra return is mostly extra exposure (75.4/1.107 = 68, equal to the champion). The gain that is not leverage is the better PF, Sharpe and drawdown.
+
+PROMOTION CANDIDATE (size rule, moderate confidence): meets the bar (PF, return, last 12 months, 4 of 5 non-2022 years) on a pre-set rule and repeats on 2026. Caveats: the evidence before 2024 is weak, 2023 goes the other way, about 9 variants this run after 186 earlier runs, survivor-picked universe, about 34 age-1 entry days in 2021-25. Added to challenger.py as "lab run187".
+Note for the daily round (no live change made here): to apply it live, compute yesterday's breadth the same way as today's (share of the universe with RSI2<10 on bars without today's bar). age>=2 means yesterday was also >=10%. Multiply the existing tilt by 1.25 or 0.75 and keep the 0.5-1.5 clip. Yesterday's bars are complete, so the partial-bar problem of run 93 barely touches this flag. A size-neutral form (about 1.13x / 0.68x) would avoid adding exposure (not backtested).
+Next run: web.
