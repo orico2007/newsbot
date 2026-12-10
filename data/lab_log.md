@@ -3935,3 +3935,21 @@ Selection-skill check (top 4 minus universe mean, 5-day close-to-close, before c
 Reading: no stock-picking skill in this universe. Random ranking does as well or better than the composite (81% of random draws reach its PF, 74% its return); the best single alpha (#54, PF 1.18) is below the placebo 95th percentile (1.21) even before discounting 7 tries. The returns shown are just long exposure in an uptrend, with 22-45% drawdown. As separate books it only adds drawdown (1.9 -> 48.0 on monthly sums; monthly correlation 0.21). Skipping either composite tercile of live signals is worse than the champion. Only 6 of the 101 alphas were tried (the ones needing no VWAP/industry data and little nesting); mining the other 95 on 126 names would be pure multiple-comparison risk.
 Verdict: REJECTED. No challenger row, live files untouched. Idea CLOSED (do not retry other formulaic alphas on this universe). Test: tests/test_lab_alpha101.py.
 Next run: own idea (B).
+
+## 2026-12-10 (run 183) - PARTICIPATION BREADTH: share of stocks above their own SMA50 / SMA200 as filter, size tilt and market gate of the live setup (own idea; no web source). Script: lab_participation.py
+Difference from earlier breadth runs: those used short-term washouts (RSI2<10, 5d lows) and McClellan advances/declines, not the level of medium/long-term participation.
+Rules (fixed before the first run): p50 / p200 = share of single stocks closing above their own SMA50 / SMA200 on the signal day. Skip the low or high third (cuts from 2021-23: p50 0.484 / 0.616, p200 0.619 / 0.712), or require p200 > 0.5 on top of SPY>200d, or use p200 > 0.5 instead of SPY>200d. Pick on 2021-23 PF, confirm 2024-25. 2026 sealed (dropped). 6 variants plus one tilt on the pick. 10% x 12, 4/day; data through 2026-12-02. Last 12m column = calendar 2025.
+| Variant | n | win % | PF | ret % | DD % | last 12m PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted, 2021-25) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 |
+| skip low p50 | 140 | 81.4 | 4.55 | 31.3 | 2.4 | 2.11 | 4.67 | 4.52 | 4.26/.20/8.62/17.42/2.11 |
+| skip high p50 = EARLY PICK | 129 | 76.7 | 4.78 | 36.2 | 2.4 | 2.98 | 5.40 | 4.43 | 102.7/-/2.55/9.46/2.98 |
+| skip low p200 | 135 | 77.8 | 4.27 | 28.7 | 3.6 | 1.62 | 4.57 | 4.17 | 5.65/.20/4.54/15.18/1.62 |
+| skip high p200 | 121 | 74.4 | 3.43 | 28.8 | 2.5 | 2.01 | 4.42 | 3.04 | 133.9/-/2.86/9.79/2.01 |
+| SPY>200d AND p200>0.5 | 187 | 77.0 | 4.56 | 46.4 | 2.4 | 2.36 | 4.76 | 4.46 | 7.63/.20/3.85/12.19/2.36 |
+| p200>0.5 INSTEAD of SPY>200d | 203 | 75.9 | 3.88 | 44.7 | 2.4 | 2.36 | 3.16 | 4.46 | 7.63/.34/3.94/12.19/2.36 |
+| TILT on early pick (0.75x when p50 > 0.616 else 1.25x, clipped with live tilt) | 189 | 76.7 | 4.59 | 48.7 | 1.9 | 2.51 | 4.96 | 4.41 | 9.75/.33/3.48/11.56/2.51 |
+Placebo for the early pick (1000 draws of whole entry days, same signal count): 20% of draws reach its PF (median null 3.81), 4% reach its return.
+Reading: no clear edge. Hard skips all lose 9-17 points of return. The p50 buckets are not monotone (low 4.0, middle 5.92, high 2.02). The tilt improves PF, return, drawdown and 2025 but is worse in 2023 and 2024, so it misses the year bar, and it is the best of 7 tries. p50 correlates 0.60 with SPY's distance above its 20d average on signal days, so this is partly the "market already extended" family of runs 177-178. "SPY>200d AND p200>0.5" changes only 2 of 189 trades (noise); replacing the SPY gate with p200 adds trades mainly at lower quality in 2021-23. The live SPY>200d gate stays.
+Verdict: NOT a promotion candidate. No challenger row; live files untouched. Idea CLOSED (do not retune the cuts). Test: tests/test_lab_participation.py. 467 tests pass.
+Next run: web idea (A).
