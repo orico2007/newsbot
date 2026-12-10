@@ -18,3 +18,6 @@ closed,symbol,strategy,pattern,side,entry,exit,pnl_pct,R,held_days,entry_slip_pc
 2026-12-07T20:47:10.361998+00:00,V,swing,donchian55_W,long,423.6,433.81,2.41,0.21,21,-0.006,stop/target/other
 2026-12-07T20:47:10.776240+00:00,AMZN,swing,breakout_retest,long,260.26,254.65,-2.156,-0.42,21,-0.031,stop/target/other
 2026-12-09T20:13:02.544312+00:00,NVDA,day,ema9_pullback_5m,short,131.2282,131.6977,-0.357,-1.02,0,0.024,stop/target/other
+2026-12-10T20:20:18.650981+00:00,NVDA,day,ema9_pullback_5m,short,126.3378,126.6317,-0.232,-0.97,0,0.002,stop/target/other
+2026-12-10T20:46:33.592761+00:00,COST,swing,higher_low_breakout,long,1098.3,1062.75,-3.237,-0.29,21,1.033,time stop 21d
+2026-12-10T20:46:33.651505+00:00,WMT,swing,fib_pullback,long,127.34,124.7829,-2.008,-0.26,21,1.297,time stop 21d

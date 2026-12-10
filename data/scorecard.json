@@ -1,14 +1,14 @@
 {
  "stats": {
   "ALL": {
-   "n": 19,
-   "win_rate": 26.3,
-   "avg_pnl_pct": -2.64,
+   "n": 22,
+   "win_rate": 22.7,
+   "avg_pnl_pct": -2.529,
    "avg_win": 3.37,
-   "avg_loss": -4.79,
-   "profit_factor": 0.25,
-   "avg_R": -0.4,
-   "avg_slippage_pct": 0.056
+   "avg_loss": -4.26,
+   "profit_factor": 0.23,
+   "avg_R": -0.41,
+   "avg_slippage_pct": 0.176
   },
   "strategy": {
    "crypto": {
@@ -22,24 +22,24 @@
     "avg_slippage_pct": null
    },
    "swing": {
-    "n": 11,
-    "win_rate": 27.3,
-    "avg_pnl_pct": -2.601,
+    "n": 13,
+    "win_rate": 23.1,
+    "avg_pnl_pct": -2.604,
     "avg_win": 4.5,
-    "avg_loss": -5.26,
-    "profit_factor": 0.32,
-    "avg_R": -0.37,
-    "avg_slippage_pct": 0.062
+    "avg_loss": -4.73,
+    "profit_factor": 0.28,
+    "avg_R": -0.36,
+    "avg_slippage_pct": 0.232
    },
    "day": {
-    "n": 4,
-    "win_rate": 25.0,
-    "avg_pnl_pct": -0.416,
+    "n": 5,
+    "win_rate": 20.0,
+    "avg_pnl_pct": -0.379,
     "avg_win": 0.44,
-    "avg_loss": -0.7,
-    "profit_factor": 0.21,
-    "avg_R": -0.2,
-    "avg_slippage_pct": 0.038
+    "avg_loss": -0.58,
+    "profit_factor": 0.19,
+    "avg_R": -0.35,
+    "avg_slippage_pct": 0.031
    }
   },
   "pattern": {
@@ -94,14 +94,14 @@
     "avg_slippage_pct": -0.023
    },
    "ema9_pullback_5m": {
-    "n": 3,
-    "win_rate": 33.3,
-    "avg_pnl_pct": -0.103,
+    "n": 4,
+    "win_rate": 25.0,
+    "avg_pnl_pct": -0.136,
     "avg_win": 0.44,
-    "avg_loss": -0.38,
-    "profit_factor": 0.59,
-    "avg_R": -0.14,
-    "avg_slippage_pct": 0.012
+    "avg_loss": -0.33,
+    "profit_factor": 0.45,
+    "avg_R": -0.35,
+    "avg_slippage_pct": 0.01
    },
    "trend_pullback_W": {
     "n": 1,
@@ -124,24 +124,24 @@
     "avg_slippage_pct": 0.0
    },
    "fib_pullback": {
-    "n": 1,
+    "n": 2,
     "win_rate": 0.0,
-    "avg_pnl_pct": -7.955,
+    "avg_pnl_pct": -4.982,
     "avg_win": 0,
-    "avg_loss": -7.96,
+    "avg_loss": -4.98,
     "profit_factor": 0.0,
-    "avg_R": -1.01,
-    "avg_slippage_pct": 0.041
+    "avg_R": -0.64,
+    "avg_slippage_pct": 0.669
    },
    "higher_low_breakout": {
-    "n": 1,
+    "n": 2,
     "win_rate": 0.0,
-    "avg_pnl_pct": -2.8,
+    "avg_pnl_pct": -3.018,
     "avg_win": 0,
-    "avg_loss": -2.8,
+    "avg_loss": -3.02,
     "profit_factor": 0.0,
-    "avg_R": -0.58,
-    "avg_slippage_pct": 0.01
+    "avg_R": -0.43,
+    "avg_slippage_pct": 0.521
    },
    "vwap_reclaim_15m": {
     "n": 1,
