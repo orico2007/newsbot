@@ -4057,3 +4057,30 @@ Robustness (2021-25, diagnostics only):
 PROMOTION CANDIDATE (size rule, moderate confidence): meets the bar (PF, return, last 12 months, 4 of 5 non-2022 years) on a pre-set rule and repeats on 2026. Caveats: the evidence before 2024 is weak, 2023 goes the other way, about 9 variants this run after 186 earlier runs, survivor-picked universe, about 34 age-1 entry days in 2021-25. Added to challenger.py as "lab run187".
 Note for the daily round (no live change made here): to apply it live, compute yesterday's breadth the same way as today's (share of the universe with RSI2<10 on bars without today's bar). age>=2 means yesterday was also >=10%. Multiply the existing tilt by 1.25 or 0.75 and keep the 0.5-1.5 clip. Yesterday's bars are complete, so the partial-bar problem of run 93 barely touches this flag. A size-neutral form (about 1.13x / 0.68x) would avoid adding exposure (not backtested).
 Next run: web.
+
+## 2026-12-10 (run 188) - FIRM-LEVEL LEVERAGE EFFECT: correlation of a stock's returns with changes in its own volatility (web idea; new, not in the log before). Script: lab_leverage.py
+Source (fetched, unverified): https://www.bauer.uh.edu/hdoshi/docs/DJS_LeverageEffect_2026.pdf (claim: 1996-2023, stocks with the most NEGATIVE correlation earn more next month; the variance-rise part rho_up carries it, about 48 bp/month value-weighted long-short).
+Rules (primary fixed before the first run): daily variance proxy = ln(high/low)^2 (the paper uses 5-minute realized variance, so this is NOT a replication). rho_up = sum(r x)/sqrt(sum r^2 sum x^2), r = daily log return, x = max(0, change in the proxy), 21 days ending on the decision day. PRIMARY sleeve: month-end, lowest quintile of single stocks, next month-end exit, 4 ATR stop, SPY>200d, 10% x 10. On the live setup: skip high / skip low tercile (cuts from 2021-23; 21d and 63d), a tilt on the early pick, two same-day rankers. Same simulator (10% x 12, 4/day). 2026 sealed (dropped) throughout; data to 2026-12-02. Last 12m = calendar 2025. About 22 variants/controls this run: discount any winner.
+| Variant (2021-25) | n | win % | PF | ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| r21 skip high | 158 | 77.8 | 3.89 | 39.3 | 3.2 | 1.82 | 10.03/.36/2.87/15.96/1.82 |
+| r21 skip low | 103 | 74.8 | 4.06 | 18.6 | 1.9 | 1.66 | 9.29/.43/4.65/5.80/1.66 |
+| r63 skip high | 142 | 76.1 | 4.43 | 37.0 | 3.1 | 2.15 | 8.64/.36/1.80/19.24/2.15 |
+| r63 skip low = EARLY PICK | 112 | 75.9 | 2.74 | 16.4 | 2.7 | 0.84 | 8.67/.43/4.85/4.79/.84 |
+| TILT on early pick | 189 | 76.7 | 3.63 | 39.3 | 3.0 | 1.68 | 6.84/.25/3.73/10.63/1.68 |
+| rank low rho_up first | 189 | 76.7 | 3.54 | 41.6 | 4.4 | 1.57 | 7.63/.20/3.09/13.00/1.57 |
+| rank high rho_up first | 191 | 75.9 | 4.28 | 46.7 | 2.5 | 2.02 | 7.63/.20/4.52/11.53/2.02 |
+| sleeve low rho_up 21d (PRIMARY) | 410 | 48.8 | 0.93 | -10.3 | 27.4 | 1.23 | .61/.25/.99/1.21/1.23 |
+| sleeve low rho_all 21d | 410 | 48.5 | 1.12 | 14.1 | 23.7 | 1.28 | 1.00/.21/1.22/1.37/1.28 |
+| sleeve low rho_up 63d | 410 | 46.1 | 0.93 | -9.8 | 21.4 | 1.19 | .82/.44/.89/1.06/1.19 |
+| champion + PRIMARY sleeve (shared slots) | 341 | 62.5 | 1.65 | 45.2 | 7.6 | 1.60 | 1.46/.47/1.33/2.89/1.60 |
+| control: sleeve HIGH rho_up 21d (opposite of the paper) | 410 | 54.1 | 1.36 | 45.7 | 16.5 | 1.69 | 1.28/.43/1.26/1.77/1.69 |
+| champion + HIGH rho_up sleeve | 311 | 68.2 | 2.59 | 81.5 | 3.6 | 2.89 | 2.51/2.04/1.76/3.51/2.89 |
+| control: plain 1-month winners sleeve | 409 | 57.2 | 1.59 | 112.3 | 19.5 | 2.21 | 1.86/.34/1.40/1.88/2.21 |
+Early/late PF: champion 4.81/3.95; early pick 5.67/1.43 (failed confirmation; placebo: 91% of random day samples reach its PF). Sleeve drawdowns count realized exits only.
+Sleeve excess over the equal-weight universe, %/month (t, 2021-25): PRIMARY -0.23 (-0.75), negative in both halves; HIGH rho_up +0.86 (2.78). The HIGH side net of the stock's 21d return: +t 0.68 only, -0.1 without its best 3 months; net of vol60 (t 2.29) or 12-1m momentum (t 2.81) it stays. 53% of its picks are also top-quintile 1-month winners.
+Findings: the paper's sign does not appear here; the primary sleeve lags the universe and the live-setup uses are flat to worse. The reversed sleeve looked good against random picks (PF beats 98% of 1000 draws) but it was a control chosen after seeing the data, and it is mostly a diluted form of 1-month momentum, which run 92 (C2) already tested and did not promote. Its monthly correlation with the champion is 0.26; adding it raises return but cuts PF from 4.22 to 2.59, so it fails the PF bar.
+Data note: the cache has one bad print, ticker T 2021-06-11 with low = 0. No champion trade touches it, but any other T position held that day in a backtest would be stopped falsely, and T's ATR is inflated for some weeks after. lab_leverage skips windows containing it; the shared loader was not changed.
+Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune windows, estimators or the sign). 2026 was not looked at.
+Next run: own idea (B).
