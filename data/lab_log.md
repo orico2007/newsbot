@@ -5455,3 +5455,26 @@ Reading: buying relative strength in a washout earns what any uptrend stock earn
 Verdict: REJECTED. No challenger row; live trading files untouched. Idea CLOSED (do not retune rankers or holds). Test: tests/test_lab_leaders.py.
 REPORT BUG FIXED (same run): data/review.md of 2026-12-06 says the reviewer's shell calls returned "fabricated" system-like text and that the sandbox "looked compromised". review.py runs the CLI with all tools disabled (`--tools ""`), and the files it feeds in (scorecard, backtest, last reports) show no injected text on a keyword search, so the most likely cause is that the model invented the tool calls and their output; the workflow itself was not inspected. The prompt now says there are no tools and includes rules.yaml, so the review can name real keys. Test added in tests/test_review.py. Next Sunday's review is the check.
 Next run: web.
+
+## 2026-12-11 (run 194) - HIDDEN MARKOV MODEL MARKET REGIMES (web idea; new, not in the log before). Script: lab_hmm.py
+Sources (fetched, claims unverified): https://quantpedia.com/does-more-history-help-a-market-regime-hmm-and-the-trouble-with-out-of-sample-evaluation/ (4-state weekly Gaussian HMM; its own finding: cuts drawdown but does not time the market). Also read for duplicates, nothing new tested: https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ , https://alphaarchitect.com/daily-stock-returns/ , https://econpapers.repec.org/RePEc:nbr:nberwo:35840 .
+Rules (primary fixed before the first run): daily features = log 21d SPY volatility, log 21d/63d volatility, SPY drawdown from its trailing (<=252d) high, defensive (XLP XLU XLV) minus cyclical (XLY XLI XLB XLF) 63d return. Diagonal-covariance Gaussian HMM written in numpy, refit each month on all EARLIER days (at least 250), filtered probabilities only. "Stress" = highest-volatility state with probability > 0.5. PRIMARY: 2 states, skip champion signals in stress. Also 3 and 4 states, two 1.25x/0.75x tilts, two gate swaps, one cheap twin (rv21 above its expanding median): 8 variants plus 3 controls, discount any winner. Same simulator (10% x 12, 4/day). 2026 sealed and not looked at (primary failed); data to 2026-12-02. Last 12m = calendar 2025.
+DIFFERENCES from the source: daily not weekly, no credit spread (no HYG/LQD in the cache), about 6 years of data instead of decades. First scored day 2021-11-01; signals before it are kept unchanged. Share of days in stress (2 states): 2021 (43 days) 53%, 2022 100%, 2023 36%, 2024 5%, 2025 22%.
+| Variant (2021-25) | Trades | Win % | PF | Ret % | DD % | 2025 PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 |
+| skip stress, 2 states PRIMARY | 168 | 77.4 | 4.34 | 40.3 | 2.4 | 2.36 | 4.05 | 4.46 | 4.79/-/3.62/12.19/2.36 |
+| control: ONLY stress, 2 states | 21 | 71.4 | 3.39 | 3.6 | 0.9 | 0.00 | - | - | -/.20/6.28/-/0 |
+| skip stress, 3 states | 179 | 76.5 | 3.99 | 40.4 | 2.8 | 1.97 | 4.23 | 3.89 | 4.79/-/3.95/12.12/1.97 |
+| skip stress, 4 states | 183 | 77.0 | 4.20 | 43.8 | 2.8 | 1.97 | 4.91 | 3.91 | 6.78/-/3.95/12.19/1.97 |
+| tilt bigger when calm | 189 | 76.7 | 4.04 | 48.6 | 3.0 | 2.05 | 4.22 | 3.97 | 7.02/.20/3.34/12.28/2.05 |
+| tilt bigger in stress | 189 | 76.7 | 4.11 | 36.0 | 2.1 | 1.93 | 4.64 | 3.82 | 7.70/.20/3.70/11.87/1.93 |
+| twin: skip high rv21 (no HMM) | 165 | 78.2 | 4.37 | 37.3 | 2.4 | 2.11 | 4.17 | 4.49 | 4.79/-/3.85/14.29/2.11 |
+| gate: HMM calm instead of SPY>200d | 168 | 77.4 | 4.34 | 40.3 | 2.4 | 2.36 | 4.05 | 4.46 | same as PRIMARY |
+| gate: SPY>200d OR HMM calm | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | same as champion |
+Placebo (random whole days removed, same size): the primary beats 75% of draws on PF and 44% on return; the null median PF is 4.08.
+Overlap with the live gate: of 64 scored signals that SPY>200d blocks, the 2-state HMM calls 0 calm, so it cannot add trades; it only removes some the gate already allows.
+SPY long only when calm vs a constant-exposure twin (Sharpe): 2021-11 to 2025: 0.82 vs 0.63 (drawdown 11.0 vs 15.3). But 2023-25 alone: 1.02 vs 1.38 (return 35.8 vs 59.4). The whole edge is sitting out 2022, which matches the source's "de-risks, does not time".
+Reading: the primary removes 21 trades that were still profitable (PF 3.39), so return falls and 2023 is worse. Its small PF gain is no bigger than a plain volatility cut gives, and is within random thinning. The champion's existing filters already cover what the regime model sees.
+Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED on this history (do not retune states or features; a fair test needs several bear markets). Test: tests/test_lab_hmm.py.
+Next run: own idea (B).
