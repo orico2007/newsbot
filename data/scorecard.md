@@ -2,14 +2,14 @@
 
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
-| ALL | 22 | 22.7 | -2.529 | 3.37 / -4.26 | 0.23 | -0.41 | 0.176 |
+| ALL | 23 | 21.7 | -2.84 | 3.37 / -4.57 | 0.21 | -0.44 | 0.167 |
 
 ## By strategy
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
 | crypto | 4 | 25.0 | -4.974 | 2.92 / -7.61 | 0.13 | -0.66 | None |
 | day | 5 | 20.0 | -0.379 | 0.44 / -0.58 | 0.19 | -0.35 | 0.031 |
-| swing | 13 | 23.1 | -2.604 | 4.5 / -4.73 | 0.28 | -0.36 | 0.232 |
+| swing | 14 | 21.4 | -3.109 | 4.5 / -5.18 | 0.24 | -0.41 | 0.216 |
 
 ## By pattern / signal
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
@@ -26,6 +26,7 @@
 | fib_pullback | 2 | 0.0 | -4.982 | 0 / -4.98 | 0.0 | -0.64 | 0.669 |
 | spring_reversal | 1 | 0.0 | -6.675 | 0 / -6.67 | 0.0 | -1.04 | None |
 | trend_pullback_W | 1 | 0.0 | -8.015 | 0 / -8.02 | 0.0 | -1.0 | 0.014 |
+| adx_pullback_W | 1 | 0.0 | -9.68 | 0 / -9.68 | 0.0 | -1.11 | 0.006 |
 | news | 2 | 0.0 | -9.796 | 0 / -9.8 | 0.0 | -1.06 | 0.624 |
 
 Auto-disabled (n>=15, avg P&L <= -0.5%): none

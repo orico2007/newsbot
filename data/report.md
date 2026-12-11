@@ -1,29 +1,27 @@
-# Daily report 2026-12-10
+# Daily report 2026-12-11
 
-- Equity: $99,290.89  |  Day P&L: **-130.79 (-0.13%)**
-- Entries: 1  |  Exits: 3  |  Trailing-stop raises: 0  |  Blocked ideas: 2  |  Errors: 0
+- Equity: $99,203.47  |  Day P&L: **-76.95 (-0.08%)**
+- Entries: 1  |  Exits: 1  |  Trailing-stop raises: 0  |  Blocked ideas: 4  |  Errors: 0
 
 ## Market
-Regime: **bear**. Leading: XLP (9.01), XBI (7.56), XLC (7.5). Lagging: XLF (0.4), XLK (-6.68), SMH (-12.95)
+Regime: **bear**. Leading: ITA (9.76), XLC (9.5), XLP (8.31). Lagging: XLE (-3.27), XLK (-6.13), SMH (-10.69)
 
 ## Open positions
 | Symbol | Side | Qty | Unrealized P&L |
 |---|---|---|---|
-| DIS | long | 17 | +29.22 |
-| LLY | long | 1 | -40.07 |
-| MA | long | 2 | -20.92 |
-| XOM | long | 8 | -72.08 |
+| COST | long | 1 | -5.29 |
+| DIS | long | 17 | +8.99 |
+| LLY | long | 1 | -35.11 |
+| MA | long | 2 | -28.06 |
 
 ## Entries
 | Time (UTC) | Symbol | Strategy | Side | Why |
 |---|---|---|---|---|
-| 19:41 | NVDA | day | short | DAY ema9_pullback_5m: pullback to EMA20 in 5m uptrend sell qty=23 stop=126.64 tp=125.44 conf=63.0 x1.01 bear marke |
+| 20:45 | COST | swing | long | SWING cum_rsi2: cumRSI2 7 buy qty=1 stop=1019.57 tp=1077.36 conf=60.9 x0.5 bear market |
 
 ## Exits
-- 20:20 NVDA (day): stop/target/other -0.23%
-- 20:45 COST (swing): time stop 21d
-- 20:45 WMT (swing): time stop 21d
+- 14:33 XOM (swing): stop/target/other -9.68%
 
 ## Why ideas were blocked
-- 1x shorts disabled
-- 1x price 0.853 < 5
+- 3x not shortable / hard to borrow
+- 1x not listed on Alpaca (unknown asset)

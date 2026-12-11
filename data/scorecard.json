@@ -1,14 +1,14 @@
 {
  "stats": {
   "ALL": {
-   "n": 22,
-   "win_rate": 22.7,
-   "avg_pnl_pct": -2.529,
+   "n": 23,
+   "win_rate": 21.7,
+   "avg_pnl_pct": -2.84,
    "avg_win": 3.37,
-   "avg_loss": -4.26,
-   "profit_factor": 0.23,
-   "avg_R": -0.41,
-   "avg_slippage_pct": 0.176
+   "avg_loss": -4.57,
+   "profit_factor": 0.21,
+   "avg_R": -0.44,
+   "avg_slippage_pct": 0.167
   },
   "strategy": {
    "crypto": {
@@ -22,14 +22,14 @@
     "avg_slippage_pct": null
    },
    "swing": {
-    "n": 13,
-    "win_rate": 23.1,
-    "avg_pnl_pct": -2.604,
+    "n": 14,
+    "win_rate": 21.4,
+    "avg_pnl_pct": -3.109,
     "avg_win": 4.5,
-    "avg_loss": -4.73,
-    "profit_factor": 0.28,
-    "avg_R": -0.36,
-    "avg_slippage_pct": 0.232
+    "avg_loss": -5.18,
+    "profit_factor": 0.24,
+    "avg_R": -0.41,
+    "avg_slippage_pct": 0.216
    },
    "day": {
     "n": 5,
@@ -172,6 +172,16 @@
     "profit_factor": 0.0,
     "avg_R": -0.42,
     "avg_slippage_pct": -0.031
+   },
+   "adx_pullback_W": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_pnl_pct": -9.68,
+    "avg_win": 0,
+    "avg_loss": -9.68,
+    "profit_factor": 0.0,
+    "avg_R": -1.11,
+    "avg_slippage_pct": 0.006
    }
   }
  },
