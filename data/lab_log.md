@@ -5478,3 +5478,24 @@ SPY long only when calm vs a constant-exposure twin (Sharpe): 2021-11 to 2025: 0
 Reading: the primary removes 21 trades that were still profitable (PF 3.39), so return falls and 2023 is worse. Its small PF gain is no bigger than a plain volatility cut gives, and is within random thinning. The champion's existing filters already cover what the regime model sees.
 Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED on this history (do not retune states or features; a fair test needs several bear markets). Test: tests/test_lab_hmm.py.
 Next run: own idea (B).
+
+## 2026-12-11 (run 195) - CONFIRMATION ENTRY: wait for the bounce to start before buying (own idea; no web source). Script: lab_confirm.py
+Not tested before: run 22 tried next-open and limit-below entries, run 110 late fills, scale-in added only on a LOWER close. Nothing waited for strength.
+Rules (primary fixed before the first run): same live signal; buy at the close of the first later session with an up close, within 3 sessions, else no trade. Live exits (close > prior high, 7 sessions, 4 ATR stop) counted from the real entry. Size multiplier stays the signal day's. Also: window 1 and 5, close above the signal close, green candle, up close still <= prior high, half now + half on confirmation; controls: next close with no condition, first DOWN close within 3. 7 variants + 2 controls. Same simulator (10% x 12, 4/day). 2026 sealed and not looked at (primary failed); data to 2026-12-02. Last 12m = calendar 2025. "Per signal" = summed trade pnl / all 302 champion signals. A first print let delayed entries from late-2025 signals fall in 2026 (a few 2026 yearly PFs were shown); fixed, tested and rerun; nothing was chosen from it.
+| Variant (2021-25) | Trades | Win % | PF | Ret % | DD % | 2025 PF | 21-23 PF | 24-25 PF | Per signal % | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| champion (buy at signal close) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 1.54 | 7.63/.20/3.95/12.19/2.02 |
+| first up close <= 3 PRIMARY | 187 | 74.3 | 2.22 | 21.8 | 7.0 | 0.75 | 3.32 | 1.87 | 0.49 | 9.14/.64/1.97/6.47/.75 |
+| up close, next day only | 158 | 75.3 | 2.13 | 17.7 | 7.2 | 0.74 | 3.60 | 1.74 | 0.61 | 7.24/0/2.37/5.41/.74 |
+| first up close <= 5 | 191 | 74.3 | 2.15 | 21.0 | 7.1 | 0.65 | 3.21 | 1.79 | 0.45 | 9.48/.64/1.91/6.55/.65 |
+| first close above signal close <= 3 | 178 | 75.8 | 2.30 | 21.1 | 7.0 | 0.81 | 4.06 | 1.86 | 0.61 | 7.97/0/2.65/5.86/.81 |
+| first green candle <= 3 | 190 | 74.2 | 1.88 | 15.6 | 6.9 | 0.65 | 2.83 | 1.60 | 0.50 | 4.99/.64/1.77/4.07/.65 |
+| up close still <= prior high | 140 | 73.6 | 2.06 | 16.3 | 7.5 | 0.57 | 3.43 | 1.69 | 0.46 | 6.21/16.41/2.14/7.02/.57 |
+| half now + half on confirmation | 185 | 74.1 | 2.99 | 29.2 | 4.7 | 1.26 | 4.57 | 2.50 | 1.01 | 8.53/.16/3.19/6.35/1.26 |
+| control: next close, no condition | 208 | 76.9 | 3.00 | 29.6 | 5.0 | 1.04 | 5.30 | 2.27 | 1.06 | 9.89/37.72/3.36/5.88/1.04 |
+| control: first DOWN close <= 3 | 170 | 77.1 | 2.86 | 25.3 | 2.4 | 1.48 | 2.52 | 2.86 | 0.82 | 4.90/-/1.54/6.50/1.48 |
+Untilted: champion PF 3.46 / ret 38.9, primary 1.94 / 17.9. Placebo (500 draws, random signals entered a random 1-3 sessions late, same count): primary beats 73% on PF, 57% on return, so the up-close condition is not distinguishable from just being late.
+Diagnostic (uses the future, not tradable): champion trades whose next session closed up averaged +2.63% (win 88%), the others -0.04% (win 62%). The first session after the signal carries much of the profit, and waiting to see it means paying that move away.
+Reading: every confirmation rule is worse than the champion on PF, return, drawdown, 2025, both halves and 2023-25 each year. Only 2021 and 2022 (few trades) look better. Halving does not rescue it. The control agrees with run 110: one session late already costs about a third of the return.
+Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retry other bounce triggers). Note for the daily round, nothing to change: keep buying at the signal-day close; do not add a confirmation step. Test: tests/test_lab_confirm.py.
+Next run: web.
