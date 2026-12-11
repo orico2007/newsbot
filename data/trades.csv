@@ -21,3 +21,4 @@ closed,symbol,strategy,pattern,side,entry,exit,pnl_pct,R,held_days,entry_slip_pc
 2026-12-10T20:20:18.650981+00:00,NVDA,day,ema9_pullback_5m,short,126.3378,126.6317,-0.232,-0.97,0,0.002,stop/target/other
 2026-12-10T20:46:33.592761+00:00,COST,swing,higher_low_breakout,long,1098.3,1062.75,-3.237,-0.29,21,1.033,time stop 21d
 2026-12-10T20:46:33.651505+00:00,WMT,swing,fib_pullback,long,127.34,124.7829,-2.008,-0.26,21,1.297,time stop 21d
+2026-12-11T14:33:28.679012+00:00,XOM,swing,adx_pullback_W,long,170.14,153.67,-9.68,-1.11,21,0.006,stop/target/other
