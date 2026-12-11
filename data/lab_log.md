@@ -5499,3 +5499,7 @@ Diagnostic (uses the future, not tradable): champion trades whose next session c
 Reading: every confirmation rule is worse than the champion on PF, return, drawdown, 2025, both halves and 2023-25 each year. Only 2021 and 2022 (few trades) look better. Halving does not rescue it. The control agrees with run 110: one session late already costs about a third of the return.
 Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retry other bounce triggers). Note for the daily round, nothing to change: keep buying at the signal-day close; do not add a confirmation step. Test: tests/test_lab_confirm.py.
 Next run: web.
+
+## 2026-12-11 (run 196) - web check, no new backtest (duplicate found)
+Searched for new short-term reversal anomalies. Results were plain cross-sectional loser/winner reversal (https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion: no filters, intraday-weighted, results paywalled), plus pages already read in earlier runs (https://alphaarchitect.com/daily-stock-returns/ , https://www.nber.org/papers/w35840 , https://quantpedia.com/strategies/short-term-reversal-in-stocks). All covered by runs 34, 39, 50, 190 and the champion's own rules. Nothing new to test; live files untouched.
+Next run: own idea (B).
