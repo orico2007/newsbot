@@ -5430,3 +5430,28 @@ Reading: no usable signal here. The monthly spread has the paper's sign before t
 Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED on this history (a real test needs 5+ years before the first signal). Test: tests/test_lab_prospect.py.
 DATA NOTE: 7 of 145 cached symbols (SPY, CMCSA, CSCO, DIS, MDLZ, PSX, SO) hold one stray old bar before the real history (SPY: 2018-11-01, then nothing until 2020-07-27). Any lookback that reaches index 0 silently spans the gap. Champion windows are at most about 200 sessions from signals at index 205+, so they are not affected; long-lookback research should start at 2020-07 (lab_prospect.py does).
 Next run: own idea (B).
+
+## 2026-12-11 (run 193) - WASHOUT LEADERS: on market selloff days, buy the stocks that held up BEST (own idea; no web source). Script: lab_leaders.py
+Not tested before: breadth washout was only used to time the champion's dip buys; momentum sleeves were calendar-based (runs 25, 71, 164). This is a different family: momentum entries triggered by a market washout.
+Rules (primary fixed before the first run): signal day = >=10% of the universe at RSI2<10 and SPY above its 200d (the live breadth rule and gate). Among stocks with close > SMA50 > SMA200, take the 4 with the highest 5-day return minus SPY's; buy at the close, hold 20 sessions, stop 4 ATR, no other exit. Also: rankers 10-day relative return and closeness to the 252d high; holds 10 and 40 (9 variants). Controls: weakest instead of strongest, the same rule on non-washout bull days, 200 draws of random uptrend picks on the same days. Same simulator (10% x 12, 4/day). 2026 sealed and not looked at (primary failed); data to 2026-12-02; 352 washout days. Last 12m = calendar 2025. "Excess" = trade return minus SPY over the same holding window. MTM DD = daily marked-to-market drawdown (the usual DD column only marks at exits and flatters long holds).
+| Variant (2021-25) | Trades | Win % | PF | Ret % | DD % | MTM DD % | 2025 PF | 21-23 PF | 24-25 PF | Excess %/trade | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.2 | 2.02 | 4.81 | 3.95 | - | 7.63/.20/3.95/12.19/2.02 |
+| 5d rel, hold 20 PRIMARY | 412 | 50.2 | 1.17 | 27.2 | 26.9 | 30.6 | 1.25 | 0.88 | 1.47 | -0.05 | 1.37/.42/.93/1.73/1.25 |
+| 5d rel, hold 10 | 557 | 50.3 | 1.15 | 22.9 | 23.2 | 24.3 | 1.15 | 1.06 | 1.23 | +0.11 | 1.39/.47/1.15/1.32/1.15 |
+| 5d rel, hold 40 | 285 | 47.7 | 1.19 | 28.5 | 32.1 | 39.7 | 1.22 | 0.94 | 1.71 | -0.04 | 1.21/.42/1.16/1.67/1.22 |
+| 10d rel, hold 10 | 454 | 53.3 | 1.11 | 12.9 | 17.2 | 18.9 | 1.18 | 1.04 | 1.13 | +0.02 | 1.26/.55/1.08/1.12/1.18 |
+| 10d rel, hold 20 | 360 | 52.8 | 1.08 | 9.8 | 24.5 | 28.2 | 1.14 | 0.91 | 1.21 | -0.15 | 1.36/.54/.87/1.31/1.14 |
+| 10d rel, hold 40 | 265 | 46.8 | 1.20 | 30.4 | 30.1 | 40.1 | 1.08 | 0.90 | 1.45 | +0.09 | 1.09/.44/1.07/2.16/1.08 |
+| near 252d high, hold 10 | 588 | 53.1 | 1.11 | 11.6 | 13.2 | 13.5 | 1.35 | 0.94 | 1.26 | -0.10 | 1.45/.59/.85/1.18/1.35 |
+| near 252d high, hold 20 | 424 | 53.8 | 1.32 | 40.0 | 12.3 | 14.1 | 1.87 | 1.07 | 1.59 | +0.17 | 1.59/.53/1.00/1.30/1.87 |
+| near 252d high, hold 40 | 294 | 47.3 | 1.13 | 13.5 | 17.1 | 20.1 | 1.16 | 1.09 | 1.28 | -0.67 | .58/.81/1.49/1.16/1.16 |
+| control: WEAKEST 5d rel, hold 20 | 424 | 46.7 | 1.03 | 2.7 | 40.2 | 52.1 | 1.81 | 0.51 | 1.72 | -0.40 | .75/.11/.65/1.61/1.81 |
+| control: primary on non-washout days | 462 | 48.7 | 1.08 | 11.6 | 39.2 | 46.8 | 1.16 | 0.83 | 1.37 | -0.17 | 1.16/.11/1.04/1.61/1.16 |
+| champion + PRIMARY (shared slots, champion first) | 490 | 54.5 | 1.23 | 39.0 | 25.6 | - | 1.18 | 0.92 | 1.56 | - | 1.36/.45/.96/1.96/1.18 |
+Placebo (200 draws of random uptrend picks, same days, hold 20): median PF 1.19, return 28.4, excess -0.10; the primary beats 38.5% / 45.5% / 59.0% of draws, i.e. the ranking adds nothing.
+Monthly correlation with the champion: 0.19 (primary), -0.09 to 0.33 over the 9 variants.
+Reading: buying relative strength in a washout earns what any uptrend stock earns over the same weeks, with no excess over SPY. Strength beats weakness mainly in 2021-23 and the order reverses in 2024-25. "Near the high, hold 20" looks best, but it is 1 of 9, has 2021-23 PF 1.07 (would not have been chosen) and its excess over SPY is only +0.17% a trade. Low correlation does not help when sharing slots: it cuts champion return (45.4 to 39.0) and raises drawdown tenfold.
+Verdict: REJECTED. No challenger row; live trading files untouched. Idea CLOSED (do not retune rankers or holds). Test: tests/test_lab_leaders.py.
+REPORT BUG FIXED (same run): data/review.md of 2026-12-06 says the reviewer's shell calls returned "fabricated" system-like text and that the sandbox "looked compromised". review.py runs the CLI with all tools disabled (`--tools ""`), and the files it feeds in (scorecard, backtest, last reports) show no injected text on a keyword search, so the most likely cause is that the model invented the tool calls and their output; the workflow itself was not inspected. The prompt now says there are no tools and includes rules.yaml, so the review can name real keys. Test added in tests/test_review.py. Next Sunday's review is the check.
+Next run: web.
