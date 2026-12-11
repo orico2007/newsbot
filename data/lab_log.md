@@ -5359,3 +5359,29 @@ Verdict: REJECTED. No challenger row; live files untouched; nothing to change fo
 LOG REPAIR (same run): 76 entries that had been committed were missing from this file (among them runs 142-155 and most of 11-11 to 11-19), most likely overwritten by `git pull --rebase -X theirs`. They are restored verbatim in the "RESTORED ENTRIES (2)" section above. Future runs: before pushing, `git diff origin/main -- data/lab_log.md` should show only added lines.
 For the daily round: data/improvement_log.md has lost 7 entries the same way (11-11 to 11-15, from commit c13df49, including the AMZN partial take-profit fix and the leveraged/inverse ETF exclusion). The lab may not edit that file; `git show c13df49:data/improvement_log.md` has the text.
 Next run: web.
+
+## 2026-12-11 (run 190) - DAILY WINNERS AND LOSERS / attention rankings (web idea; new, not in the log before). Script: lab_attention.py
+Source (summary page fetched, claims unverified; the library copy of the paper was behind a bot check): https://www.cxoadvisory.com/technical-trading/short-the-biggest-daily-movers/ (Kumar, Ruenzi & Ungeheuer: each day the 80 best and 80 worst US stocks; stocks on BOTH lists in the prior month earn about 1.6%/month less than stocks on NEITHER, 1963-2015, gross). Also seen: https://quantpedia.com/tag/reversal/
+Rules (primary fixed before the first run): lists = top and bottom 5% (at least 3 each) of the cached single stocks by close-to-close return each day. Group over the 21 sessions ending the day BEFORE the signal: never / winner only / loser only / both. PRIMARY: skip live signals in "both". Also: skip high list-day count (cut from 2021-23), only never, skip winner-only, skip loser-only, skip if on the signal day's loser list, tilt on primary and on the early pick, two same-day rankers; two controls. Monthly sleeves per group. Whole filter set repeated with 2% lists. About 12 variants x 2 list sizes plus 4 sleeves: discount any winner. Same simulator (10% x 12, 4/day). 2026 sealed (dropped, never looked at); data to 2026-12-02. Last 12m = calendar 2025. This is a ~125-stock large-cap proxy, not a replication.
+| Variant (2021-25, 5% lists) | n | win % | PF | ret % | DD % | 2025 PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 |
+| skip BOTH (PRIMARY) | 104 | 76.9 | 2.81 | 15.8 | 3.3 | 1.19 | 2.65 | 2.91 | 5.53/-/2.03/9.29/1.19 |
+| skip high list-day count | 142 | 73.2 | 3.47 | 22.5 | 1.8 | 1.74 | 3.60 | 3.36 | 3.60/.20/4.05/9.28/1.74 |
+| only NEVER = EARLY PICK | 31 | 83.9 | 4.35 | 5.3 | 0.9 | 0.92 | 66.85 | 2.07 | -/-/56.87/12.66/.92 |
+| skip winner-only | 143 | 76.2 | 3.52 | 30.2 | 3.3 | 1.52 | 5.04 | 2.99 | 6.23/0/5.07/16.54/1.52 |
+| skip loser-only | 178 | 77.5 | 4.30 | 44.6 | 3.1 | 1.92 | 5.38 | 3.87 | 15.11/.20/3.61/12.18/1.92 |
+| skip today's loser list | 157 | 76.4 | 3.17 | 27.4 | 3.6 | 1.53 | 4.53 | 2.60 | 6.97/.20/3.96/7.09/1.53 |
+| TILT on primary | 189 | 76.7 | 4.14 | 40.1 | 1.9 | 2.09 | 4.29 | 4.06 | 6.53/.33/3.56/11.59/2.09 |
+| TILT on early pick | 189 | 76.7 | 4.09 | 35.1 | 2.0 | 1.97 | 4.65 | 3.82 | 7.11/.20/3.90/11.72/1.97 |
+| rank fewest list days first | 191 | 75.4 | 4.12 | 45.9 | 3.1 | 1.87 | 4.97 | 3.76 | 7.63/.20/4.23/11.66/1.87 |
+| rank most list days first | 187 | 74.9 | 3.48 | 40.8 | 4.4 | 1.56 | 4.35 | 3.12 | 7.63/.20/3.41/11.20/1.56 |
+| champion + NEVER sleeve (shared slots) | 339 | 64.6 | 1.54 | 33.7 | 11.0 | 1.24 | 1.41 | 1.66 | 2.74/.01/2.01/2.16/1.24 |
+| control: ONLY both | 106 | 74.5 | 3.45 | 23.3 | 3.3 | 1.54 | 4.52 | 3.05 | 11.39/0/2.68/16.52/1.54 |
+Flat average per signal, never / winner / loser / both: 2021-23 +2.35 / +0.48 / -2.22 / +1.69 %; 2024-25 +1.55 / +1.94 / +1.60 / +1.73 %. "Both" is the largest bucket (164 of 302) and the high-volatility one (vol60 2.6-2.8).
+Placebo (random whole days, share of draws beaten on PF): primary 17%, early pick 65%.
+2% lists: primary skip PF 3.84, ret 32.8 (placebo 47%); primary tilt PF 4.31, ret 46.9, DD 1.9, 2025 PF 2.22 but 2021 and 2023 worse (6.52, 3.61) and 2021-23 PF 4.28 vs 4.81; early pick (skip loser-only) failed in 2024-25 (3.45 vs 3.95).
+Monthly sleeves (PF, return, DD): never 1.04 / 3.7 / 23.4; both 0.97 / -7.1 / 34.3; winner 1.04 / 3.3 / 26.1; loser 1.04 / 4.0 / 21.3. Never minus equal-weight -0.02 %/month (t -0.05), both +0.07 (t 0.18); against the same volatility third +0.07 (t 0.44) and -0.12 (t -0.56). Sleeve picks are random within a group (seed 190). Champion monthly correlation with the never sleeve 0.31.
+Reading: the paper's spread does not exist among these large caps (never and both are the same, and the sign flips between halves). On the live setup the "bad" group performs like the rest, so skipping it only throws away more than half the signals.
+Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune list share, window or groups). Test: tests/test_lab_attention.py.
+Next run: own idea (B).
