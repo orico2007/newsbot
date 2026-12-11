@@ -5385,3 +5385,24 @@ Monthly sleeves (PF, return, DD): never 1.04 / 3.7 / 23.4; both 0.97 / -7.1 / 34
 Reading: the paper's spread does not exist among these large caps (never and both are the same, and the sign flips between halves). On the live setup the "bad" group performs like the rest, so skipping it only throws away more than half the signals.
 Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune list share, window or groups). Test: tests/test_lab_attention.py.
 Next run: own idea (B).
+
+## 2026-12-11 (run 191) - UNREALIZED P&L OF THE OPEN BOOK: add new dips while open positions are red? (own idea; no web source). Script: lab_openbook.py
+Not tested before: runs 21 and 44 used the strategy's CLOSED trades, run 181 the whole universe's pullbacks; none marked the champion's own open positions to market.
+Rules (primary fixed before the first run): at the signal-day close, book = mean unrealized return of the champion positions entered earlier and still open after that day. PRIMARY: take no new entry while book <= -2% (empty book = trade). Also: skip at <= 0 / -1 / -4%, skip when every open position is red, two controls (only empty-or-red; only into an empty book), size 0.75x/1.25x on book <= -2% in both directions (clipped with the live tilt). 9 variants. Skip rules are walked day by day on their own book (path dependent); the walk with no rule reproduces lab.portfolio (189 trades, PF 4.22). Same simulator (10% x 12, 4/day). 2026 sealed and not looked at; data to 2026-12-02. Last 12m = calendar 2025.
+| Variant (2021-25) | Trades | Win % | PF | Ret % | DD % | 2025 PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 |
+| skip book <= -2% PRIMARY | 159 | 76.1 | 3.92 | 34.6 | 3.4 | 1.87 | 5.20 | 3.34 | 7.28/.36/4.41/11.29/1.87 |
+| skip book <= 0% | 122 | 73.8 | 3.42 | 25.3 | 3.6 | 1.83 | 4.48 | 3.00 | 4.62/.36/4.82/10.15/1.83 |
+| skip book <= -1% | 141 | 75.2 | 3.68 | 29.6 | 3.4 | 1.88 | 4.57 | 3.30 | 4.64/.36/4.91/11.20/1.88 |
+| skip book <= -4% | 178 | 75.8 | 3.99 | 40.5 | 3.5 | 1.83 | 4.98 | 3.58 | 7.14/.20/4.41/11.06/1.83 |
+| skip when all open are red | 127 | 74.8 | 3.66 | 28.2 | 2.7 | 2.01 | 4.97 | 3.16 | 5.69/.36/4.91/10.15/2.01 |
+| control: only empty or <= -2% | 142 | 75.4 | 3.52 | 30.5 | 3.1 | 1.58 | 3.81 | 3.40 | 6.38/.20/3.17/15.61/1.58 |
+| control: only into empty book | 109 | 73.4 | 3.17 | 21.0 | 4.0 | 1.14 | 5.45 | 2.34 | 7.87/.36/4.51/9.25/1.14 |
+| tilt smaller into red book | 189 | 76.7 | 4.25 | 45.6 | 2.6 | 2.02 | 4.92 | 3.92 | 7.53/.17/4.09/11.78/2.02 |
+| tilt bigger into red book | 189 | 76.7 | 4.05 | 42.3 | 2.4 | 1.99 | 4.39 | 3.89 | 7.22/.22/3.55/12.87/1.99 |
+Flat average per taken trade by book state at entry (empty / <=-4 / -4..-2 / -2..0 / >0): 2021-23 +1.23 / +1.29 / +0.38 / +1.80 / +0.22 %; 2024-25 +1.23 / +3.37 / +3.07 / +2.06 / +4.92 %. Small buckets (4-59 trades), no monotone pattern.
+Placebo (random whole days removed, same size): the primary beats only 29% of draws on PF and 24% on return.
+Reading: entries made while the book is losing are as good as the others, and in 2024-25 better. A "stop adding while losing" rule costs return and raises the drawdown of the realised curve; its only gain is 2022 (0.20 -> 0.36, a handful of trades). The size tilts move PF by 0.03-0.17, which is noise.
+Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune book thresholds). Test: tests/test_lab_openbook.py.
+Next run: web.
