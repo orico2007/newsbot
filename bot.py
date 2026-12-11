@@ -24,6 +24,7 @@ DATA = pathlib.Path("data"); DATA.mkdir(exist_ok=True)
 STATE_FILE = DATA / "state.json"
 JOURNAL = DATA / "journal.csv"
 COLS = ["time", "symbol", "headline", "score", "direction", "event", "horizon", "strategy", "side", "action", "detail", "reason"]
+MR_SCAN_COLS = ["time", "gate_open", "symbols", "breadth_pct", "signals", "taken"]
 
 # ---------- state / journal ----------
 def load_state():
@@ -395,6 +396,7 @@ class Engine:
         """mean-reversion longs (rules A/E/F). Gate: SPY above its 200-day average. Breadth filter: only when >= breadth_min of the
         universe is oversold (RSI2 < 10), because lone oversold stocks lose money (backtest PF 0.76 vs 1.79). Rank: weakest sector first."""
         s = self.r["swing"]; cfg = s.get("mr", {})
+        self._mr_seen = None                                    # what this scan saw, for data/mr_scan.csv
         if not cfg.get("enabled"): return 0
         if (self.mkt.regime != "bull") if cfg.get("gate") == "bull" else (not self.mkt.spy_above200): return 0      # tested gate: SPY above its 200-day average
         held = {p["symbol"] for p in self._pos()}
@@ -415,6 +417,7 @@ class Engine:
         for sym in stale_symbols(bars):
             log.warning("mr scan: %s ignored, last daily bar %s is stale", sym, bars[sym][-1]["t"][:10])
             for d in (bars, r2s, sigs): d.pop(sym, None)
+        self._mr_seen = (bars, r2s, sigs)
         if not sigs: return 0
         known = [v for v in r2s.values() if v is not None]
         breadth = (sum(1 for v in known if v < 10) / len(known)) if known else 0.0
@@ -465,9 +468,37 @@ class Engine:
             if self._enter_signal(now, sym, "swing", sig, -negrank, f"{why}; {sig.notes}", True, daily): taken += 1
         return taken
 
+    def _record_mr_scan(self, now, taken):
+        """one row per closing scan, also when nothing fired: the backtest decides on the official close, the bot ~15 min before it,
+        and without this the two cannot be compared (lab run 93). Signals are all A/E/F triggers on stocks not held, before the filters.
+        Record only: any failure is ignored so it can never affect trading."""
+        try:
+            if not self.r["swing"].get("mr", {}).get("enabled"): return
+            seen = getattr(self, "_mr_seen", None)
+            n = breadth = sigs_txt = ""
+            if seen:
+                bars, r2s, sigs = seen
+                known = [v for v in r2s.values() if v is not None]
+                n = len(known)
+                breadth = round(100 * sum(1 for v in known if v < 10) / n, 1) if n else ""
+                out = []
+                for sym, sig in sorted(sigs.items()):
+                    v, z = mr.vol60(bars[sym]), mr.zreg(bars[sym], self.r["swing"]["mr"].get("zreg_window", 20))
+                    out.append(f"{sym}:{sig.name}:px={bars[sym][-1]['c']}:vol={'' if v is None else round(v, 2)}:z={'' if z is None else round(z, 2)}")
+                sigs_txt = ";".join(out)
+            path = DATA / "mr_scan.csv"
+            new = not path.exists()
+            with path.open("a", newline="", encoding="utf-8") as f:
+                w = csv.writer(f)
+                if new: w.writerow(MR_SCAN_COLS)
+                w.writerow([now.isoformat(), int(seen is not None), n, breadth, sigs_txt, taken])
+        except Exception as e:
+            log.warning("mr scan record failed: %s", e)
+
     def _scan(self, now):
         s, held = self.r["swing"], {p["symbol"] for p in self._pos()}
         taken0 = self._mr_scan(now)
+        self._record_mr_scan(now, taken0)
         taken0 += self._pattern_scan(now)
         cands = []
         for sym in s["watchlist"]:

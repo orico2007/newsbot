@@ -288,3 +288,26 @@ def test_mr_scan_ignores_a_dead_ticker(mk3):
     assert e._mr_scan(NOW) == 0 and not b.orders
     b.bar_data[("AAA", "1Day")] = [dict(x, t="2026-11-04T05:00:00Z") for x in dead]
     assert e._mr_scan(NOW) == 1
+
+
+def _scan_rows():
+    import csv
+    with (bot.DATA / "mr_scan.csv").open(encoding="utf-8") as f: return list(csv.DictReader(f))
+
+def test_closing_scan_is_recorded_with_what_it_saw(mk3):
+    b, e = mk3(); _setup(b, e); e.mkt.regime = "neutral"; e.mkt.spy_above200 = True
+    e.swing_pass(NOW, 10)
+    (row,) = _scan_rows()
+    assert row["gate_open"] == "1" and row["signals"].startswith("AAA:mr_A:px=") and row["taken"] == "1" and int(row["symbols"]) >= 1
+
+def test_closed_gate_scan_is_recorded_too(mk3):
+    b, e = mk3(); _setup(b, e); e.mkt.regime = "bear"; e.mkt.spy_above200 = False
+    e.swing_pass(NOW, 10)
+    (row,) = _scan_rows()
+    assert row["gate_open"] == "0" and row["signals"] == "" and row["taken"] == "0"
+
+def test_scan_record_failure_never_stops_trading(mk3, monkeypatch):
+    b, e = mk3(); _setup(b, e); e.mkt.regime = "neutral"; e.mkt.spy_above200 = True
+    (bot.DATA / "mr_scan.csv").mkdir()                    # cannot be opened as a file
+    e.swing_pass(NOW, 10)
+    assert b.orders and b.orders[0][2] == "buy"
