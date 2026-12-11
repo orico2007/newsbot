@@ -5406,3 +5406,27 @@ Placebo (random whole days removed, same size): the primary beats only 29% of dr
 Reading: entries made while the book is losing are as good as the others, and in 2024-25 better. A "stop adding while losing" rule costs return and raises the drawdown of the realised curve; its only gain is 2022 (0.20 -> 0.36, a handful of trades). The size tilts move PF by 0.03-0.17, which is noise.
 Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED (do not retune book thresholds). Test: tests/test_lab_openbook.py.
 Next run: web.
+
+## 2026-12-11 (run 192) - PROSPECT THEORY VALUE of a stock's past returns (web idea; new, not in the log before). Script: lab_prospect.py
+Source (digest fetched, claims unverified): https://rpc.cfainstitute.org/en/research/cfa-digest/2017/05/prospect-theory-and-stock-returns-an-empirical-test-digest-summary (Barberis, Mukherjee & Wang, RFS 2016: stocks whose 5-year monthly return history looks attractive to a prospect-theory investor later earn less). Also seen, not opened: https://www.nber.org/papers/w27155.pdf . The digest gives no formula: value function and probability weights are Tversky-Kahneman 1992 from memory (0.88, 2.25, 0.61, 0.69).
+Rules (primary fixed before the first run): value of 104 weekly (5-session) returns minus SPY, ranked across the ~125 cached stocks, known the day BEFORE the signal. PRIMARY: skip live signals in the top third. Also: skip low or middle third, 1.25x/0.75x tilts, two same-day rankers, one control; monthly low- and high-value sleeves. Neighbour windows 52w, 250d, 24m. About 9 variants x 4 windows plus 2 sleeves: discount any winner. Same simulator (10% x 12, 4/day). 2026 sealed and not looked at; data to 2026-12-02. Last 12m = calendar 2025.
+LIMIT: the paper needs 60 months, the cache has about 6 years of history, so this is a short-window, large-cap proxy. The 104w values start 2023-02 (52w and 250d: 2021-08); signals without a value are kept unchanged, so 2021-22 mostly equal the champion.
+| Variant (2021-25, 104w) | Trades | Win % | PF | Ret % | DD % | 2025 PF | 21-23 PF | 24-25 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 4.81 | 3.95 | 7.63/.20/3.95/12.19/2.02 |
+| skip HIGH third PRIMARY | 138 | 76.1 | 4.18 | 29.0 | 2.0 | 3.01 | 4.43 | 3.97 | 7.63/.20/3.33/6.31/3.01 |
+| skip low third = EARLY PICK | 138 | 75.4 | 3.30 | 29.4 | 4.9 | 1.45 | 4.58 | 2.87 | 7.63/.20/2.95/10.48/1.45 |
+| skip middle third | 162 | 77.8 | 3.52 | 33.7 | 3.5 | 1.08 | 3.47 | 3.56 | 7.63/.20/2.33/35.6/1.08 |
+| control: ONLY high third | 68 | 75.0 | 2.31 | 10.5 | 3.5 | 0.82 | 0.84 | 2.92 | -/-/.84/41.13/.82 |
+| TILT on primary | 189 | 76.7 | 4.28 | 44.9 | 2.1 | 2.23 | 4.72 | 4.06 | 7.63/.20/3.86/11.08/2.23 |
+| TILT on early pick | 189 | 76.7 | 3.95 | 44.7 | 3.0 | 2.00 | 4.38 | 3.76 | 7.63/.20/3.34/11.36/2.00 |
+| rank lowest value first | 190 | 76.8 | 4.27 | 47.1 | 2.4 | 2.05 | 4.65 | 4.09 | 7.63/.20/3.81/13.01/2.05 |
+| rank highest value first | 188 | 75.0 | 3.50 | 40.1 | 4.5 | 1.57 | 4.41 | 3.14 | 7.63/.20/3.38/11.45/1.57 |
+| champion + low-value sleeve | 301 | 67.4 | 2.00 | 58.7 | 6.9 | 1.83 | 1.56 | 2.32 | 7.63/.03/1.41/3.01/1.83 |
+Primary skip / primary tilt on other windows (PF, return): 52w 3.07, 18.0 / 4.14, 40.5; 250d 3.39, 26.4 / 3.90, 43.6; 24m 3.98, 22.7 / 4.27, 41.7. The "only high third" control scores PF 6.52 with the 250d window and 2.31 with 104w: the sign depends on the window.
+Placebo (random whole days, share beaten on PF): primary 104w 66%, 52w 23%, 250d 24%, 24m 59%.
+Monthly sleeves (PF, return, DD): low value 1.14 / 14.8 / 14.6, high value 1.02 / 0.8 / 11.7. Against the same volatility third: low +0.09 %/month (t 0.50), high +0.06 (t 0.28). Low-value sleeve monthly correlation with the champion 0.06, but sharing slots halves the PF and nearly triples the drawdown.
+Reading: no usable signal here. The monthly spread has the paper's sign before the volatility control and disappears with it. As a filter on the live setup it only removes trades; PF gains in the tilt rows are 0.06 or less.
+Verdict: REJECTED. No challenger row; live files untouched. Idea CLOSED on this history (a real test needs 5+ years before the first signal). Test: tests/test_lab_prospect.py.
+DATA NOTE: 7 of 145 cached symbols (SPY, CMCSA, CSCO, DIS, MDLZ, PSX, SO) hold one stray old bar before the real history (SPY: 2018-11-01, then nothing until 2020-07-27). Any lookback that reaches index 0 silently spans the gap. Champion windows are at most about 200 sessions from signals at index 205+, so they are not affected; long-lookback research should start at 2020-07 (lab_prospect.py does).
+Next run: own idea (B).
