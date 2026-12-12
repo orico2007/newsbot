@@ -5569,3 +5569,44 @@ Limits: 20 survivor mega caps; closes only; three-decimal prices make the early 
 Verdict: audit, not a new strategy. No challenger row; no promotion candidate; live files untouched. Test: tests/test_lab_oos.py.
 NOTE FOR THE DAILY ROUND: no rule change suggested. Keep vol60. When judging live results, compare with PF around 2, not 4.
 Next run: web. A broader pre-2018 daily dataset from a package registry would settle points 3 and 4.
+
+## 2026-12-12 (run 202) - the live filters on a WIDE unseen universe: 452 S&P 500 stocks, 2003-2007 (follow-up to run 201). Script: lab_oos_wide.py
+Why: run 201 could not judge zreg or breadth on 20 names. This is an audit, not a new strategy. Web use this run was only to find data; no web strategy idea was tested, so the next run owes one.
+Data: `stockdata` from the R package huge (452 S&P 500 members as of late 2007, daily closes, GICS sectors), downloaded from conda-forge (CRAN is blocked here); dates and index from skfolio's sp500_index. Not committed; fetch steps in the script docstring.
+Sources: https://conda.anaconda.org/conda-forge/linux-64/r-huge-2.0.1-r45h3697838_0.conda (data); https://search.r-project.org/CRAN/refmans/qrmdata/html/stock_indices_constituents.html (a longer 1962-2015 set, not reachable).
+Rules: run 201's close-only proxy and 10 variants unchanged (E and F triggers, exit proxies max2 / half_atr / sma5, stop 4 ATR on close, 7 days, 10% x 12, 4/day, sector cap 2), plus the live weakest-peer rank. The closes are NOT split-adjusted: bands fixed before the first backtest removed 203 splits in 164 stocks; robustness run drops all 164. Equal-weight return vs index correlation 0.97, so dates line up. 11 variants x 3 proxies + 1 robustness pass. Signals from 2003-10-24.
+
+| Filters (portfolio, exit proxy max2) | trades | win % | PF | avg % | return % | max DD % | PF 2003/04/05/06/07 | PF half_atr / sma5 |
+|---|---|---|---|---|---|---|---|---|
+| base: uptrend + SPY>200d | 1508 | 67.2 | 1.44 | 0.34 | 64.7 | 8.2 | 1.40/1.07/1.58/2.07/1.22 | 1.45 / 1.40 |
+| base + breadth>=10% | 1008 | 67.1 | 1.48 | 0.37 | 44.6 | 6.9 | 2.02/1.19/1.56/1.98/1.17 | 1.38 / 1.31 |
+| base + vol60>=1.75% | 637 | 68.6 | 1.62 | 0.62 | 47.9 | 7.8 | 2.16/0.79/2.86/2.35/1.17 | 1.82 / 1.73 |
+| base + zreg20<-1.5 | 1287 | 68.0 | 1.44 | 0.34 | 53.1 | 7.7 | 1.59/1.11/1.73/2.17/1.02 | 1.48 / 1.36 |
+| FULL champion filters | 406 | 67.0 | 1.57 | 0.59 | 26.5 | 5.0 | 2.66/1.07/2.96/1.78/0.92 | 1.57 / 1.66 |
+| full - breadth | 509 | 68.2 | 1.59 | 0.61 | 36.1 | 5.0 | 1.66/0.97/2.87/2.36/1.01 | 1.62 / 1.63 |
+| full - vol60 | 899 | 67.4 | 1.50 | 0.39 | 40.8 | 7.2 | 2.70/1.30/1.61/1.97/1.07 | 1.39 / 1.34 |
+| full - zreg | 499 | 68.3 | 1.68 | 0.67 | 38.9 | 5.9 | 3.22/0.92/3.14/2.01/1.06 | 1.64 / 1.71 |
+| full - SPY gate | 478 | 69.9 | 1.86 | 0.81 | 46.7 | 4.8 | 2.66/1.59/3.34/1.93/1.19 | 1.86 / 2.00 |
+| base - SPY gate | 1701 | 68.1 | 1.58 | 0.43 | 105.4 | 7.2 | 1.40/1.36/1.62/2.05/1.46 | 1.55 / 1.54 |
+| FULL + weakest-peer rank | 400 | 68.2 | 1.52 | 0.56 | 24.5 | 5.8 | 2.67/1.06/3.00/1.58/0.85 | 1.54 / 1.56 |
+
+Raw signals (no portfolio limits). Placebo = share of random day subsets of "full minus the filter" that the full set beats on average trade:
+
+| Filter | PF of the signals it REJECTS (max2 / half_atr / sma5) | PF of the FULL set | placebo % | no-split-stocks only: rejected PF, placebo |
+|---|---|---|---|---|
+| vol60 | 1.46 / 1.48 / 1.49 | 1.56 / 1.66 / 1.64 | 89 / 96 / 94 | 1.32, 44 |
+| zreg | 2.14 / 2.32 / 2.14 | same | 33 / 25 / 40 | 2.28, 16 |
+| breadth | 1.75 / 2.00 / 1.98 | same | 48 / 39 / 40 | 2.56, 10 |
+| SPY>200d | 4.35 / 3.65 / 4.50 (132 signals) | same | 1 / 3 / 1 | 5.50, 1 |
+
+Reading:
+1. zreg20<-1.5 NOT CONFIRMED, second time: on 452 names the signals it rejects did BETTER than those it keeps, in all three proxies and in the no-split subset. It is a big gain only in the 2021-25 window where it was chosen (run 201 control, 126 names, same proxy: PF 3.68 with vs 2.08 without). That pattern is what overfitting looks like, though a regime difference cannot be ruled out.
+2. breadth>=10%: no value in 2003-07 either.
+3. vol60>=1.75%: still helps on the full 452 (higher average trade, about 0.6% vs 0.3%), but the edge vanishes in the no-split subset (which drops many of the period's strong stocks). Weaker support than run 201 gave; still the best-supported of the three.
+4. SPY>200d hurt in this window. 2003-07 had no bear market, so it says nothing about the protection the gate is for. Not evidence against it.
+5. Full filters unseen: PF about 1.6 (1.1-1.2 on the no-split subset), 2007 below 1. The plain dip edge (base) is positive but thin, PF 1.4-1.45.
+6. Peer rank: no help here (slightly worse).
+Limits: survivors (late-2007 members, so levels are flattered); closes only; splits inferred, not sourced; no volume, news veto, earnings rules or size tilt; 4 calm-market years.
+Verdict: audit. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_oos_wide.py.
+NOTE FOR THE DAILY ROUND: zreg has now failed two out-of-period tests (1991-2019 20 names; 2003-07 452 names). Not enough to remove it outright on proxy data, but worth tracking forward: log the signals zreg rejects (all other filters passed) as shadow trades and compare after 30+ closes. Expect live PF nearer 1.5-2 than 4.
+Next run: web strategy idea (A).
