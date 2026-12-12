@@ -5610,3 +5610,37 @@ Limits: survivors (late-2007 members, so levels are flattered); closes only; spl
 Verdict: audit. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_oos_wide.py.
 NOTE FOR THE DAILY ROUND: zreg has now failed two out-of-period tests (1991-2019 20 names; 2003-07 452 names). Not enough to remove it outright on proxy data, but worth tracking forward: log the signals zreg rejects (all other filters passed) as shadow trades and compare after 30+ closes. Expect live PF nearer 1.5-2 than 4.
 Next run: web strategy idea (A).
+
+## 2026-12-12 (run 203) - a stock's OWN long-history reversal tendency as a selector of dips (web idea; runs 45/52/158 only tried 1-year versions). Script: lab_ownslope.py
+Source (abstract only, claim unverified): https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7374320 (Bandyopadhyay: a stock's ten-year reversal slope predicts its next reversal). Also read, nothing new to test: https://quantpedia.com/quantpedia-in-november-2026/ ; https://backtest.substack.com/p/buying-weakness-on-the-nasdaq-100 (vol rank + RSI3 + limit entry; covered by runs 22 and 34).
+Rules (fixed before the first run): per stock and month, only the prior 10 years (min 5), 5-session blocks, returns relative to the index. w = slope of next 5 sessions on past 5 (PRIMARY); m = same with 21 sessions (the paper's horizon); dip = mean 5-session return after the stock's own RSI2<10 closes. "Good" half = more reversal than the median stock that month. Data: run 201's 20 large caps (closes, 1990-2022), signals 1995-2019; price cache 2023-25 (126 names, min 2 years) for information. 2026 sealed. Controls added AFTER the first run to explain dip: drift (same return after all days), dipx (dip - drift), vol.
+
+| Long history 1995-2019, base signals (uptrend + SPY>200d, per trade) | good half n / win % / PF / avg % | other half n / win % / PF / avg % | beats % of stock relabellings |
+|---|---|---|---|
+| w PRIMARY | 613 / 72.9 / 2.12 / 0.51 | 586 / 68.4 / 1.77 / 0.59 | 34 |
+| m | 590 / 72.4 / 2.14 / 0.59 | 609 / 69.1 / 1.74 / 0.52 | 65 |
+| dip | 592 / 74.2 / 2.48 / 0.75 | 607 / 67.4 / 1.51 / 0.36 | 99 |
+| dipx (control) | 589 / 72.8 / 2.23 / 0.66 | 610 / 68.7 / 1.66 / 0.45 | 89 |
+| drift (control) | 649 / 68.7 / 1.62 / 0.46 | 550 / 73.1 / 2.43 / 0.66 | 15 |
+| vol (control) | 578 / 67.6 / 1.81 / 0.65 | 621 / 73.6 / 2.06 / 0.46 | 85 |
+
+FULL champion filters, long history: dip good 125 / 78.4 / 4.05 / 1.62 vs 111 / 67.6 / 1.44 / 0.54 (beats 96%), but dropping AMD and AAPL turns the spread negative (-0.16). w and m: no edge (54%, 68%).
+dip by decade, base (good PF | other PF): 1995-99 3.36 | 4.01; 2000-09 2.03 | 0.95; 2010-19 2.25 | 1.13.
+Portfolio 10% x 12, base signals: all 792 trades PF 1.95, ret 58.7%, DD 3.0; dip-good half 419, PF 2.50, ret 39.1%, DD 1.9.
+
+| Cache 2023-25 | good half n / PF / avg % | other half n / PF / avg % | beats % |
+|---|---|---|---|
+| base filters (close proxy), dip | 540 / 2.03 / 0.72 | 409 / 1.28 / 0.21 | 98 |
+| base filters, drift (control) | 582 / 2.22 / 0.79 | 367 / 1.06 / 0.05 | 100 |
+| real champion signals, dip | 177 / 2.56 / 1.47 | 76 / 4.20 / 1.51 | 46 |
+| real champion signals, w | 124 / 3.18 / 1.64 | 129 / 2.56 / 1.33 | 67 |
+
+Real champion signals, dip good | other PF by year: 2023 1.44 | 2.26; 2024 14.35 | 11.98; 2025 1.28 | 2.71. Portfolio on the same signals: champion 154 trades, PF 3.47, ret 31.7%, DD 2.5; dip-good half 111, PF 3.66, ret 26.3%, DD 2.2.
+Reading:
+1. The paper's idea as stated (own return slope) does not help dip trades here: w is unstable (year-to-year rank correlation 0.09) and w/m are noise.
+2. dip (own past bounce after oversold days) looks real on 20 names 1995-2019, mostly 2000-19, but it is a secondary measure, rests on 20 stocks and partly on a few of them.
+3. It adds nothing inside the live filters on 2023-25 (spread about zero, 2025 reversed, lower return). On the unfiltered cache signals the plain drift control does at least as well, so there it is not specific to dips.
+4. About 20 comparisons in this run; one strong secondary cell is what luck can produce.
+Verdict: REJECTED for the champion. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_ownslope.py. Open only if a wide universe with 15+ years of history turns up (then test dip and dipx, nothing else).
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
