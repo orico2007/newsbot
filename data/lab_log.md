@@ -5644,3 +5644,39 @@ Reading:
 Verdict: REJECTED for the champion. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_ownslope.py. Open only if a wide universe with 15+ years of history turns up (then test dip and dipx, nothing else).
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-12 (run 204) - OUT-OF-PERIOD test of the live SIZE TILT (dispersion / SPY IBS / SPY volume) on years before the cache (own idea; runs 201-202 tested only the entry filters). Script: lab_tiltoos.py
+No web strategy source (own idea). Data, from package registries, not committed: run 201/202 stock closes; S&P 500 index OHLCV 1999-2018 from the `arch` wheel as the SPY stand-in.
+Rules (fixed before the first run): flags and size exactly as mr.tilt_multiplier (dispersion percentile >= 0.5 against earlier days; IBS < 0.3; volume >= 1.1 x prior 20 days; 1.25x / 0.75x per flag, clipped 0.5-1.5). Trades: the close-only proxy of runs 201/202, portfolio-taken. Exit proxy max2 primary, half_atr and sma5 for robustness. Placebo: the same day values dealt to random entry days. 2026 sealed.
+
+| Flag, average trade % when on minus off (max2 / half_atr / sma5) | wide 452, 2003-07, FULL filters (n 406) | wide, base (n 1508) | 20 names 1999-2018, FULL (n 107) | 20 names, base (n 581) | in-sample real champion 2021-25 (n 189, max2) |
+|---|---|---|---|---|---|
+| dispersion | -1.16 / -1.40 / -1.36 | -0.15 / -0.25 / -0.31 | +1.16 / +0.45 / +0.94 | +0.05 / -0.13 / -0.15 | +0.99 |
+| SPY IBS | +0.57 / +0.27 / +0.31 | +0.17 / +0.13 / +0.08 | +0.80 / +0.51 / +0.69 | +0.34 / +0.25 / +0.34 | +0.95 |
+| SPY volume | -0.11 / -0.24 / -0.23 | +0.15 / +0.05 / +0.10 | +0.43 / -0.08 / +0.40 | +0.05 / -0.22 / -0.13 | +1.50 |
+
+| Portfolio, same trades (exit max2) | trades | win % | PF | return % | max DD % | PF by year |
+|---|---|---|---|---|---|---|
+| wide 2003-07 base, flat | 1508 | 67.2 | 1.44 | 64.7 | 8.2 | 03:1.40 04:1.07 05:1.58 06:2.07 07:1.22 |
+| wide 2003-07 base, live tilt | 1508 | 67.2 | 1.45 | 52.0 | 9.6 | 03:1.25 04:1.03 05:1.81 06:2.06 07:1.22 |
+| wide 2003-07 FULL, flat | 406 | 67.0 | 1.57 | 26.5 | 5.0 | 03:2.66 04:1.07 05:2.96 06:1.78 07:0.92 |
+| wide 2003-07 FULL, live tilt | 406 | 67.0 | 1.47 | 20.4 | 7.2 | 03:1.94 04:1.04 05:2.66 06:1.81 07:1.01 |
+| long 1999-2018 base, flat | 581 | 68.5 | 1.66 | 28.6 | 2.8 | see below |
+| long 1999-2018 base, live tilt | 581 | 68.5 | 1.72 | 26.6 | 2.0 | tilt avg higher in 11 of 17 years |
+| long 1999-2018 FULL, flat | 107 | 70.1 | 2.14 | 12.6 | 2.5 | |
+| long 1999-2018 FULL, live tilt | 107 | 70.1 | 2.48 | 13.6 | 2.1 | tilt avg higher in 12 of 17 years |
+| real champion 2021-25, flat (IN-SAMPLE) | 189 | 76.7 | 3.46 | 38.9 | 2.5 | 21:4.11 22:0.12 23:2.27 24:12.06 25:1.97 |
+| real champion 2021-25, live tilt (IN-SAMPLE) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 21:7.63 22:0.20 23:3.95 24:12.19 25:2.02 |
+
+Long 1999-2018 base PF by year, flat / tilt: 99 4.10/3.99, 00 5.15/8.60, 03 1.45/1.12, 04 1.13/1.82, 05 1.35/1.31, 06 0.85/0.67, 07 0.78/0.98, 09 1.67/1.39, 10 3.16/3.53, 11 1.30/1.10, 12 1.84/2.16, 13 1.78/2.19, 14 2.01/1.73, 15 4.77/5.36, 16 2.92/3.14, 17 0.78/0.97, 18 0.59/0.64.
+Placebo (max2): the live tilt beats 19% (wide FULL), 71% (wide base), 94% (long FULL), 85% (long base), 99% (in-sample) of shuffles.
+Follow-ups (post-hoc, max2): the dispersion reversal stays when only never-split stocks are used (-0.87). With the 20-name dispersion flag on the wide trades it shrinks to -0.19 (FULL) and -0.01 (base). An IBS-only tilt on the wide FULL trades: PF 1.57 -> 1.65, 4 of 5 years; 20 names FULL 2.14 -> 2.27.
+Reading:
+1. IBS flag HOLDS: positive in all 12 unseen cells. Not significant on its own (placebo 67-93%) and the pools overlap, but the sign never changes. Best-supported of the three.
+2. Dispersion flag NOT CONFIRMED: strongly reversed on the wide 2003-07 champion trades, positive on 20 names 1991-2019. It depends on the period and on which stocks build it (20-name flag agrees with the live-universe one on only 71% of days, 2021-22).
+3. Volume flag NOT CONFIRMED: about zero, mixed sign. Weakest test of the three: index volume is not SPY ETF volume and there are no shared days to check the stand-in.
+4. The combined tilt is much weaker out of period than in-sample: +0.32% a trade in-sample; on unseen data -0.07 to +0.24, and on the widest set it lowered return and raised drawdown. The champion's headline PF 4.17 includes the in-sample tilt; plan on the flat-size figure or lower.
+Limits: close-only proxy; survivors; the FULL pools include zreg, itself unconfirmed (runs 201-202); 2003-07 is a calm bull market; follow-ups chosen after seeing the first table.
+Verdict: audit, not a new strategy. No challenger row (an IBS-only tilt would be a post-hoc pick), no promotion candidate, live files untouched. Test: tests/test_lab_tiltoos.py.
+NOTE FOR THE DAILY ROUND: no rule change on proxy evidence alone. Worth tracking forward: for each live dip trade record the three flags and flat-size P&L, and compare tilt vs flat after 30+ closes (the weekly "live setup without the size tilt" row is in-sample only). Do not add more tilt flags.
+Next run: web strategy idea (A).
