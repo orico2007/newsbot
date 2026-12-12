@@ -5680,3 +5680,38 @@ Limits: close-only proxy; survivors; the FULL pools include zreg, itself unconfi
 Verdict: audit, not a new strategy. No challenger row (an IBS-only tilt would be a post-hoc pick), no promotion candidate, live files untouched. Test: tests/test_lab_tiltoos.py.
 NOTE FOR THE DAILY ROUND: no rule change on proxy evidence alone. Worth tracking forward: for each live dip trade record the three flags and flat-size P&L, and compare tilt vs flat after 30+ closes (the weekly "live setup without the size tilt" row is in-sample only). Do not add more tilt flags.
 Next run: web strategy idea (A).
+
+## 2026-12-12 (run 205) - cross-sectional TAIL RISK (Kelly-Jiang) as a market-state flag for the champion (web idea; new, not in the log before). Script: lab_tailrisk.py
+Sources: https://www.nber.org/system/files/working_papers/w19375/w19375.pdf (fetched, first 100k characters: Hill exponent of the lower 5% of pooled daily stock returns; higher tail risk predicts higher market returns at 1 month to 5 years; claim not trusted). Also read, nothing new to test: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7523679 and abstract_id=7636019 (asymmetric residual reversal = run 39; mid-cap 5-day reversal is weaker than what we run); https://conference.nber.org/conf_papers/f103855/f103855.pdf (reversal and VIX, covered).
+Rules (fixed before the first run): lambda = mean(ln(r / u)) over the returns of the 126 cached stocks pooled over the last 21 sessions below their 5th percentile u. Flag "high" = lambda in the upper half of its own previous 250 days. Paper direction: dips should do better when high. Uses: split the champion's dips; add it as a 4th 1.25x/0.75x flag under the same 0.5-1.5 clip. Robustness, also fixed first: 63 sessions; 10% threshold; returns minus that day's median. Raw returns are primary, no factor regression. 2026 sealed and not opened.
+
+| Champion dips, flat size (win % / PF / avg %) | 2021-23 high (n) | 2021-23 low (n) | 2024-25 high (n) | 2024-25 low (n) |
+|---|---|---|---|---|
+| PRIMARY w21 q5 | 78.8 / 3.90 / +1.62 (85) | 58.1 / 0.95 / -0.08 (31) | 84.4 / 3.50 / +1.77 (128) | 70.7 / 3.76 / +1.71 (58) |
+| w63 q5 | 65.0 / 1.39 / +0.49 (80) | 91.7 / 94.4 / +2.67 (36) | 85.4 / 3.66 / +1.75 (123) | 69.8 / 3.44 / +1.76 (63) |
+| w21 q10 | 81.6 / 4.77 / +1.86 (76) | 57.5 / 0.90 / -0.15 (40) | 84.2 / 3.01 / +1.57 (114) | 73.6 / 4.93 / +2.03 (72) |
+| w21 q5, minus day median | 81.5 / 4.53 / +1.80 (54) | 66.1 / 1.51 / +0.62 (62) | 81.1 / 2.66 / +1.40 (106) | 78.8 / 5.78 / +2.21 (80) |
+
+PRIMARY by year, high | low PF: 2021 4.13 | 7.78; 2022 0.15 (3) | inf (1); 2023 4.30 | 0.16; 2024 36.55 | 4.42; 2025 0.98 | 3.24.
+Base signals (no zreg, no vol filter), PRIMARY: 2021-23 PF 1.12 vs 0.98; 2024-25 2.28 vs 1.47; 2025 1.03 vs 1.31.
+
+| Portfolio 10% x 12 | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (live tilt) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| + tail flag, PRIMARY | 189 | 76.7 | 4.09 | 47.5 | 3.0 | 1.93 | 6.35/.12/4.34/13.46/1.93 |
+| + tail flag, w63 | 189 | 76.7 | 3.81 | 44.0 | 3.0 | 1.69 | 6.26/.20/3.65/12.67/1.69 |
+| + tail flag, q10 | 189 | 76.7 | 4.14 | 45.8 | 3.0 | 1.78 | 8.94/.20/4.28/12.90/1.78 |
+| + tail flag, minus median | 189 | 76.7 | 3.96 | 44.3 | 3.0 | 1.80 | 7.32/.12/3.80/12.05/1.80 |
+| only high (flat) | 126 | 82.5 | 4.32 | 27.8 | 2.0 | 1.43 | 3.35/0/6.65/41.1/1.43 |
+| only low (flat) | 69 | 65.2 | 2.45 | 9.4 | 2.5 | 2.92 | 7.01/-/0.32/3.96/2.92 |
+
+(Returns/PF here are the 2021-25 sample, so they differ from the challengers.md champion row.)
+Market check (all days, forward SPY return, high vs low): 5 sessions +0.18 vs +0.24 (2020-23), +0.39 vs +0.42 (2024-25); 21 sessions +0.77 vs +0.94, +1.66 vs +1.61. No market timing value at these horizons.
+Placebo (PRIMARY, high minus low avg trade +0.62%): beats 85.5% of day shuffles. Agreement with the live flags on entry days: dispersion 51%, IBS 59%, volume 45% (so it is different information, just not useful).
+Reading:
+1. The 2021-23 gap is one year (2023: 13 low-tail trades). 2021 and 2025 point the other way, and 2024-25 average trade is the same in both states.
+2. Changing the window flips the 2021-23 result; no variant lifts both PF and the last 12 months. The 4th flag adds 2 points of return with more drawdown and a weaker recent year.
+3. About 4 variants x 2 signal sets; the paper's horizon is months to years, which 8 years of cache cannot test.
+Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_tailrisk.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
