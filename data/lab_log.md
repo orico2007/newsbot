@@ -5534,3 +5534,38 @@ Does the model know anything? Out-of-sample AUC on the whole pool 0.558 (2023 0.
 The one better row (rank by score), post hoc: only 8 of 149 signal days have more than 4 candidates, so it moves few trades (28 symbol-days differ). It beats 95% of 1000 random same-day orders on PF (4.39 vs median 4.03, max 4.56). But a no-model rule does the same: "lowest RSI2 first" PF 4.37, return 47.8, DD 2.5, years 7.63/.20/4.35/12.94/2.02 (also post hoc, 1 of 5 simple rankings; vol60 first 3.89, deepest z 4.19, drop/vol 4.02, furthest above SMA200 3.64). Gain is about +0.15 PF and +2 return points after about 20 variants.
 Verdict: REJECTED as a filter or size rule. Ranking: WATCH only, not a promotion candidate (margin small, few days, last-12m +0.03, multiple comparisons; the model adds nothing over sorting by RSI2). No challenger row; live files untouched. Idea CLOSED (do not retune features or model type on this history). About 25 variants run in total, counting the lambda, ridge, ranking and position-limit checks (`lab_metalabel.py followup`). Test: tests/test_lab_metalabel.py.
 Next run: own idea (B).
+
+## 2026-12-12 (run 201) - OUT-OF-PERIOD test of the champion's filters on 1991-2019, years no run had touched (own idea). Script: lab_oos.py
+Why: 200 runs chose and re-checked rules on the same 2021-2026 bars. This is a test on data from before all of that, not a new variant.
+Data source (PyPI, not committed): skfolio 1.16.0 wheel, `sp500_dataset.csv.gz` (20 large caps: AAPL AMD BAC BBY CVX GE HD JNJ JPM KO LLY MRK MSFT PEP PFE PG RRC UNH WMT XOM; adjusted CLOSES only, 1990-2022) and `sp500_index.csv.gz`. How to fetch is in the script docstring.
+Proxy rules (fixed before the first run): ATR = 1.823 x Wilder mean |close change| (K calibrated on the cache); triggers E (RSI2<10 and close < SMA20 - 1.5 ATR) and F (RSI2<5, 3d > -12%) on close > SMA50 > SMA200 (IBS-based A left out); exit when close > the prior TWO closes (stand-in for "above the prior day's high"), stop 4 ATR checked at the close, max 7 days; 0.05% slippage a side; 10% x 12, 4/day, sector cap 2. 10 filter variants, 3 exit proxies.
+Fidelity on the cache 2021-25 (proxy vs real OHLC champion): 298 of 302 signals shared, same exit day 69%, trade P&L correlation 0.89; PF 3.68 vs 3.46, win 78.4 vs 76.7. half_atr and sma5 proxies are a bit lower (2.85, 2.98).
+
+| Filters (20 stocks, per-trade, taken by the portfolio) | 1991-2019 n | win % | PF | avg % | 91-99 PF | 00-09 PF | 10-19 PF | control: proxy, 126 names, 2021-25 PF |
+|---|---|---|---|---|---|---|---|---|
+| base: uptrend + SPY>200d | 922 | 70.4 | 1.91 | 0.59 | 2.54 | 1.41 | 1.70 | 1.34 |
+| base + breadth>=10% | 852 | 70.2 | 1.94 | 0.60 | 2.56 | 1.61 | 1.58 | 1.53 |
+| base + vol60>=1.75% | 269 | 72.5 | 2.32 | 1.18 | 2.70 | 1.79 | 2.17 | 2.10 |
+| base + zreg20<-1.5 | 767 | 70.3 | 1.90 | 0.59 | 2.55 | 1.47 | 1.65 | 1.79 |
+| FULL champion filters | 205 | 72.2 | 2.23 | 1.12 | 2.71 | 2.10 | 1.31 | 3.68 |
+| full - breadth | 222 | 72.1 | 2.22 | 1.12 | 2.57 | 2.03 | 1.64 | 3.20 |
+| full - vol60 | 712 | 69.9 | 1.91 | 0.59 | 2.54 | 1.63 | 1.55 | 2.08 |
+| full - zreg | 249 | 73.5 | 2.41 | 1.22 | 2.87 | 2.00 | 1.85 | 2.33 |
+| full - SPY gate | 244 | 72.1 | 2.17 | 1.09 | 2.27 | 2.51 | 1.37 | 2.51 |
+| base - SPY gate | 1053 | 70.8 | 1.81 | 0.56 | 2.14 | 1.68 | 1.57 | 1.28 |
+
+Portfolio, whole run 1991-2022 (20 names, so mostly idle): base +60.3% / max DD 7.4%; full +20.7% / 6.2%. Full beats base on average trade in 14 of 26 years with trades (1991-2019). Month-block bootstrap of the full average trade, 1991-2019: 5% 0.69, median 1.12, 95% 1.52 (all above zero).
+Full champion filters by year (PF, n): 1991 3.92/13, 92 1.70/13, 93 1.62/10, 94 0.53/4, 95 0.96/7, 96 1.19/13, 97 11.35/16, 98 5.55/20, 99 6.00/23, 2000 4.76/13, 03 1.90/9, 04 0.42/6, 05 no loss/5, 06 0.31/4, 07 no loss/2, 09 1.83/17, 10 1.34/2, 11 0.88/3, 12 no loss/6, 13 6.04/3, 14 1.36/2, 15 4.77/5, 16 0.63/3, 17 0.25/2, 18 0.00/2, 19 4.28/2, 2020 0.28/10, 2021 0.63/10, 2022 0.00/1. (2001, 02, 08: no full-filter trades.)
+Day placebo 1991-2019 (share of random signal-day subsets the filter beats on avg trade): vol60 100%, zreg 86%, breadth 82%, full 100%.
+Exit-proxy robustness 1991-2019: full PF 2.23 / 2.56 / 2.38 (max2 / half_atr / sma5); base+vol60 2.32 / 2.60 / 2.52; base 1.91 / 1.84 / 1.87; full - zreg 2.41 / 2.65 / 2.46.
+Reading:
+1. The dip-buying edge itself is real out of period: base PF about 1.85-1.9 in each of three proxies, positive in all three decades.
+2. vol60>=1.75% HOLDS: higher PF in every decade (max2) and every proxy, and about double the average trade over 1991-2019. It is the best-supported filter.
+3. zreg<-1.5 is NOT CONFIRMED: adds nothing here and removing it is slightly better. But on these same 20 names in 2021-25 it also adds little (base 0.95 -> 1.05 PF; full 2.22 -> 2.27), so this universe cannot separate "period" from "these stocks". Not evidence enough to remove it.
+4. breadth: no effect here, but a weak test (20-name breadth agrees with the live-universe flag only 79% of signal days).
+5. SPY>200d: small help.
+6. Plan on a lower PF than the headline 4.2. Full filters on unseen years: about 2.2-2.6 and about 1.1-1.3% a trade, on survivors (flattering). Recent years are weak on these 20 names (2020-22 PF below 1, only 21 trades).
+Limits: 20 survivor mega caps; closes only; three-decimal prices make the early 1990s coarse; no news veto, earnings rules or size tilt.
+Verdict: audit, not a new strategy. No challenger row; no promotion candidate; live files untouched. Test: tests/test_lab_oos.py.
+NOTE FOR THE DAILY ROUND: no rule change suggested. Keep vol60. When judging live results, compare with PF around 2, not 4.
+Next run: web. A broader pre-2018 daily dataset from a package registry would settle points 3 and 4.
