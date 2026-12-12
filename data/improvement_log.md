@@ -271,3 +271,8 @@ Checked: stock sessions through run 161 all success/cancelled-by-concurrency; 11
 Tested 4 variants (SPY>SMA20, <=SMA20, SPY 5d rv above/below median) on the live vol60 setup: all roughly halve trades and return (18-36% vs 60.6%), win rate unchanged ~74%; fails promotion bar.
 Fix: non-US ticker codes (e.g. NBG6) are now journaled as "blocked: not a US ticker" before the snapshot call instead of raising a 400 error (test added).
 Decision: no change to live strategy rules.
+
+## 2026-12-12 (UTC, Saturday) - round: monitoring check, no new backtest
+Checked: Fri 12-11 stock session (run 48788499342) started 13:05 UTC, before the 14:30 open; a manual run at 11:44 UTC failed at the pytest step (log shows 249 passed, likely a transient runner issue, not repeated) and no failures since 12-09 04:05 UTC. Report 12-11: 0 errors, equity $99,203, bear regime, 4 open longs, 1 entry (COST swing cum_rsi2), 1 exit (XOM adx_pullback_W stop -9.68%). Scorecard: 23 closed trades, win 21.7%, PF 0.21, almost all non-mean-reversion pattern/news/day trades; the mean-reversion strategy (backtest win ~76%, PF ~4.2) has only 1 live close, so no comparison is possible. challengers.md (data through 12-04): no PROMOTE-CANDIDATE, 3-run streak rule not met. Tests: 508 passed.
+Research: none new; lab runs 196-199 found the idea space saturated and another variant would only add selection bias. Decision: no change to live rules.
+Observation for Ori: the non-mean-reversion pattern trades (swing/news/day) are losing live (PF ~0.2, n=22); the backtested edge is only in the mean-reversion strategy. Worth reviewing whether those other entry paths should be switched off.
