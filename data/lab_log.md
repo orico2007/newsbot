@@ -5990,3 +5990,44 @@ Reading:
 Verdict: REJECTED, the live exit stays. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_exitwait.py.
 NOTE FOR THE DAILY ROUND: no change suggested. A minimum hold buys extra return with extra drawdown, like a bigger position size (run 210); it is not an edge.
 Next run: web strategy idea (A).
+
+## 2026-12-13 (run 213) - the VIX (implied volatility) as a state for the champion's dips (web idea; new: earlier runs used SPY realized volatility and the VIXY ETF, never the VIX). Script: lab_vix.py
+Sources: https://www.nber.org/papers/w17653 (Nagel, "Evaporating Liquidity": reversal returns rise with the VIX), https://chartschool.stockcharts.com/table-of-contents/trading-strategies-and-models/trading-strategies/cvr3-vix-market-timing (VIX 10% above its 10d average; no performance claims), https://hn.jakechampion.name/reader/https://www.quantitativo.com/p/long-and-short-mean-reversion-machine (size longs DOWN when VIX > 1.15 x SMA15; fetched in run 38, never tested). Claims not trusted. Also read, nothing to test: https://algotr.substack.com/p/this-simple-mean-reversion-strategy (VIX condition not disclosed).
+Data: VIX daily closes 1990 to 2026-12-11, https://raw.githubusercontent.com/datasets/finance-vix/main/data/vix-daily.csv (reachable from the lab; not committed). Long sample = run 208's (498 S&P 500 stocks, close-only, FULL filters).
+Rules (fixed before the first run, signal-day close): H VIX >= 250d median; L20 VIX >= 20; S VIX >= 1.10 x SMA10; Q VIX not above 1.15 x SMA15; P VIX minus 20d realized vol >= its 250d median. Each: skip when off, or size 1.25x on / 0.75x off (cache: clipped to the live 0.5-1.5x). 10 variants. Champion 10% x 12, 4/day, entries to 2025-12-31 (2026 sealed).
+
+| champion 2021-25 | trades | win % | PF | return % | max DD % | 2025 n / PF | PF 2021 / 22 / 23 / 24 / 25 |
+|---|---|---|---|---|---|---|---|
+| CHAMPION | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 52 / 2.02 | 7.63 / .20 / 3.95 / 12.19 / 2.02 |
+| H skip off | 86 | 80.2 | 6.69 | 31.6 | 2.0 | 33 / 3.07 | 68.5 / - / - / 13.63 / 3.07 |
+| L20 skip off | 64 | 81.2 | 7.76 | 24.6 | 1.4 | 20 / 3.48 | 210 / - / 5.16 / 11.41 / 3.48 |
+| S skip off | 79 | 82.3 | 5.20 | 25.4 | 3.0 | 25 / 2.06 | - / - / 1.23 / 14.15 / 2.06 |
+| Q skip off | 142 | 75.4 | 3.04 | 20.3 | 2.6 | 38 / 1.27 | 3.89 / .20 / 4.22 / 14.38 / 1.27 |
+| P skip off | 145 | 82.8 | 5.31 | 42.3 | 2.7 | 44 / 1.99 | 90.7 / - / 7.53 / 14.77 / 1.99 |
+| H tilt | 189 | 76.7 | 4.49 | 45.8 | 2.1 | 52 / 2.32 | 8.54 / .33 / 3.43 / 12.29 / 2.32 |
+| L20 tilt | 189 | 76.7 | 4.42 | 41.7 | 1.8 | 52 / 2.26 | 8.76 / .20 / 3.56 / 11.82 / 2.26 |
+| S tilt | 189 | 76.7 | 4.36 | 42.4 | 1.8 | 52 / 2.24 | 8.46 / .20 / 3.11 / 12.45 / 2.24 |
+| Q tilt | 189 | 76.7 | 3.73 | 42.6 | 3.1 | 52 / 1.78 | 6.10 / .20 / 3.58 / 12.32 / 1.78 |
+| P tilt | 189 | 76.7 | 4.13 | 48.0 | 3.0 | 52 / 1.98 | 9.32 / .20 / 3.78 / 12.07 / 1.98 |
+
+Early pick (2021-23): H skip, on only 17 early trades; it loses 14 points of return over the full period.
+
+| 1991-2015 signals, three exit proxies max2 / half_atr / sma5 | mean % per trade, state on minus off | shifted series >= real (placebo) | tilt: PF | tilt: return % |
+|---|---|---|---|---|
+| champion filters | - | - | 1.96 / 1.99 / 2.10 | 1203 / 1317 / 1792 |
+| H | +0.28 / +0.04 / +0.22 | .11 / .44 / .17 | 1.99 / 2.00 / 2.12 | 1157 / 1243 / 1719 |
+| L20 | +0.36 / +0.31 / +0.45 | .08 / .11 / .02 | 1.97 / 2.00 / 2.12 | 1030 / 1141 / 1549 |
+| S | +0.37 / +0.29 / +0.43 | .11 / .17 / .08 | 1.99 / 2.01 / 2.12 | 879 / 917 / 1250 |
+| Q | -0.55 / -0.28 / -0.53 | .94 / .77 / .92 | 1.91 / 1.95 / 2.05 | 1737 / 1997 / 2755 |
+| P | +0.13 / -0.01 / +0.14 | .30 / .51 / .30 | 1.95 / 1.98 / 2.09 | 1518 / 1660 / 2342 |
+
+Reading:
+1. Nagel's direction shows up: dips pay more when the VIX is at or above 20 or has just jumped, on both samples (long sample +0.3 to +0.45% per trade). It is not steady: on max2 VIX>=20 pays less in 1995-99, and "above its own median" reverses in 2003-07.
+2. It adds no portfolio value. The H / L20 / S / Q skip rules lose 30-55% of the champion's return on the cache (P skip loses 7%). On the long sample the H / L20 / S tilts move PF by 0.04 at most and earn less than the champion in every proxy.
+3. Quantitativo's "size down on a VIX spike" is backwards here: the spike-day dips are the better ones in both samples.
+4. H tilt meets the letter of the promotion bar on the cache (PF 4.49 vs 4.22, return 45.8 vs 45.4, 2025 2.32 vs 2.02, only 2023 worse), but by 0.4 points of return, as the best of 10 variants, and with no gain on the unseen sample. Not added.
+5. Alpaca has no VIX index data, so a VIX rule would also need a new live data source.
+Limits: long sample is survivors and closes only; its tilt is not clipped with the live tilt; its return columns are compounded over 25 years; VIX closes 15 minutes after stocks, and the bot decides before the close.
+Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_vix.py.
+NOTE FOR THE DAILY ROUND: no change suggested. Do not downsize dips on VIX spikes.
+Next run: own idea (B).
