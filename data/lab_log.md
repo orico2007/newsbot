@@ -5871,3 +5871,50 @@ Reading:
 Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_ltrev.py.
 NOTE FOR THE DAILY ROUND: no change suggested (do not skip or downsize dips in past long-term winners).
 Next run: own idea (B).
+
+## 2026-12-13 (run 210) - POSITION SIZE stress test, drawdown marked to market daily (own idea). Script: lab_sizestress.py
+No web source (own idea; run 209 was web). Why new: earlier size grids (run 34, challenger size rows) and run 208 counted drawdown on closed trades only and none used the 1990-2015 sample with the live 90% gross cap and 2% daily-loss halt.
+Rules (fixed before the first run): base size 10 (live) / 15 / 20 / 25 / 33% of equity, 12 slots, 4/day, sector cap 2, gross cap 90%, no entries on a day marked equity is down 2%+; open positions valued at every close; cash earns 0.
+A = the live champion with its size tilt (0.5-1.5x) on the price cache, entries to 2025-12-31 (2026 sealed). B = run 208's sample (498 S&P 500 stocks, 1990-2015, close-only, FULL filters, E before F, no tilt); data not committed.
+
+| A: live champion 2021-25 | trades | win % | PF | return % | CAGR | MTM max DD % | CAGR/DD | worst day % | avg invested % | last 12m (2025) n / PF / return % | signals cut by cap |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 10% (live) | 186 | 76.9 | 4.02 | 44.0 | 8.3 | 3.1 | 2.67 | -1.8 | 4.8 | 49 / 1.95 / 5.9 | 0 |
+| 15% | 183 | 76.5 | 3.89 | 69.8 | 12.3 | 5.1 | 2.41 | -2.6 | 7.1 | 47 / 1.80 / 7.5 | 4 |
+| 20% | 176 | 77.3 | 3.84 | 92.6 | 15.5 | 6.9 | 2.26 | -3.5 | 8.9 | 47 / 1.74 / 9.4 | 19 |
+| 25% | 171 | 76.6 | 3.37 | 99.3 | 16.4 | 9.0 | 1.82 | -4.4 | 10.2 | 45 / 1.54 / 8.4 | 40 |
+| 33% | 160 | 75.6 | 2.74 | 99.9 | 16.4 | 12.6 | 1.31 | -5.8 | 12.0 | 43 / 1.18 / 3.7 | 60 |
+
+| by year, return % / PF | 2021 (from Jun) | 2022 | 2023 | 2024 | 2025 |
+|---|---|---|---|---|---|
+| 10% | 7.8/7.78 | -0.2/0.20 | 6.6/3.82 | 18.4/11.83 | 6.1/1.95 |
+| 20% | 15.5/7.74 | -0.4/0.20 | 9.1/3.04 | 40.3/23.3 | 9.4/1.74 |
+| 33% | 23.9/7.18 | -0.7/0.19 | 8.2/2.11 | 44.9/16.39 | 3.7/1.18 |
+
+| B: 1990-2015, proxy max2 (half_atr / sma5) | trades | PF | CAGR | MTM max DD % | CAGR/DD | worst day % | worst 21 days % |
+|---|---|---|---|---|---|---|---|
+| 10% | 2669 | 1.82 (1.83/1.93) | 9.7 (10.1/11.1) | 7.9 (9.6/9.5) | 1.22 (1.05/1.17) | -5.6 | -6.4 |
+| 15% | 2437 | 1.74 (1.75/1.85) | 12.6 (13.1/14.2) | 12.4 (14.7/13.8) | 1.02 (0.89/1.03) | -6.8 | -8.5 |
+| 20% | 2230 | 1.71 (1.77/1.81) | 14.5 (15.7/16.0) | 17.6 (16.4/16.6) | 0.82 (0.96/0.96) | -7.9 | -10.2 |
+| 25% | 2010 | 1.70 (1.74/1.78) | 15.6 (16.9/17.4) | 20.0 (19.2/20.5) | 0.78 (0.88/0.85) | -8.1 | -11.3 |
+| 33% | 1687 | 1.60 (1.67/1.69) | 15.5 (16.4/17.7) | 26.0 (22.4/25.5) | 0.60 (0.73/0.69) | -10.0 | -14.6 |
+
+Blow-up stress on B (max2; the sample holds survivors only): a random share of signals turned into -40%, 100 draws, same damaged signals for every size.
+| size | 0.5% bad: CAGR median (5th pct) | MTM DD median (95th pct) | 2% bad: CAGR median | DD median (95th pct) |
+|---|---|---|---|---|
+| 10% | 7.4 (6.1) | 12.0 (18.2) | 0.6 | 35.3 (54.2) |
+| 15% | 9.4 (7.7) | 17.3 (24.6) | 0.5 | 51.1 (67.4) |
+| 20% | 10.8 (8.6) | 21.8 (32.1) | -0.1 | 60.3 (77.5) |
+| 33% | 10.9 (8.0) | 31.3 (47.2) | -2.4 | 78.3 (91.6) |
+
+Live controls on A: daily halt never fires at 10%; at 20% removing it gives return 96.6 vs 92.6 and DD 5.9 vs 6.9 (2 halted days, noise-sized). Removing the sector cap at 20% raises DD to 11.1 and drops PF to 2.93 (keep it).
+
+Reading:
+1. Size adds no edge. PF never improves and return per drawdown is best at the live 10% in both samples.
+2. Return stops growing at about 20-25% on the champion (33%: same return as 25%, twice the 20% drawdown): the 90% cap fills up and skips trades on the very selloff days that pay.
+3. 15% is the most that could be argued for: about +60% more return for about +65% more drawdown on A, worse ratio on B. That is a risk-appetite choice, not an improvement.
+4. 5 sizes + 3 control runs; nothing picked as a winner, so no multiple-comparison claim.
+Limits: A has no big crash (2022 nearly empty under the SPY gate); B is closes only with stops at the close, no 1987; the -40% shock rates are assumptions, not measured; cash earns nothing.
+Verdict: audit, live size 10% CONFIRMED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_sizestress.py.
+NOTE FOR THE DAILY ROUND: keep 10% x 12, 90% gross cap, sector cap 2.
+Next run: web strategy idea (A).
