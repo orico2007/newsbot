@@ -1,101 +1,74 @@
 {
- "updated": "2026-12-06T12:53:52.354048+00:00",
- "holdout_from": "2025-07-16",
+ "updated": "2026-12-13T18:42:40.893066+00:00",
+ "holdout_from": "2025-07-23",
  "patterns": {
-  "avwap_reclaim:long": {
-   "train": {
-    "alpha": 0.798,
-    "n": 52,
-    "win": 53.8,
-    "avgR": 0.251,
-    "avg_pct": 0.809,
-    "pf": 1.63,
-    "pf_pct": 1.34
-   },
-   "test": {
-    "alpha": -0.473,
-    "n": 19,
-    "win": 42.1,
-    "avgR": 0.081,
-    "avg_pct": -0.79,
-    "pf": 1.16,
-    "pf_pct": 0.72
-   },
-   "regimes": [
-    "bull",
-    "bear"
-   ],
-   "mult": 0.75
-  },
   "base_breakout:long": {
    "train": {
-    "alpha": 0.568,
-    "n": 205,
-    "win": 63.4,
-    "avgR": 0.142,
-    "avg_pct": 0.915,
-    "pf": 1.49,
-    "pf_pct": 1.51
+    "alpha": 0.895,
+    "n": 75,
+    "win": 70.7,
+    "avgR": 0.201,
+    "avg_pct": 1.402,
+    "pf": 1.86,
+    "pf_pct": 2.11
    },
    "test": {
-    "alpha": -0.062,
-    "n": 105,
-    "win": 53.3,
-    "avgR": 0.041,
-    "avg_pct": 0.177,
-    "pf": 1.12,
-    "pf_pct": 1.08
+    "alpha": 0.231,
+    "n": 42,
+    "win": 52.4,
+    "avgR": 0.102,
+    "avg_pct": 0.748,
+    "pf": 1.34,
+    "pf_pct": 1.48
    },
    "regimes": [
     "bull",
-    "bear",
     "neutral"
    ],
-   "mult": 0.75
+   "mult": 1.0
   },
-  "breakout_retest:long": {
+  "bollinger_squeeze:long": {
    "train": {
-    "alpha": 0.323,
-    "n": 95,
-    "win": 57.9,
-    "avgR": 0.236,
-    "avg_pct": 0.971,
-    "pf": 1.63,
-    "pf_pct": 1.55
+    "alpha": 1.451,
+    "n": 28,
+    "win": 75.0,
+    "avgR": 0.59,
+    "avg_pct": 2.469,
+    "pf": 3.59,
+    "pf_pct": 3.3
    },
    "test": {
-    "alpha": 1.476,
-    "n": 40,
-    "win": 67.5,
-    "avgR": 0.427,
-    "avg_pct": 2.18,
-    "pf": 2.24,
-    "pf_pct": 2.47
+    "alpha": 2.935,
+    "n": 9,
+    "win": 66.7,
+    "avgR": 0.818,
+    "avg_pct": 3.596,
+    "pf": 19.08,
+    "pf_pct": 13.82
    },
    "regimes": [
-    "bull",
-    "bear"
+    "bull"
    ],
    "mult": 1.25
   },
-  "channel_bounce:long": {
+  "donchian20:long": {
    "train": {
-    "alpha": 0.075,
-    "n": 78,
-    "win": 52.6,
-    "avgR": 0.149,
-    "avg_pct": 0.385,
-    "pf": 1.33,
-    "pf_pct": 1.27
+    "alpha": 0.829,
+    "n": 130,
+    "win": 64.6,
+    "avgR": 0.241,
+    "avg_pct": 1.502,
+    "pf": 2.4,
+    "pf_pct": 2.22
    },
    "test": {
-    "alpha": -0.491,
-    "n": 36,
-    "win": 50.0,
-    "avgR": 0.196,
-    "avg_pct": 0.311,
-    "pf": 1.42,
-    "pf_pct": 1.2
+    "alpha": 0.059,
+    "n": 68,
+    "win": 48.5,
+    "avgR": 0.082,
+    "avg_pct": 0.522,
+    "pf": 1.28,
+    "pf_pct": 1.26
    },
    "regimes": [
     "bull",
@@ -105,149 +78,121 @@
   },
   "donchian55:long": {
    "train": {
-    "alpha": 0.388,
-    "n": 213,
-    "win": 63.4,
-    "avgR": 0.185,
-    "avg_pct": 1.225,
-    "pf": 1.79,
-    "pf_pct": 1.78
+    "alpha": 1.144,
+    "n": 103,
+    "win": 70.9,
+    "avgR": 0.304,
+    "avg_pct": 2.065,
+    "pf": 3.43,
+    "pf_pct": 3.41
    },
    "test": {
-    "alpha": -0.502,
-    "n": 118,
-    "win": 50.8,
-    "avgR": 0.034,
-    "avg_pct": -0.021,
-    "pf": 1.11,
-    "pf_pct": 0.99
+    "alpha": 0.621,
+    "n": 48,
+    "win": 58.3,
+    "avgR": 0.168,
+    "avg_pct": 1.141,
+    "pf": 1.61,
+    "pf_pct": 1.64
    },
    "regimes": [
     "bull",
     "neutral"
    ],
-   "mult": 0.75
+   "mult": 1.25
   },
-  "down_trendline_break:long": {
+  "flag:long": {
    "train": {
-    "alpha": 1.246,
-    "n": 60,
-    "win": 66.7,
-    "avgR": 0.272,
-    "avg_pct": 1.89,
-    "pf": 2.06,
-    "pf_pct": 2.24
+    "alpha": 0.136,
+    "n": 88,
+    "win": 48.9,
+    "avgR": 0.078,
+    "avg_pct": 0.424,
+    "pf": 1.22,
+    "pf_pct": 1.21
    },
    "test": {
-    "alpha": 0.141,
+    "alpha": 1.05,
+    "n": 51,
+    "win": 51.0,
+    "avgR": 0.258,
+    "avg_pct": 1.611,
+    "pf": 1.69,
+    "pf_pct": 1.79
+   },
+   "regimes": [
+    "bull",
+    "neutral"
+   ],
+   "mult": 1.25
+  },
+  "ichimoku_breakout:long": {
+   "train": {
+    "alpha": -0.256,
+    "n": 49,
+    "win": 51.0,
+    "avgR": 0.123,
+    "avg_pct": 0.214,
+    "pf": 1.26,
+    "pf_pct": 1.11
+   },
+   "test": {
+    "alpha": 1.15,
     "n": 22,
     "win": 54.5,
-    "avgR": 0.218,
-    "avg_pct": -0.19,
-    "pf": 1.53,
-    "pf_pct": 0.94
+    "avgR": 0.234,
+    "avg_pct": 1.507,
+    "pf": 1.7,
+    "pf_pct": 1.99
    },
    "regimes": [
     "bull",
-    "bear",
-    "neutral"
+    "bear"
    ],
    "mult": 1.25
   },
-  "fib_pullback:long": {
+  "momentum_burst:long": {
    "train": {
-    "alpha": 0.564,
-    "n": 46,
-    "win": 60.9,
-    "avgR": 0.274,
-    "avg_pct": 1.24,
-    "pf": 1.89,
-    "pf_pct": 1.8
+    "alpha": 1.301,
+    "n": 23,
+    "win": 52.2,
+    "avgR": 0.469,
+    "avg_pct": 1.807,
+    "pf": 2.09,
+    "pf_pct": 2.21
    },
    "test": {
-    "alpha": 0.106,
-    "n": 34,
-    "win": 55.9,
-    "avgR": 0.095,
-    "avg_pct": 0.549,
-    "pf": 1.23,
-    "pf_pct": 1.3
+    "alpha": 2.944,
+    "n": 9,
+    "win": 66.7,
+    "avgR": 1.297,
+    "avg_pct": 3.67,
+    "pf": 11.76,
+    "pf_pct": 6.69
    },
    "regimes": [
-    "bull",
-    "bear",
-    "neutral"
-   ],
-   "mult": 1.0
-  },
-  "golden_cross:long": {
-   "train": {
-    "alpha": 1.479,
-    "n": 34,
-    "win": 64.7,
-    "avgR": 0.257,
-    "avg_pct": 1.857,
-    "pf": 2.0,
-    "pf_pct": 2.28
-   },
-   "test": {
-    "alpha": 0.892,
-    "n": 22,
-    "win": 63.6,
-    "avgR": 0.258,
-    "avg_pct": 1.68,
-    "pf": 2.24,
-    "pf_pct": 2.56
-   },
-   "regimes": [
-    "bull",
-    "neutral"
-   ],
-   "mult": 1.25
-  },
-  "keltner_thrust:long": {
-   "train": {
-    "alpha": -0.645,
-    "n": 65,
-    "win": 58.5,
-    "avgR": 0.124,
-    "avg_pct": 0.297,
-    "pf": 1.35,
-    "pf_pct": 1.14
-   },
-   "test": {
-    "alpha": 0.276,
-    "n": 22,
-    "win": 59.1,
-    "avgR": 0.303,
-    "avg_pct": 1.233,
-    "pf": 2.08,
-    "pf_pct": 1.76
-   },
-   "regimes": [
-    "bull",
-    "neutral"
+    "bull"
    ],
    "mult": 1.25
   },
   "pocket_pivot:short": {
    "train": {
-    "alpha": 0.527,
-    "n": 193,
-    "win": 44.0,
-    "avgR": 0.11,
-    "avg_pct": 0.547,
-    "pf": 1.2,
-    "pf_pct": 1.22
+    "alpha": 0.587,
+    "n": 192,
+    "win": 44.3,
+    "avgR": 0.122,
+    "avg_pct": 0.594,
+    "pf": 1.22,
+    "pf_pct": 1.24
    },
    "test": {
-    "alpha": 0.51,
-    "n": 73,
-    "win": 42.5,
-    "avgR": 0.069,
-    "avg_pct": 0.333,
-    "pf": 1.13,
-    "pf_pct": 1.16
+    "alpha": 0.425,
+    "n": 75,
+    "win": 41.3,
+    "avgR": 0.049,
+    "avg_pct": 0.253,
+    "pf": 1.09,
+    "pf_pct": 1.12
    },
    "regimes": [
     "bear",
@@ -255,106 +200,152 @@
    ],
    "mult": 0.75
   },
-  "pullback_reversal_day:long": {
-   "train": {
-    "alpha": 1.075,
-    "n": 62,
-    "win": 58.1,
-    "avgR": 0.226,
-    "avg_pct": 1.506,
-    "pf": 1.73,
-    "pf_pct": 1.95
-   },
-   "test": {
-    "alpha": 0.787,
-    "n": 26,
-    "win": 61.5,
-    "avgR": 0.258,
-    "avg_pct": 1.68,
-    "pf": 1.72,
-    "pf_pct": 2.16
-   },
-   "regimes": [
-    "bull",
-    "bear",
-    "neutral"
-   ],
-   "mult": 1.25
-  },
   "runaway_gap:long": {
    "train": {
-    "alpha": -0.069,
-    "n": 60,
-    "win": 45.0,
-    "avgR": 0.115,
-    "avg_pct": 0.637,
-    "pf": 1.18,
-    "pf_pct": 1.32
-   },
-   "test": {
-    "alpha": -0.061,
-    "n": 33,
-    "win": 33.3,
-    "avgR": 0.376,
-    "avg_pct": 0.096,
-    "pf": 1.58,
+    "alpha": 0.142,
+    "n": 20,
+    "win": 30.0,
+    "avgR": 0.131,
+    "avg_pct": 0.09,
+    "pf": 1.19,
     "pf_pct": 1.05
    },
+   "test": {
+    "alpha": 2.047,
+    "n": 13,
+    "win": 53.8,
+    "avgR": 1.681,
+    "avg_pct": 2.786,
+    "pf": 5.95,
+    "pf_pct": 4.09
+   },
    "regimes": [
-    "bull",
-    "neutral"
+    "bull"
    ],
    "mult": 1.25
   },
   "tight_closes_breakout:long": {
    "train": {
-    "alpha": -0.241,
-    "n": 196,
-    "win": 54.1,
-    "avgR": 0.118,
-    "avg_pct": 0.355,
-    "pf": 1.3,
-    "pf_pct": 1.2
+    "alpha": 0.255,
+    "n": 86,
+    "win": 57.0,
+    "avgR": 0.211,
+    "avg_pct": 0.793,
+    "pf": 1.53,
+    "pf_pct": 1.48
    },
    "test": {
-    "alpha": 0.285,
-    "n": 98,
-    "win": 49.0,
-    "avgR": 0.114,
-    "avg_pct": 0.469,
-    "pf": 1.28,
-    "pf_pct": 1.27
+    "alpha": 1.138,
+    "n": 46,
+    "win": 58.7,
+    "avgR": 0.39,
+    "avg_pct": 1.676,
+    "pf": 2.17,
+    "pf_pct": 2.24
+   },
+   "regimes": [
+    "bull",
+    "neutral"
+   ],
+   "mult": 1.25
+  },
+  "triple_bottom:long": {
+   "train": {
+    "alpha": 0.766,
+    "n": 52,
+    "win": 69.2,
+    "avgR": 0.164,
+    "avg_pct": 1.33,
+    "pf": 2.16,
+    "pf_pct": 2.2
+   },
+   "test": {
+    "alpha": 0.237,
+    "n": 19,
+    "win": 47.4,
+    "avgR": 0.021,
+    "avg_pct": 0.267,
+    "pf": 1.08,
+    "pf_pct": 1.12
+   },
+   "regimes": [
+    "bull",
+    "neutral"
+   ],
+   "mult": 0.75
+  },
+  "double_bottom:long": {
+   "train": {
+    "alpha": 0.523,
+    "n": 45,
+    "win": 62.2,
+    "avgR": 0.073,
+    "avg_pct": 0.594,
+    "pf": 1.39,
+    "pf_pct": 1.34
+   },
+   "test": {
+    "alpha": -0.103,
+    "n": 18,
+    "win": 50.0,
+    "avgR": 0.031,
+    "avg_pct": 0.27,
+    "pf": 1.17,
+    "pf_pct": 1.15
    },
    "regimes": [
     "bull"
    ],
-   "mult": 1.0
+   "mult": 0.75
   },
-  "level_bounce:long": {
+  "ttm_squeeze:long": {
    "train": {
-    "alpha": 0.686,
-    "n": 73,
-    "win": 53.4,
-    "avgR": 0.24,
-    "avg_pct": 0.484,
-    "pf": 1.59,
-    "pf_pct": 1.27
+    "alpha": -0.186,
+    "n": 35,
+    "win": 60.0,
+    "avgR": 0.083,
+    "avg_pct": 0.277,
+    "pf": 1.24,
+    "pf_pct": 1.13
    },
    "test": {
-    "alpha": 1.022,
-    "n": 38,
-    "win": 55.3,
-    "avgR": 0.178,
-    "avg_pct": 0.865,
-    "pf": 1.38,
-    "pf_pct": 1.49
+    "alpha": 0.019,
+    "n": 12,
+    "win": 50.0,
+    "avgR": 0.114,
+    "avg_pct": 0.551,
+    "pf": 1.39,
+    "pf_pct": 1.39
    },
    "regimes": [
-    "bull",
-    "bear",
     "neutral"
    ],
    "mult": 1.0
+  },
+  "high52_breakout:long": {
+   "train": {
+    "alpha": 0.731,
+    "n": 42,
+    "win": 69.0,
+    "avgR": 0.335,
+    "avg_pct": 1.704,
+    "pf": 2.45,
+    "pf_pct": 2.38
+   },
+   "test": {
+    "alpha": 0.024,
+    "n": 29,
+    "win": 58.6,
+    "avgR": 0.174,
+    "avg_pct": 0.895,
+    "pf": 1.7,
+    "pf_pct": 1.65
+   },
+   "regimes": [
+    "bull",
+    "neutral"
+   ],
+   "mult": 1.25
   }
  }
 }
