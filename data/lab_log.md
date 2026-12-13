@@ -5865,7 +5865,7 @@ Signals by tercile, unseen years 1995-2002 + 2008-15, no portfolio limits (PF / 
 | 5y | base | 1.61/.49 vs 1.90/.66 | 1.59/.50 vs 1.85/.66 | 1.74/.61 vs 1.95/.75 | 1/4, 11/24 |
 
 Reading:
-1. No long-term reversal effect in the dips. Winners do as well or better in most cells, even though the survivor bias favours losers. Losers clearly win only in 1990-94 (coarse, most biased years) and 2008-09.
+1. No long-term reversal effect in the dips. Winners do as well or better in most cells, even though the survivor bias favours losers. Losers win steadily only in 1990-94 (coarse, most biased years) and 2008-09; with the FULL filters they also lead in 2010-15, but trail in 1995-99 and 2003-07.
 2. Filters on it throw away trades for nothing: return falls by half or more with PF flat or lower.
 3. V4 (losers first) has lower drawdown in all 6 cells and a bit more return in 5 of 6, but PF moves are -0.03 to +0.09, it is one of 8 variants, the bias favours it, and it was compared with E-before-F order, not the live weakest-peer rank. Noise-sized; not a candidate.
 Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_ltrev.py.
