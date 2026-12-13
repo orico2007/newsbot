@@ -5951,3 +5951,42 @@ Data note: the price cache has one broken bar (T 2021-06-11, low = 0). The champ
 Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_mktliq.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-13 (run 212) - WAITING before the exit: minimum hold, or one more day after the live exit signal (own idea). Script: lab_exitwait.py
+No web source (own idea; run 211 was web). Why new: runs 25/28/42/124/129 changed the exit LEVEL or added targets and trails; none deferred the live signal.
+Rules (fixed before the first run; stop 4 ATR and 7-day limit unchanged): W1/W2 ignore the exit signal before day 2 / 3; W3/W4 if the exit day closes strong (IBS>=0.8) / weak (IBS<0.5), sell at the NEXT close; W5 same when SPY closed down that day; W6 exit needs a close above the previous TWO days' highs; C1 control = always wait one day. Champion entries and size tilt, 10% x 12, 4/day, 2021-25 (2026 sealed), data through 12-02.
+
+| 2021-25 | trades | win % | PF | return % | max DD % | 2025 n / PF | PF 2021 / 22 / 23 / 24 / 25 | return % 21-23 / 24-25 | days held |
+|---|---|---|---|---|---|---|---|---|---|
+| E0 live | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 52 / 2.02 | 7.63/.2/3.95/12.19/2.02 | 14.8 / 26.6 | 3.11 |
+| W1 min hold 2 | 188 | 73.4 | 4.07 | 49.6 | 3.0 | 52 / 2.04 | 8.05/.2/4.29/9.33/2.04 | 16.2 / 28.7 | 3.69 |
+| W2 min hold 3 | 184 | 70.1 | 4.29 | 61.3 | 3.9 | 52 / 2.84 | 7.31/.0/4.9/9.3/2.84 | 17.2 / 37.7 | 4.54 |
+| W3 wait if IBS>=0.8 | 189 | 73.5 | 4.33 | 50.1 | 2.6 | 52 / 2.09 | 7.77/.1/4.38/12.27/2.09 | 16.5 / 28.9 | 3.61 |
+| W4 wait if IBS<0.5 | 189 | 77.2 | 4.41 | 47.8 | 2.4 | 52 / 2.23 | 7.77/.2/4.22/11.88/2.23 | 15.7 / 27.8 | 3.24 |
+| W5 wait if SPY down | 188 | 75.0 | 4.12 | 46.3 | 2.4 | 52 / 2.08 | 8.19/.14/4.48/8.94/2.08 | 16.8 / 25.2 | 3.23 |
+| W6 two-day high | 186 | 72.6 | 3.06 | 42.7 | 3.8 | 51 / 1.48 | 6.66/.0/4.0/6.48/1.48 | 15.6 / 23.5 | 4.21 |
+| C1 always wait 1 day | 188 | 71.3 | 3.81 | 51.5 | 3.5 | 52 / 1.71 | 8.23/.11/5.02/8.68/1.71 | 20.5 / 25.7 | 3.99 |
+
+Paired difference per signal vs live, % per trade, 90% bootstrap over entry days (2021-23 ; 2024-25): W1 +0.29 [.18,.41] ; +0.22 [-.01,.46]. W2 +0.50 [.03,.94] ; +0.72 [.34,1.11]. W3 +0.23 [.00,.46] ; +0.18 [-.07,.41]. W4 +0.07 [-.06,.21] ; +0.11 [.03,.21] (36 trades changed). C1 +0.66 [.28,1.05] ; +0.22 [-.25,.59].
+
+Second look (chosen after the table above). Drawdown marked to market daily, price cache: E0 10% 44.0% / DD 3.1 (CAGR/DD 2.67); W2 57.4 / 3.2 (3.23); C1 48.8 / 3.9 (2.32); E0 at 15% size 69.8 / 5.1 (2.41).
+Run 208's sample (498 S&P 500 stocks, 1990-2015, close-only, FULL filters, weakest-peer rank; three exit proxies max2 / half_atr / sma5; IBS rules not testable):
+
+| 1990-2015 | PF | CAGR % | MTM max DD % | CAGR/DD |
+|---|---|---|---|---|
+| E0 | 1.80 / 1.78 / 1.85 | 9.2 / 9.6 / 10.3 | 8.6 / 10.5 / 9.6 | 1.07 / .92 / 1.08 |
+| W1 | 1.83 / 1.86 / 1.87 | 9.6 / 10.6 / 10.6 | 12.4 / 12.1 / 11.7 | .78 / .88 / .90 |
+| W2 | 1.83 / 1.84 / 1.85 | 11.0 / 11.5 / 11.0 | 13.4 / 12.8 / 13.2 | .82 / .90 / .83 |
+| W5 wait if index down | 1.86 / 1.81 / 1.89 | 9.5 / 10.3 / 10.6 | 8.6 / 8.9 / 10.1 | 1.11 / 1.16 / 1.05 |
+| C1 | 1.76 / 1.72 / 1.76 | 10.7 / 11.0 / 11.1 | 9.8 / 10.0 / 10.9 | 1.09 / 1.10 / 1.02 |
+| E0 at 15% size | 1.71 / 1.69 / 1.78 | 11.6 / 12.2 / 13.4 | 13.7 / 15.6 / 14.7 | .85 / .78 / .91 |
+
+Reading:
+1. Holding longer earns more per trade (both data sets, both halves), but it is mostly more time in the market: PF hardly moves (1.80-1.87 on 2,400+ long-sample trades), and control C1, which waits without any condition, also gains per trade.
+2. W2 is the most tempting row (+16 points of return on 2021-25) but fails the bar: worse than live in 2021 and 2024, lower win rate, higher drawdown on closed trades. On 1990-2015 its return per drawdown is WORSE than live in all 3 proxies (drawdown 13 vs 9-10). The calm 2021-25 sample hides that.
+3. W3/W4 have slightly higher PF than live (4.33 / 4.41 vs 4.22). That is noise-sized with 6 rules tried, and they cannot be checked on the long sample.
+4. W5 is mildly positive on the long sample in all 3 proxies (PF +0.03 to +0.08, drawdown not worse) but changes few trades and does not beat live PF on 2021-25 (4.12 vs 4.22). Not a candidate.
+6 rules + 1 control; second look on 4 of them. Limits: long sample is survivors and closes only.
+Verdict: REJECTED, the live exit stays. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_exitwait.py.
+NOTE FOR THE DAILY ROUND: no change suggested. A minimum hold buys extra return with extra drawdown, like a bigger position size (run 210); it is not an edge.
+Next run: web strategy idea (A).
