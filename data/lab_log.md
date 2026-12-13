@@ -5918,3 +5918,36 @@ Limits: A has no big crash (2022 nearly empty under the SPY gate); B is closes o
 Verdict: audit, live size 10% CONFIRMED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_sizestress.py.
 NOTE FOR THE DAILY ROUND: keep 10% x 12, 90% gross cap, sector cap 2.
 Next run: web strategy idea (A).
+
+## 2026-12-13 (run 211) - MARKET-WIDE LIQUIDITY STATE: do the champion's dips pay more when the whole market is illiquid? (web idea; new, not in the log before). Script: lab_mktliq.py
+Sources: https://www.nber.org/papers/w17653 (Nagel, "Evaporating Liquidity": reversal pays more when liquidity is scarce), https://econpapers.repec.org/RePEc:oup:rfinst:v:30:y:2017:i:12:p:4437-4480 (Abdi & Ranaldo spread from close/high/low). Claims not trusted. Earlier runs used liquidity per stock (36, 72, 161) and market volatility, not aggregate illiquidity.
+Also read, nothing to test: https://arxiv.org/pdf/2611.23723 (chart-image retrieval, no simple rule), https://www.nber.org/papers/w35840 (asymmetric residual reversal = run 39), https://jfqa.org/wp-content/uploads/2026/02/25151_Swimming_Against_Current.pdf (needs brokerage data).
+Rules (fixed before the first run): I = median Amihud |return|/dollar volume across the stock universe, S = mean 20d Abdi-Ranaldo spread; each divided by its own trailing 250d median; "thin" = ratio >= 1. States I5 (5d mean of I), I20, S20. For each: skip signals when not thin; or size 1.25x thin / 0.75x not (clipped to the live 0.5-1.5x). 6 variants. Champion signals, 10% x 12, 4/day, entries to 2025-12-31 (2026 unused). "L12" = 2025.
+
+| | trades | win % | PF | return % | max DD % | 2025 n / PF | PF 2021 / 22 / 23 / 24 / 25 |
+|---|---|---|---|---|---|---|---|
+| CHAMPION | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 52 / 2.02 | 7.63 / .20 / 3.95 / 12.19 / 2.02 |
+| I5 skip not-thin | 82 | 75.6 | 5.97 | 18.0 | 1.5 | 12 / 18.38 | 133.9 / .20 / 1.37 / 12.72 / 18.38 |
+| I20 skip not-thin | 52 | 76.9 | 4.42 | 7.7 | 1.5 | 2 / 2.28 | - / .20 / 1.18 / 22.17 / 2.28 |
+| S20 skip not-thin | 77 | 76.6 | 4.58 | 18.5 | 2.0 | 21 / 2.08 | 6.94 / - / 2.20 / 9.79 / 2.08 |
+| I5 tilt | 189 | 76.7 | 4.24 | 40.6 | 1.9 | 52 / 2.36 | 8.14 / .20 / 2.83 / 12.18 / 2.36 |
+| I20 tilt | 189 | 76.7 | 4.06 | 36.1 | 1.9 | 52 / 2.02 | 7.92 / .20 / 3.01 / 12.18 / 2.02 |
+| S20 tilt | 189 | 76.7 | 4.13 | 40.9 | 2.3 | 52 / 2.14 | 6.24 / .20 / 3.28 / 11.41 / 2.14 |
+
+| flat mean pnl % per trade, thin vs not (n) | thin, calm SPY vol | not, calm | thin, stormy | not, stormy |
+|---|---|---|---|---|
+| I5 | 1.25 (126) | 1.34 (115) | 2.09 (24) | 2.67 (37) |
+| I20 | 1.20 (95) | 1.36 (146) | 2.04 (14) | 2.56 (47) |
+| S20 | 1.08 (63) | 1.37 (178) | 3.29 (31) | 1.57 (30) |
+
+Placebo (state series shifted in time, 1000 draws), thin minus not-thin mean pnl: I5 -0.29, I20 -0.34, S20 +0.41; shifted series did at least as well in 68%, 72%, 34% of draws.
+
+Reading:
+1. Not supported. With Amihud illiquidity, dips in thin markets paid slightly LESS, in calm and stormy markets alike. 2021-23 and 2024-25 disagree (thin PF 3.1 then 14.68 for I5).
+2. The spread measure mostly copies SPY volatility (correlation 0.74); its only good cell (thin and stormy, n=31) is post hoc and the whole gap is inside placebo noise.
+3. Skip rules cut return by 60-80%. The high PFs come from few trades and near-zero-loss years. Early pick (S20 skip) falls from 45.4% to 18.5% return.
+Limits: one data feed's volume and high/low (noisy level, so only the ratio to its own past is used); 189 trades; no large liquidity crisis in the sample.
+Data note: the price cache has one broken bar (T 2021-06-11, low = 0). The champion holds no T trade around it; lab scripts that use lows should skip it.
+Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_mktliq.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
