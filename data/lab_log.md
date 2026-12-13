@@ -5793,3 +5793,40 @@ Verdict: REJECTED. No challenger row, no promotion candidate, live files untouch
 NOTE FOR THE DAILY ROUND: no change suggested.
 Note for later lab runs: the bars cache (fetched 2026-12-03) holds 2020-07 onwards plus one stray SPY bar from 2018-11; drop it in any new SPY day calendar.
 Next run: own idea (B).
+
+## 2026-12-13 (run 208) - the live filters on a WIDE and LONG unseen sample: 498 S&P 500 stocks, 1990-2015, with 2000-02 and 2008-09 (own idea; third test after runs 201/202). Script: lab_oos_sp500.py
+No web strategy source (own idea; run 207 was web). Data, from a package registry, not committed: `SP500_const` (daily adjusted closes 1962-2015, GICS sectors) and `SP500` index from the R package qrmdata, https://conda.anaconda.org/r/noarch/r-qrmdata-2016_01_03_1-r36h6115d3f_0.tar.bz2 . The conda `r` channel has it; run 202 looked only for CRAN / other sources.
+Rules (fixed before the first run): run 201/202 close-only proxy and variants unchanged (E and F triggers, exit proxies max2 / half_atr / sma5, stop 4 ATR on close, 7 days, 10% x 12, 4/day, sector cap 2, 0.05% a side), plus the live weakest-peer rank. Signals 1990-2015 (earlier 2-decimal adjusted prices are too coarse). "Unseen pooled" = 1995-2002 + 2008-2015. A filter counts as confirmed if it raises the average trade in all 3 proxies, beats a random same-size day subset (placebo >= 90%) in at least 2, and has higher portfolio PF in most of the 4 unseen periods on the primary proxy. 12 variants x 3 proxies + 1 price >= 5 robustness pass.
+
+| Portfolio, proxy max2 (return and DD 1990-2015) | unseen n / win % / PF / avg % | return % | max DD % | PF 1990-94 / 95-99 / 00-02 / 03-07 / 08-09 / 10-15 |
+|---|---|---|---|---|
+| base: uptrend + SPY>200d | 4858 / 68.8 / 1.57 / 0.47 | 3817 | 10.8 | 1.54/1.69/1.62/1.36/1.52/1.38 |
+| FULL champion filters | 1583 / 71.9 / 2.10 / 1.05 | 1165 | 7.7 | 1.85/2.21/2.05/1.55/1.20/2.20 |
+| full - zreg | 1930 / 71.8 / 1.98 / 0.95 | 1594 | 10.6 | 1.67/1.91/2.18/1.68/1.21/2.34 |
+| full - breadth | 2091 / 71.2 / 1.93 / 0.93 | 2007 | 7.9 | 2.02/2.07/1.74/1.44/1.53/1.87 |
+| full - vol60 | 2770 / 69.5 / 1.74 / 0.61 | 1216 | 10.3 | 1.46/1.83/2.06/1.47/1.64/1.54 |
+| full - SPY gate | 2203 / 72.4 / 2.07 / 1.04 | 2835 | 8.9 | 1.74/2.14/2.11/1.80/1.39/2.22 |
+| FULL + weakest-peer rank | 1585 / 72.2 / 2.12 / 1.02 | 1006 | 7.9 | 1.81/2.17/1.86/1.40/1.74/2.24 |
+| base + weakest-peer rank | 4842 / 68.2 / 1.49 / 0.41 | 2431 | 14.6 | 1.45/1.56/1.43/1.38/1.68/1.38 |
+
+PF unseen pooled, other proxies (half_atr / sma5): base 1.56/1.59, FULL 2.07/2.16, full-zreg 1.86/1.94, full-breadth 1.86/1.98, full-vol60 1.72/1.83, full-gate 1.89/2.06, FULL+rank 2.05/2.09, base+rank 1.47/1.52.
+
+| All signals, unseen years, no portfolio limits (max2 / half_atr / sma5) | PF of FULL | PF of the signals the filter REJECTS | placebo % | avg % FULL vs without the filter (max2) | unseen periods where FULL has higher portfolio PF |
+|---|---|---|---|---|---|
+| zreg20<-1.5 | 2.37/2.30/2.46 | 1.61/1.73/1.75 | 99/91/98 | 1.22 vs 1.08 | 1/4, 4/4, 3/4 |
+| breadth>=10% | same | 1.75/1.54/1.72 | 98/99/99 | 1.22 vs 1.12 | 3/4, 3/4, 3/4 |
+| vol60>=1.75% | same | 1.85/1.79/1.90 | 100/100/100 | 1.22 vs 0.76 | 2/4, 4/4, 3/4 |
+| SPY>200d | same | 1.71/1.62/1.78 | 98/98/97 | 1.22 vs 1.11 | 1/4, 3/4, 3/4 |
+
+Entry close >= 5 only (coarse-price check): FULL PF 2.31; without zreg 2.17, breadth 2.17, vol60 2.08, gate 2.12. Same ordering.
+Reading:
+1. The dip edge and the FULL filter set hold on unseen years: PF about 2.1 vs 1.57 for the base, average trade about twice as large, in all 3 proxies. Every one of the 4 filters raises PF and average trade per signal in all 3 proxies.
+2. zreg: runs 201/202 did not confirm it (20 names; 2003-07). On 498 names it DOES help per signal outside 2003-07 (rejected PF 1.6-1.75 vs kept 2.3-2.5), and 2003-07 again shows little. That removes most of the overfitting worry. At portfolio level it mostly trades some return for a lower drawdown.
+3. By the fixed rule on the primary proxy only breadth passes fully; zreg, vol60 and the gate miss the period majority on max2 (they pass on the other two proxies). Per-period portfolio PF with 95-150 trades is noisy.
+4. 2008-09 is the weak spot: FULL PF 1.2 (max2; 1.68 / 1.81 other proxies). The filters do not protect a bear market much better than the base does.
+5. Weakest-peer RANK not confirmed, second time (run 202): no gain with FULL filters, and worse than "E before F" ordering on the base set in all 3 proxies (PF 1.47-1.52 vs 1.56-1.59).
+6. Plan on PF about 2, not the in-sample 4.
+Limits: end-2015 members (heavy survivor bias, so levels are flattering and dips that never recovered are missing); closes only; no volume, IBS rule, news veto, earnings rules or size tilt; DD counts closed trades only.
+Verdict: audit, live filters largely CONFIRMED. No new rule, no challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_oos_sp500.py.
+NOTE FOR THE DAILY ROUND: keep all four filters; run 202's doubt about zreg is mostly answered (no need for shadow tracking). The one open doubt is the weakest-peer rank order, which adds nothing out of period (with the full filters it changes little, so changing it is low value).
+Next run: web strategy idea (A).
