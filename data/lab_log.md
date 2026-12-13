@@ -5830,3 +5830,44 @@ Limits: end-2015 members (heavy survivor bias, so levels are flattering and dips
 Verdict: audit, live filters largely CONFIRMED. No new rule, no challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_oos_sp500.py.
 NOTE FOR THE DAILY ROUND: keep all four filters; run 202's doubt about zreg is mostly answered (no need for shadow tracking). The one open doubt is the weakest-peer rank order, which adds nothing out of period (with the full filters it changes little, so changing it is low value).
 Next run: web strategy idea (A).
+
+## 2026-12-13 (run 209) - LONG-TERM REVERSAL (De Bondt & Thaler): are dips in multi-year losers better than dips in multi-year winners? (web idea; new, not in the log before). Script: lab_ltrev.py
+Sources: https://alphaarchitect.com/short-term-momentum-and-long-term-reversals-can-coexist/ , https://alphaarchitect.com/2023/04/combining-reversals/ (claims not trusted; the first says the effect sits mostly in the smallest stocks).
+Also read, nothing to test on daily bars: https://arxiv.org/pdf/2611.09286 (end-of-day reversal, needs intraday data); https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ (ETF pullbacks = run 127); https://backtest.substack.com/p/buying-weakness-on-the-nasdaq-100 (runs 22, 34).
+Data: run 208's (498 S&P 500 stocks, daily closes, signals 1990-2015, close-only proxy), not committed. The 2020-26 cache is too short for a 3-5 year look-back, so it was not used; 2026 untouched.
+Rules (variants fixed in the script before the first run): p = percentile of the stock's return from t-48m (or t-60m) to t-12m among all stocks that day; loser p < 1/3, winner p >= 2/3. On FULL champion signals: V1 skip winners, V2 losers only, V3 size 1.25x loser / 0.75x winner, V4 same-day signals ranked losers first. 4 rules x 2 look-backs = 8 variants, x 3 exit proxies. 10% x 12, 4/day, sector cap 2, 0.05% a side.
+BIAS: end-2015 members, so past losers in the list are ones that recovered. This flatters losers.
+
+| Proxy max2, FULL filters, 1990-2015 | trades | win % | PF | return % | max DD % | last 12m (2015) n / PF |
+|---|---|---|---|---|---|---|
+| REF, 3y-history signals | 2358 | 71.5 | 1.97 | 811 | 7.9 | 44 / 1.94 |
+| V1 skip winners (3y) | 1630 | 71.3 | 1.99 | 354 | 8.9 | 24 / 2.13 |
+| V2 losers only (3y) | 1099 | 71.5 | 1.89 | 174 | 8.3 | 19 / 1.99 |
+| V3 size tilt (3y) | 2358 | 71.5 | 1.95 | 780 | 8.3 | 44 / 1.93 |
+| V4 rank losers first (3y) | 2363 | 71.6 | 2.01 | 860 | 7.1 | 44 / 1.99 |
+| REF, 5y-history signals | 2235 | 71.3 | 1.94 | 668 | 7.9 | 43 / 1.85 |
+| V1 (5y) | 1529 | 71.0 | 1.90 | 264 | 7.2 | 23 / 1.50 |
+| V2 (5y) | 1034 | 70.2 | 1.78 | 124 | 7.0 | 17 / 1.44 |
+| V3 (5y) | 2235 | 71.3 | 1.91 | 612 | 7.8 | 43 / 1.70 |
+| V4 (5y) | 2242 | 71.3 | 2.00 | 719 | 6.9 | 44 / 1.97 |
+
+PF by year (max2, 3y; 90..99, 00, 02-07, 09-15; 2001 and 2008 had no trades under the SPY gate):
+REF .78 1.8 2.0 2.03 2.04 4.85 2.55 2.92 1.7 1.52 | 2.65 | 1.31 2.95 1.46 2.27 1.23 .88 | 1.19 2.27 1.24 2.42 2.53 4.67 1.94
+V1  2.41 1.96 1.66 3.38 .94 5.19 2.43 3.67 1.63 1.36 | 3.6 | .71 2.74 1.61 1.96 1.07 .49 | 1.16 2.58 1.33 1.72 2.71 7.19 2.13
+V4  .78 1.81 1.92 2.9 2.07 3.84 2.58 2.9 1.83 1.68 | 2.48 | 1.31 2.75 1.67 1.82 1.18 .83 | 1.28 3.03 1.24 2.49 2.72 4.39 1.99
+
+Signals by tercile, unseen years 1995-2002 + 2008-15, no portfolio limits (PF / avg %), loser vs winner:
+| look-back | signal set | max2 | half_atr | sma5 | periods / years where loser avg > winner avg (max2) |
+|---|---|---|---|---|---|
+| 3y | FULL | 2.41/1.25 vs 2.39/1.21 | 2.38/1.26 vs 2.10/1.05 | 2.52/1.46 vs 2.35/1.31 | 2/4, 12/24 |
+| 3y | base | 1.64/.53 vs 1.88/.63 | 1.66/.56 vs 1.79/.62 | 1.76/.65 vs 1.89/.70 | 1/4, 8/24 |
+| 5y | FULL | 2.08/1.00 vs 2.40/1.26 | 2.01/.99 vs 2.36/1.19 | 2.27/1.22 vs 2.49/1.42 | 2/4, 10/24 |
+| 5y | base | 1.61/.49 vs 1.90/.66 | 1.59/.50 vs 1.85/.66 | 1.74/.61 vs 1.95/.75 | 1/4, 11/24 |
+
+Reading:
+1. No long-term reversal effect in the dips. Winners do as well or better in most cells, even though the survivor bias favours losers. Losers clearly win only in 1990-94 (coarse, most biased years) and 2008-09.
+2. Filters on it throw away trades for nothing: return falls by half or more with PF flat or lower.
+3. V4 (losers first) has lower drawdown in all 6 cells and a bit more return in 5 of 6, but PF moves are -0.03 to +0.09, it is one of 8 variants, the bias favours it, and it was compared with E-before-F order, not the live weakest-peer rank. Noise-sized; not a candidate.
+Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_ltrev.py.
+NOTE FOR THE DAILY ROUND: no change suggested (do not skip or downsize dips in past long-term winners).
+Next run: own idea (B).
