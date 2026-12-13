@@ -5715,3 +5715,46 @@ Reading:
 Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_tailrisk.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-13 (run 206) - OUT-OF-PERIOD test of the live EXIT LIMITS: max hold 7 days and stop 4 ATR (own idea; runs 201/202/204 held both fixed). Script: lab_oosexit.py
+No web source (own idea; run 205 was web). Data and close-only proxy of runs 201/202 (20 large caps 1991-2019; 452 S&P 500 names 2003-07), not committed. Variants fixed before the first run: hold 3/5/10/15 (stop 4), stop 2/3/6/none (hold 7); three exit proxies; base and FULL champion entries. Proxy stops are checked on the close. 2026 sealed.
+
+Unseen data = 2 universes x 2 entry sets x 3 exit proxies = 12 cells. Portfolio 10% x 12, 4/day.
+
+| Variant vs live (7 days, 4 ATR) | cells with higher PF | PF range across cells (live in brackets for the same cells) | note |
+|---|---|---|---|
+| hold 3 | 0/12 | 1.29-1.74 | clearly worse |
+| hold 5 | 0/12 | 1.31-1.98 | worse |
+| hold 10 | 12/12 | 1.42-3.02 (1.40-2.56) | also higher return 12/12, gain small to moderate |
+| hold 15 | 12/12 | 1.41-3.02 (1.40-2.56) | about the same as 10 |
+| stop 2 ATR | 0/12 | 1.35-2.16 | worse PF; smaller worst 1% on the wide set |
+| stop 3 ATR | 1/12 or fewer | up to 0.2 below live | no gain |
+| stop 6 ATR / none | within 0.04 of live | - | no gain; larger worst trade (to -31% vs -21%) |
+
+| Example cell (FULL filters, max2 proxy): trades / win % / PF / return % / max DD % | hold 5 | hold 7 (live) | hold 10 | stop 2 | stop 6 |
+|---|---|---|---|---|---|
+| 20 names 1991-2019 | 205/69.3/1.73/18.5/3.3 | 205/72.2/2.23/25.6/2.5 | 205/72.2/2.32/26.5/2.5 | 210/72.9/1.89/22.3/2.6 | 205/72.2/2.25/25.7/2.3 |
+| 452 names 2003-07 | 409/66.0/1.42/20.9/7.0 | 406/67.0/1.57/26.5/5.0 | 404/66.8/1.59/27.2/5.0 | 415/67.2/1.43/22.9/5.1 | 404/66.8/1.54/25.2/6.3 |
+
+REAL champion (OHLC, live exit "close > prior high", size tilt, price cache to 2026-12-02, trades 2021-2025; IN-SAMPLE):
+
+| Variant | trades | win % | PF | return % | max DD % | PF 2021-23 | PF 2024-25 | 2025 PF | PF 21/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| live 7 / 4 ATR | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81 | 3.95 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| hold 3 | 194 | 71.1 | 2.93 | 33.3 | 3.3 | 3.06 | 2.87 | 1.77 | 4.29/.16/2.71/5.82/1.77 |
+| hold 5 | 189 | 76.2 | 4.26 | 44.8 | 3.1 | 5.52 | 3.80 | 1.84 | 11.33/.20/4.05/15.03/1.84 |
+| hold 10 | 188 | 78.7 | 4.00 | 44.6 | 3.1 | 4.72 | 3.68 | 1.76 | 10.82/.20/3.33/16.71/1.76 |
+| hold 15 | 188 | 78.7 | 3.88 | 44.0 | 3.8 | 4.90 | 3.48 | 1.80 | 10.82/.20/3.52/10.21/1.80 |
+| stop 2 ATR | 193 | 75.6 | 3.35 | 41.3 | 3.8 | 4.21 | 3.01 | 1.67 | 8.54/.10/3.39/7.14/1.67 |
+| stop 6 ATR | 189 | 76.7 | 4.40 | 46.1 | 2.0 | 4.81 | 4.20 | 2.18 | 7.63/.20/3.95/12.19/2.18 |
+
+(Flat size gives broadly the same ordering.)
+Reading:
+1. The live 7 / 4 ATR holds up: cutting the hold to 3-5 days or the stop to 2 ATR lowers PF in every unseen cell.
+2. Longer holds look slightly better on unseen proxy data, but NOT on the real champion (lower return, weaker 2025). The proxy exits fire sooner or later than the real one, so the hold cap binds differently. No case to change.
+3. Stop 6 ATR is marginally better in-sample (only 2025 and part of the drawdown differ), flat out of period, with a larger worst trade. Not an edge.
+4. 8 variants; nothing picked as a winner, so no multiple-comparison claim is made.
+Limits: close-only proxy (no intraday stop or gap), survivor universes, 2003-07 is calm, rare stops mean few trades differ.
+Verdict: audit, live exit limits CONFIRMED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_oosexit.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web strategy idea (A).
