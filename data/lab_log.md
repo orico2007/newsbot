@@ -5758,3 +5758,38 @@ Limits: close-only proxy (no intraday stop or gap), survivor universes, 2003-07 
 Verdict: audit, live exit limits CONFIRMED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_oosexit.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web strategy idea (A).
+
+## 2026-12-13 (run 207) - INDUSTRY TREND-FOLLOWING with Keltner/Donchian bands (Zarattini & Antonacci; web idea; new, not in the log before). Script: lab_indtrend.py
+Sources: https://arxiv.org/html/2412.14361v1 (follow-up paper, rules and sizing), https://concretumgroup.com/backtest-a-profitable-trend-following-strategy/ (parameters: 20/40 days, Keltner x2 with 1.4 range adjustment, 2% target volatility), https://www.cxoadvisory.com/technical-trading/industry-trend-following-over-the-long-run/ (rules of the original, results paywalled). Claims not trusted.
+Also read, nothing new to test: https://www.nber.org/papers/w35840 (asymmetric residual reversal = run 39), https://alphaarchitect.com/daily-stock-returns/ (order of daily returns = run 184), https://quantpedia.com/tag/reversal/ .
+Rules (fixed before the first result): long at the close when close >= min(20d high, EMA20 + 2.8 x mean |close change| 20) of the prior day. Trailing stop = running max of max(40d low, EMA40 - 2.8 x mean |change| 40); exit on a close at or below it. Weight = 2%/N/14d volatility, max 20% per asset, total capped; rebalanced daily, 0.05% a side. Universe: 14 sector/industry ETFs (XL*, SMH, XBI, ITA); separately 126 cached stocks. Controls: same sizing with no timing. Trades 2020-10 to 2025 (cache starts 2020-07), 2026 sealed and not opened.
+
+| Sleeve alone | trades | win % | PF | return % | max DD % | Sharpe | 2025 return % | yearly return % 20/21/22/23/24/25 | trade PF by entry year 20/21/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|---|
+| PRIMARY ETFs 20/40, cap 100% | 270 | 40.0 | 1.57 | 32.6 | 14.6 | 0.54 | 3.3 | 4.1/16.9/-11.6/8.4/10.0/3.3 | 3.19/1.22/0.48/2.37/1.53/1.98 |
+| ETFs cap 200% (needs margin) | 270 | 40.0 | 1.57 | 27.3 | 27.9 | 0.36 | 8.2 | 1.9/13.4/-17.4/9.9/12.0/8.2 | same trades |
+| ETFs 20/20 | 336 | 46.1 | 1.57 | 37.4 | 11.7 | 0.63 | 4.0 | 3.4/15.2/-7.2/8.6/10.1/4.0 | 1.56/1.59/0.86/2.07/1.79/1.78 |
+| ETFs 20/60 | 229 | 40.6 | 2.05 | 41.2 | 16.0 | 0.65 | 4.8 | 6.4/15.7/-11.8/10.0/12.9/4.8 | 21.8/0.77/0.40/3.45/3.19/2.65 |
+| STOCKS 20/40 | 2445 | 37.1 | 1.55 | 36.5 | 16.0 | 0.63 | 7.6 | 5.0/13.5/-11.0/7.7/11.1/7.6 | 3.74/1.53/0.52/2.36/1.44/1.72 |
+| control: always long ETFs, vol-sized | - | - | - | 82.2 | 20.3 | 0.84 | 13.6 | 13.5/23.4/-11.9/13.7/14.2/13.6 | - |
+| control: always long stocks, vol-sized | - | - | - | 95.5 | 19.6 | 0.95 | 13.7 | 13.3/25.9/-10.0/16.9/14.6/13.7 | - |
+| SPY buy and hold | - | - | - | 103.6 | 25.4 | 0.89 | 16.3 | 11.6/27.0/-19.5/24.3/23.3/16.3 | - |
+
+Trades are multi-week trend trades (avg hold 31-55 days), so their PF is not comparable with the champion's 7-day dips.
+
+| With the champion (marked to market daily; sleeve only uses idle cash) | return % | max DD % | Sharpe | 2025 return % |
+|---|---|---|---|---|
+| champion alone (189 trades, 4.4% invested on average) | 44.1 | 3.1 | 1.74 | 6.1 |
+| + 30% ETF trend / + 30% ETF control | 57.7 / 74.4 | 5.1 / 6.6 | 1.53 / 1.65 | 7.2 / 10.4 |
+| + 60% ETF trend / + 60% ETF control | 71.1 / 108.1 | 8.6 / 12.4 | 1.24 / 1.39 | 8.2 / 14.7 |
+| + 30% stock trend / + 30% stock control | 59.0 / 78.0 | 4.7 / 6.6 | 1.60 / 1.73 | 8.5 / 10.4 |
+
+Reading:
+1. Timing adds nothing here: every variant earns far less than its always-long control and has a lower Sharpe. It did not protect in 2022 (-11.6 vs -11.9). Return / max drawdown: 2.2 vs 4.0 (ETF primary vs control).
+2. Low monthly correlation with the champion (0.12-0.16) but 0.91-0.92 with its own control, so it is mostly market exposure. Every combination lowers the champion's Sharpe.
+3. 5 variants; the paper's parameters were kept and nothing was picked afterwards.
+Limits: about 5 years with one bear market that whipsawed; the paper uses 98 years and earns T-bill interest on cash (here 0); price only, no dividends; survivor stock list.
+Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_indtrend.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Note for later lab runs: the bars cache (fetched 2026-12-03) holds 2020-07 onwards plus one stray SPY bar from 2018-11; drop it in any new SPY day calendar.
+Next run: own idea (B).
