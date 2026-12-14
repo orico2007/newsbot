@@ -6233,3 +6233,29 @@ Variants this run: 16 (6 planned, 2 post-hoc tilts, 8 neighbours), after 219 ear
 Verdict: REJECTED; nothing added to challenger.py, 2026 not opened, live files untouched. Practical point: do not add a "skip stocks with recent bad news" rule; on this sample it would have removed some of the better dips. Limits: news days are guessed from price and volume (no direction of the actual news), survivor universe, small DOWN sample. Test: tests/test_lab_newsdir.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-14 (run 221) - MULTI-ASSET DAILY PULLBACK with a 1-day hold, as a second sleeve (web idea; new, not in the log before). Script: lab_mapull.py
+Source: https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ (fetched; SPY/EEM/IEF/FXE/GLD/DBC 2006-2025, claims Sharpe 0.95 for the 2-day version, recommends 3-day; unverified, no costs mentioned on the page as read).
+Rules (fixed before the first run): close > SMA200 and 3 down closes in a row (P1, source's pick), 2 down closes (V2) or RSI2 < 20 (V3) -> buy at that close, sell at the next close; active assets share the sleeve equally. PROXY UNIVERSE: the cache has no EEM, FXE or DBC, so SPY, IWM, IEF, UUP, GLD, XLE (UUP is roughly the opposite of FXE). Price-only bars. 2021-05-20 to 2025-12-31, 2026 sealed and NOT opened.
+
+| trades, 0.05% slip per side | n | win % | PF | avg % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|
+| P1 3 down days | 328 | 50.6 | 0.90 | -0.044 | 1.04 | 0.80/0.83/0.95/0.94/1.04 |
+| V2 2 down days | 802 | 49.5 | 0.81 | -0.086 | 1.20 | 0.74/0.64/0.71/0.90/1.20 |
+| V3 RSI2<20 | 739 | 48.3 | 0.78 | -0.098 | 1.33 | 0.75/0.58/0.74/0.76/1.33 |
+| P1 with no costs at all | 328 | 55.8 | 1.14 | +0.056 | 1.39 | 0.96/0.99/1.24/1.30/1.39 |
+
+| daily book (last 12 months = 2025) | return % | max DD % | Sharpe | 2025 return % |
+|---|---|---|---|---|
+| champion alone (marked to market, 189 trades) | 44.1 | 3.1 | 1.86 | 6.1 |
+| sleeve P1 alone, 0.05% slip / 0.01% slip | 1.5 / 16.2 | 12.0 / 10.9 | 0.08 / 0.43 | 4.1 / 6.7 |
+| champion + 25% P1 / 50% / 100% of idle cash, 0.05% | 45.0 / 45.2 / 41.9 | 3.9 / 6.2 / 11.9 | 1.61 / 1.29 / 0.86 | 7.2 / 8.2 / 8.8 |
+| champion + 50% P1, 0.01% slip | 55.3 | 5.9 | 1.51 | 9.6 |
+| champion + 50% V2 / V3, 0.05% slip | 34.5 / 27.0 | 10.2 / 14.8 | 0.87 / 0.70 | 13.2 / 11.6 |
+Monthly correlation with the champion: 0.10-0.15.
+
+Checks: the pattern itself does a little better than chance (P1 avg trade beats 73%, sleeve return 92% of 1000 same-count random days above SMA200), but the edge is a few hundredths of a percent per day and a 1-day hold pays the spread every time. 0.01% slip gives PF 1.09. Per asset, XLE (-0.16%) and IWM (-0.18%) lose, UUP and GLD gain about 0.1%. POST HOC (holding longer was not pre-set): hold 5 gives P1 PF 1.31, but 2023 0.66 and 2022 0.99; not pursued.
+Variants this run: 3 pre-set plus 12 cost, filter and hold checks, after 220 earlier runs.
+Verdict: REJECTED. No year before 2025 is above PF 1 after costs; combining it lowers Sharpe at every size. Not added to challenger.py, live files untouched. Limits: proxy assets and only 4.6 years, so this does not refute the source's 2006-2025 claim on its own universe. Test: tests/test_lab_mapull.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
