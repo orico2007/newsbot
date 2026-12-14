@@ -6150,3 +6150,36 @@ Limits: survivors in both samples, which flatters buying dips with no stop; dail
 Verdict: NOT A PROMOTION CANDIDATE. PF 1.71 vs 4.22; as a complement it lifts return per unit of drawdown only from 15.8 to about 18 (2.5-5% size), inside the noise of survivor bias and costs, and it needs new live order handling (day limits and nightly sell limits). Not added to challenger.py; live files untouched. WATCH: an uncorrelated sleeve with PF >1 in every cache year including 2022; a survivor-free OHLC sample would settle it. Test: tests/test_lab_weakness.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-14 (run 218) - WHERE the market washout is: calm names vs volatile names (own idea; not in the log before). Scripts: lab_washwhere.py, lab_washwhere2.py
+The live breadth filter counts RSI2<10 over all stocks. Does it matter whether the selloff also reaches the calm names (vol60<1.75% that day), or sits only in the volatile ones the bot can buy?
+Rules (primary P1 fixed before the first run): champion (live-like, size tilt) plus "also >=10% of calm names have RSI2<10". V2 = breadth counted on volatile names only; V3 = on calm names only; V4 = opposite of P1; V5 = tilt 1.25x if P1 flag else 0.75x, clipped 0.5-1.5. 10% x 12, 4/day, sector cap 2, realized-only DD. Data through 12-02, 2026 sealed (dropped), so "last 12 months" = 2025. (min group size lowered from 20 to 10 after the first run so that 2 champion days are not silently dropped.)
+
+| variant | trades | win % | PF | ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (breadth>=10%) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| P1 + calm breadth>=10% | 159 | 75.5 | 4.88 | 38.3 | 2.0 | 2.99 | 7.58/.20/3.58/10.05/2.99 |
+| V2 volatile-name breadth | 199 | 77.4 | 3.89 | 46.6 | 3.7 | 1.74 | 8.63/.20/3.43/12.87/1.74 |
+| V3 calm-name breadth | 163 | 75.5 | 4.89 | 38.7 | 2.0 | 2.92 | 7.58/.20/3.68/10.20/2.92 |
+| V4 calm<10% only | 38 | 84.2 | 2.05 | 4.8 | 2.7 | 1.06 | -/-/0.84/45.68/1.06 |
+| V5 tilt | 189 | 76.7 | 4.23 | 48.3 | 2.1 | 2.21 | 6.91/.20/3.37/11.57/2.21 |
+
+Control: calm breadth is only a weaker stand-in for TOTAL breadth. Keeping about the same number of champion signals by highest total breadth beats the calm-name pick at all three levels (PF 5.92 vs 4.88, 6.28 vs 5.44, 6.81 vs 6.46; return 47.2 vs 38.3, 40.6 vs 35.8, 33.6 vs 35.1). P1-V5: REJECTED (none passes the bar; P1 placebo, whole days: PF 90th, return 42nd percentile).
+
+Follow-up (POST HOC, raised by the control): the total-breadth threshold itself, rebuilt with the live tilt. Run 99 had tried 15% and 20% on older data without the tilt.
+
+| breadth >= | trades | PF | ret % | DD % | 2025 PF | PF 2021/22/23/24/25 | full bar (2021-25) | month bootstrap: share passing the full bar |
+|---|---|---|---|---|---|---|---|---|
+| 11% | 187 | 4.16 | 44.9 | 2.6 | 1.98 | 7.63/.20/3.98/12.05/1.98 | no | - |
+| 12% | 174 | 5.00 | 46.1 | 2.6 | 2.95 | 7.63/.20/3.69/11.68/2.95 | no | - |
+| 13% | 170 | 5.56 | 46.8 | 1.8 | 3.56 | 7.63/.43/3.69/11.68/3.56 | no (years) | 0% |
+| 14% | 167 | 5.52 | 44.9 | 1.8 | 3.56 | 8.42/.43/3.69/11.23/3.56 | no | 1% |
+| 15% | 166 | 5.92 | 47.2 | 1.8 | 3.65 | 11.31/.43/4.15/11.97/3.65 | YES | 51% |
+| 16% | 155 | 5.79 | 41.0 | 1.8 | 3.78 | 92.95/.43/4.06/8.43/3.78 | no (return) | 14% |
+| 20% | 140 | 6.31 | 40.8 | 1.8 | 3.91 | 95.47/.43/5.29/8.05/3.91 | no (return) | 19% |
+
+15% against the champion, whole-day random thinning: PF 99th, return 97th percentile; the 39 signals it drops have PF 0.70.
+Variants this run: about 25 (5 planned + 5 neighbours of P1 + 3 matched controls + 3 post-hoc calm tilts + 9 thresholds), after 217 earlier runs.
+Verdict: NOT A PROMOTION CANDIDATE; nothing added to challenger.py. WATCH ITEM: 12-20% all raise PF and 2025 PF (13-20% also cut drawdown), but the full-bar pass exists only at 15%, with 14% and 16% failing on either side, so it is a lucky step rather than a plateau. Early years alone would have picked 20% (highest 2021-23 PF and return), which loses 4.6 return points over 2021-25. Run 99 (older data including 2026, no tilt) had 15% giving up 5 return points. Live files untouched. Test: tests/test_lab_washwhere.py.
+NOTE FOR THE DAILY ROUND: no change suggested. If Ori ever prefers lower drawdown and higher PF with about the same return, breadth_min 0.13-0.15 is the setting to discuss; it means about 10% fewer trades.
+Next run: web idea (A).
