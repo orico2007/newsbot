@@ -6183,3 +6183,31 @@ Variants this run: about 25 (5 planned + 5 neighbours of P1 + 3 matched controls
 Verdict: NOT A PROMOTION CANDIDATE; nothing added to challenger.py. WATCH ITEM: 12-20% all raise PF and 2025 PF (13-20% also cut drawdown), but the full-bar pass exists only at 15%, with 14% and 16% failing on either side, so it is a lucky step rather than a plateau. Early years alone would have picked 20% (highest 2021-23 PF and return), which loses 4.6 return points over 2021-25. Run 99 (older data including 2026, no tilt) had 15% giving up 5 return points. Live files untouched. Test: tests/test_lab_washwhere.py.
 NOTE FOR THE DAILY ROUND: no change suggested. If Ori ever prefers lower drawdown and higher PF with about the same return, breadth_min 0.13-0.15 is the setting to discuss; it means about 10% fewer trades.
 Next run: web idea (A).
+
+## 2026-12-14 (run 219) - POCKET PIVOT (Morales & Kacher): sleeve and conditioner of the champion's dips (web idea; not in the log before). Scripts: lab_pocket.py, lab_pocket2.py (post hoc), lab_pocket3.py (null models, 2026 check)
+Sources: https://www.luxalgo.com/library/concept/pocket-pivot.md (fetched: up close, volume above the biggest down-day volume of the prior 10 sessions, at the 10d/50d average, not extended, not below a falling 50d; no exit beyond the stop, no backtest). https://chartmill.com/documentation/technical-analysis/indicators/36-Pocket-Pivots (did not render).
+Rules (context numbers are mine, fixed before the first run): close up; volume > max down-day volume in the prior 10; close > SMA200; close > SMA50 and SMA50 above its value 10 sessions ago; close > SMA10 and <= 1.05 x SMA10; low <= SMA10 or SMA50. Sleeve: SPY>200d, ranked by volume ratio, 10% x 12, 4/day; stop = pivot day's low, exit first close below SMA10 (S1) or SMA50 (S2), max 60; S3 = 20 sessions, stop 4 ATR. Conditioner: champion dip with a pivot in the prior N=20 sessions (filter C1/C2, tilt 1.25x/0.75x C3). Cache 2021-25, 2026 sealed.
+
+| sleeve / book | trades | win % | PF | ret % | DD % (realized) | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| S1 exit SMA10 | 814 | 32.1 | 1.12 | 13.3 | 18.1 | 1.07 | 1.26/.32/.89/1.39/1.07 |
+| S2 exit SMA50 | 515 | 23.3 | 1.38 | 39.4 | 14.8 | 0.74 | 1.77/.42/1.64/2.04/.74 |
+| S3 20 sessions | 479 | 53.4 | 1.21 | 30.2 | 17.7 | 0.89 | .98/.57/1.15/2.14/.89 |
+| champion first + S2, shared slots | 612 | 33.3 | 1.63 | 80.8 | 12.9 | 1.07 | 1.97/.42/1.72/2.56/1.07 |
+
+Sleeve: REJECTED. Per signal the volume test adds little over the same price pattern (PF 1.09 vs 1.08 for S1, 1.27 vs 1.17 S2, 1.28 vs 1.21 S3). Daily-marked return/drawdown: champion 45.0/2.8, + S2 at 2.5% own slots 57.3/4.5, at 5% 69.7/7.1: more return only with more drawdown.
+
+Conditioner (pre-set N=20): with pivot PF 5.38 (47 trades) vs without 3.45 (153); tilt 1.25/0.75 PF 4.39, ret 38.8, 2025 PF 2.20 (return fails). POST HOC, after seeing N=40 (N tried: 5/10/15/20/30/40/50/60/80): N=30-80 form a plateau, with pivot PF 5.5-6.9 vs without 2.3-2.9. N=40 per signal (flat size): 2021-23 PF 5.08 vs 1.77, 2024-25 8.01 vs 2.33; higher in all 6 random symbol halves; "with" beats 98.8% of circular-shifted pivot dates and 99.8% of random price-pattern days (average trade, gap +1.48 points); random thinning of the book PF 94th, return 92nd percentile. The price pattern alone does not give the split.
+ONE-TIME 2026 CHECK of the frozen N=40 flag: REVERSED. With pivot n=39 avg +1.61% PF 2.72; without n=55 avg +2.17% PF 4.48. Full window to 12-02-2026, N=40 (cut 2025-12-02 for last 12 months):
+
+| variant | PF | ret % | DD % | last 12m PF | 2026 PF |
+|---|---|---|---|---|---|
+| champion | 4.17 | 68.0 | 2.5 | 4.52 | 4.05 |
+| tilt 1.25/0.75 | 4.38 | 62.4 | 1.8 | 4.33 | 3.84 |
+| tilt 1.25/0.86 (size-neutral) | 4.30 | 67.2 | 2.1 | 4.38 | 3.89 |
+
+Variants this run: about 30 (3 sleeves, 3 volume-test controls, 9 lookbacks, 3 conditioner forms, 3 extra tilts, 3 control flags), after 218 earlier runs.
+Verdict: NOT A PROMOTION CANDIDATE; nothing added to challenger.py; live files untouched. A strong-looking 2021-25 split that did not hold in the sealed year. WATCH only: re-read the N=40 gap after about 6 more months of signals; do not retune N or the pivot definition on 2026. Limits: survivor universe; no long OHLCV sample with volume was at hand for an out-of-period test. Test: tests/test_lab_pocket.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
