@@ -6114,3 +6114,39 @@ Frozen rule, same 253 taken trades as the champion (a size rule changes no selec
 - Bootstrap, 3000 month resamples within year: PF passes 96%, return 100%, last-12m 95%, but the per-year condition only 45%, so the whole bar 44%.
 Reading: the pass is unlikely to be luck of the flag, but a PROMOTE-CANDIDATE verdict can easily flip on the yearly condition (2023 goes against the rule, so one more weak year fails it). Weekly reruns share almost all their data, so a 3-week streak is a stability check more than new evidence. Limits: 1% is for one rule; about 200 earlier runs had many chances. Month resampling is approximate (portfolio path not re-simulated).
 Verdict: no change. challenger.py and live files untouched. Test: tests/test_lab_washbar.py.
+
+## 2026-12-14 (run 217) - "BUYING WEAKNESS" with resting limit orders on both ends (web idea; new, not in the log before). Scripts: lab_weakness.py, lab_weakness2.py (robustness), lab_weakness3.py (1990-2015 proxy)
+Source: https://backtest.substack.com/p/buying-weakness-on-the-nasdaq-100 (fetched; Nasdaq 100 2016-2026, claims PF 1.69, 1,668 trades, no commissions or slippage; unverified). Run 22 tested limit entries on champion signals and run 129 a limit at the prior high; this entry + nightly target-limit exit was not tested.
+Rules (frozen from the page): keep the top half of the universe by 63d ATR%; signal at the close if RSI(3) < 10; next session buy limit 1% below the signal day's low; from the day after the fill a sell limit at last close x 1.0175, moved every night. No stop, no time exit, no market gate. Cache 126 stocks, 2021-25 (2026 sealed, NOT opened), 0.05% slip per side, 10% x 12, sector cap 2.
+Variants this run: 3 sleeve (A paper, B + SPY>200d, C + stop 4 ATR and 7 days) + 3 exit swaps; the rest are checks. A was both the source's rule and best.
+
+| exit swap: champion entries, sell limit instead of "close > prior high" | n | win % | PF | ret % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| +1% over close | 208 | 76.9 | 3.25 | 20.2 | 2.79 | 2.58/.19/3.74/5.89/2.79 |
+| +1.75% | 195 | 71.8 | 2.91 | 23.1 | 3.31 | 2.58/.0/4.36/4.05/3.31 |
+| +3% | 186 | 71.0 | 3.03 | 34.0 | 3.33 | 2.82/.0/1.97/6.48/3.33 |
+Exit swap rejected (PF, return and years all worse).
+
+METHOD TRAP found (applies to any limit-ENTRY test): lab.portfolio on filled trades picks the day's 4 names AFTER knowing which filled. That gave A: PF 2.07, return 112.8%, champion + sleeve 183% (all too good). A live bot must place orders before it knows. Corrected version = 4 resting orders a day, best ATR% first, no replacement:
+
+| sleeve A, orders placed first (daily-marked) | n | win % | PF | avg % | mtm ret % | mtm DD % | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| 4 orders (37-39% fill) | 563 | 63.2 | 1.71 | +0.81 | 55.5 | 5.7 | 1.45/1.91/1.18/1.44/2.46 |
+| champion | 189 | 76.7 | 4.22 | | 44.1 | 2.8 | 7.63/.20/3.95/12.19/2.02 |
+| champion 10% + sleeve 2.5% own slots | | | | | 61.2 | 3.4 | |
+| champion 10% + sleeve 5% own slots | | | 2.39 (trade-weighted) | | 80.1 | 4.5 | 3.02/1.87/1.97/3.43/2.20 |
+| champion 10% + sleeve 10% own slots | | | 2.10 | | 123.7 | 7.1 | |
+Monthly P&L correlation with champion -0.09. Last 12 months (2025): 114 trades, PF 2.46. Worst trade -32%, longest hold 18 sessions.
+
+Checks:
+- Placebo (same limit mechanics, random top-half names, 40 draws): median PF 1.50, avg +0.56%, ret 36%; real beats 37/40 (PF), 39/40 (avg, ret). Much of the "edge" is limit entry + bounce exit on a survivor universe; RSI3 adds about +0.25% per trade.
+- Costs: slip 0.10% -> PF 1.60; 0.20% -> 1.41 (2023 below 1). Trade-through needed 0.1% -> 1.63; 0.5% -> 1.25.
+- Neighbours: RSI3 5/15/20 PF 2.38/1.51/1.40; limit 0-2% under low 1.52-1.75; target 1%/3% 1.55/1.52; stop 4 or 6 ATR 1.67. No cliff.
+- Symbol halves (40): PF 1.61-2.66. Without the 10 best names (PLTR, SQ, COIN, SHOP, NET..): PF 1.57, ret 36, 2021 0.98.
+- SPY>200d gate HURTS here (B vs A), unlike the champion.
+- Out of period, close-only proxy (S&P 500 end-2015 members, 1990-2015): PF 1.63, n=4147; beats random picks 20/20 in 1990-99, 12-17/20 after 2000; 2001 and 2011 below 1; max DD 33.8%, worst trade -70% (no stop). WEAK EVIDENCE: the same proxy on the cache does NOT reproduce the OHLC result (PF 1.29, loses to random picks 20/20), so it is not a faithful test of the limit rules.
+Limits: survivors in both samples, which flatters buying dips with no stop; daily bars cannot show the intraday order of fills and exits; fills assume the whole order trades at the limit; 217th lab run, so discount accordingly (the rules were taken from the source unchanged, and the source's test period overlaps ours).
+Verdict: NOT A PROMOTION CANDIDATE. PF 1.71 vs 4.22; as a complement it lifts return per unit of drawdown only from 15.8 to about 18 (2.5-5% size), inside the noise of survivor bias and costs, and it needs new live order handling (day limits and nightly sell limits). Not added to challenger.py; live files untouched. WATCH: an uncorrelated sleeve with PF >1 in every cache year including 2022; a survivor-free OHLC sample would settle it. Test: tests/test_lab_weakness.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
