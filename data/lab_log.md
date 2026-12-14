@@ -6107,3 +6107,10 @@ Limits: survivors in both samples; closes only; long returns are not dividend-ch
 Verdict: REJECTED (PF 2.21 vs 4.22; better than the champion by year only in 2022 and 2025; no useful complement). No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_atrext.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-14 (run 216) - how much can the promotion bar be trusted for the washout-age size rule (run 187)? (own idea; diagnostic, no new variant). Script: lab_washbar.py
+Frozen rule, same 253 taken trades as the champion (a size rule changes no selection), data through 2026-12-02. Full challenger.py bar (PF +3%, return, last 12 months, all but one non-2022 year).
+- Placebo, 3000 shuffles of the flag over 167 entry days: a random flag passes the whole bar 1.0% of the time (PF 7%, return 68%, last-12m 28%, years 1.8%). Return alone is nearly meaningless here because 1.25/0.75 raises average size.
+- Bootstrap, 3000 month resamples within year: PF passes 96%, return 100%, last-12m 95%, but the per-year condition only 45%, so the whole bar 44%.
+Reading: the pass is unlikely to be luck of the flag, but a PROMOTE-CANDIDATE verdict can easily flip on the yearly condition (2023 goes against the rule, so one more weak year fails it). Weekly reruns share almost all their data, so a 3-week streak is a stability check more than new evidence. Limits: 1% is for one rule; about 200 earlier runs had many chances. Month resampling is approximate (portfolio path not re-simulated).
+Verdict: no change. challenger.py and live files untouched. Test: tests/test_lab_washbar.py.
