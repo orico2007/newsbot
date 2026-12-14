@@ -6064,3 +6064,46 @@ Limits: end-2015 members only. Survivor bias probably flatters late washout days
 Verdict: run 187 stays a PROMOTION CANDIDATE, confidence raised. Run 152 fresh: downgraded to rejected. No challenger.py change, live files untouched. Test: tests/test_lab_washoos.py.
 NOTE FOR THE DAILY ROUND: run 187 has passed an unseen-data test (weekly streak so far: 1 of 3, the 2026-12-13 run). If promoted once the streak rule is met, the size-neutral form (about 1.1x from the 2nd washout session, 0.65x on the 1st, same 0.5-1.5 clip) keeps exposure unchanged. Do not promote run 152's fresh tilt.
 Next run: web strategy idea (A).
+
+## 2026-12-14 (run 215) - ATR-EXTENSION continuation: buy the first close K ATRs above the 50-day average, hold for months (web idea; not in the log before). Script: lab_atrext.py
+Sources: https://backtest.substack.com/p/does-atr-extension-predict-a-reversal (fetched; Nasdaq 100, 25 years: beats random entry only at holds of about 30-120 days, best at 7-7.5 ATR; unverified, 2,250 combinations searched).
+Rules: close-only so both samples use the same rule: ATR = 1.821 x Wilder 14d mean |close change| (ratio = median true ATR14 / close-only mean on the cache). Signal = first close >= SMA50 + K x ATR (previous close below), buy that close, sell H sessions later, no stop, 0.05% slip per side. Portfolio 10% x 12, 4/day, sector cap 2, ranked by 126d momentum.
+Samples: S&P 500 end-2015 members 1990-2015 (run 208 data), and the cache 2021-25 (126 stocks; 2026 sealed and NOT opened).
+Fixed before the first run: 8 variants (K 3/4/5/6 x H 60/120), pick on 1990-2002 by mean EXCESS over all uptrend stocks bought the same day, confirm on 2003-15 and the cache.
+
+Picked: K=6, H=120 (the edge of the grid).
+| per signal | n | win % | PF | avg % | excess % [90% month bootstrap] | median excess % |
+|---|---|---|---|---|---|---|
+| 1990-2002 (selection) | 5132 | 64.5 | 2.84 | +9.65 | +1.11 [+0.26, +2.01] | -1.63 |
+| 2003-2015 | 7459 | 67.1 | 3.26 | +8.26 | +0.56 [-0.02, +1.15] | -1.61 |
+| cache 2021-23 | 416 | 49.3 | 1.30 | +2.23 | -1.23 [-3.14, +1.42] | -3.35 |
+| cache 2024-25 | 333 | 60.4 | 2.74 | +8.28 | +2.19 [-0.88, +5.37] | -1.41 |
+
+| portfolio | trades | win % | PF | return % | max DD % (daily marks) | PF 2021 / 22 / 23 / 24 / 25 (last 12m = 2025) |
+|---|---|---|---|---|---|---|
+| champion (size tilt) | 189 | 76.7 | 4.22 | 44.0 | 2.8 | 7.63 / 0.20 / 3.95 / 12.19 / 2.02 |
+| sleeve alone | 95 | 58.9 | 2.21 | 72.2 | 24.9 | 1.58 / 0.65 / 2.91 / 2.14 / 5.70 |
+| champion + sleeve, shared 12 slots (closed-trade) | 137 | 63.5 | 2.25 | 89.8 | 10.2 closed | 1.69 / 0.64 / 2.93 / 1.97 / 5.82 |
+| champion + sleeve own slots, 2.5% each | - | - | - | 66.3 | 8.0 | - |
+| champion + sleeve own slots, 5% each | - | - | - | 90.5 | 14.2 | - |
+| SPY buy and hold, 2021-05 to 2025-12 | - | - | - | 64.6 | 25.4 | - |
+Long sample sleeve 1990-2015: 613 trades, win 68.0, PF 3.64, max DD 52.7 (daily marks; compounded return is meaningless with survivors).
+
+Controls (where the sleeve's return comes from):
+| 10% x 12 | long PF / max DD | cache PF / mtm return / max DD |
+|---|---|---|
+| breakout + momentum rank (sleeve) | 3.64 / 52.7 | 2.21 / 72.2 / 24.9 |
+| momentum rank only, same days, no breakout | 3.44 / 61.1 | 2.01 / 60.7 / 50.1 |
+| breakout, random rank (median of 20) | 3.42 / 53.7 | 2.62 / 90.0 / 24.5 |
+| random uptrend stock, same days (median of 20) | 2.90 / 48.5 | 1.70 / 40.9 / 31.4 |
+
+Reading:
+1. The long holds earn mostly market drift. The typical signal does WORSE than the average uptrend stock bought that day (median excess -1.4 to -3.4% in every period); the positive mean comes from a few big winners.
+2. The mean excess of the pick is small (+1.1% per 6 months early, +0.6% later, not clear of zero), is the best of 8, sits at the grid edge, and was negative on the cache in 2021-23. K 3-4 shows no excess at all.
+3. In the slot-limited portfolio it beats the random-stock control (long sample 20/20 draws; cache 15/20). That is more than the per-signal excess shows, and survivor bias (end-2015 members) flatters exactly this kind of long-held winner.
+4. As a complement: correlation of monthly P&L with the champion 0.34, but adding it lowers return per unit of drawdown (champion 44.0/2.8, +2.5% sleeve 66.3/8.0, +5% 90.5/14.2) and on shared slots it halves PF. On the cache it is close to holding SPY (similar return and drawdown).
+5. Side note, post-hoc and survivor-prone: signals with the index below its 200d average had excess +3.2% [+0.9, +5.4] (n=1047, 1990-2015). Not followed up as a rule.
+Limits: survivors in both samples; closes only; long returns are not dividend-checked; overlapping 6-month holds make the cache evidence very thin (95 portfolio trades).
+Verdict: REJECTED (PF 2.21 vs 4.22; better than the champion by year only in 2022 and 2025; no useful complement). No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_atrext.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
