@@ -6259,3 +6259,32 @@ Variants this run: 3 pre-set plus 12 cost, filter and hold checks, after 220 ear
 Verdict: REJECTED. No year before 2025 is above PF 1 after costs; combining it lowers Sharpe at every size. Not added to challenger.py, live files untouched. Limits: proxy assets and only 4.6 years, so this does not refute the source's 2006-2025 claim on its own universe. Test: tests/test_lab_mapull.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-14 (run 222) - EARNINGS SEASON: do the champion's dips pay differently while most companies are reporting? (own idea, calendar only; not in the log before). Script: lab_eseason.py
+No web source (own idea; run 221 was web). Season fixed before the first run: Jan/Apr/Jul/Oct 11th to the 20th of the next month (about 44% of the year). Guess: in-season dips are more often news and keep falling. Chosen on the long sample first (498 S&P 500 stocks 1990-2015, run 208's close-only proxy, FULL champion filters, unseen years 1995-2002 + 2008-15), then the price cache 2021-25 (2026 sealed, not opened). Confirmation bar, pre-set: same sign in all 3 exit proxies, larger gap than 90% of 91 shifted calendars in at least 2, higher tilted-portfolio PF in 3 of 4 unseen periods.
+
+| long sample, unseen signals (3428) | in season: n / win % / PF / avg % | off season: n / win % / PF / avg % | gap | beats shifted calendars |
+|---|---|---|---|---|
+| exit proxy max2 | 1424 / 70.7 / 1.94 / 1.06 | 2004 / 77.4 / 2.84 / 1.33 | -0.27 | 77% |
+| half_atr | 1424 / 69.7 / 2.00 / 1.10 | 2004 / 73.8 / 2.59 / 1.25 | -0.15 | 49% |
+| sma5 | 1424 / 70.2 / 2.02 / 1.22 | 2004 / 76.0 / 2.95 / 1.53 | -0.31 | 70% |
+
+| long sample portfolio 1990-2015, max2 (10% x 12, 4/day) | trades | win % | PF | sum of 10% trades, % | PF 1995-99 / 2000-02 / 2008-09 / 2010-15 |
+|---|---|---|---|---|---|
+| flat | 2714 | 71.0 | 1.89 | 242.5 | 2.17 / 1.86 / 1.74 / 2.24 |
+| P1 1.25x off, 0.75x in | 2714 | 71.0 | 1.97 | 261.7 | 2.26 / 1.76 / 1.80 / 2.46 |
+| V2 skip in-season | 1571 | 73.3 | 2.23 | 163.0 | 2.54 / 1.52 / 1.93 / 3.44 |
+| V3 only in-season | 1184 | 68.0 | 1.60 | 85.6 | 1.87 / 2.41 / 1.30 / 1.63 |
+
+| price cache 2021-25, real champion, flat size (no live tilt) | trades | win % | PF | sum % | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|
+| flat | 189 | 76.7 | 3.46 | 33.1 | 4.11/.12/2.27/12.06/1.97 |
+| P1 1.25x off, 0.75x in | 189 | 76.7 | 3.47 | 34.6 | 3.93/.12/1.93/11.58/2.26 |
+| V2 skip in-season | 124 | 76.6 | 3.22 | 19.1 | 3.58/.12/1.30/10.53/2.68 |
+| V3 only in-season | 68 | 76.5 | 3.43 | 13.5 | 5.63/-/6.49/15.52/1.17 |
+
+Cache signals: in season n=85 win 80.0 PF 3.57 avg +1.91 vs off season n=217 76.5 / 2.81 / +1.38: the OPPOSITE sign (+0.53, larger than only 36% of shifted calendars). Last 12 months here = 2025, where off-season was better (V2 2.68 vs 1.97).
+Variants this run: 4 size/filter rules on each of 2 samples, plus 91 shifted calendars as the null, after 221 earlier runs.
+Verdict: REJECTED. A small off-season advantage on 1990-2015 is no larger than many arbitrary calendar windows give, and it reverses on 2021-25. Not added to challenger.py, live files untouched. Limits: close-only proxy and survivor universe on the long sample; no real report dates, and the proxy does not apply the live rule that avoids holding into a report. Test: tests/test_lab_eseason.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
