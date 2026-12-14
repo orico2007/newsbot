@@ -6031,3 +6031,36 @@ Limits: long sample is survivors and closes only; its tilt is not clipped with t
 Verdict: REJECTED. No challenger row, no promotion candidate, live files untouched. Test: tests/test_lab_vix.py.
 NOTE FOR THE DAILY ROUND: no change suggested. Do not downsize dips on VIX spikes.
 Next run: own idea (B).
+
+## 2026-12-14 (run 214) - OUT-OF-PERIOD test of the two close-only size rules waiting in challenger.py: washout age (run 187, PROMOTE-CANDIDATE) and fresh signal (run 152, watch), on 498 S&P 500 stocks 1990-2015 (own idea). Script: lab_washoos.py
+No web source (own idea; run 213 was web). Data and close-only proxy are run 208's (qrmdata, from the conda `r` registry, not committed).
+Rules (frozen from runs 187 / 152): 1.25x size if the flag is on, else 0.75x. "age >= 2" = at least the 2nd session in a row with >= 10% of the universe at RSI2<10. "fresh" = no E/F trigger in the prior 2 sessions (rule A needs IBS, so it is not in the proxy). Pool: FULL champion filters (uptrend, SPY>200d, breadth, vol60, zreg), weakest-peer rank, 10% x 12, 4/day, sector cap 2, exit proxies max2 / half_atr / sma5. No live 3-flag tilt (needs OHLC and volume).
+Bar, fixed before the first run: on the unseen years (1995-2002 + 2008-2015) (a) flagged beats unflagged average trade in all 3 proxies, (b) gap beats 90% of day-shuffled flags in >= 2, (c) tilted portfolio PF above flat in >= 3 of 4 unseen periods on max2.
+
+| unseen years, all signals (max2 / half_atr / sma5) | flag on: n, avg % , PF | flag off: n, avg %, PF | gap % | shuffle p | episode bootstrap 90% (max2) |
+|---|---|---|---|---|---|
+| age >= 2 | 2719; 1.35/1.32/1.54; 2.58/2.49/2.69 | 709; 0.72/0.72/0.84; 1.68/1.67/1.76 | +0.63/+0.60/+0.70 | .007/.008/.003 | [+0.27, +1.04] |
+| fresh | 2293; 1.13/1.12/1.29; 2.19/2.18/2.27 | 1135; 1.40/1.33/1.62; 2.78/2.55/2.92 | -0.27/-0.21/-0.33 | .83/.78/.88 | [-0.50, -0.01] |
+
+| portfolio, max2 (return and closed-trade DD 1990-2015) | unseen PF | return % | max DD % | PF 1990-94 / 95-99 / 00-02 / 03-07 / 08-09 / 10-15 |
+|---|---|---|---|---|
+| FULL flat | 2.12 | 1006 | 7.9 | 1.81/2.17/1.86/1.40/1.74/2.24 |
+| age tilt 1.25/0.75 (avg size 1.16x) | 2.19 | 1492 | 8.5 | 1.79/2.24/2.03/1.45/1.89/2.25 |
+| age tilt, size-neutral | 2.19 | 1000 | 7.4 | same PF as above |
+| skip age 1 | 2.49 | 915 | 5.8 | 1.92/2.59/2.04/1.58/3.79/2.31 |
+| fresh tilt 1.25/0.75 (avg size 1.08x) | 2.08 | 1569 | 9.9 | 1.84/2.11/1.80/1.42/1.73/2.24 |
+
+Other proxies, age tilt: PF 2.10 vs 2.05 and 2.15 vs 2.09; size-neutral DD 7.9 vs 8.7 and 9.8 vs 10.1, return -1% and -3%.
+Average trade by washout age (max2, all years): 1st day +0.71, 2nd +1.03, 3rd +1.18, 4th-6th +1.21, 7th+ +1.58 (rising in all 3 proxies). Gap positive in all 6 periods (+0.09 1990-94 to +1.27 2000-02) and in 15-18 of 24 years.
+Control: the same proxy on the price cache 2021-25 shows run 187's effect (avg 1.87 vs 0.65, PF 5.3 vs 1.7). It shows run 152's effect only weakly (avg 1.73 vs 1.38, PF 4.1 vs 3.7; no difference with half_atr).
+Follow-up on the cache 2021-25, one new variant, the size-neutral age tilt run 187 had not backtested (about 1.09x / 0.66x): PF 4.84 vs champion 4.22 (1.25/0.75: 4.74), return 46.7 vs 45.4 (50.7), DD 1.7 vs 2.5 (1.9), PF by year 8.64/.24/3.61/11.88/2.68 vs 7.63/.20/3.95/12.19/2.02 (better 2021 and 2025, worse 2023 and 2024).
+
+Reading:
+1. WASHOUT AGE IS CONFIRMED out of period: all three pre-set conditions pass, including 2000-02 and 2008-09. This is the first evidence before 2021, which was run 187's weak spot.
+2. What it buys is quality per trade, not return. At equal average size the tilt earns about what flat earns, with PF +0.05 to +0.07 and a somewhat lower drawdown. The extra return of 1.25/0.75 is mostly the bigger average size.
+3. Skip-age-1 has the highest PF and lowest DD but earns less than flat in all 3 proxies: size, do not skip.
+4. FRESH SIGNAL (run 152) is NOT supported: on unseen years repeat signals paid more than fresh ones in all 3 proxies. It should not be promoted even if its weekly row turns PROMOTE-CANDIDATE (E/F version only; A could not be tested).
+Limits: end-2015 members only. Survivor bias probably flatters late washout days most (dips that ended in failure are missing), so the size of the gap is likely overstated. Closes only; compounded returns over 26 years; DD on closed trades. 2 frozen rules, plus 1 follow-up variant on the cache; no threshold was searched.
+Verdict: run 187 stays a PROMOTION CANDIDATE, confidence raised. Run 152 fresh: downgraded to rejected. No challenger.py change, live files untouched. Test: tests/test_lab_washoos.py.
+NOTE FOR THE DAILY ROUND: run 187 has passed an unseen-data test (weekly streak so far: 1 of 3, the 2026-12-13 run). If promoted once the streak rule is met, the size-neutral form (about 1.1x from the 2nd washout session, 0.65x on the 1st, same 0.5-1.5 clip) keeps exposure unchanged. Do not promote run 152's fresh tilt.
+Next run: web strategy idea (A).
