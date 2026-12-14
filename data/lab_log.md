@@ -6211,3 +6211,25 @@ Variants this run: about 30 (3 sleeves, 3 volume-test controls, 9 lookbacks, 3 c
 Verdict: NOT A PROMOTION CANDIDATE; nothing added to challenger.py; live files untouched. A strong-looking 2021-25 split that did not hold in the sealed year. WATCH only: re-read the N=40 gap after about 6 more months of signals; do not retune N or the pivot definition on 2026. Limits: survivor universe; no long OHLCV sample with volume was at hand for an out-of-period test. Test: tests/test_lab_pocket.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-14 (run 220) - DIRECTION OF THE STOCK'S LAST BIG NEWS DAY as a conditioner of the champion's dips (own idea; not in the log before). Scripts: lab_newsdir.py, lab_newsdir2.py (post hoc)
+Question: after good news prices are said to drift up, so does a dip after good news bounce better than one after bad news? No news or earnings dates are cached, so "news day" = volume >= 1.8x prior 20d average AND |daily move| >= 1.5x prior 60d stdev (run 132's thresholds). Run 74 looked at bad news INSIDE the dip; this looks at the news before it.
+Rules (fixed before the first run): most recent news day 6 to 63 sessions before the signal. P1 (primary) skip dips whose last news day was DOWN; V2 only UP; V3 only DOWN; V4 only none; V5 size 1.25x after UP, 0.75x after DOWN, clipped with the live tilt; V6 = P1 with 126 sessions. Champion live-like, 10% x 12, 4/day, cache 2021-25, 2026 sealed, so "last 12 months" = 2025.
+
+| variant | trades | win % | PF | ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| P1 skip after DOWN | 155 | 76.8 | 3.73 | 33.0 | 3.1 | 1.60 | 7.55/.43/3.98/13.67/1.60 |
+| V2 only UP | 142 | 76.8 | 3.55 | 30.6 | 3.1 | 1.50 | 7.39/.43/3.38/13.27/1.50 |
+| V3 only DOWN | 42 | 73.8 | 7.35 | 11.0 | 0.4 | 5.70 | 7.87/.00/no loss/8.52/5.70 |
+| V4 only none | 16 | 75.0 | 3.04 | 1.9 | 0.5 | 3.47 | -/-/0.62/-/3.47 |
+| V5 tilt toward UP | 189 | 76.7 | 3.83 | 44.6 | 3.0 | 1.86 | 6.66/.25/3.45/11.98/1.86 |
+| V6 P1, 126 sessions | 149 | 76.5 | 3.52 | 31.4 | 3.4 | 1.51 | 7.55/.43/3.36/13.45/1.51 |
+| post hoc: tilt 1.25x DOWN / 0.75x UP | 189 | 76.7 | 4.34 | 39.3 | 1.8 | 2.22 | 7.38/.14/3.55/12.18/2.22 |
+| post hoc: tilt 1.25x DOWN / 0.86x UP | 189 | 76.7 | 4.32 | 43.0 | 2.1 | 2.14 | 7.43/.16/3.79/12.37/2.14 |
+
+The idea came out BACKWARDS. Average trade per signal: after UP +1.20% (2021-23) / +1.63% (2024-25); after DOWN +2.03% / +2.03%. P1 is worse than 70% (PF) and 80% (return) of random whole-day thinnings; all 8 threshold/window neighbours of P1 also lose return against the champion. The reverse (DOWN better) holds in 11 of 12 random symbol halves, but the gap beats only about 87% of randomly shifted news dates, rests on 13 DOWN trades in 2021-23, and the reverse tilt adds 0.1 PF while giving up return. Most champion signals (173 of 189) have some news day in the prior quarter, so "none" says nothing.
+Variants this run: 16 (6 planned, 2 post-hoc tilts, 8 neighbours), after 219 earlier runs.
+Verdict: REJECTED; nothing added to challenger.py, 2026 not opened, live files untouched. Practical point: do not add a "skip stocks with recent bad news" rule; on this sample it would have removed some of the better dips. Limits: news days are guessed from price and volume (no direction of the actual news), survivor universe, small DOWN sample. Test: tests/test_lab_newsdir.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
