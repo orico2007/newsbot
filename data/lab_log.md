@@ -6384,3 +6384,29 @@ Searches: Quantpedia / Substack mean-reversion strategy write-ups 2026; short-te
 Verdict: nothing new to test; another variant would only add selection bias after 224 runs. No change to challenger.py or live files.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-15 (run 226) - US PRESIDENTIAL-CYCLE YEAR as a calendar conditioner of the champion's dips (own idea; not in the log before, grep for presidential/cycle found nothing). Script: lab_precycle.py
+No web source (own idea; run 225 was a web check). Calendar only, so it is knowable in advance.
+Rules (fixed before the first run): cycle year = ((year-1)%4)+1, 1993/1997/.../2021 = year 1 (inauguration), year 2 = midterm (literature: weakest). P1 size 0.75x in year 2 else 1.25x; V2 skip year 2; V3 only years 3-4; mirror tilt as control. Long sample first (498 S&P 500 stocks 1990-2015, close-only proxy, 3 exit proxies), then the cache 2021-25 (2026 sealed). Bar: same sign of the gap in all 3 proxies, year 2 the weakest of the 4 years in at least 2 proxies, P1 raises portfolio PF in at least 3 of 4 unseen periods.
+
+| long sample, unseen signals (3428), PF (avg trade %) by cycle year | yr1 | yr2 (midterm) | yr3 | yr4 (election) |
+|---|---|---|---|---|
+| max2 | 2.35 (1.14) | 2.30 (1.21) | 2.06 (1.10) | 3.01 (1.51) |
+| half_atr | 2.13 (1.08) | 2.18 (1.09) | 2.19 (1.16) | 2.88 (1.50) |
+| sma5 | 2.48 (1.36) | 2.37 (1.34) | 2.05 (1.16) | 3.29 (1.83) |
+
+Year 2 minus other years, avg trade: -0.01 / -0.13 / -0.08 points (max2 / half_atr / sma5): same sign but tiny. Year 2 is never the weakest year (year 3 is on max2 and sma5, year 1 on half_atr); the only standout is year 4 (election year).
+
+| long-sample portfolio (10% x 12, 4/day), max2 | trades | PF | sum % | PF 1990-94 / 95-99 / 2000-02 / 03-07 / 08-09 / 10-15 |
+|---|---|---|---|---|
+| flat champion | 2714 | 1.89 | 242.5 | 1.81/2.17/1.86/1.40/1.74/2.24 |
+| P1 (0.75x yr2) | 2714 | 1.90 | 281.9 | 1.87/2.20/1.87/1.41/1.74/2.14 |
+| V2 skip yr2 | 2173 | 1.92 | 200.3 | 1.97/2.26/1.87/1.42/1.74/1.95 |
+| V3 only yrs 3-4 | 1522 | 1.84 | 134.2 | 2.00/2.19/1.87/1.22/-/1.77 |
+
+Price cache 2021-25 (real OHLC champion, 302 raw signals): year 2 = only 4 trades (2022), so no information; year 4 (2024) PF 13.6 is a single year already known to be strong (2024 PF 12.06 in the champion table). P1 PF 3.50 vs 3.46 flat on 189 portfolio trades, same ordering of years.
+Reading: P1 improves unseen-period PF in 2 of 4 (95-99, 2000-02), ties 08-09 and loses 10-15, so it fails the 3-of-4 bar; its higher "sum" is just 1.2x more average size. Year 2 is not the weak year here. The election-year strength is a post hoc observation from 6 election years (1992-2012) and 1 on the cache; not a hypothesis fixed in advance, so not acted on and not tested further (would add selection bias).
+Variants this run: 3 rules + 1 mirror control on 2 samples, after 225 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: survivor universe and close-only proxy on the long sample; only 6 full cycles; cache has one midterm year. Test: tests/test_lab_precycle.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
