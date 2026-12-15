@@ -6320,3 +6320,44 @@ Variants this run: 5 pre-set rules on 2 samples (plus the mirror control), after
 Verdict: REJECTED. No flag clears the shift-null bar. Not added to challenger.py, live files untouched. Limits: close-only proxy and survivor universe on the long sample (new lows are undercounted); cache states start 2021-09 (26 earlier champion signals left out of every row), 2026 sealed and not opened. Data note: SPY has one stray cached bar dated 2018-11-01 before its history starts 2020-07-27. Test: tests/test_lab_hilo.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-15 (run 224) - SECTOR TRACK RECORD: do champion dips pay more in the sectors where dips have been paying lately? (own idea; not in the log before). Script: lab_sectorrec.py
+No web source (own idea; run 223 was web). Run 45 looked at a stock's own earlier signals and run 181 at the whole universe; this is the sector level.
+Rules (fixed before the first run): record = average closed trade of the plain uptrend dips (trigger + SPY>200d only) of the signal's sector over the prior 3 years, minus the same average over all sectors; at least 30 trades, else neutral. P1 size 1.25x if record>0 else 0.75x; V2 skip record<0; V3 only record<0; V4 skip if the sector's own average<0; V5 / V6 = P1 with 5 / 1 years. Long sample first (498 S&P 500 stocks 1990-2015, close-only proxy, GICS sectors), then the cache 2021-25 (live ETF buckets). Confirmation bar, pre-set: same sign in all 3 exit proxies, gap larger than 90% of sector-label permutations in at least 2, P1 raises portfolio PF in at least 3 of 4 unseen periods.
+
+| long sample, unseen signals (3428) | rec>0: n / win % / PF / avg % | rec<=0: n / win % / PF / avg % | gap | beats permutations |
+|---|---|---|---|---|
+| exit proxy max2 | 1834 / 75.2 / 2.30 / 1.28 | 1590 / 74.0 / 2.46 / 1.15 | +0.14 | 72% |
+| half_atr | 1824 / 72.4 / 2.25 / 1.24 | 1600 / 71.8 / 2.36 / 1.14 | +0.10 | 58% |
+| sma5 | 1865 / 73.2 / 2.33 / 1.43 | 1559 / 74.1 / 2.68 / 1.37 | +0.06 | 66% |
+
+Year-to-year correlation of a sector's relative dip result: +0.04 / 0.00 / +0.02 (182 sector-years). Nothing to carry forward.
+
+| long-sample portfolio 1990-2015, max2 (10% x 12, 4/day) | trades | win % | PF | sum of 10% trades, % | PF 1990-94 / 95-99 / 2000-02 / 03-07 / 08-09 / 10-15 |
+|---|---|---|---|---|---|
+| flat | 2714 | 71.0 | 1.89 | 242.5 | 1.81/2.17/1.86/1.40/1.74/2.24 |
+| P1 1.25x / 0.75x | 2714 | 71.0 | 1.85 | 250.5 | 1.79/2.10/1.87/1.38/1.61/2.24 |
+| V2 skip rec<0 | 1707 | 70.8 | 1.74 | 139.6 | 1.72/1.94/2.06/1.35/1.33/1.98 |
+| V3 only rec<0 | 1142 | 71.6 | 2.17 | 114.2 | 1.88/2.49/2.01/1.74/3.29/2.29 |
+| V4 skip sector avg<0 | 2684 | 71.1 | 1.88 | 239.3 | 1.80/2.17/1.86/1.40/1.87/2.15 |
+| V5 P1, 5 years | 2714 | 71.0 | 1.81 | 243.1 | 1.68/2.12/1.85/1.32/1.73/2.20 |
+| V6 P1, 1 year | 2714 | 71.0 | 1.87 | 250.3 | 1.76/2.18/1.94/1.39/1.76/2.18 |
+
+| price cache 2021-25, champion with live size tilt (last 12 months = 2025) | trades | win % | PF | ret % | DD % | 2025 PF | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/.20/3.95/12.19/2.02 |
+| P1, multipliers not re-clipped | 189 | 76.7 | 4.78 | 54.0 | 2.2 | 2.48 | 7.80/.17/4.02/13.81/2.48 |
+| V2 skip rec<0 | 141 | 78.0 | 4.61 | 34.3 | 1.8 | 3.60 | 3.94/.12/2.63/22.36/3.60 |
+| V3 only rec<0 | 50 | 72.0 | 1.68 | 3.6 | 2.3 | 0.87 | -/-/0.70/5.04/0.87 |
+| V4 skip sector avg<0 | 164 | 77.4 | 4.03 | 37.4 | 2.3 | 2.97 | 3.94/.12/2.21/12.98/2.97 |
+| V5 P1, 5 years | 189 | 76.7 | 4.80 | 54.1 | 2.2 | 2.47 | 7.80/.17/4.02/14.69/2.47 |
+| V6 P1, 1 year | 189 | 76.7 | 4.47 | 49.8 | 2.2 | 2.16 | 7.80/.17/3.66/12.18/2.16 |
+| P1 clipped to the live 0.5-1.5x (the form live could use) | 189 | 76.7 | 4.54 | 48.5 | 1.9 | 2.39 | 7.55/.17/3.71/12.78/2.39 |
+
+ONE-TIME 2026 CHECK of the frozen P1 (clipped): champion PF 4.09 / ret 15.8 / DD 1.1 vs P1 4.18 / 17.1 / 1.2 (65 trades). Flat-size signals in 2026: rec>0 n=47 win 80.9 PF 5.20 avg +3.31, rec<=0 n=43 win 69.8 PF 1.77 avg +0.57. Full window to 12-11-2026: champion PF 4.17 / ret 68.0 / last 12m 4.57, P1 clipped 4.42 / 73.7 / 4.77, but better in only 3 of 5 non-2022 years (lower in 2021 and 2023).
+
+Reading: on 2021-26 strong sectors did stay stronger for dips; on 26 years of 1990-2015 they did not (no persistence, P1 lowers PF, the reverse filter has the highest PF). That is what a few years of one dominant sector trend can look like. The unclipped P1 beats the champion on the cache on every criterion, but it can size beyond the live 1.5x cap and the clipped form misses the year rule.
+Variants this run: 7 rules (6 pre-set plus the clipped P1) on 2 samples, 3 windows of permutations, after 223 earlier runs.
+Verdict: REJECTED as a promotion candidate (pre-set long-sample bar failed; clipped form misses the year rule). Not added to challenger.py, live files untouched. WATCH only: `python3 lab_sectorrec.py 2026` re-reads the frozen rule; do not retune the window or threshold. Limits: close-only proxy and survivor universe on the long sample; sector definitions differ between the two samples; cache records start 2021 and are thin early (82 of 302 signals have no record). Test: tests/test_lab_sectorrec.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
