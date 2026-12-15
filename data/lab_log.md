@@ -6416,3 +6416,21 @@ Search: short-term reversal strategy research 2026 on daily bars. New-looking hi
 Verdict: nothing new to test; another variant after 226 runs would mostly add selection bias. No change to challenger.py or live files.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-15 (run 228) - BOLLINGER BANDWIDTH REGIME (squeeze vs wide bands) as a conditioner of the champion's dips (own idea; grep for bandwidth/squeeze found nothing). Script: lab_bbw.py
+No web source. Feature at the signal bar (signal day excluded): bw = std20/mean20 of closes; bwp = percentile of the latest bw within the previous 120 values. Rules fixed before the first run: 4 skip rules (skip low third / high third / low half / high half of bwp) picked on 2021-23 PF, confirmed on 2024-25, then the early pick as a 1.25x/0.75x tilt clipped with the live tilt. 2026 not used for the choice. Same simulator as the champion (10% x 12, 4/day).
+
+| book (396 raw, 253 taken) | trades | win % | PF | return % | max DD % | last 12m PF | PF per year |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 21 7.63 / 22 0.20 / 23 3.95 / 24 12.19 / 25 2.02 / 26 4.05 |
+| bucket low third bwp | 105 | 78.1 | 3.56 | 23.5 | 2.4 | 1.52 | 10.6 / - / 12.0 / 28.9 / 0.85 / 1.21 |
+| bucket mid | 99 | 78.8 | 4.57 | 24.2 | 2.3 | 9.31 | 12.9 / - / 0.72 / 6.88 / 4.75 / 9.27 |
+| bucket high third | 85 | 69.4 | 2.77 | 13.9 | 1.3 | 4.56 | 4.7 / 0.20 / 1.03 / 7.19 / 0.69 / 4.36 |
+| skip high half (early pick, PF 5.64 in 21-23) | 146 | 80.8 | 4.35 | 39.6 | 2.4 | 3.36 | 9.8 / - / 4.4 / 29.6 / 1.69 / 3.13 |
+| tilt 1.25/0.75 on the pick | 253 | 76.3 | 4.04 | 64.4 | 3.0 | 3.89 | 7.7 / 0.20 / 4.41 / 13.6 / 1.89 / 3.48 |
+
+Reading: no monotonic pattern (low third PF 3.56, middle 4.57, high 2.77; the high third is weakest by a little, the low third has a 2025-26 collapse). Every skip rule cuts return by 25-65% for a small, unstable PF change; the early pick keeps PF but 2025 and the last 12 months are worse than the champion. The tilt lowers PF (4.04 vs 4.17), last-12m PF (3.89 vs 4.52) and return (64 vs 68).
+Variants this run: 4 skip rules + 1 tilt = 5, after 227 earlier runs; the best looking one is not discounted into a win.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: 253 portfolio trades; 2022 has 1 trade. Test: tests/test_lab_bbw.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
