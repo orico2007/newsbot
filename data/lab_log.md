@@ -6441,3 +6441,21 @@ Already tested: the drift-regime up-day share is run 160 (and runs 68/70, 60d up
 Verdict: nothing new to test; another variant after 228 runs would mostly add selection bias. No change to challenger.py or live files.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-15 (run 230) - VORTEX INDICATOR direction (VI+ minus VI-, 14 bars) as a conditioner of the champion's dips (own idea; grep for vortex found nothing). Script: lab_vortex.py
+No web source. Feature at the signal bar (signal day excluded): vd = (VI+ - VI-) over the 14 bars before the signal. Rules fixed before the first run: 4 skip rules (lowest/highest third, lowest/highest half of vd), pick on 2021-23 PF, confirm on 2024-25, then the early pick as a 1.25x/0.75x tilt clipped with the live tilt. 2026 not used for the choice. Same simulator as the champion (10% x 12, 4/day).
+
+| book (396 raw, 253 taken) | trades | win % | PF | return % | max DD % | last 12m PF | PF per year |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 21 7.63 / 22 0.20 / 23 3.95 / 24 12.19 / 25 2.02 / 26 4.05 |
+| bucket low third vd | 106 | 83.0 | 5.80 | 24.4 | 1.2 | 3.43 | 34.6 / - / 8.5 / 14.5 / 4.0 / 3.1 |
+| bucket mid | 110 | 75.5 | 2.67 | 23.4 | 4.4 | 3.62 | 21.2 / - / 1.25 / 14.5 / 1.0 / 3.0 |
+| bucket high third | 102 | 71.6 | 2.90 | 14.7 | 1.9 | 8.43 | 2.8 / 0.0 / 0.8 / 9.7 / 1.2 / 7.7 |
+| skip high half (early pick, PF 6.52 in 21-23) | 149 | 78.5 | 3.78 | 33.1 | 1.9 | 2.66 | 20.5 / - / 4.2 / 7.3 / 2.7 / 2.2 |
+| tilt 1.25/0.75 on the pick | 253 | 76.3 | 4.25 | 64.1 | 1.8 | 4.00 | 8.1 / 0.2 / 4.5 / 11.0 / 2.3 / 3.5 |
+
+Reading: no monotonic pattern (low third PF 5.8, mid 2.67, high 2.9; the middle is weakest and the high third has the best last 12 months), so there is no stable direction. The early-picked skip rule loses 51% of the return and its last-12m PF falls to 2.66 vs 4.52; the tilt gives PF 4.25 vs 4.17 but return 64 vs 68 and last-12m PF 4.00 vs 4.52, so it fails the bar. Its small drawdown gain is within noise on 253 trades.
+Variants this run: 4 skip rules + 1 tilt = 5, after 229 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: 253 portfolio trades; 2022 has 1 trade. Test: tests/test_lab_vortex.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
