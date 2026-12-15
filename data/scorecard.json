@@ -1,14 +1,14 @@
 {
  "stats": {
   "ALL": {
-   "n": 24,
-   "win_rate": 25.0,
-   "avg_pnl_pct": -2.694,
-   "avg_win": 2.92,
-   "avg_loss": -4.57,
+   "n": 26,
+   "win_rate": 26.9,
+   "avg_pnl_pct": -2.605,
+   "avg_win": 2.56,
+   "avg_loss": -4.51,
    "profit_factor": 0.21,
-   "avg_R": -0.34,
-   "avg_slippage_pct": 0.159
+   "avg_R": -0.3,
+   "avg_slippage_pct": 0.144
   },
   "strategy": {
    "crypto": {
@@ -22,24 +22,24 @@
     "avg_slippage_pct": null
    },
    "swing": {
-    "n": 14,
-    "win_rate": 21.4,
-    "avg_pnl_pct": -3.109,
+    "n": 15,
+    "win_rate": 20.0,
+    "avg_pnl_pct": -3.133,
     "avg_win": 4.5,
-    "avg_loss": -5.18,
-    "profit_factor": 0.24,
-    "avg_R": -0.41,
-    "avg_slippage_pct": 0.216
+    "avg_loss": -5.04,
+    "profit_factor": 0.22,
+    "avg_R": -0.45,
+    "avg_slippage_pct": 0.202
    },
    "day": {
-    "n": 6,
-    "win_rate": 33.3,
-    "avg_pnl_pct": -0.204,
-    "avg_win": 0.56,
+    "n": 7,
+    "win_rate": 42.9,
+    "avg_pnl_pct": -0.12,
+    "avg_win": 0.5,
     "avg_loss": -0.58,
-    "profit_factor": 0.48,
-    "avg_R": 0.02,
-    "avg_slippage_pct": 0.028
+    "profit_factor": 0.64,
+    "avg_R": 0.23,
+    "avg_slippage_pct": 0.021
    }
   },
   "pattern": {
@@ -54,14 +54,14 @@
     "avg_slippage_pct": 0.018
    },
    "cum_rsi2": {
-    "n": 2,
-    "win_rate": 50.0,
-    "avg_pnl_pct": -1.208,
+    "n": 3,
+    "win_rate": 33.3,
+    "avg_pnl_pct": -1.961,
     "avg_win": 2.92,
-    "avg_loss": -5.34,
-    "profit_factor": 0.55,
-    "avg_R": -0.25,
-    "avg_slippage_pct": 0.019
+    "avg_loss": -4.4,
+    "profit_factor": 0.33,
+    "avg_R": -0.5,
+    "avg_slippage_pct": 0.015
    },
    "spring_reversal": {
     "n": 1,
@@ -94,14 +94,14 @@
     "avg_slippage_pct": -0.023
    },
    "ema9_pullback_5m": {
-    "n": 4,
-    "win_rate": 25.0,
-    "avg_pnl_pct": -0.136,
-    "avg_win": 0.44,
+    "n": 5,
+    "win_rate": 40.0,
+    "avg_pnl_pct": -0.032,
+    "avg_win": 0.41,
     "avg_loss": -0.33,
-    "profit_factor": 0.45,
-    "avg_R": -0.35,
-    "avg_slippage_pct": 0.01
+    "profit_factor": 0.84,
+    "avg_R": 0.02,
+    "avg_slippage_pct": 0.004
    },
    "trend_pullback_W": {
     "n": 1,
