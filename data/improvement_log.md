@@ -288,3 +288,9 @@ Checked (~06:30 UTC, before the US open): last stock session (Fri 12-11) started
 challengers.md (12-13 run, data through 12-11): "lab run187" (size up from the 2nd market washout day) is PROMOTE-CANDIDATE, streak 1 of 3; earliest possible promotion is after the 12-27 run.
 Tested (diagnostic only): a random flag passes the same bar 1% of the time; month bootstrap of the real rule passes it 44% of the time (the per-year condition is the weak part). Details in data/lab_log.md run 216.
 Decision: no change to live rules.
+
+## 2026-12-15 (UTC, Tuesday) - round: sector gate while SPY is below its 200d (lab_secgate.py)
+Checked (~06:30 UTC, before the US open): last stock session (Mon 12-14) started 13:05 UTC, before the 14:30 open; the latest sessions succeeded or were replaced by concurrency. Report 12-14: 0 errors, equity $99,201, 4 open longs, 1 day short (NVDA +0.67%). data/mr_scan.csv: the SPY>200d gate was off at the 12-11 and 12-14 closing scans, so mean-reversion takes no entries now (backtest rule, working as designed; not independently verified, the price cache ends 12-02 with SPY just above the average). Scorecard: 24 closed, PF 0.21, almost all chart-pattern/news/day trades; too few mean-reversion closes to compare with the backtest. Tests: 597 passed before this round.
+challengers.md (12-13 run): "lab run187" is PROMOTE-CANDIDATE, streak 1 of 3; earliest possible promotion is after the 12-27 run.
+Tested: champion filters on gate-off days in sectors above their own 200d. Long sample 1990-2015: champion portfolio PF 2.05-2.12 falls to 1.89-2.05 when added (trade sum up). Price cache 2021-25: the added signals lose (PF 0.48, n=45). Rejected; details in data/lab_log.md.
+Decision: no change to live rules; not added to challenger.py.

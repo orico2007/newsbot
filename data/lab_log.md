@@ -6361,3 +6361,20 @@ Variants this run: 7 rules (6 pre-set plus the clipped P1) on 2 samples, 3 windo
 Verdict: REJECTED as a promotion candidate (pre-set long-sample bar failed; clipped form misses the year rule). Not added to challenger.py, live files untouched. WATCH only: `python3 lab_sectorrec.py 2026` re-reads the frozen rule; do not retune the window or threshold. Limits: close-only proxy and survivor universe on the long sample; sector definitions differ between the two samples; cache records start 2021 and are thin early (82 of 302 signals have no record). Test: tests/test_lab_sectorrec.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-15 (daily round, not a numbered run) - SECTOR GATE WHEN THE INDEX GATE IS OFF (own idea). Script: lab_secgate.py
+Question: while SPY is at or below its 200d average the champion takes nothing (the case now). Do its other filters still work for stocks whose sector is above its own 200d average? Rules and pass bar fixed before the first run (see the script header). Long sample: 498 S&P 500 stocks 1990-2015, close-only proxy, equal-weight GICS sector indexes, unseen years. Cache: 2021-25 with the real sector ETFs, flat size, 2026 sealed and not opened.
+
+| added gate-off signals, PF / n | long max2 | long half_atr | long sma5 | cache 2021-25 |
+|---|---|---|---|---|
+| all gate-off | 1.71 / 1268 | 1.62 / 1268 | 1.78 / 1268 | 0.57 / 64 |
+| P1 sector>200d | 1.79 / 873 | 1.72 / 873 | 1.86 / 873 | 0.48 / 45 |
+| V3 sector<=200d (control) | 1.55 / 395 | 1.43 / 395 | 1.63 / 395 | 1.02 / 19 |
+
+| portfolio PF (trade sum %), unseen years | long max2 | long half_atr | long sma5 | cache 2021-25 |
+|---|---|---|---|---|
+| champion (index gate) | 2.12 (162) | 2.05 (159) | 2.09 (173) | 3.46 (33) |
+| champion + P1 | 2.05 (198) | 1.89 (180) | 1.97 (204) | 2.56 (30) |
+
+Reading: on 1990-2015, dips in uptrending sectors with the index gate off were profitable and a bit better than in weak sectors, but still worse per trade than gate-on dips: adding them raises the trade sum and lowers PF. On the price cache they lost, and the order of P1 and control reversed (mostly 2022). V2 (sector also stronger than the index) is about the same as P1.
+Verdict: REJECTED (portfolio PF lower than the champion in all 3 exit proxies; P1 loses on the cache). The SPY>200d gate stays. Not added to challenger.py. 3 added-signal rules, on 2 samples. Limits: close-only proxy and survivor universe on the long sample; 64 gate-off signals on the cache is very few. Test: tests/test_lab_secgate.py.
