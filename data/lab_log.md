@@ -6410,3 +6410,9 @@ Variants this run: 3 rules + 1 mirror control on 2 samples, after 225 earlier ru
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: survivor universe and close-only proxy on the long sample; only 6 full cycles; cache has one midterm year. Test: tests/test_lab_precycle.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-15 (run 227) - web check, no new backtest (duplicate found)
+Search: short-term reversal strategy research 2026 on daily bars. New-looking hit: https://www.nber.org/papers/w35840 (Asymmetric Idiosyncratic Reversal: residual shocks reverse, negative ones faster than positive; abstract only). Already tested in run 39 (lab_resz.py) and the regression-z filter built from it is live; also runs 14 and 30. Other hits (Delphic Alpha cross-sectional mean reversion, Alpha Architect daily stock returns, PyQuant News monthly lab, theses on reversal) are the long/short rank family (runs 50, 225), not testable or untested-new on daily bars.
+Verdict: nothing new to test; another variant after 226 runs would mostly add selection bias. No change to challenger.py or live files.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
