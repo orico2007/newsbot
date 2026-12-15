@@ -6288,3 +6288,35 @@ Variants this run: 4 size/filter rules on each of 2 samples, plus 91 shifted cal
 Verdict: REJECTED. A small off-season advantage on 1990-2015 is no larger than many arbitrary calendar windows give, and it reverses on 2021-25. Not added to challenger.py, live files untouched. Limits: close-only proxy and survivor universe on the long sample; no real report dates, and the proxy does not apply the live rule that avoids holding into a report. Test: tests/test_lab_eseason.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-15 (run 223) - NEW 52-WEEK HIGHS vs NEW LOWS (High-Low Index) as a market state for champion dips (web idea; not in the log before). Script: lab_hilo.py
+Source: https://chartschool.stockcharts.com/table-of-contents/market-indicators/high-low-index (indicator definition and reading rules; no backtest or performance claim on the page as read).
+Rules (fixed before the first run): RHP = new highs / (highs + lows) among the tested stocks, a high/low = close beyond the previous 252 closes; HLI = 10-day average. P1 size 1.25x if HLI>=50 else 0.75x (the page: favour oversold signals above 50); V2 skip HLI<50; V3 skip HLI<30; V4 only HLI<50; V5 1.25x if HLI > its 20-day average. Confirmation bar: same sign of the gap in all 3 exit proxies, larger than 90% of circularly shifted state series in 2, higher tilted PF in 3 of 4 unseen periods.
+
+| long sample 1990-2015, unseen-year signals (3428), max2 exit | on: n / win % / PF / avg % | off: n / win % / PF / avg % | gap | beats shifts (max2 / half_atr / sma5) |
+|---|---|---|---|---|
+| HLI>=50 | 3295 / 74.7 / 2.42 / 1.23 | 133 / 73.7 / 1.61 / 0.98 | +0.25 | 40 / 41 / 26% |
+| HLI rising | 1351 / 73.1 / 2.12 / 0.99 | 2077 / 75.7 / 2.53 / 1.37 | -0.37 | 75 / 77 / 78% |
+| HLI<30 (V3's cut) | 14 / 71.4 / 0.36 / -3.69 | 3414 / 74.7 / 2.42 / 1.24 | -4.93 | 100 / 100 / 100% |
+
+| long-sample portfolio 1990-2015, max2 (10% x 12, 4/day) | trades | win % | PF | sum of 10% trades, % | PF 1990-94 / 95-99 / 2000-02 / 03-07 / 08-09 / 10-15 |
+|---|---|---|---|---|---|
+| flat champion | 2714 | 71.0 | 1.89 | 242.5 | 1.81/2.17/1.86/1.40/1.74/2.24 |
+| P1 (size-weighted) | 2714 | 71.0 | 1.89 | 299.9 | 1.82/2.22/1.78/1.40/1.74/2.24 |
+| V2 skip <50 | 2639 | 70.9 | 1.91 | 236.3 | 1.83/2.31/1.64/1.39/1.74/2.25 |
+| V3 skip <30 | 2702 | 71.0 | 1.91 | 244.8 | 1.81/2.27/1.85/1.40/1.74/2.24 |
+| V5 rising tilt | 2714 | 71.0 | 1.92 | 239.8 | 1.84/2.29/1.74/1.41/1.61/2.30 |
+
+| price cache, real champion 2021-09 to 2025, live size tilt | trades | win % | PF | sum % | PF 2021/22/23/24/25 |
+|---|---|---|---|---|---|
+| champion | 171 | 76.6 | 4.37 | 35.8 | 68.75/0.20/3.95/12.19/2.02 |
+| P1 (size-weighted) | 171 | 76.6 | 4.41 | 44.5 | 68.75/0.20/4.14/12.20/2.02 |
+| V2 skip <50 | 165 | 77.6 | 4.48 | 35.3 | 68.75/0.20/4.48/12.23/2.02 |
+| V3 skip <30 | 171 | 76.6 | 4.37 | 35.8 | no signal ever fell below 30 |
+| V5 rising tilt | 171 | 76.6 | 3.92 | 32.1 | 69.43/0.20/4.61/11.88/1.62 |
+
+Reading: the champion's own filters (SPY above its 200-day, stock in an uptrend) already leave about 96% of signals on HLI>=50 days, so P1 is mostly just 1.2x more size (its higher sum is exposure; PF is unchanged). The 14 signals with HLI<30 lost heavily, but they are 0.4% of the sample, never happened on the cache, and skipping them moves portfolio PF by 0.02-0.03.
+Variants this run: 5 pre-set rules on 2 samples (plus the mirror control), after 222 earlier runs.
+Verdict: REJECTED. No flag clears the shift-null bar. Not added to challenger.py, live files untouched. Limits: close-only proxy and survivor universe on the long sample (new lows are undercounted); cache states start 2021-09 (26 earlier champion signals left out of every row), 2026 sealed and not opened. Data note: SPY has one stray cached bar dated 2018-11-01 before its history starts 2020-07-27. Test: tests/test_lab_hilo.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
