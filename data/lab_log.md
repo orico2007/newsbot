@@ -6434,3 +6434,10 @@ Variants this run: 4 skip rules + 1 tilt = 5, after 227 earlier runs; the best l
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: 253 portfolio trades; 2022 has 1 trade. Test: tests/test_lab_bbw.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-15 (run 229) - web check, no new backtest (duplicates found)
+Searches: daily-bar short-term mean-reversion write-ups 2026; Quantpedia 2026 overnight / intraday / skewness hits. Pages read: https://arxiv.org/pdf/2511.12490 (drift-regime reversal factor: share of up days in 63 sessions > 60%; long/short market-neutral, survivor universe, paper's own claims untrusted) and https://algotr.substack.com/p/this-simple-2009-strategy-still-wins (Connors/Alvarez 2009 ETF mean reversion on ES/TY futures; no rules given on the page). Other hits: https://quantreturns.substack.com/p/overnight-mean-reversion (overnight family, runs lab_ovnrev / lab_ovnintra), https://quantifiedstrategies.substack.com/p/new-low-trading-strategy (N-day-low family), https://backtest.substack.com/p/buying-weakness-on-the-nasdaq-100 (run 217).
+Already tested: the drift-regime up-day share is run 160 (and runs 68/70, 60d up-day share); the Connors-style pullback and N-day-low rules are the champion's own family.
+Verdict: nothing new to test; another variant after 228 runs would mostly add selection bias. No change to challenger.py or live files.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
