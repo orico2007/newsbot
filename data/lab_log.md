@@ -6488,3 +6488,21 @@ Variants this run: 3 timing rules + 2 tilts = 5 (plus favourable/other bucket vi
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_newsy.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-16 (run 232) - COSKEWNESS with SPY as a conditioner of the champion's dips (own idea; grep for coskew found nothing). Script: lab_coskew.py
+No web source. Feature at the signal bar (signal day excluded): standardised coskewness of the stock's market-model residual with squared demeaned SPY returns over the previous 126 days. Rules fixed before the first run: 4 skip rules (lowest/highest third, lowest/highest half), pick on 2021-23 PF, confirm on 2024-25, then the early pick as a 1.25x/0.75x tilt clipped with the live tilt. 2026 not used for the choice. Same simulator as the champion (10% x 12, 4/day). Cache ends 2026-12-02.
+
+| book (396 raw, 253 taken) | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| bucket low third | 89 | 71.9 | 3.60 | 19.5 | 2.2 | 4.76 | 6.4/-/2.55/7.1/2.5/4.1 |
+| bucket mid | 90 | 72.2 | 2.36 | 11.6 | 2.4 | 1.87 | 9.0/0.0/1.07/21.7/0.73/1.69 |
+| bucket high third | 102 | 83.3 | 6.42 | 30.5 | 1.8 | 7.15 | 40.4/-/3.13/13.6/5.6/6.4 |
+| skip low half (early pick, PF 7.04 in 21-23; 24-25 4.09 vs 3.95 all) | 137 | 78.8 | 4.38 | 33.9 | 2.4 | 3.54 | 133.6/0.43/4.5/13.3/1.44/3.25 |
+| tilt 1.25/0.75 on the pick | 253 | 76.3 | 3.99 | 62.2 | 3.0 | 4.41 | 8.2/0.25/3.5/12.2/1.78/3.97 |
+
+Reading: the early pick does not hold up. It halves the return, lowers last-12m PF (3.54 vs 4.52), and the tilt is worse than the champion on PF, return and drawdown. The high-coskew third looks strong in every year, but that view was not one of the registered choices (the registered rule that removes it does hurt), the pattern is not monotonic (middle third is the weakest), and it was seen after the fact, so it is not evidence to act on.
+Variants this run: 4 skip rules + 1 tilt = 5, after 231 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_coskew.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
