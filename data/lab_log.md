@@ -6529,3 +6529,26 @@ Variants this run: 3 sleeve thresholds + 8 skip rules + 1 tilt = 12, after 232 e
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_trin.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-16 (run 234) - ROOM TO THE FIRST EXIT TRIGGER as a conditioner and ranking key of the champion's dips (own idea; grep for reward / upside to / distance to prior high found nothing). Script: lab_room.py
+No web source. room = (signal-day high - close) / ATR14: the live exit is the first close above the prior day's high, so this is the distance to the day-1 target. Rules fixed before the first run: 4 skip rules (lowest/highest third, lowest/highest half), pick on 2021-23 PF, confirm 2024-25, the pick as a 1.25x/0.75x tilt clipped with the live tilt, and 2 ranking rules (most room / least room first instead of weakest-peer rank). 2026 not used for any choice. Same simulator as the champion (10% x 12, 4/day). Cache ends 2026-12-02.
+
+| book (396 raw, 253 taken) | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| bucket low third (<=0.54 ATR) | 104 | 76.9 | 2.14 | 9.0 | 2.1 | 1.43 | 5.9/0.0/1.27/23.8/1.13/1.48 |
+| bucket mid | 104 | 76.9 | 3.31 | 20.5 | 3.0 | 4.68 | 16.5/-/3.55/8.7/1.08/3.92 |
+| bucket high third (>0.88 ATR) | 120 | 74.2 | 4.02 | 35.4 | 3.7 | 6.37 | 8.3/0.97/3.27/11.8/1.5/5.7 |
+| skip low half (early pick, PF 4.88 vs 4.81; 24-25 3.86 vs 3.95) | 158 | 75.9 | 4.75 | 49.2 | 2.8 | 7.60 | 7.9/0.97/4.03/9.6/2.13/6.5 |
+| tilt 1.25/0.75 on the pick | 253 | 76.3 | 4.49 | 70.5 | 2.2 | 5.33 | 7.58/0.24/4.08/11.58/2.23/4.67 |
+| same tilt, cut taken from 2021-23 only (0.726) | 253 | 76.3 | 4.44 | 69.2 | 2.2 | - | 7.58/0.24/3.78/11.49/2.23/4.67 |
+| rank: most room first | 253 | 75.1 | 3.67 | 64.3 | 4.4 | 4.11 | 7.63/0.20/3.79/12.14/1.56/3.65 |
+| rank: least room first | 253 | 76.3 | 4.26 | 68.6 | 2.5 | 4.97 | 7.63/0.20/3.47/14.54/2.02/4.48 |
+
+Per signal 2021-25 (flat size), by room third: avg +1.27 / +1.53 / +1.78% and bars held 2.61 / 3.11 / 3.47. So a signal with more room earns more per trade but holds longer: per bar held it is the same (0.49 / 0.49 / 0.51%).
+Random-tilt control (2000 draws, same share sized up, after the fact): the tilt's PF beats 97% and its return 99% of random tilts (by day: 97% / 99%). That is one result out of 7 variants after 233 earlier runs, so it is not significant on its own.
+Verdict: REJECTED as a promotion candidate. The tilt beats the champion on PF, return, drawdown and last 12 months, but not on the year rule: worse in 2021 and 2024 with the full-sample cut, and also in 2023 with the early-only cut (better only in 2025 and 2026). The gain is small (PF +7%, return +1 to +2.5 points). The skip rule loses 28% of the return. No untouched test sample: the older long histories in lab_oos*.py have no daily highs. Not added to challenger.py, live files untouched.
+Variants this run: 4 skip rules + 1 tilt + 2 ranks = 7 (the early-only cut is a robustness re-read, not a new choice). Test: tests/test_lab_room.py.
+WATCH: `python3 lab_room.py` re-reads the frozen rule on later data; do not retune the cut.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
