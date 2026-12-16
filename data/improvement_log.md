@@ -294,3 +294,9 @@ Checked (~06:30 UTC, before the US open): last stock session (Mon 12-14) started
 challengers.md (12-13 run): "lab run187" is PROMOTE-CANDIDATE, streak 1 of 3; earliest possible promotion is after the 12-27 run.
 Tested: champion filters on gate-off days in sectors above their own 200d. Long sample 1990-2015: champion portfolio PF 2.05-2.12 falls to 1.89-2.05 when added (trade sum up). Price cache 2021-25: the added signals lose (PF 0.48, n=45). Rejected; details in data/lab_log.md.
 Decision: no change to live rules; not added to challenger.py.
+
+## 2026-12-16 (UTC, Wednesday) - round: close open dips when the SPY>200d gate turns off? (lab_gateexit.py)
+Checked (~06:30 UTC, before the US open): the 12-15 stock session started 12:57 UTC, before the 14:30 open; runs cancelled that day were queued runs replaced by concurrency, and one run covered 12:57-18:43, the next 18:43-21:00. Report 12-15: 0 errors, equity $99,104, 3 open longs, gate off (mr_scan.csv gate_open=0 on 12-11, 12-14, 12-15; the price cache ends 12-02 with SPY 0.6% above its 200d, so this is not independently verified). Scorecard: 26 closed, PF 0.21, mostly chart-pattern/news/day trades; too few mean-reversion closes to compare with the backtest. Tests: 611 passed before this round, 613 with the new ones.
+challengers.md (12-13 run): "lab run187" is PROMOTE-CANDIDATE, streak 1 of 3; earliest possible promotion is after the 12-27 run.
+Tested (3 pre-set variants): sell an open mean-reversion position at the close when SPY falls below its 200d (all / only losers / only winners as control). Only 4 signals in 2021-25 are affected, none in 2021-23, and on average they did worse with the early exit (-3.57% vs -1.39%). The portfolio difference (PF 4.33 vs 4.22, return 45.8 vs 45.4) comes from 2025 alone. 2026 not used.
+Decision: rejected (no evidence either way at this sample size); no change to live rules, not added to challenger.py.
