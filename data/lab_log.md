@@ -6552,3 +6552,31 @@ Variants this run: 4 skip rules + 1 tilt + 2 ranks = 7 (the early-only cut is a 
 WATCH: `python3 lab_room.py` re-reads the frozen rule on later data; do not retune the cut.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-16 (run 235) - WTI CRUDE FUTURES EXPIRY days: SPY / energy short sleeve and conditioner of champion dips (web idea; grep for crude / futures expiration found nothing). Script: lab_oilexp.py
+Source: https://quantpedia.com/crude-oil-futures-expiration/ (short USO and SPY on expiry day D and D+1; gross of costs; SPY sample from 1998). USO is not in the cache, so only SPY, XLE and energy stocks were tested.
+Rules fixed before the first run (2026 sealed for every choice): D = 3 sessions before the last session on or before the 25th. Sleeve: short close D-1 to close D+1, 0.05% per side; control = the same window at offsets -10..+10 (rank 1 = best short). Champion (entries at the close of D-1 or D): skip them; 0.75x them / 1.25x others clipped with the live tilt; skip energy-sector ones only.
+
+| short D..D+1 sleeve | trades | win % | PF | avg % per trade | rank of 21 offsets |
+|---|---|---|---|---|---|
+| S&P index 1990-97 (unseen by the paper) | 96 | 49.0 | 1.01 | +0.005 | 3 |
+| S&P index 1998-2009 | 144 | 53.5 | 1.30 | +0.179 | 3 |
+| S&P index 2010-18 | 108 | 40.7 | 1.11 | +0.050 | 2 |
+| SPY 2020-23 | 41 | 46.3 | 0.91 | -0.060 | 6 |
+| SPY 2024-25 | 24 | 41.7 | 0.50 | -0.327 | 11 |
+| XLE 2020-23 / 2024-25 | 41 / 24 | 51.2 / 41.7 | 0.89 / 1.01 | -0.124 / +0.004 | 5 / 5 |
+| 8 energy stocks 2020-23 / 2024-25 | 41 / 24 | 51.2 / 45.8 | 0.79 / 1.08 | -0.283 / +0.055 | 8 / 6 |
+
+| champion book (396 raw signals) | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| entries on D-1/D only | 41 | 75.6 | 4.13 | 8.9 | 1.1 | 5.12 | -/-/1.58/5.76/2.28/5.12 |
+| skip D-1/D entries | 222 | 76.6 | 4.01 | 55.9 | 3.1 | 4.50 | 6.33/0.20/4.89/15.3/1.70/3.95 |
+| 0.75x D-1/D, 1.25x else | 253 | 76.3 | 3.98 | 73.9 | 3.0 | 4.28 | 6.56/0.20/3.57/12.82/2.02/3.76 |
+| skip energy D-1/D entries (3 trades) | 250 | 76.4 | 4.16 | 67.7 | 2.5 | 4.51 | 7.63/0.20/3.92/12.19/2.02/4.04 |
+
+Reading: the index shows a faint version in 1998-2018 (the paper's own years), nothing in the unseen 1990-97, and the wrong sign on SPY since 2020. No usable energy short either. Signals entered just before expiry earn less per trade (+1.02% vs +1.60%, n=37), but removing them lowers book PF, return and drawdown, and the tilt's higher return is only more average size (PF and last 12 months drop).
+Variants this run: 3 sleeves + 3 champion rules = 6, after 234 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: USO itself untested; energy sleeve only from 2020. Test: tests/test_lab_oilexp.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
