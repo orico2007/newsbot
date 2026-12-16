@@ -6459,3 +6459,32 @@ Variants this run: 4 skip rules + 1 tilt = 5, after 229 earlier runs.
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: 253 portfolio trades; 2022 has 1 trade. Test: tests/test_lab_vortex.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-16 (run 231) - EARNINGS-CALENDAR (month-of-quarter) SEASONALITY: SPY timing sleeve and conditioner of champion dips (web idea; grep for newsy / month of the quarter found nothing). Script: lab_newsy.py
+Sources: https://www.nber.org/papers/w35753 (repetitive months Feb/May/Aug/Nov negatively predict the next newsy month Jan/Apr/Jul/Oct; newsy months positively predict the next repetitive month; 1926-2024) and https://quantpedia.com/earnings-calendar-seasonality-in-spy-which-month-of-the-quarter-to-own/ (SPY composites, gross of costs, vendor-sponsored).
+Rules fixed before the first run (completed months only, 0.05% per switch, cash 0%): paper = hold a newsy month if the previous repetitive month < 0, a repetitive month if this quarter's newsy month > 0; comp1 = newsy month if last quarter's newsy month > 0, repetitive as paper; comp4 = every newsy month, repetitive after positive newsy, December after positive November. 2026 not computed for the sleeve. Index 1991-2018 = S&P 500 closes from the skfolio wheel (no dividends); 2019-25 = cached SPY. Not out-of-sample for the paper, whose sample covers these years.
+
+| SPY/index sleeve | invested | CAGR % | max DD % | Sharpe | held minus skipped months, %/month (shuffle p) |
+|---|---|---|---|---|---|
+| index 1991-2018 buy & hold | 100% | 7.51 | 52.6 | 0.59 | - |
+| paper | 34% | 3.71 | 13.8 | 0.49 | +0.55 (0.13) |
+| comp1 | 44% | 4.46 | 17.5 | 0.57 | +0.48 (0.23) |
+| comp4 | 61% | 6.44 | 30.3 | 0.64 | +1.25 (0.13) |
+| SPY 2019-2025 buy & hold | 100% | 18.21 | 24.8 | 1.05 | - |
+| paper | 30% | 0.97 | 18.1 | 0.16 | -3.43 (0.97) |
+| comp1 | 41% | 5.17 | 10.0 | 0.65 | -2.95 (0.94) |
+| comp4 | 62% | 10.60 | 14.4 | 0.81 | -2.89 (0.97) |
+
+The index gap is positive only from 2000-09 (paper +1.35, comp1 +1.36); it was negative in 1991-99 (-0.63 / -0.52).
+
+| champion (396 raw signals, 253 taken) | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| 1.25x favourable (paper) else 0.75x | 253 | 76.3 | 4.05 | 57.0 | 1.8 | 4.27 | 7.07/0.20/3.96/12.53/2.07/3.87 |
+| 1.25x favourable (comp1) else 0.75x | 253 | 76.3 | 4.21 | 64.9 | 1.8 | 4.00 | 8.08/0.20/3.96/12.83/2.24/3.64 |
+
+Reading: on 2019-2025 the sign is inverted (the months the rules skip were much better than the ones they hold), and the older gap is not significant. As a champion size rule both lose return and last-12-month PF; the lower drawdown is mostly from smaller average size.
+Variants this run: 3 timing rules + 2 tilts = 5 (plus favourable/other bucket views), after 230 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_newsy.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
