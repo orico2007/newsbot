@@ -6506,3 +6506,26 @@ Variants this run: 4 skip rules + 1 tilt = 5, after 231 earlier runs.
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_coskew.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-16 (run 233) - ARMS INDEX (TRIN) from the universe's single stocks: SPY sleeve and conditioner of champion dips (web idea; grep for TRIN / arms index found nothing). Script: lab_trin.py
+Sources: https://quantifiedstrategies.substack.com/p/trin-arms-index-trading-strategy (buy SPY at the close when TRIN is high, exit on a close above the prior high; no figures shown) and https://quantifiedstrategies.substack.com/p/trin-arms-index-trading-strategy-a94 (definition; rules paywalled).
+Rules fixed before the first run: TRIN = (adv/decl count) / (adv/decl share volume), single stocks only. Champion: signal-day TRIN and its 10-day mean, 4 skip rules each (8), pick on 2021-23 PF, confirm 2024-25, pick as a 1.25x/0.75x tilt. SPY sleeve: enter if TRIN > 1 / 1.5 / 2, exit first close > prior high, max 10 sessions, 0.05% per side, against entering on any day. 2026 not used for any choice. TRIN history starts 2020-07; cache ends 2026-12-02.
+
+| SPY sleeve | 2020-23 trades / PF / avg % | 2024-25 trades / PF / avg % |
+|---|---|---|
+| any day (baseline) | 318 / 1.08 / +0.04 | 186 / 1.43 / +0.12 |
+| TRIN > 1 | 206 / 0.98 / -0.01 | 116 / 1.19 / +0.06 |
+| TRIN > 1.5 | 133 / 0.98 / -0.01 | 52 / 1.60 / +0.24 |
+| TRIN > 2 | 71 / 1.32 / +0.17 | 15 / 1.48 / +0.19 |
+
+| champion book (396 raw, 253 taken) | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| skip lowest third of day TRIN (early pick, PF 6.03 vs 4.81; 24-25 3.97 vs 3.95) | 177 | 78.0 | 4.36 | 48.5 | 3.3 | 4.44 | 8.04/0.43/5.30/27.44/1.85/3.74 |
+| tilt 1.25/0.75 on the pick | 253 | 76.3 | 3.91 | 66.9 | 3.1 | 4.16 | 6.69/0.25/3.63/14.32/1.90/3.62 |
+
+Reading: TRIN > 2 beats buying on any day in 2020-23 but on only 15 trades in 2024-25, and the milder thresholds are no better than the baseline, so there is no usable SPY edge. On the champion's dips the three day-TRIN buckets have PF 4.31 / 3.63 / 3.78 (no pattern); the early pick's edge disappears in 2024-25, cuts return by 29%, and the tilt is worse than the champion on PF, return, drawdown and last 12 months.
+Variants this run: 3 sleeve thresholds + 8 skip rules + 1 tilt = 12, after 232 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_trin.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
