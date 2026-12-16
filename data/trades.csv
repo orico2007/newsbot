@@ -25,3 +25,5 @@ closed,symbol,strategy,pattern,side,entry,exit,pnl_pct,R,held_days,entry_slip_pc
 2026-12-14T16:40:31.210181+00:00,NVDA,day,vwap_bounce,short,127.8148,126.9637,0.67,1.91,0,0.012,stop/target/other
 2026-12-15T17:11:22.349202+00:00,COST,swing,cum_rsi2,long,1056.12,1019.51,-3.466,-1.0,2,0.011,stop/target/other
 2026-12-15T19:00:49.508237+00:00,NVDA,day,ema9_pullback_5m,short,120.8483,120.3885,0.382,1.48,0,-0.019,stop/target/other
+2026-12-16T14:33:32.380700+00:00,LLY,swing,trend_pullback,long,1410.05,1321.81,-6.258,-1.17,16,0.008,stop/target/other
+2026-12-16T17:40:33.599273+00:00,NVDA,day,ema9_pullback_5m,short,119.67,119.9,-0.192,-1.0,0,-0.013,stop/target/other
