@@ -6598,3 +6598,31 @@ Variants this run: 4, after 235 earlier runs.
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: half-size legs are approximated as one blended trade (the freed half of a slot is not reused). Test: tests/test_lab_scaleout.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-16 (run 237) - GAP MOMENTUM, Perry Kaufman / TASC 2024.01: stock sleeve, SPY timing, conditioner of champion dips (web idea; grep for gap momentum found nothing). Script: lab_gapmom.py
+Sources: https://in.tradingview.com/script/52wKLj6P-TASC-2024-01-Gap-Momentum-System , https://toslc.thinkorswim.com/center/reference/Tech-Indicators/strategies/E-K/GapMomentumSystem (neither gives default lengths or a claimed result).
+Rules fixed before the first run (2026 sealed for every choice): gap = open - prior close; ratio = 100 x sum of up gaps / sum of |down gaps| over 40 sessions; signal = 20-day average of the ratio (40/20 from my own recollection of the article, not tested against other lengths). Buy when the signal turns up, sell when it falls. The source describes adding the ratio into a cumulative series first; with positive ratios that can only rise, so the ratio itself is averaged. Sleeves add a 3 ATR stop and 60-session maximum, 0.05% per side, same simulator as the champion (10% x 12, 4/day). Cache ends 2026-12-02.
+
+| book | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| sleeve, plain | 1782 | 45.3 | 1.27 | 130.6 | 19.7 | 1.13 | 1.07/1.02/1.23/1.38/1.94/1.05 |
+| sleeve, SPY>200d | 1410 | 44.0 | 1.14 | 40.2 | 27.7 | 0.99 | 1.07/0.20/1.48/1.35/1.49/0.89 |
+| sleeve, SPY>200d + stock uptrend | 1190 | 45.0 | 1.17 | 38.4 | 17.5 | 1.05 | 1.20/0.23/1.54/1.35/1.40/0.95 |
+| champion + plain sleeve (champion first) | 1893 | 47.1 | 1.26 | 126.6 | 21.0 | 1.11 | 1.26/1.00/1.41/1.38/1.58/1.06 |
+
+SPY timing (hold only while the signal rises): 2020-23 +5.8% (DD 27.3) vs buy-and-hold +75.0% (25.4); 2024-25 +24.5% (10.0) vs +43.4% (19.0); 2026 +19.7% (4.3) vs +8.4% (11.3). Only the last window wins: not a rule.
+
+| champion dips | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| skip SPY signal falling (early pick: 21-23 PF 6.97 vs 4.81; 24-25 2.97 vs 3.95, fails) | 125 | 78.4 | 3.83 | 27.9 | 2.4 | 3.60 | 8.79/-/5.65/6.40/1.70/2.44 |
+| tilt 1.25/0.75 on the early pick | 253 | 76.3 | 3.96 | 63.1 | 3.0 | 4.33 | 7.12/0.20/3.85/10.90/1.94/3.71 |
+| skip stock signal rising (post hoc) | 146 | 78.1 | 5.64 | 44.9 | 1.6 | 5.41 | 7.79/0.00/2.81/26.65/4.72/4.74 |
+| skip low ratio half (post hoc) | 141 | 80.1 | 5.20 | 41.9 | 2.5 | 5.39 | 10.54/0.20/3.45/21.05/2.55/4.28 |
+| tilt 1.25/0.75 on high ratio half (post hoc) | 253 | 76.3 | 4.11 | 67.0 | 3.0 | 4.56 | 7.62/0.20/3.34/13.55/2.06/3.93 |
+
+Reading: as a strategy it is weak (PF 1.1-1.3 against 4.17, drawdown 18-28%); the plain sleeve's +131% is mostly long exposure and it drags the combined PF to 1.26 without diversifying (no correlation figure computed). As a conditioner the pre-registered pick fails in 2024-25. "Dips pay more in stocks with a high up/down gap ratio" was seen only after looking: its tilt is no better than the champion, and beats 65% of random tilts on PF (95% on return).
+Variants this run: 3 sleeves + 1 SPY timing + 6 skip rules + 1 tilt = 11, plus 2 post-hoc tilts = 13, after 236 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_gapmom.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
