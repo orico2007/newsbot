@@ -6626,3 +6626,24 @@ Variants this run: 3 sleeves + 1 SPY timing + 6 skip rules + 1 tilt = 11, plus 2
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_gapmom.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-16 (run 238) - PEER / WASHOUT EXITS: should the champion's exit follow the reason for the entry? (own idea; grep found no peer- or breadth-based exit; run 22 used only SPY's state). Script: lab_peerexit.py
+No web source. Rules fixed before the first run: live exit (close > prior high), 4 ATR stop and 7-session limit stay; also exit at the first close where X1 sector peers' mean 3d return > 0; X2 peers' mean close >= 2% above the entry day; X3 / X4 universe share of RSI2<10 < 5% / < 2%; W1 ignore the live exit signal while that share is >= 10%. Controls: time limit 3 and 4 sessions. Pick on 2021-23 PF, confirm 2024-25, 2026 not used for any choice. Same simulator and tilt as the champion (10% x 12, 4/day); E0 reproduces the champion's trade list exactly. Cache ends 2026-12-02.
+
+| book (396 raw signals) | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 | PF 21-23 / 24-25 |
+|---|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 | 4.81 / 3.95 |
+| X1 peers 3d > 0 (early pick) | 262 | 71.8 | 3.35 | 50.2 | 2.4 | 2.60 | 6.08/0.20/5.22/6.64/2.32/2.24 | 5.13 / 3.57 |
+| X2 peers +2% since entry | 253 | 75.1 | 3.81 | 58.0 | 2.4 | 4.13 | 6.56/0.20/3.55/9.58/1.90/3.90 | 4.23 / 3.58 |
+| X3 breadth < 5% | 253 | 75.1 | 3.94 | 61.9 | 2.4 | 4.00 | 6.47/0.20/4.56/10.00/2.04/3.73 | 4.89 / 3.70 |
+| X4 breadth < 2% | 253 | 75.9 | 4.09 | 66.5 | 2.4 | 4.29 | 7.56/0.20/3.86/11.33/2.08/3.83 | 4.74 / 3.95 |
+| W1 wait while breadth >= 10% | 247 | 70.4 | 3.11 | 60.0 | 2.4 | 2.77 | 5.24/0.15/4.25/6.05/2.22/2.28 | 4.28 / 3.36 |
+| control: time limit 3 | 259 | 68.0 | 2.43 | 40.3 | 3.3 | 1.81 | 4.29/0.16/2.71/5.82/1.77/1.58 | 3.06 / 2.87 |
+| control: time limit 4 | 253 | 70.4 | 3.12 | 51.9 | 3.3 | 1.99 | 12.33/0.16/4.44/9.61/2.06/1.75 | 5.75 / 3.72 |
+
+On the signals each rule changed (2021-25, flat size; n; live avg -> variant avg): X1 80, -0.26 -> -0.58%; X2 31, +1.77 -> +0.29%; X3 30, -1.14 -> -1.18%; X4 6, +0.38 -> -0.44%; W1 83, +1.56 -> +2.50%.
+Reading: the washout ending or the peers bouncing does not mean this stock's bounce is over: selling on it gives up gains (X2) or changes little (X3, X4). Waiting while the market is still washed out earns more on the average changed trade, but with enough extra losers that PF drops (4.17 to 3.11) and return is lower. The early pick (X1) fails 2024-25. The time-4 control tops 2021-23 (5.75) and then trails, a reminder of how noisy 78 trades are.
+Variants this run: 5 (+2 controls), after 237 earlier runs.
+Verdict: REJECTED. Keep the live exit. Not added to challenger.py, live files untouched. Test: tests/test_lab_peerexit.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
