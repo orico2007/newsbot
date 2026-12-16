@@ -6580,3 +6580,21 @@ Variants this run: 3 sleeves + 3 champion rules = 6, after 234 earlier runs.
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: USO itself untested; energy sleeve only from 2020. Test: tests/test_lab_oilexp.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-16 (run 236) - SCALE OUT: sell half of a champion dip at the live exit, hold the other half longer (own idea; grep for scale out / partial exit found nothing). Script: lab_scaleout.py
+No web source. Half is sold at the live exit (first close above the prior day's high). Only when that trigger (not stop or time limit) fired, the other half stays, same 4 ATR stop, up to 10 sessions from entry, until: next = another close above the prior day's high; lo = first close below the prior day's low; ma5 = first close below the 5-day average; rsi90 = first RSI(2) > 90. Rules fixed before the first run: pick on 2021-23 PF, confirm 2024-25, 2026 not used for any choice. The blended trade keeps a full slot until the last half is sold. Same simulator and tilt as the champion (10% x 12, 4/day). Cache ends 2026-12-02.
+
+| book | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| half + half(next) (early pick, PF 4.48 vs 4.81; 24-25 3.08 vs 3.95) | 245 | 72.7 | 3.37 | 65.6 | 4.1 | 3.75 | 8.04/0.00/4.86/8.0/1.74/3.07 |
+| half + half(lo) | 249 | 71.1 | 3.35 | 62.8 | 3.3 | 3.05 | 4.61/0.00/3.49/15.7/2.2/2.4 |
+| half + half(ma5) | 251 | 74.1 | 3.59 | 65.8 | 2.9 | 3.51 | 4.62/0.14/3.50/16.46/2.22/2.85 |
+| half + half(rsi90) | 236 | 68.6 | 2.86 | 55.3 | 4.4 | 3.92 | 2.72/0.00/3.87/5.98/1.80/3.20 |
+
+Kept half against selling it at the trigger (all signals 2021-25, flat size, n=278): next +0.58% (t 2.6, 2.6 extra sessions), lo +1.17% (t 3.7, 4.4), ma5 +1.16% (t 3.8, 4.0), rsi90 +0.73% (t 2.3, 4.8). SPY alone returned +0.21 / +0.30 / +0.28 / +0.39% over the same windows, so part of it is market drift in a bull gate (these are high-volatility stocks). The t values treat overlapping trades as independent and are too high.
+Reading: the stock does tend to keep rising after the first bounce, but with more variance, so every variant has lower PF, a deeper drawdown, a weaker last 12 months and slightly to clearly less return. For "next", the same 253 trades would sum to 551 vs 522 points of trade pnl, but longer holds block other entries (245 taken) and the book ends lower.
+Variants this run: 4, after 235 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Limits: half-size legs are approximated as one blended trade (the freed half of a slot is not reused). Test: tests/test_lab_scaleout.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
