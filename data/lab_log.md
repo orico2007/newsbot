@@ -6881,3 +6881,22 @@ Variants this run: 3 (x 3 samples), after 245 earlier runs.
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_ath.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-17 (run 247) - RANGE-BASED VOLATILITY (Yang-Zhang, Garman-Klass) and the OVERNIGHT SHARE of variance as conditioners of the champion's dips (own idea; grep for yang-zhang / garman found nothing). Script: lab_yz.py
+No web source (own idea; run 246 was web). Rules fixed before the first run, measured at the signal bar with bars up to it only: gapshare = share of 20d close-to-close variance that came overnight; yzratio = Yang-Zhang vol20 / close vol20; gkrel = Garman-Klass vol10 / vol60. Flag = value above the EXPANDING median of earlier champion signals (first 20 signals unflagged, so no look-ahead). 6 skip rules (with / without flag per measure), pick on 2021-23 PF, confirm 2024-25, then the usual 1.25x/0.75x tilt clipped with the live tilt. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals / 189 trades 2021-25 (2026 sealed).
+
+| rule (per signal, flat) | signals | avg % | PF | early 21-23 PF (portfolio) | late 24-25 PF |
+|---|---|---|---|---|---|
+| champion tilted | 302 | | | 4.81 (n 78) | 3.95 (n 111) |
+| gapshare high | 122 | +2.03 | 6.46 | 5.52 | 8.38 |
+| gapshare low | 180 | +1.18 | 2.16 | 2.24 | 3.09 |
+| yzratio high | 133 | +1.57 | 2.96 | 3.76 | 2.42 |
+| yzratio low | 169 | +1.49 | 3.07 | 2.94 | 4.36 |
+| gkrel high | 142 | +1.10 | 1.97 | 2.24 | 3.36 |
+| gkrel low | 160 | +1.90 | 5.61 | 5.51 | 7.48 |
+
+Early pick: gapshare high (5.52). Tilt 1.25x/0.75x on it: n 189, PF 4.57 (champion 4.22), return 42.9% (champion 45.4%), max DD 1.8% (2.5%), L12 PF 17.7 on n=12. PF per year (21/22/23/24/25): tilt 8.19/0.33/3.94/11.6/2.37 vs champion 7.63/0.20/3.95/12.19/2.02. Skipping unflagged gives PF 6.8 on only 91 trades, 20.8% return (a third of the champion's return, so a filter would starve the book). Random-subset null (flat): the pick beats 100% of same-size random subsets, but this is a post-selection null (best of 6) and the flag overlaps the news-gap ideas of runs 8/190/220 (a dip that arrived by a gap is a news dip).
+Variants this run: 6 skip rules + 1 tilt = 7, after 246 earlier runs; best-of-6 selection bias applies. Direction is consistent early and late (high gap share > low, PF 5.5 vs 2.2 early, 8.4 vs 3.1 late), which is the only reason this is not simply dropped; the other two measures are noisy and inconsistent.
+Verdict: WATCH, NOT a promotion candidate: tilt PF is higher but total return is lower, 2024 is lower, and the 12-month sample is 12 trades. Not added to challenger.py, live files untouched. Test: tests/test_lab_yz.py.
+NOTE FOR THE DAILY ROUND: no change suggested. If a later run wants to revisit, test gapshare on the 1990-2015 S&P 500 sample (lab_oos_sp500.py style) before anything else; opens are in that data.
+Next run: web idea (A).
