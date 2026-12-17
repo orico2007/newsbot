@@ -6807,3 +6807,44 @@ Variants this run: 2 books + 3 sleeves + 6 skip rules + 1 tilt = 12, plus 1 post
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_leadlag.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-17 (run 245) - UNIVERSE SIZE: do more stocks help the champion? (own idea; run 244 was web). Script: lab_unisize.py
+No web strategy source. Data: run 208's (498 S&P 500 stocks, daily adjusted closes, signals 1990-2015, R package qrmdata from the conda `r` registry, not committed).
+Question: the champion is only about 4% invested, and run 208 ran 498 names but never compared that with a universe the size of the live one (~125).
+Rules fixed before the first run: run 208 close-only champion proxy with all 4 filters and weakest-peer rank (breadth and peers recomputed inside each universe); 3 exit proxies (max2 primary); portfolio 10% x 12, 4/day, sector cap 2, 90% gross, 2% daily halt, 0.05% a side, drawdown marked to market daily (lab_sizestress). Universes: 60 / 125 / 250 random sector-matched names (40 draws each) and all 498. Capacity variants on 498: 8 a day; 20 slots x 6% + 8 a day.
+
+Medians over draws, 1990-2015:
+| exit proxy | universe | trades/yr | win % | PF | CAGR % | mtm max DD % | CAGR/DD | invested % | worst day % | 2015 ret % / PF |
+|---|---|---|---|---|---|---|---|---|---|---|
+| max2 | 60 | 18.5 | 71.8 | 2.05 | 1.98 | 4.7 | 0.43 | 2.2 | -2.3 | 0.5 / 4.48 |
+| max2 | 125 | 36.2 | 71.9 | 1.93 | 3.56 | 6.3 | 0.60 | 4.3 | -3.3 | 0.7 / 2.24 |
+| max2 | 250 | 63.0 | 71.4 | 1.84 | 6.00 | 7.2 | 0.82 | 7.6 | -3.7 | 1.6 / 2.23 |
+| max2 | 498 | 102.3 | 71.0 | 1.80 | 9.19 | 8.6 | 1.07 | 12.3 | -4.3 | 3.6 / 2.79 |
+| half_atr | 125 | 36.4 | 70.6 | 1.92 | 3.64 | 6.6 | 0.57 | 4.3 | -3.6 | 0.6 / 1.62 |
+| half_atr | 498 | 102.9 | 69.2 | 1.78 | 9.64 | 10.5 | 0.92 | 12.5 | -6.2 | 2.1 / 1.61 |
+| sma5 | 125 | 36.1 | 71.8 | 2.08 | 4.19 | 6.5 | 0.64 | 4.8 | -3.4 | 1.1 / 2.13 |
+| sma5 | 498 | 99.3 | 69.9 | 1.85 | 10.33 | 9.6 | 1.08 | 13.3 | -6.2 | 3.7 / 2.25 |
+| max2 | 498, 8/day | 105.6 | 70.9 | 1.77 | 9.28 | 7.9 | 1.17 | 12.7 | -4.3 | 2.5 / 1.88 |
+| max2 | 498, 20 x 6%, 8/day | 109.6 | 71.2 | 1.84 | 5.93 | 4.9 | 1.21 | 7.9 | -2.9 | 1.5 / 1.89 |
+
+By period, max2 (1990-94 / 95-99 / 00-02 / 03-07 / 08-09 / 10-15):
+| universe | PF | return % |
+|---|---|---|
+| 125 (median) | 2.19 / 2.17 / 2.13 / 1.52 / 1.54 / 2.36 | 23 / 40 / 7 / 11 / 3 / 20 |
+| 498 | 1.82 / 1.97 / 1.88 / 1.35 / 1.81 / 2.12 | 75 / 149 / 18 / 23 / 5 / 49 |
+
+PF per year, max2 (1990..2015):
+- 498: 0.51 2.43 1.64 1.92 1.86 3.38 2.42 2.40 1.82 1.57 1.89 0.0 1.70 1.38 1.23 2.28 1.41 0.85 0.0 1.81 2.85 1.18 2.13 2.28 2.51 2.79
+- 125 median: 0.54 2.69 1.83 2.50 2.92 3.70 2.38 2.46 1.78 1.65 2.31 0.0 0.96 2.67 1.35 2.05 0.98 1.21 0.0 1.54 3.87 1.05 3.36 2.77 2.79 2.24
+(0.0 = no winning trades or no trades; the SPY gate is mostly shut in 2001 and 2008.)
+
+Reading:
+1. Trades and return grow almost in line with the number of names (125 -> 498: about 2.8x trades, 2.5x CAGR). The higher CAGR beat all 40 draws of 125 names.
+2. Quality per trade falls a little: PF about 1.93 -> 1.80 (max2), 1.92 -> 1.78, 2.08 -> 1.85. 32 of 40 draws of 125 had a higher PF than all 498.
+3. Drawdown rises much less than return, so CAGR/DD goes from about 0.6 to 0.9-1.1. Raising position size instead (run 210) raises return and drawdown together. The exception is single bad days: worst day -6% vs -3.5% on two of the three proxies.
+4. The slot limits hardly bind even at 498 names (8 a day adds 3 trades a year).
+Limits: end-2015 members only (survivor bias flatters every level, and random draws of survivors are not the hand-picked live list); closes only, no IBS rule, size tilt, news veto or earnings rules; S&P 500 names only, so nothing here says small or illiquid stocks are safe; nothing on 2021-26, because the price cache holds only the live universe.
+Variants this run: 4 universe sizes x 3 proxies + 2 capacity = 14, after 244 earlier runs. It is not a search for the best rule: no filter or threshold was changed.
+Verdict: USEFUL COMPLEMENT, not proven on recent data. NOT a promotion candidate by the fixed bar (PF is lower) and not added to challenger.py, because its data has none of the extra symbols. Live files untouched. Test: tests/test_lab_unisize.py.
+NOTE FOR THE DAILY ROUND / ORI: scanning more liquid large caps (towards the S&P 500) looks like the best way found so far to get more trades and return without larger positions. Before any live change: (1) fetch 2021-2025 bars for the extra names into a SEPARATE research cache (adding them to bars_cache would silently change the champion's universe in challenger.py) and repeat this comparison there; (2) check the scan run time, the Alpaca data limits, and news/earnings lookups for ~500 names.
+Next run: web idea (A).
