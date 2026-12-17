@@ -6679,3 +6679,25 @@ Variants this run: 1 sleeve + 4 skip rules + 1 tilt = 6, plus 7 robustness and 2
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Needs numpy + scikit-learn (research only, not added to requirements.txt). Test: tests/test_lab_dri.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-17 (run 240) - the champion's dip idea on WEEKLY bars, as a second sleeve (own idea; grep for weekly bar / weekly trend / multi-timeframe found nothing). Script: lab_weekly.py
+No web source. Rules fixed before the first run: weekly bars from daily (ISO week), decide and fill at the week's last close; trend = weekly close > SMA40w and SMA10w > SMA40w; exit at the first weekly close above the prior week's high, else 6 weeks; stop 2 weekly ATR14 checked on daily bars. Six entry variants: V1 RSI2w<10; V2 +SPY>200d; V3 V2 + >=10% of stocks with RSI2w<10; V4 V2 + daily vol60>=1.75%; V5 RSI2w<5 + SPY + breadth + vol; V6 V2 + weekly IBS<0.25. Pick on 2021-23 PF, confirm 2024-25. 10% x 12, 4/day. Weekly history starts 2021-04; cache ends 2026-12-02.
+
+| book | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| V1 (early pick) | 426 | 64.3 | 1.37 | 53.6 | 16.3 | 1.16 | 1.83/1.55/1.44/1.63/0.97/1.22 |
+| V2 +SPY>200d | 355 | 61.7 | 1.18 | 20.3 | 14.2 | 0.93 | 1.83/0.23/0.90/1.63/0.97/0.99 |
+| V3 +breadth | 232 | 63.8 | 1.17 | 12.1 | 11.7 | 0.92 | 2.39/0.56/0.86/2.29/0.71/0.99 |
+| V4 +vol60 | 178 | 59.6 | 1.22 | 17.1 | 15.6 | 1.08 | 1.63/0.17/1.46/1.66/0.82/1.12 |
+| V5 strict | 45 | 62.2 | 0.98 | -0.9 | 9.6 | 0.88 | 1.02/-/3.82/1.28/0.55/0.88 |
+| V6 +IBS | 267 | 60.7 | 1.09 | 6.8 | 12.9 | 1.02 | 1.07/0.30/1.20/1.38/0.92/1.01 |
+| champion + V1 (shared slots) | 633 | 69.2 | 1.53 | 101.1 | 16.3 | 1.36 | 1.80/1.53/1.99/1.81/1.24/1.29 |
+| reference: any uptrend week, no dip | 996 | 65.1 | 1.27 | 99.8 | 29.6 | 1.27 | 1.29/1.03/1.39/1.56/1.16/1.28 |
+
+V1 early 2021-23 PF 1.59, 2024-25 1.27 (2025 0.97). Placebo (500 books of random trend-passing stocks, same weeks and counts): V1 PF beats 60% (median 1.33), return beats 50%. Daily mark-to-market: champion +67.3% / DD 2.8; V1 +45.3% / DD 19.3; combined +84.6% / DD 19.6, PF 1.42. Monthly correlation with champion 0.22.
+Reading: a weekly dip does no better than picking any uptrending stock in the same weeks, so there is no weekly reversal edge here to add. The combined book earns more only by holding more stock, at 7x the drawdown.
+Variants this run: 6, after 239 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_weekly.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
