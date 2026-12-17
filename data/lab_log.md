@@ -6647,3 +6647,35 @@ Variants this run: 5 (+2 controls), after 237 earlier runs.
 Verdict: REJECTED. Keep the live exit. Not added to challenger.py, live files untouched. Test: tests/test_lab_peerexit.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-17 (run 239) - "DAILY RETURN INFORMATION", Cakici et al. 2026: elastic net on the last month's daily returns (web idea; grep for DRI / elastic net found nothing). Script: lab_dri.py
+Sources (secondary only, paper not read; SSRN 6005614): https://alphaarchitect.com/daily-stock-returns/ , https://paperswithbacktest.com/strategies/a-unified-framework-for-anomalies-based-on-daily-returns , https://www.cxoadvisory.com/technical-trading/applying-machine-learning-to-recent-daily-returns/ . Claim (unverified): about 1.57%/month gross long-short, US stocks 1937-2024.
+Rules fixed before the first run: features = last 21 daily returns minus that day's cross-stock mean, (a) in time order, (b) sorted by size; one elastic net each (alpha 0.001, l1 0.5), fitted on all finished months, refit each December; DRI = mean of the two forecasts' z scores. Sleeve: top fifth, held one month, 4 ATR stop, SPY>200d, 10% x 10. Conditioner: 4 skip rules on the champion's trades by DRI rank on the signal day, pick on 2021-23, confirm 2024-25, then a 1.25x/0.75x tilt. Penalties and weighting are ours (not on the pages read). Most stocks in the cache start mid-2020, so forecasts only start 2022-02. 126 stocks, quintiles, cache ends 2026-12-02.
+
+Next-month return, high fifth minus low fifth, %/month: 2021-23 +0.21 (t 0.3), 2024-25 +0.65 (t 0.9), all +0.88 (t 1.3); rank IC +0.006 (t 0.3). Robustness: other penalties / ridge +0.84 to +1.61; month boundary shifted (3 offsets) +0.38 to +0.40, negative in 2021-23 in all three. Net of 60d volatility: -0.11.
+
+| book | trades | win % | PF | return % | max DD % | last 12m PF | PF 22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted), same window from 2022-03 | 218 | 76.1 | 3.98 | 56.2 | 2.5 | 4.52 | -/3.95/12.19/2.02/4.05 |
+| DRI top fifth | 439 | 51.9 | 1.50 | 141.7 | 17.7 | 1.90 | 0.04/1.20/1.60/2.05/1.84 |
+| DRI bottom fifth | 440 | 50.0 | 1.05 | 5.4 | 23.6 | 1.00 | 0.06/1.13/1.43/1.11/1.05 |
+| control: 1-month losers fifth | 439 | 49.0 | 1.04 | 3.6 | 20.8 | 1.06 | 0.03/1.56/1.06/1.14/1.09 |
+| diagnostic: highest 60d volatility fifth | 429 | 50.3 | 1.27 | 83.4 | 30.5 | 1.69 | 0.01/1.50/1.62/1.17/1.64 |
+| diagnostic: DRI net of volatility fifth | 440 | 49.8 | 1.39 | 90.0 | 18.9 | 1.66 | 0.04/0.94/1.54/2.53/1.57 |
+| champion + DRI sleeve (shared 12 slots) | 345 | 62.9 | 1.86 | 127.9 | 12.3 | 2.15 | 0.00/1.42/3.59/1.47/2.16 |
+
+Placebo (1000 random books, same months and counts): sleeve PF beats 99% (median 1.14), return beats 100% (median 20.4). Daily mark-to-market: champion +55.6% / DD 2.8; sleeve +151.0% / DD 20.1; combined +129.5% / DD 16.1. Monthly correlation with champion 0.16. SPY over the same window +63.5%.
+
+| champion dips (ref 2021-23 PF 3.95, 2024-25 3.95) | trades | PF | return % | last 12m PF | PF 21-23 / 24-25 |
+|---|---|---|---|---|---|
+| keep rank>=0.20 (early pick) | 204 | 3.79 | 50.4 | 4.52 | 3.63 / 3.67 |
+| keep rank>=0.50 | 176 | 4.62 | 48.4 | 5.63 | 2.33 / 5.17 |
+| keep rank<0.50 | 73 | 1.84 | 6.9 | 1.61 | 2.00 / 1.79 |
+| keep rank<0.80 | 140 | 2.29 | 17.5 | 2.84 | 3.10 / 1.93 |
+| tilt 1.25/0.75 on early pick | 218 | 3.86 | 63.2 | 4.33 | 3.47 / 3.99 |
+
+Reading: the long-only top fifth beat random picking in our sample, but the high-minus-low spread is weak (t 1.3), is flat once volatility is removed, and shrinks by more than half when the rebalance day moves. As a sleeve it has a PF of 1.5 against 3.98 and takes the combined book's PF to 1.86 and its drawdown to 12-16%, so it is not a useful complement at these sizes despite the low correlation. As a conditioner the pre-set pick fails both periods; "dips pay more in high-DRI stocks" (rank>=0.5) fails 2021-23 on 25 trades. That last one could be rechecked when more history exists.
+Variants this run: 1 sleeve + 4 skip rules + 1 tilt = 6, plus 7 robustness and 2 volatility diagnostics, after 238 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Needs numpy + scikit-learn (research only, not added to requirements.txt). Test: tests/test_lab_dri.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
