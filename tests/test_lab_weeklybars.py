@@ -1,5 +1,5 @@
 import datetime
-import lab_weekly as L
+import lab_weeklybars as L
 
 def daily(weeks=45):
     d0 = datetime.date(2024, 1, 1)                     # a Monday

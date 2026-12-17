@@ -6680,7 +6680,7 @@ Verdict: REJECTED. Not added to challenger.py, live files untouched. Needs numpy
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
 
-## 2026-12-17 (run 240) - the champion's dip idea on WEEKLY bars, as a second sleeve (own idea; grep for weekly bar / weekly trend / multi-timeframe found nothing). Script: lab_weekly.py
+## 2026-12-17 (run 240) - the champion's dip idea on WEEKLY bars, as a second sleeve (own idea; grep for weekly bar / weekly trend / multi-timeframe found nothing). Script: lab_weeklybars.py
 No web source. Rules fixed before the first run: weekly bars from daily (ISO week), decide and fill at the week's last close; trend = weekly close > SMA40w and SMA10w > SMA40w; exit at the first weekly close above the prior week's high, else 6 weeks; stop 2 weekly ATR14 checked on daily bars. Six entry variants: V1 RSI2w<10; V2 +SPY>200d; V3 V2 + >=10% of stocks with RSI2w<10; V4 V2 + daily vol60>=1.75%; V5 RSI2w<5 + SPY + breadth + vol; V6 V2 + weekly IBS<0.25. Pick on 2021-23 PF, confirm 2024-25. 10% x 12, 4/day. Weekly history starts 2021-04; cache ends 2026-12-02.
 
 | book | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
@@ -6698,6 +6698,6 @@ No web source. Rules fixed before the first run: weekly bars from daily (ISO wee
 V1 early 2021-23 PF 1.59, 2024-25 1.27 (2025 0.97). Placebo (500 books of random trend-passing stocks, same weeks and counts): V1 PF beats 60% (median 1.33), return beats 50%. Daily mark-to-market: champion +67.3% / DD 2.8; V1 +45.3% / DD 19.3; combined +84.6% / DD 19.6, PF 1.42. Monthly correlation with champion 0.22.
 Reading: a weekly dip does no better than picking any uptrending stock in the same weeks, so there is no weekly reversal edge here to add. The combined book earns more only by holding more stock, at 7x the drawdown.
 Variants this run: 6, after 239 earlier runs.
-Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_weekly.py.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_weeklybars.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
