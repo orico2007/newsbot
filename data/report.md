@@ -1,31 +1,25 @@
-# Daily report 2026-12-16
+# Daily report 2026-12-17
 
-- Equity: $99,016.86  |  Day P&L: **-82.88 (-0.08%)**
-- Entries: 1  |  Exits: 2  |  Trailing-stop raises: 0  |  Blocked ideas: 5  |  Errors: 0
+- Equity: $99,051.39  |  Day P&L: **+6.81 (+0.01%)**
+- Entries: 1  |  Exits: 0  |  Trailing-stop raises: 0  |  Blocked ideas: 1  |  Errors: 0
 
 ## Market
-Regime: **bear**. Leading: XBI (9.84), XLRE (8.57), XLC (7.6). Lagging: XLK (-3.71), XLE (-4.31), SMH (-6.6)
+Regime: **bear**. Leading: XBI (11.01), XLC (6.38), XLRE (6.34). Lagging: XLB (-2.81), SMH (-2.92), XLE (-4.01)
 
 ## Open positions
 | Symbol | Side | Qty | Unrealized P&L |
 |---|---|---|---|
-| DIS | long | 17 | -81.96 |
-| MA | long | 2 | -63.40 |
+| DIS | long | 17 | -81.36 |
+| MA | long | 2 | -59.06 |
+| META | long | 2 | -0.14 |
 
 ## Entries
 | Time (UTC) | Symbol | Strategy | Side | Why |
 |---|---|---|---|---|
-| 17:30 | NVDA | day | short | DAY ema9_pullback_5m: pullback to EMA20 in 5m uptrend sell qty=25 stop=119.9 tp=118.27 conf=63.0 x1.01 bear market |
-
-## Exits
-- 14:33 LLY (swing): stop/target/other -6.26%
-- 17:40 NVDA (day): stop/target/other -0.19%
+| 20:45 | META | swing | long | SWING flag: pole 21% flag 3d buy qty=2 stop=653.91 tp=812.53 conf=52.8 x0.39 bear market; |
 
 ## Why ideas were blocked
-- 2x not shortable / hard to borrow
-- 1x chart: no uptrend {"close": 289.18, "sma20": 242.69, "sma50"
-- 1x against market/sector: bear market; sector neutral
-- 1x price 1.555 < 5
+- 1x illiquid
 
 ## Crypto
 Entries: 0, exits: 0
