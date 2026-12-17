@@ -6848,3 +6848,36 @@ Variants this run: 4 universe sizes x 3 proxies + 2 capacity = 14, after 244 ear
 Verdict: USEFUL COMPLEMENT, not proven on recent data. NOT a promotion candidate by the fixed bar (PF is lower) and not added to challenger.py, because its data has none of the extra symbols. Live files untouched. Test: tests/test_lab_unisize.py.
 NOTE FOR THE DAILY ROUND / ORI: scanning more liquid large caps (towards the S&P 500) looks like the best way found so far to get more trades and return without larger positions. Before any live change: (1) fetch 2021-2025 bars for the extra names into a SEPARATE research cache (adding them to bars_cache would silently change the champion's universe in challenger.py) and repeat this comparison there; (2) check the scan run time, the Alpaca data limits, and news/earnings lookups for ~500 names.
 Next run: web idea (A).
+
+## 2026-12-17 (run 246) - buy a new ALL-TIME HIGH, very wide ATR trailing stop, no time limit (web idea; grep for "all-time high" found nothing; run 75 used 3 ATR, N-day-low exits and max 60 days). Script: lab_ath.py
+Sources: https://quantpedia.com/strategies/trend-following-effect-in-stocks (Wilcox & Crittenden rules: all-time-high close, 10 ATR trailing stop; claims 19.3% a year, max DD -34%, 1983-2004), https://www.cxoadvisory.com/?p=46400 and https://concretumgroup.com/does-trend-following-still-work-on-stocks/ (Zarattini, Pagani & Wilcox 2025 update, 1991-2024, claims 15.2% a year gross; the pages do not show the full rules; the paper was not read). All unverified claims.
+Rules fixed before the first run: buy the close of a new all-time high (history of the series >= 252 days, price >= 5), sell at the first close below (highest close since entry - M x ATR42), stop never lowered, no time limit; 10% x 12, 4/day, sector cap 2, 90% gross, 2% daily halt, 0.05% a side, momentum (126d) priority, drawdown marked to market. ATR is a close-only stand-in. V1 M=10 (primary), V2 M=5, V3 M=10 + SPY>200d entry. Placebo: same days and counts, random stocks, random priority, same exit. A) 497 S&P 500 stocks (end-2015 members, survivors), early 1990-2004 / confirm 2005-2015. B) price cache 2021-25 (history from 2018-11, so only a multi-year high there). 2026 not used.
+
+| sample / variant | trades | win % | PF | CAGR % | mtm max DD % | ATH beats random stocks (PF / CAGR / CAGR:DD) |
+|---|---|---|---|---|---|---|
+| 1990-2004 V1 | 177 | 46.9 | 4.13 | 15.1 | 31.2 | 93 / 91 / 83% |
+| 1990-2004 V2 | 620 | 40.3 | 1.23 | 4.9 | 47.1 | 0 / 0 / 0% |
+| 1990-2004 V3 | 150 | 54.7 | 4.62 | 13.7 | 24.9 | 96 / 96 / 96% |
+| 2005-2015 V1 | 135 | 50.4 | 2.72 | 8.8 | 37.9 | 13 / 8 / 16% |
+| 2005-2015 V2 | 419 | 43.2 | 1.50 | 6.8 | 42.6 | 0 / 0 / 0% |
+| 2005-2015 V3 | 96 | 59.4 | 4.19 | 11.1 | 23.5 | 64 / 36 / 36% |
+| cache 2021-25 V1 | 74 | 39.2 | 1.33 | 2.4 | 24.7 | 9 / 9 / 9% |
+| cache 2021-25 V2 | 188 | 37.8 | 0.85 | -2.2 | 29.3 | 0 / 0 / 0% |
+| cache 2021-25 V3 | 66 | 36.4 | 1.49 | 3.5 | 26.3 | 36 / 33 / 36% |
+| cache 2021-25 champion (tilted) | 186 | 76.9 | 4.02 | 7.6 | 3.1 | |
+
+Trade PF by entry year, cache (21/22/23/24/25): V1 0.24/0.63/4.83/4.41/2.94; V2 0.66/0.26/2.27/1.04/1.05; V3 0.24/0.90/6.92/6.36/2.62; champion 7.78/0.20/3.82/11.83/1.95.
+
+| one account, 2021-25 (separate capital, daily returns added) | CAGR % | max DD % | CAGR/DD | 2025 % | years 21/22/23/24/25 % | monthly corr with champion |
+|---|---|---|---|---|---|---|
+| champion alone | 7.6 | 3.1 | 2.44 | 5.9 | 7.8/-0.2/6.6/18.4/6.1 | |
+| + 0.5 SPY (control) | 14.8 | 13.3 | 1.11 | 14.3 | 22.5/-9.8/19.1/31.6/14.7 | 0.16 |
+| + 0.5 V1 | 9.0 | 12.9 | 0.70 | 10.9 | 7.6/-7.2/7.3/28.9/11.4 | 0.21 |
+| + 0.5 V2 | 6.6 | 13.7 | 0.48 | 6.2 | 8.6/-9.8/6.7/23.2/6.7 | 0.12 |
+| + 0.5 V3 | 9.7 | 12.7 | 0.76 | 8.2 | 7.6/-8.9/8.0/37.5/8.8 | 0.14 |
+
+Reading: in 1990-2004 (the period the first paper studied) the 10 ATR version does beat random picks. In 2005-2015 and 2021-25 it does not, and most of its long-sample return is what random surviving stocks earn when held for months with the same stop. Adding it to the champion does worse than adding plain SPY. The 5 ATR stop is worse than random everywhere. Limits: survivors flatter every level; closes only; no size-by-volatility or leverage as in the 2025 paper, and no small caps, where such papers usually find much of their effect.
+Variants this run: 3 (x 3 samples), after 245 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_ath.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
