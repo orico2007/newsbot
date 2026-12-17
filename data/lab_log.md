@@ -6773,3 +6773,37 @@ Variants this run: 6 skip rules + 1 tilt + 3 sleeves = 10, after 242 earlier run
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_support.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-17 (run 244) - LEAD-LAG between stocks: followers move after leaders (web idea; grep for lead-lag / network / customer found nothing). Scripts: lab_leadlag.py, lab_leadlag2.py
+Sources: https://ora.ox.ac.uk/objects/uuid:173a88b2-f00c-4346-8868-aabbd97ec8d7/files/dt722h970m (Bennett, Cucuringu & Reinert; only the first third was read; it reports about 25% a year, Sharpe 2.4, NYSE/Amex/Nasdaq top quarter by size) and https://alphaarchitect.com/2013/09/follow-the-leader-in-the-stock-market-it-works/ (monthly/weekly long-short version; the page says the alpha disappears at larger size). Both unverified claims.
+Rules fixed before the first run: 60-day lead-lag matrix (Levy area; lag-1 cross-correlation difference), top 20% = leaders, bottom 20% = followers. A: followers next day in the direction of the leaders' mean return, hedged (SPY on the cache, universe mean on S&P 500 1990-2015), 2 bp per unit traded. B (long, SPY>200d, leaders up on the day): S1 buy followers, weakest day first, sell next close; S2 hold 5, stop 4 ATR; S3 leaders up over 5d but follower down over 5d, close>SMA200, hold 5. C: champion dips, skip by the leaders' 1d/5d sign or by the stock's own leader/follower half, pick on 2021-23, confirm 2024-25, tilt. Entries 2021-2025 only, 2026 not used (so "L12" = 2025); cache ends 2026-12-02.
+
+A. hedged follower book, bp per day, gross (t) / net:
+| score | S&P 1990-99 | 2000-09 | 2010-15 | cache 2021-23 | 2024-25 |
+|---|---|---|---|---|---|
+| Levy area | +1.90 (2.9) / -0.10 | +4.39 (4.3) / +2.12 | +0.92 (1.6) / -1.42 | -2.26 (-0.8) / -4.44 | +0.62 (0.2) / -1.65 |
+| lag-1 corr | +3.63 (5.9) / +1.29 | +4.71 (4.5) / +2.27 | +1.26 (2.1) / -1.18 | +3.07 (1.1) / +0.79 | +1.40 (0.4) / -0.92 |
+Control "same followers, sign of the whole universe's return" is as good or better in every long-sample row (+3.36 / +6.05 / +1.37 and +4.41 / +7.13 / +1.67).
+
+| book (2021-25) | trades | win % | PF | return % | max DD % | 2025 PF | PF 21/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 2.02 | 7.63/0.20/3.95/12.19/2.02 |
+| S1 follower, 1 day | 1928 | 49.3 | 0.98 | -2.9 | 11.6 | 1.27 | 0.77/0.46/1.05/0.94/1.27 |
+| champion + S1 | 2075 | 51.7 | 1.23 | 37.4 | 7.5 | 1.33 | 1.07/0.47/1.26/1.34/1.33 |
+| S2 follower, 5 days | 1545 | 50.3 | 1.06 | 13.5 | 20.2 | 1.35 | 0.86/0.26/1.25/0.98/1.35 |
+| champion + S2 | 1676 | 52.4 | 1.15 | 39.9 | 13.4 | 1.31 | 1.02/0.27/1.25/1.19/1.31 |
+| S3 lagging follower | 1002 | 50.5 | 0.95 | -8.2 | 19.2 | 1.19 | 0.80/0.40/0.87/0.99/1.19 |
+| champion + S3 | 1148 | 53.7 | 1.09 | 13.3 | 13.6 | 1.25 | 0.96/0.34/1.15/1.09/1.25 |
+| early pick: leaders down over 5d (tilt 1.25/0.75) | 184 | 77.2 | 4.28 | 46.1 | 2.0 | 2.56 | 6.22/0.36/3.40/10.90/2.56 |
+| champion, same trade set | 184 | 77.2 | 4.16 | 43.5 | 2.5 | 2.02 | 6.62/0.36/3.95/12.19/2.02 |
+| post hoc: stock in leader half | 102 | 85.3 | 7.76 | 26.1 | 1.1 | 7.88 | 6.43/-/2.79/51.26/7.88 |
+| post hoc: stock in follower half | 99 | 68.7 | 2.41 | 15.1 | 3.8 | 1.19 | 11.24/0.00/1.73/6.71/1.19 |
+
+Sleeve placebo (300 books of random stocks, same days and counts): S1/S2/S3 PF beats 34/17/0%.
+Early pick: lowers PF on 2021-23 (4.10 against 4.63) and raises it on 2024-25 (4.39 against 3.95); full-period gain is tiny. Not a candidate.
+"Leader half" (post hoc; flat per signal on the cache PF 5.45 against 1.97, beating 100% of random subsets) was then checked on S&P 500 1990-2015 with the close-only champion proxy: per signal PF 2.18 leader half / 2.25 follower half (2591 / 2963 signals), portfolio 1.95 / 1.97. No difference out of sample, so the cache gap is not evidence of an edge.
+Reading: the long sample shows a next-day follow-through, but it is no better than following the whole market's last day and costs take most or all of it; in 2021-25 among these 126 stocks there is nothing significant.
+Variants this run: 2 books + 3 sleeves + 6 skip rules + 1 tilt = 12, plus 1 post hoc check, after 243 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_leadlag.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
