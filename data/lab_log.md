@@ -6701,3 +6701,19 @@ Variants this run: 6, after 239 earlier runs.
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_weeklybars.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-17 (run 241, daily round) - T-bill interest on the champion's IDLE CASH (own idea; grep for SGOV / BIL / T-bill / money market found no test). Script: lab_tbill.py
+Rules fixed before the first run: champion dollar book, 10% x 12, 4/day, 90% gross cap, flat size, 2021-2025 (2026 not used), data through 12-02; cash above a buffer earns the year's average 3-month T-bill yield (FRED RIFLGFCM03NA: 0.04 / 2.09 / 5.28 / 5.18 / 4.21%) minus 0.09% fee; 0.5 bp half spread on every dollar traded. Not a signal; nothing chosen on returns.
+The book is mostly cash: average invested 4.3% of equity, fully in cash on 78% of days, peak 80% (181 trades).
+
+| book | total % | % per year | max DD % | 2021/22/23/24/25 % |
+|---|---|---|---|---|
+| cash at 0% (as every backtest so far) | 41.1 | 7.13 | 3.0 | 5.82/-0.35/5.40/18.02/7.54 |
+| + T-bills, buffer 0% | 64.5 | 10.48 | 2.6 | 5.79/1.65/10.62/23.75/11.75 |
+| + T-bills, buffer 10% (main) | 61.8 | 10.12 | 2.6 | 5.79/1.45/10.05/23.11/11.29 |
+| + T-bills, buffer 25% | 57.9 | 9.58 | 2.7 | 5.79/1.14/9.20/22.17/10.61 |
+| + T-bills, trading costs x5 | 60.7 | 9.96 | 2.6 | 5.65/1.43/9.87/22.83/11.08 |
+| + T-bills, 2% yield in all years | 52.8 | 8.86 | 2.8 | 7.52/1.36/7.06/19.86/9.23 |
+
+Reading: the gain is interest, not edge (trade win rate and PF are unchanged), and it depends on the level of short rates. The Alpaca paper account does not simulate dividends (https://docs.alpaca.markets/us/docs/paper-trading), so buying a T-bill ETF there would show only spread costs. It matters for a live account: there, check how the broker pays interest or dividends on idle cash before adding any code. Implementing it in the bot would mean keeping the ETF outside the slot count, sector cap and 90% gross cap.
+Verdict: useful for going live, nothing to change on paper. Not added to challenger.py (trade selection is identical, so it can never beat the champion on PF). Test: tests/test_lab_tbill.py.

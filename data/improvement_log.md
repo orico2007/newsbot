@@ -300,3 +300,9 @@ Checked (~06:30 UTC, before the US open): the 12-15 stock session started 12:57 
 challengers.md (12-13 run): "lab run187" is PROMOTE-CANDIDATE, streak 1 of 3; earliest possible promotion is after the 12-27 run.
 Tested (3 pre-set variants): sell an open mean-reversion position at the close when SPY falls below its 200d (all / only losers / only winners as control). Only 4 signals in 2021-25 are affected, none in 2021-23, and on average they did worse with the early exit (-3.57% vs -1.39%). The portfolio difference (PF 4.33 vs 4.22, return 45.8 vs 45.4) comes from 2025 alone. 2026 not used.
 Decision: rejected (no evidence either way at this sample size); no change to live rules, not added to challenger.py.
+
+## 2026-12-17 (UTC, Thursday) - round: interest on idle cash (lab_tbill.py, lab run 241)
+Checked (~06:30 UTC, before the US open): the 12-16 stock session started 13:06 UTC, before the 14:30 open; no failed runs in the last 40 (cancelled ones are queued duplicates or crypto runs). Report 12-16: 0 errors, equity $99,017, 2 open longs. Scorecard: 28 closed, PF 0.19 (swing 0.20, day 0.59, crypto 0.13), almost all chart-pattern/day/crypto trades; too few mean-reversion closes to compare with the backtest (win ~66-76%). Tests: 635 passed before this round, 638 with the new ones.
+challengers.md (12-13 run): "lab run187" is PROMOTE-CANDIDATE, streak 1 of 3; earliest possible promotion is after the 12-27 run.
+Tested: T-bill yield on the champion's idle cash, 2021-25. The book is invested 4.3% on average. Return per year 7.1% -> 10.1% (10% cash buffer), max DD 3.0 -> 2.6. Not usable on paper (Alpaca paper pays no dividends).
+Decision: no change to live rules; a point for Ori when going live.
