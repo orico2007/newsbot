@@ -6717,3 +6717,35 @@ The book is mostly cash: average invested 4.3% of equity, fully in cash on 78% o
 
 Reading: the gain is interest, not edge (trade win rate and PF are unchanged), and it depends on the level of short rates. The Alpaca paper account does not simulate dividends (https://docs.alpaca.markets/us/docs/paper-trading), so buying a T-bill ETF there would show only spread costs. It matters for a live account: there, check how the broker pays interest or dividends on idle cash before adding any code. Implementing it in the bot would mean keeping the ETF outside the slot count, sector cap and 90% gross cap.
 Verdict: useful for going live, nothing to change on paper. Not added to challenger.py (trade selection is identical, so it can never beat the champion on PF). Test: tests/test_lab_tbill.py.
+
+## 2026-12-17 (run 242) - RELATIVE SIGNED JUMP ("good minus bad volatility") as sleeve and conditioner (web idea; grep for semivariance / signed jump / signed variation found nothing; run 49 only split 60d down/up deviation at 1.0). Script: lab_rsj.py
+Source: https://www.cambridge.org/core/journals/journal-of-financial-and-quantitative-analysis/article/good-volatility-bad-volatility-and-the-cross-section-of-stock-returns/B9203F87AB93D8DEAD51CB692587350E (Bollerslev, Li & Zhao; only the abstract was read, which gives no direction; "high RSJ, lower next-week return" is as I know the paper). Paper uses intraday data; this is a daily-bar proxy.
+Rules fixed before the first run: RSJ = (sum r_up^2 - sum r_down^2) / sum r^2 over 5 or 20 daily returns. A: weekly fifths, next week's return, low minus high; controls = plain w-day return sort, and RSJ thirds inside return fifths. B: at the week's last close buy the lowest-RSJ fifth, SPY>200d, sell next week's last close, stop 4 ATR, 10% x 12, 4/day (S1 w=5 >SMA200, S2 w=5 any trend, S3 w=20 >SMA200). C: champion dips, keep low / high half of RSJ5 / RSJ20 (cut = 2021-23 median), pick on 2021-23, confirm 2024-25, tilt.
+
+Next-week spread, % per week (t):
+| sort | S&P 500 1990-99 | 2000-09 | 2010-15 | cache 2021-23 | 2024-25 | 2026 |
+|---|---|---|---|---|---|---|
+| RSJ5 low-high | +0.53 (9.7) | +0.35 (3.8) | +0.11 (2.1) | -0.08 (-0.4) | +0.15 (0.7) | -0.10 (-0.2) |
+| 5d losers-winners | +0.75 (11.5) | +0.47 (3.6) | +0.22 (3.2) | +0.00 (0.0) | +0.17 (0.7) | -0.11 (-0.2) |
+| RSJ5 inside return fifths | +0.01 (0.5) | +0.01 (0.2) | -0.01 (-0.3) | -0.03 (-0.2) | -0.05 (-0.4) | +0.23 (1.0) |
+| RSJ20 low-high | +0.21 (3.2) | +0.18 (1.8) | +0.06 (1.0) | +0.12 (0.7) | +0.03 (0.2) | -0.40 (-0.8) |
+| RSJ20 inside return fifths | -0.01 (-0.2) | -0.03 (-0.5) | -0.07 (-1.9) | -0.14 (-1.2) | -0.02 (-0.2) | -0.32 (-1.3) |
+
+| book | trades | win % | PF | return % | max DD % | last 12m PF | PF 21/22/23/24/25/26 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 253 | 76.3 | 4.17 | 68.0 | 2.5 | 4.52 | 7.63/0.20/3.95/12.19/2.02/4.05 |
+| S1 RSJ5, >SMA200 | 888 | 51.8 | 1.06 | 7.5 | 9.3 | 1.17 | 0.92/0.31/1.27/1.16/0.94/1.13 |
+| champion + S1 | 1053 | 56.3 | 1.31 | 55.2 | 9.2 | 1.55 | 1.29/0.30/1.29/1.45/1.24/1.45 |
+| S2 RSJ5, any trend | 892 | 50.9 | 1.04 | 4.9 | 15.3 | 1.02 | 1.15/0.10/1.19/0.86/1.44/0.99 |
+| champion + S2 | 1064 | 55.6 | 1.32 | 61.0 | 11.3 | 1.47 | 1.58/0.11/1.31/1.18/1.65/1.37 |
+| S3 RSJ20, >SMA200 | 879 | 51.5 | 1.06 | 6.9 | 9.3 | 0.84 | 1.37/0.59/0.93/1.10/1.29/0.87 |
+| champion + S3 | 1063 | 56.6 | 1.33 | 57.4 | 9.7 | 1.26 | 1.58/0.62/1.07/1.49/1.58/1.21 |
+| keep RSJ5 high half (early pick) | 172 | 76.2 | 4.36 | 44.1 | 2.7 | 3.35 | 10.59/0.43/2.96/11.04/2.54/3.11 |
+| tilt 1.25/0.75 on early pick | 253 | 76.3 | 4.13 | 69.4 | 2.1 | 3.99 | 8.13/0.25/3.45/11.76/2.17/3.59 |
+
+Placebo (500 books of random stocks, same weeks and counts): S1/S2/S3 PF beats 40/28/36% (median 1.08). Monthly correlation with champion 0.32 / 0.16 / 0.17.
+Reading: the long sample shows the published spread, but it is nothing more than the plain weekly reversal (zero once return is held fixed), and both are gone in 2021-26 among these stocks. As a sleeve it is random picking. As a conditioner it is uninformative: champion signals almost all have RSJ5 near -1 (2021-23 median -0.99), so the split is close to arbitrary. The long sample is end-2015 index members (survivors), so its levels are flattered.
+Variants this run: 3 sleeves + 4 skip rules + 1 tilt = 8 (plus the descriptive spread tables), after 241 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_rsj.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
