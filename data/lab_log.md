@@ -6749,3 +6749,27 @@ Variants this run: 3 sleeves + 4 skip rules + 1 tilt = 8 (plus the descriptive s
 Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_rsj.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-17 (run 243) - do dips that land on a SUPPORT LEVEL bounce better? (own idea; grep for pivot low / support level / resistance found only Donchian, pocket pivots and run 171's "broke the last swing low" skip). Script: lab_support.py
+No web source. Rules fixed before the first run: pivot low/high = extreme of 5 bars each side, confirmed before the signal bar, at most 120 bars old; "support" = signal-day low within 0.5 ATR of a pivot low; "polarity" = within 0.5 ATR of an old pivot high that a later close had broken. 6 skip rules on the champion's trades (with/without support, polarity, either), pick on 2021-23 PF (at least 30 trades), confirm 2024-25, then a 1.25x/0.75x tilt. 3 sleeves: low within 0.25 ATR of the level, close above the level and the open, close>SMA200, SPY>200d, champion exit, 10% x 12, 4/day. Entries 2021-2025, 2026 not used; cache ends 2026-12-02. The last-12-months counts for the rows cut at 2025 cover only December 2025, so ignore them there.
+
+| book (2021-25) | trades | win % | PF | return % | max DD % | PF 2021-23 / 2024-25 | PF 21/22/23/24/25 |
+|---|---|---|---|---|---|---|---|
+| champion (tilted) | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81 / 3.95 | 7.63/0.20/3.95/12.19/2.02 |
+| with support | 57 | 77.2 | 4.65 | 15.0 | 1.8 | 7.67 (n=19) / 4.04 | 13.4/-/5.00/16.43/1.29 |
+| without support | 152 | 76.3 | 3.38 | 28.4 | 3.9 | 4.46 / 2.87 | 8.26/0.20/3.37/8.86/1.66 |
+| with polarity | 86 | 72.1 | 2.91 | 12.3 | 2.4 | 2.63 / 3.09 | 3.33/-/2.31/11.25/1.58 |
+| without polarity (early pick) | 128 | 75.8 | 3.50 | 28.9 | 5.3 | 6.50 / 2.75 | 15.4/0.20/5.11/9.81/1.25 |
+| with either | 116 | 74.1 | 4.01 | 25.3 | 2.4 | 3.37 / 4.43 | 4.99/-/2.59/16.59/1.87 |
+| with neither | 98 | 75.5 | 2.77 | 16.8 | 5.5 | 6.03 / 1.94 | 27.1/0.20/4.00/7.76/1.04 |
+| tilt 1.25/0.75 on early pick | 189 | 76.7 | 3.95 | 45.7 | 3.4 | 4.53 / 3.69 | 8.13/0.20/3.55/12.10/1.84 |
+| sleeve: pivot-low bounce | 2452 | 68.7 | 1.04 | 7.9 | 17.7 | 0.95 / 1.12 | 0.91/0.58/1.16/1.07/1.18 |
+| sleeve: broken-high bounce | 2916 | 68.7 | 0.93 | -20.4 | 28.4 | 0.90 / 0.95 | 1.00/0.57/0.93/0.97/0.94 |
+| sleeve: either, vol60>=1.75% | 2157 | 70.6 | 1.11 | 32.6 | 25.5 | 1.09 / 1.13 | 1.48/0.57/1.01/1.24/1.04 |
+
+Champion + sleeve (shared slots): PF 1.14 / 0.98 / 1.17, max DD 14-26%. Placebo (300 books of random up-day uptrend stocks, same days and counts): the sleeves' PF beats 21 / 1 / 31% of them (medians 1.08 / 1.04 / 1.13).
+Reading: a bounce off a swing level is no better than buying any up-day uptrending stock, and buying a retest of a broken high is worse. As a conditioner the early pick fails 2024-25 (2.75 against 3.95) and its tilt lowers PF. "With support" is higher in both periods, but the early side has 19 trades, the gap in 2024-25 is tiny, 2025 is worse than the champion, and its flat per-signal PF 4.02 (63 signals) beats only 74% of random subsets of the same size (post hoc check).
+Variants this run: 6 skip rules + 1 tilt + 3 sleeves = 10, after 242 earlier runs.
+Verdict: REJECTED. Not added to challenger.py, live files untouched. Test: tests/test_lab_support.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
