@@ -6936,3 +6936,20 @@ Variants this run: 4 skip rules + 1 tilt = 5, after 248 earlier runs.
 Verdict: NO EDGE, NOT a promotion candidate. Not added to challenger.py, live files untouched. Test: tests/test_lab_halloween.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-18 (run 250) - DAYLIGHT-SAVING CLOCK-CHANGE WEEKS and DECEMBER TAX-LOSS WINDOW as conditioners of the champion's dips (web idea; grep for daylight / clock change / tax-loss found nothing new). Script: lab_dst.py
+Source: Kamstra, Kramer & Levi (2000), "Losing sleep at the market: the daylight saving anomaly" (AER, https://ideas.repec.org/a/aea/aecrev/v90y2000i4p1005-1011.html; claim: weak returns on the Monday after clock changes; contested by the later comment/rebuttal at https://www.pubmed.gov/21323146/). Only the claim used, unverified hypothesis.
+Rules (date-only, no look-ahead; champion = live_like, 10% x 12, 4/day, 302 signals / 189 trades 2021-25, 2026 sealed): signal within 6 days after a US clock change (2nd Sun Mar / 1st Sun Nov), spring only, fall only, and Dec 1-14 (tax-loss selling before the Santa window). Pick on 2021-23 portfolio PF, confirm 2024-25, then 1.25x/0.75x tilt.
+
+| rule | signals | flat avg % | flat PF | portfolio trades | portfolio PF |
+|---|---|---|---|---|---|
+| clock-change week (any) | 6 | +4.18 | 19.0 | 6 | 8.86 |
+| spring week | 2 | +3.22 | n/a | - | - |
+| fall week | 4 | +4.66 | 14.4 | - | - |
+| Dec 1-14 | 25 | +2.03 | 6.15 | 15 | 10.0 |
+
+Result: the champion rarely signals in clock-change weeks (6 of 302 signals in five years, none in the early period), so the effect cannot be tested at all; the published direction (weak after the change) is not visible in the 6 dips (all average +4%), but 6 is noise. Early pick is empty (0 early trades), the tilt on it gives PF 4.11 / return 33.6% vs champion 4.22 / 45.4%, i.e. worse. Dec 1-14: 25 signals, 15 trades, PF by year 2023 69 / 2024 0.8 / 2025 2.5, no consistent pattern. Random-subset null: pick beats 70% of 6-signal subsets (nothing).
+Variants this run: 4 skip rules + 1 tilt = 5, after 249 earlier runs.
+Verdict: NO EDGE / UNTESTABLE (sample too small). NOT a promotion candidate. Not added to challenger.py, live files untouched. Test: tests/test_lab_dst.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B); calendar effects are now exhausted (lunar, Halloween, Santa, DST, tax-loss, presidential cycle, opex, FOMC, TOM, DOW), so move to a non-calendar family.
