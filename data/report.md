@@ -1,25 +1,18 @@
-# Daily report 2026-12-17
+# Daily report 2026-12-18
 
-- Equity: $99,051.39  |  Day P&L: **+6.81 (+0.01%)**
-- Entries: 1  |  Exits: 0  |  Trailing-stop raises: 0  |  Blocked ideas: 1  |  Errors: 0
+- Equity: $99,127.42  |  Day P&L: **+73.76 (+0.07%)**
+- Entries: 0  |  Exits: 0  |  Trailing-stop raises: 0  |  Blocked ideas: 2  |  Errors: 0
 
 ## Market
-Regime: **bear**. Leading: XBI (11.01), XLC (6.38), XLRE (6.34). Lagging: XLB (-2.81), SMH (-2.92), XLE (-4.01)
+Regime: **bear**. Leading: XLC (7.61), XBI (7.34), ITA (6.04). Lagging: XLB (-2.51), XLE (-2.71), SMH (-3.58)
 
 ## Open positions
 | Symbol | Side | Qty | Unrealized P&L |
 |---|---|---|---|
-| DIS | long | 17 | -81.36 |
-| MA | long | 2 | -59.06 |
-| META | long | 2 | -0.14 |
-
-## Entries
-| Time (UTC) | Symbol | Strategy | Side | Why |
-|---|---|---|---|---|
-| 20:45 | META | swing | long | SWING flag: pole 21% flag 3d buy qty=2 stop=653.91 tp=812.53 conf=52.8 x0.39 bear market; |
+| DIS | long | 17 | -38.78 |
+| MA | long | 2 | -39.97 |
+| META | long | 2 | +14.31 |
 
 ## Why ideas were blocked
-- 1x illiquid
-
-## Crypto
-Entries: 0, exits: 0
+- 1x price 1.22 < 5
+- 1x not shortable / hard to borrow
