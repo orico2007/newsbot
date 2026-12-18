@@ -6900,3 +6900,21 @@ Variants this run: 6 skip rules + 1 tilt = 7, after 246 earlier runs; best-of-6 
 Verdict: WATCH, NOT a promotion candidate: tilt PF is higher but total return is lower, 2024 is lower, and the 12-month sample is 12 trades. Not added to challenger.py, live files untouched. Test: tests/test_lab_yz.py.
 NOTE FOR THE DAILY ROUND: no change suggested. If a later run wants to revisit, test gapshare on the 1990-2015 S&P 500 sample (lab_oos_sp500.py style) before anything else; opens are in that data.
 Next run: web idea (A).
+
+## 2026-12-18 (run 248) - LUNAR CYCLE as a calendar conditioner of the champion's dips (web idea; grep for lunar / moon found nothing). Script: lab_lunar.py
+Source: Yuan, Zheng & Zhu (2006), "Are investors moonstruck? Lunar phases and stock returns" (J. Empirical Finance; claim: returns higher around new moon than full moon, in 48 countries); searched via web, only the claim used, treated as an unverified hypothesis. Also searched Kalman-filter mean reversion (arxiv 2407.06745, alphasquawk.com article): judged redundant with the live 20d regression-z filter, not tested.
+Rules (fixed before the run, date-only so no look-ahead): moon age = days since new moon at the NY close, synodic month 29.5306 d from the 2000-01-06 new moon. 4 skip rules on the champion's signals (live_like, 10% x 12, 4/day, 302 signals / 189 trades 2021-25, 2026 sealed): keep only near-new-moon half-cycle (age within 7.4d of new), near-full half, waxing, waning. Pick on 2021-23 portfolio PF, confirm 2024-25, then a 1.25x/0.75x tilt clipped with the live tilt.
+
+| rule | trades 21-25 | win % | PF | return % | max DD % | early 21-23 PF | late 24-25 PF | PF per year 21/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion tilted | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81 | 3.95 | 7.63/0.20/3.95/12.19/2.02 |
+| near new moon | 118 | 74.6 | 3.31 | 23.8 | 3.2 | 3.72 | 3.10 | 4.17/0.20/3.98/15.31/1.32 |
+| near full moon | 81 | 81.5 | 7.40 | 18.8 | 0.7 | 8.01 | 7.15 | 87.3/-/2.73/10.19/5.22 |
+| waxing | 95 | 73.7 | 3.41 | 18.5 | 2.4 | 5.76 | 2.49 | 7.64/0.20/6.13/9.49/1.13 |
+| waning | 96 | 79.2 | 5.30 | 22.6 | 1.4 | 3.35 | 6.50 | 5.83/-/1.80/15.61/3.71 |
+
+Flat per-signal PF by quarter of the cycle (age 0-7.4 / 7.4-14.8 / 14.8-22.1 / 22.1-29.5 d): 2.12 / 9.70 / 5.15 / 2.22 (n 86/43/86/87). Early pick = waxing (5.76) FAILS the late years (2.49). Its 1.25x/0.75x tilt: PF 3.92, return 41.3%, max DD 3.0%, last 12m PF 11.7 (n=12): worse than the champion on PF, return and drawdown. Random-subset null for the pick: beats only 56% of same-size subsets (i.e. nothing).
+Variants this run: 4 skip rules + 1 tilt + 4 cycle quarters (descriptive) = 5 tested, after 247 earlier runs.
+Verdict: NO EDGE, NOT a promotion candidate. The pre-registered pick does not survive confirmation. "Near full moon" looks strong in both periods (PF 8.0 early, 7.2 late) but it is chosen after seeing the data, it points the OPPOSITE way to the published claim (new moon > full moon), the cycle-quarter pattern (best in the 2nd quarter, worst in the 1st and 4th) has no economic story, and it keeps only 81 trades and 18.8% return (about 40% of the champion's), so it would starve the book. Treat as noise from slicing 189 trades four ways. Not added to challenger.py, live files untouched. Test: tests/test_lab_lunar.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B).
