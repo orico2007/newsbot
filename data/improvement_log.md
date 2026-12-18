@@ -306,3 +306,9 @@ Checked (~06:30 UTC, before the US open): the 12-16 stock session started 13:06 
 challengers.md (12-13 run): "lab run187" is PROMOTE-CANDIDATE, streak 1 of 3; earliest possible promotion is after the 12-27 run.
 Tested: T-bill yield on the champion's idle cash, 2021-25. The book is invested 4.3% on average. Return per year 7.1% -> 10.1% (10% cash buffer), max DD 3.0 -> 2.6. Not usable on paper (Alpaca paper pays no dividends).
 Decision: no change to live rules; a point for Ori when going live.
+
+## 2026-12-18 (UTC, Friday) - round: monitoring check, no new backtest
+Checked (~06:30 UTC, before the US open): 12-17 stock session runs were scheduled from 12:20 UTC (before the 14:30 open); none of the last 60 runs failed (cancelled ones are queued duplicates replaced by concurrency). Report 12-17: 0 errors, equity $99,051, 3 open longs, 1 entry (META swing flag). mr_scan.csv: gate_open=0 again at the 12-17 close, so mean-reversion takes no entries (design). Scorecard: 28 closed, PF 0.19 (swing 0.20, day 0.59, crypto 0.13); too few mean-reversion closes to compare with the backtest. Tests: 659 passed.
+challengers.md (12-13 run, data through 12-11): "lab run187" still PROMOTE-CANDIDATE, streak 1 of 3; earliest promotion after the 12-27 run.
+Research: none this round; the idea space is saturated after ~250 lab runs and a further variant would add selection bias.
+Decision: no change to live rules.
