@@ -6918,3 +6918,21 @@ Variants this run: 4 skip rules + 1 tilt + 4 cycle quarters (descriptive) = 5 te
 Verdict: NO EDGE, NOT a promotion candidate. The pre-registered pick does not survive confirmation. "Near full moon" looks strong in both periods (PF 8.0 early, 7.2 late) but it is chosen after seeing the data, it points the OPPOSITE way to the published claim (new moon > full moon), the cycle-quarter pattern (best in the 2nd quarter, worst in the 1st and 4th) has no economic story, and it keeps only 81 trades and 18.8% return (about 40% of the champion's), so it would starve the book. Treat as noise from slicing 189 trades four ways. Not added to challenger.py, live files untouched. Test: tests/test_lab_lunar.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B).
+
+## 2026-12-18 (run 249) - HALLOWEEN SEMESTER (Nov-Apr vs May-Oct) and SANTA WINDOW (Dec 15-Jan 10) as conditioners of the champion's dips (web-known calendar effect; grep for halloween / sell in may found nothing). Script: lab_halloween.py
+Source: Bouman & Jacobsen (2002), "The Halloween indicator, Sell in May and go away" (American Economic Review; claim: Nov-Apr returns beat May-Oct across many markets); only the claim used, unverified hypothesis. No new web fetch this run.
+Rules (date-only, no look-ahead): 4 skip rules on the champion's signals (live_like, 10% x 12, 4/day, 302 signals / 189 trades 2021-25, 2026 sealed): winter Nov-Apr, summer May-Oct, Santa window, not-Santa. Pick on 2021-23 portfolio PF, confirm 2024-25, then 1.25x/0.75x tilt clipped with the live tilt.
+
+| rule | trades | win % | PF | return % | max DD % | early 21-23 PF | late 24-25 PF | PF per year 21/22/23/24/25 |
+|---|---|---|---|---|---|---|---|---|
+| champion tilted | 189 | 76.7 | 4.22 | 45.4 | 2.5 | 4.81 | 3.95 | 7.63/0.20/3.95/12.19/2.02 |
+| winter Nov-Apr | 101 | 75.2 | 5.37 | 24.8 | 2.0 | 18.74 | 3.53 | 88.2/0.20/24.7/8.74/2.02 |
+| summer May-Oct | 88 | 78.4 | 3.33 | 16.5 | 2.4 | 1.97 | 4.47 | 4.0/-/0.83/18.8/2.02 |
+| Santa Dec15-Jan10 | 27 | 77.8 | 5.57 | 5.1 | 0.4 | 0.20 (n 3) | 7.38 | -/0.20/-/5.04/11.2 |
+| not Santa | 162 | 76.5 | 4.08 | 38.3 | 2.4 | 5.20 | 3.56 | 7.63/-/3.95/15.75/1.56 |
+
+Early pick winter (18.7, driven by 2021 and 2023 with few trades) reverses in the late years (winter 3.5 < summer 4.5), so the effect does not confirm. Tilt on winter: PF 4.42 (champion 4.22), return 45.0% (45.4%), max DD 2.5% (2.5%), 12m PF 13.9 (n 12): no gain. Random-subset null: pick beats 92% of same-size subsets (post-selection, best of 4). Santa window: 27 trades, 3 of them early, so unusable evidence.
+Variants this run: 4 skip rules + 1 tilt = 5, after 248 earlier runs.
+Verdict: NO EDGE, NOT a promotion candidate. Not added to challenger.py, live files untouched. Test: tests/test_lab_halloween.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
