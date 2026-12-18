@@ -6977,3 +6977,9 @@ Sources: https://concretumgroup.com/where-to-buy-the-deeper-dip/ (paywalled teas
 Mapping: entry-timing policies = lab_limit.py (run 22), lab_nextopen.py, lab_depth.py / lab_dipsize.py. Grep for entropy, hurst, kalman, bollinger, keltner, range expansion, turnover found prior coverage; garch, wavelet, up-volume, failed breakout have no script but are variants of volatility-ratio / volume features already tested (lab_vratio, lab_yz, lab_ewma, lab_volx) and would only add multiple-comparison noise. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if a family absent from the log is found; otherwise log a short duplicate check again.
+
+## 2026-12-18 (run 255) - web check, no new backtest (duplicates found)
+Sources: https://pyquantnews.substack.com/p/your-monthly-alpha-lab-deep-dive-d3d, https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/, https://anderson-review.ucla.edu/why-rising-stocks-sometimes-reverse-then-rally/, https://setup4alpha.substack.com/p/the-simplest-gap-down-reversal-trading (only search snippets read; unverified hypotheses).
+Mapping: multi-asset pullback = lab_mapull.py (run 221); asymmetric reversal = runs 14/30/39; gap-down reversal = lab_gap.py / lab_gap2.py / lab_gapday.py. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if a family absent from the log is found; the web search space looks exhausted.
