@@ -6959,3 +6959,9 @@ Sources: https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reve
 Result: every hit is already covered (cross-sectional bottom-K reversal run 50, asymmetric/idiosyncratic reversal runs 14/30/39, regression-z filter now live, elastic net on daily returns run 239). The unfiltered long-short version is a weaker form of the champion. No variants tried, so no multiple-comparison cost. Calendar effects are exhausted (runs 248-250), and no untested non-calendar family was found this run. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) from a family not yet in the log (grep first; candidates: ex-dividend timing if dividend data exists, corporate-action calendar).
+
+## 2026-12-18 (run 252) - ex-dividend / corporate-action timing: UNTESTABLE, no backtest
+The cached bars (bars_cache/bars.json.gz, 145 symbols, rows = date/open/high/low/close/volume) carry no dividend or corporate-action fields, and the sandbox cannot reach the data host, so ex-dividend timing cannot be tested. Earlier logs already note price-only data and the Alpaca paper account not simulating dividends. No variants tried, so no multiple-comparison cost. Live files untouched.
+Action item for the daily round (data only, not a rule change): if wanted, add a dividend/corporate-action fetch (Alpaca corporate actions endpoint) to the bars-cache job so this family can be tested later.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A) from a family not in the log (grep first); the calendar and cross-sectional reversal families are exhausted.
