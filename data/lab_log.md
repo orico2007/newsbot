@@ -6971,3 +6971,9 @@ Sources (fetched, unverified marketed backtests): https://backtest.substack.com/
 Mapping: limit-below-signal entries = lab_limit.py (run 22) and lab_nextopen.py; fixed-% profit target / limit exit = lab_target.py and lab_limitexit.py (run 129); RSI(2)/IBS triggers and ATR%/vol60 ranking are in the live family (vol60>=1.75% filter); Turnaround Tuesday = lab_dow.py. The article's own PF 1.69 is below the champion and it uses no stop or market filter. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B); web topics are close to exhausted, try a structural question (for example position-count stress under correlated drawdowns) after grepping first.
+
+## 2026-12-18 (run 254) - web check, no new backtest (duplicates found)
+Sources: https://concretumgroup.com/where-to-buy-the-deeper-dip/ (paywalled teaser: S&P 500 2010-2026, 70,000+ pullback trades, only the entry policy varies - buy at once, next session, or after a deeper selloff; says no policy is universally best; rules not public), plus the search hits already logged in run 251/253. Page contents treated as unverified hypotheses.
+Mapping: entry-timing policies = lab_limit.py (run 22), lab_nextopen.py, lab_depth.py / lab_dipsize.py. Grep for entropy, hurst, kalman, bollinger, keltner, range expansion, turnover found prior coverage; garch, wavelet, up-volume, failed breakout have no script but are variants of volatility-ratio / volume features already tested (lab_vratio, lab_yz, lab_ewma, lab_volx) and would only add multiple-comparison noise. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if a family absent from the log is found; otherwise log a short duplicate check again.
