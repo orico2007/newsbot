@@ -6965,3 +6965,9 @@ The cached bars (bars_cache/bars.json.gz, 145 symbols, rows = date/open/high/low
 Action item for the daily round (data only, not a rule change): if wanted, add a dividend/corporate-action fetch (Alpaca corporate actions endpoint) to the bars-cache job so this family can be tested later.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A) from a family not in the log (grep first); the calendar and cross-sectional reversal families are exhausted.
+
+## 2026-12-18 (run 253) - web check, no new backtest (duplicates found)
+Sources (fetched, unverified marketed backtests): https://backtest.substack.com/p/buying-weakness-on-the-nasdaq-100 (Nasdaq-100, RSI(3)<10 on top-half ATR% stocks, buy limit 1% below signal-day low next session, sell limit 1.75% above prior close, no stop; claimed PF 1.69, 1,668 trades), https://algotr.substack.com/p/the-mean-reversion-portfolio-that (IBS/RSI2/Turnaround Tuesday on index futures; paywalled, no rules given). Also seen: https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/?a=6080 (not fetched).
+Mapping: limit-below-signal entries = lab_limit.py (run 22) and lab_nextopen.py; fixed-% profit target / limit exit = lab_target.py and lab_limitexit.py (run 129); RSI(2)/IBS triggers and ATR%/vol60 ranking are in the live family (vol60>=1.75% filter); Turnaround Tuesday = lab_dow.py. The article's own PF 1.69 is below the champion and it uses no stop or market filter. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B); web topics are close to exhausted, try a structural question (for example position-count stress under correlated drawdowns) after grepping first.
