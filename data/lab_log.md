@@ -6953,3 +6953,9 @@ Variants this run: 4 skip rules + 1 tilt = 5, after 249 earlier runs.
 Verdict: NO EDGE / UNTESTABLE (sample too small). NOT a promotion candidate. Not added to challenger.py, live files untouched. Test: tests/test_lab_dst.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B); calendar effects are now exhausted (lunar, Halloween, Santa, DST, tax-loss, presidential cycle, opex, FOMC, TOM, DOW), so move to a non-calendar family.
+
+## 2026-12-18 (run 251) - web check, no new backtest (duplicates found)
+Sources: https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (daily bottom-K losers long / top-K winners short, no filters, results paywalled), https://www.nber.org/papers/w35840 (asymmetric idiosyncratic reversal), https://alphaarchitect.com/daily-stock-returns/ (daily-return predictors, covered by run 239). Page contents treated as unverified hypotheses.
+Result: every hit is already covered (cross-sectional bottom-K reversal run 50, asymmetric/idiosyncratic reversal runs 14/30/39, regression-z filter now live, elastic net on daily returns run 239). The unfiltered long-short version is a weaker form of the champion. No variants tried, so no multiple-comparison cost. Calendar effects are exhausted (runs 248-250), and no untested non-calendar family was found this run. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) from a family not yet in the log (grep first; candidates: ex-dividend timing if dividend data exists, corporate-action calendar).
