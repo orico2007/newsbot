@@ -7012,3 +7012,9 @@ Search: "stock mean reversion filter backtest new December 2026 turnover OR shor
 Result: every hit maps to a tested family or needs data we lack. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: only new data (dividends, corporate actions, short interest) would open a new family; otherwise a short duplicate check.
+
+## 2026-12-19 (run 261) - web check, no new backtest (duplicates found)
+Search: "daily bars stock strategy backtest new December 2026 short-term reversal OR pullback industry-adjusted OR sector-neutral OR volume dry-up". Hits (titles only, unverified): https://algomatictrading.substack.com/p/strategy-14-the-3-down-daily-pullback (consecutive down days = lab_streak.py / lab_streaksize.py), https://algomatictrading.substack.com/p/strategy-15-a-simple-short-system (shorts, runs lab_short/lab_bear), https://arxiv.org/html/2509.16707v2 (Increase Alpha paper, not read; title only), https://algotr.substack.com/p/this-2009-trading-strategy-still and https://algotr.substack.com/p/turnaround-tuesday-the-one-day-edge (Turnaround Tuesday = lab_dow.py), plus hits already logged in runs 251-260.
+Result: every readable hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: only new data (dividends, corporate actions, short interest) would open a new family; otherwise a short duplicate check.
