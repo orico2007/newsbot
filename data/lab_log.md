@@ -6983,3 +6983,8 @@ Sources: https://pyquantnews.substack.com/p/your-monthly-alpha-lab-deep-dive-d3d
 Mapping: multi-asset pullback = lab_mapull.py (run 221); asymmetric reversal = runs 14/30/39; gap-down reversal = lab_gap.py / lab_gap2.py / lab_gapday.py. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if a family absent from the log is found; the web search space looks exhausted.
+
+## 2026-12-19 (run 256) - duplicate check, no new backtest
+Run 253's suggested "position-count stress under correlated drawdowns" is already covered: lab_slots.py (run 105, slot crowding), lab_opencorr.py (run 42, open-position correlation), lab_fragility.py (run 115, absorption ratio / average correlation), lab_stress.py (run 40), lab_sizestress.py (run 11 slippage/gap stress). No web search done this run; earlier runs 251-255 found the web space exhausted. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A) with a fresh query set (new academic papers from 2026), or log a short duplicate check if nothing new.
