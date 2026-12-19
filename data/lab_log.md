@@ -7006,3 +7006,9 @@ Search: "stock return predictability daily bars new anomaly 2026 paper intraday 
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: only new data (dividends/corporate actions, run 252) would open a new family; otherwise short duplicate check.
+
+## 2026-12-19 (run 260) - web check, no new backtest (duplicates found)
+Search: "stock mean reversion filter backtest new December 2026 turnover OR short interest OR analyst daily pullback". Hits (titles only, unverified): https://setup4alpha.substack.com/p/12-momentum-indicators-tested and https://setup4alpha.substack.com/p/7-mean-reversion-indicators-alpha (oscillator families: Williams/Aroon/TSI/Keltner/CCI/stoch all have scripts), https://concretumgroup.substack.com/p/identifying-stocks-to-fade (fade-stock selection, runs 36/50/stockmem), https://dev.to/ayratmurtazin/does-the-stock-market-still-overreact-a-python-contrarian-strategy-3b7k (overreaction = lab_overreact.py), plus hits already logged in runs 251-259. Short interest and analyst data are not in the price-only cache (untestable, like run 252).
+Result: every hit maps to a tested family or needs data we lack. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: only new data (dividends, corporate actions, short interest) would open a new family; otherwise a short duplicate check.
