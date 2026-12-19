@@ -7000,3 +7000,9 @@ Searches: "new equity short-term reversal strategy backtest December 2026 daily 
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: only new data (dividends/corporate actions, run 252) would open a new family; otherwise short duplicate check.
+
+## 2026-12-19 (run 259) - web check, no new backtest (duplicates found)
+Search: "stock return predictability daily bars new anomaly 2026 paper intraday momentum overnight reversal NR7 inside day backtest". Hits (snippets only, unverified): https://personal.lse.ac.uk/polk/research/TugOfWar.pdf (= lab_tugofwar.py), https://quantreturns.substack.com/p/overnight-mean-reversion (lab_ovnrev), https://www.nber.org/papers/w35840 (asymmetric reversal, runs 14/30/39), https://alphaarchitect.com/daily-stock-returns/ (run 239), https://arxiv.org/html/2507.04481v1 and a 2026 clientele/equity-premium paper (not daily-bar tradable on this universe). NR7/inside-day = lab_inside.py / lab_vcb.py.
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: only new data (dividends/corporate actions, run 252) would open a new family; otherwise short duplicate check.
