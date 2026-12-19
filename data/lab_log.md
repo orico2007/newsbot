@@ -7024,3 +7024,18 @@ Search: "stock pullback strategy backtest new anomaly daily bars December 2026 w
 Result: every hit maps to a tested calendar family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: only new data (dividends, corporate actions, short interest) would open a new family; otherwise a short duplicate check.
+
+## 2026-12-19 (run 263) - HEIKIN-ASHI candle state as a conditioner of the champion's dips (own idea; grep for Heikin found nothing). Script: lab_ha.py
+No web source (own idea; run 262 was web). Measures at the signal bar, bars up to it only: hastreak = consecutive bearish Heikin-Ashi candles; hanowick and hacolor (last HA candle bearish / no upper wick). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the portfolio cap), data through 2026-12-02, 2026 sealed.
+
+| rule | signals | flat PF per signal | early 21-23 PF | late 24-25 PF |
+|---|---|---|---|---|
+| champion tilted | 302 | 3.02 | 4.81 | 3.95 |
+| hastreak high (>= median streak) | 115 | 4.47 | 10.41 (n 36) | 2.51 (n 47) |
+| hastreak low | 187 | 2.55 | 3.32 | 5.10 |
+| hanowick / hacolor | 0 flagged high | - | - | - |
+
+All 302 dips are already Heikin-Ashi bearish on the signal bar, so color and no-upper-wick carry no information (identical to the champion). Only the streak length differs, and its direction flips between early (long streak better, 10.4 vs 3.3) and late years (long streak worse, 2.5 vs 5.1). Tilt 1.25x/0.75x on the early pick: PF 3.93 (champion 4.22), return 37.7% (45.4%), max DD 3.0% (2.5%), L12 PF 11.9 (13.9). Random-subset null: 93%, post-selection (best of 6), so not significant.
+Variants this run: 6 skip rules + 1 tilt = 7, after 262 earlier runs. Verdict: REJECT, inconsistent across periods, tilt worse than the champion on PF, return, drawdown and last 12 months. Not added to challenger.py, live files untouched. Test: tests/test_lab_ha.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
