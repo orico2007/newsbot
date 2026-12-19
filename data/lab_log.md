@@ -6988,3 +6988,9 @@ Next run: own idea (B) only if a family absent from the log is found; the web se
 Run 253's suggested "position-count stress under correlated drawdowns" is already covered: lab_slots.py (run 105, slot crowding), lab_opencorr.py (run 42, open-position correlation), lab_fragility.py (run 115, absorption ratio / average correlation), lab_stress.py (run 40), lab_sizestress.py (run 11 slippage/gap stress). No web search done this run; earlier runs 251-255 found the web space exhausted. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A) with a fresh query set (new academic papers from 2026), or log a short duplicate check if nothing new.
+
+## 2026-12-19 (run 257) - web check, no new backtest (duplicates found)
+Searches: "2026 short-term reversal novel signal daily bars", "quantpedia 2026 mean reversion overnight drift". Hits (search snippets only, unverified): https://arxiv.org/pdf/2511.12490 (drift-regime factor = lab_drift.py, run 160), https://www.nber.org/papers/w35840 (asymmetric reversal, runs 14/30/39), https://alphaarchitect.com/daily-stock-returns/ (run 239), https://quantreturns.substack.com/p/overnight-mean-reversion (runs 5/18/96, lab_ovnrev), https://quantifiedstrategies.substack.com/p/deep-pullback-strategy-only-14-drawdown (deep pullback / N-day-low family, lab_lown.py), https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (run 50/251).
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: the web and own-idea space is saturated; only new data (dividends/corporate actions, see run 252) would open a new family.
