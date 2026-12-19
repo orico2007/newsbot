@@ -6994,3 +6994,9 @@ Searches: "2026 short-term reversal novel signal daily bars", "quantpedia 2026 m
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: the web and own-idea space is saturated; only new data (dividends/corporate actions, see run 252) would open a new family.
+
+## 2026-12-19 (run 258) - web check, no new backtest (duplicates found)
+Searches: "new equity short-term reversal strategy backtest December 2026 daily bars filter", "quantpedia mean reversion stocks arxiv 2026 conditional reversal volume shock". Hits (search snippets only, unverified): https://www.marketcalls.in/python/short-term-reversal-on-nifty-50-a-backtest-in-python.html (plain reversal, other market), https://quantpedia.com/short-term-correlated-stress-reversal-trading/ (= run 40, lab_stress.py), https://quantpedia.com/strategies/combining-fundamental-fscore-and-equity-short-term-reversals (needs fundamentals, run 32), https://strategyquant.com/blog/tuesday-reversal-strategy-tested-on-nasdaq-100-and-sp-500-stocks/ (lab_dow.py), https://algomatictrading.substack.com/p/strategy-9-the-5-day-mean-reversion (5-day reversion, lab_lown/lab_weekly family), plus hits already logged in runs 251-257.
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: only new data (dividends/corporate actions, run 252) would open a new family; otherwise short duplicate check.
