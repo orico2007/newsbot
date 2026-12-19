@@ -7018,3 +7018,9 @@ Search: "daily bars stock strategy backtest new December 2026 short-term reversa
 Result: every readable hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: only new data (dividends, corporate actions, short interest) would open a new family; otherwise a short duplicate check.
+
+## 2026-12-19 (run 262) - web check, no new backtest (duplicates found)
+Search: "stock pullback strategy backtest new anomaly daily bars December 2026 weekly seasonality OR month-end OR post-holiday". Hits (titles only, unverified): https://www.cxoadvisory.com/guides/calendar-effects/, https://www.pulse.bot/stock-trading/news/the-ultimo-effect-in-stocks-40b26d81-a5ff-4d6d-970b-1a082e9ff4d4/ (month-end = lab_eom.py / lab_tom.py), https://www.quantconnect.com/forum/discussion/20416/january-effect-in-stocks-looks-great-on-5-years-falls-apart-on-27-years-a-lesson-in-overfitting/ (month-of-year / turn-of-year = lab_moy.py, lab_toy.py; the post itself warns about overfitting), https://sentimentrader.com/blog/monthly-anomalies-you-are-probably-not-aware-of-part-ii, https://finance.yahoo.com/news/investors-pin-hopes-january-barometer-133000797.html (holiday = lab_holiday.py).
+Result: every hit maps to a tested calendar family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: only new data (dividends, corporate actions, short interest) would open a new family; otherwise a short duplicate check.
