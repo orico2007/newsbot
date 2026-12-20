@@ -318,3 +318,9 @@ Checked (~06:30 UTC, market closed): Fri 12-18 stock session runs started before
 challengers.md (12-13 run, data through 12-11): "lab run187" still PROMOTE-CANDIDATE, streak 1 of 3; the 12-20 run will be the second. Earliest promotion after the 12-27 run.
 Research: none this round (idea space saturated; more variants only add selection bias).
 Decision: no change to live rules.
+
+## 2026-12-20 (UTC, Sunday) - round: monitoring check, no new backtest
+Checked (~06:30 UTC, market closed): Fri 12-18 stock session runs started from 04:25 UTC, before the 14:30 open; 0 failed runs among the last 100 (cancelled ones are queued duplicates). Report 12-18: 0 errors, equity $99,127, bear regime, 3 open longs. mr_scan.csv: gate_open=0 at the 12-18 close (design). Scorecard unchanged: 28 closed, PF 0.19 (swing 0.20, day 0.59, crypto 0.13); too few mean-reversion closes to compare with the backtest (win ~66-76%). Tests: 664 passed.
+challengers.md still shows the 12-13 run (data through 12-11); today's Sunday run had not started yet, so the "lab run187" streak (1 of 3) is unchanged. Earliest promotion after the 12-27 run.
+Research: none this round (idea space saturated; more variants only add selection bias).
+Decision: no change to live rules.
