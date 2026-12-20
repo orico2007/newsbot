@@ -7117,3 +7117,9 @@ Variants this run: 10 skip rules + 1 tilt = 11, after 269 earlier runs.
 Verdict: REJECT. Worse than the champion on PF, return, drawdown; 2025 worse. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc2.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-20 (run 271) - web check, no new backtest (duplicates found)
+Searches: "new stock mean reversion anomaly paper December 2026 SSRN daily returns overnight reversal", "Quantpedia new strategy 2026 stocks short-term pullback filter backtest". Hits (unverified): https://alphaarchitect.com/what-drives-momentum-and-reversal/ (day vs night signals = lab_ovnintra.py / lab_ovnrev.py), https://personal.lse.ac.uk/loud/LouPolkSkouras.pdf and the 2026 LPS clientele paper (overnight premium, run 7005 family / lab_ovnspy.py), https://www.nber.org/papers/w35840 (asymmetric reversals, run 268), https://alphaarchitect.com/daily-stock-returns/ (run 239), https://quantpedia.com/blog/page/4/ "Getting the Target Right in Return Prediction" (Cakici/Zaremba: ML models trained on rank targets; fetched summary gives no rule, only an ML-training claim, so not testable as a daily-bar rule; the cross-sectional rank family is runs 50/225), Quantified Strategies stochastic pullback posts (lab_stoch.py, run 6).
+Result: every hit maps to a tested family or is not a testable rule. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
