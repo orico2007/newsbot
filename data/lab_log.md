@@ -7046,3 +7046,19 @@ Own-idea check: distance above the 252d low is already run 44 (lab_price.py); SP
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if it is outside the 350+ logged families; new data (dividends, corporate actions, short interest) is still what would open a new family.
+
+## 2026-12-20 (run 265) - MASS INDEX, QSTICK and EASE OF MOVEMENT as conditioners of the champion's dips (own idea; grep for Mass Index / Qstick / Ease of Movement found nothing). Script: lab_mass.py
+No web source (own idea; run 264 was web). Measures at the signal bar, bars up to it only: massidx (25-bar sum of EMA9(range)/EMA9(EMA9(range))), qstick (8-bar mean of (close-open)/close), eom (14-bar mean ease of movement, price-scaled). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the portfolio cap), data through 2026-12-02, 2026 sealed.
+
+| rule | full PF (capped) | early 21-23 PF | late 24-25 PF |
+|---|---|---|---|
+| champion tilted | 4.22 | 4.81 | 3.95 |
+| massidx high / low | 3.75 / 3.56 | 3.79 / 2.78 | 3.74 / 5.26 |
+| qstick high / low | 3.98 / 3.10 | 4.26 / 3.31 | 3.71 / 3.03 |
+| eom high / low | 3.81 / 3.36 | 2.76 / 4.31 | 4.71 / 2.99 |
+
+Every sub-group is below the champion's PF, and the direction flips between early and late years for massidx and eom. Early pick (eom low, 4.31) tilted 1.25x/0.75x: PF 4.03 (champion 4.22), return 42.7% (45.4%), max DD 3.0% (2.5%), L12 PF 13.7 (13.9), PF per year 2021 6.9 / 2022 0.2 / 2023 3.6 / 2024 12.2 / 2025 1.9. Random-subset null 97%, but post-selection (best of 6), so not significant.
+Variants this run: 6 skip rules + 1 tilt = 7, after 264 earlier runs.
+Verdict: REJECT, tilt worse than the champion on every headline number. Not added to challenger.py, live files untouched. Test: tests/test_lab_mass.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
