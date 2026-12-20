@@ -7099,3 +7099,21 @@ Search: "daily bar stock strategy backtest new idea 2026 mean reversion conditio
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-20 (run 270) - KST, STOCHASTIC RSI, PVT, KLINGER and PARABOLIC SAR as conditioners of the champion's dips (own idea; grep for KST / StochRSI / PVT / Klinger / Parabolic / Supertrend found nothing). Script: lab_osc2.py
+No web source (own idea; run 269 was web). Measures at the signal bar, bars up to it only: kst (Pring, ROC10/15/20/30), stochrsi (RSI14 within its 14-bar range), pvt (20-bar change of price-volume trend / 20d avg volume), klinger (EMA34-EMA55 of signed volume force / avg volume), psar (close vs Parabolic SAR 0.02/0.2). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the portfolio cap), data through 2026-12-02, 2026 sealed.
+
+| rule (flat, per signal, 2021-25) | n | PF | early 21-23 PF (capped) | late 24-25 PF (capped) |
+|---|---|---|---|---|
+| champion tilted (capped) | 189 | 4.22 | 4.81 | 3.95 |
+| kst high / low | 146 / 156 | 3.03 / 3.00 | 7.24 / 2.91 | 3.52 / 4.76 |
+| stochrsi low (high has only 17 signals) | 285 | 3.81 | 6.83 | 3.75 |
+| pvt high / low | 134 / 168 | 2.28 / 4.19 | 3.54 / 3.25 | 2.99 / 6.44 |
+| klinger high / low | 136 / 166 | 2.70 / 3.26 | 3.27 / 3.48 | 2.48 / 5.40 |
+| psar high / low | 131 / 171 | 3.15 / 2.95 | 4.31 / 3.69 | 4.30 / 3.84 |
+
+Nothing is stable: kst flips between early and late, psar and stochrsi add nothing, and the volume-flow "low" subsets (pvt, klinger: capitulation selling already done) look good only in 2024-25 (6.44 / 5.40) while early years are below the champion (3.25 / 3.48). Early pick (kst high, 7.24 on only 34 signals) tilted 1.25x/0.75x: PF 4.00 (champion 4.22), return 42.5% (45.4%), max DD 3.2% (2.5%), L12 PF 16.4 (13.9), PF per year 2021 8.39 / 2022 0.33 / 2023 3.66 / 2024 12.68 / 2025 1.82. Random-subset null: beats only 50%, i.e. no information.
+Variants this run: 10 skip rules + 1 tilt = 11, after 269 earlier runs.
+Verdict: REJECT. Worse than the champion on PF, return, drawdown; 2025 worse. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc2.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
