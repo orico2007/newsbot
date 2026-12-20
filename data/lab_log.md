@@ -7087,3 +7087,9 @@ Variants this run: 8 skip rules + 1 tilt = 9, after 266 earlier runs.
 Verdict: REJECT as a promotion. Return is slightly lower than the champion, 2022 and 2025 are not better, and the gain is within multiple-comparison noise. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-20 (run 268) - web check, no new backtest (duplicates found)
+Searches: "short-term reversal strategy stocks new research 2026 daily bars backtest abnormal volume attention overreaction", "arXiv 2026 mean reversion equities machine learning-free rule daily OHLC out-of-sample pullback". Hits (unverified): https://www.nber.org/papers/w35840 (re-fetched abstract: residual reversal, negative shocks reverse faster = runs 14/30/39, regression-z filter already live), https://alphaarchitect.com/daily-stock-returns/ (run 239/184), https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ (run 221), https://algomatictrading.substack.com/p/strategy-14-the-3-down-daily-pullback (3-down family), https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (runs 50/225), https://arxiv.org/pdf/1909.04327 (old mean-reversion survey, long/short rank family). Not fetched: https://arxiv.org/abs/2602.18912, https://arxiv.org/abs/2606.29591 (titles unseen).
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
