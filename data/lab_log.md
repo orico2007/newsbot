@@ -7068,3 +7068,22 @@ Search: "stock strategy backtest daily bars volume-weighted reversal OR dollar v
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-20 (run 267) - AWESOME OSCILLATOR, PPO, DETRENDED PRICE OSC, COPPOCK as conditioners of the champion's dips (own idea; grep for Awesome / PPO / Detrended / Coppock found nothing). Script: lab_osc.py
+No web source (own idea; run 266 was web). Measures at the signal bar, bars up to it only: ao ((SMA5-SMA34 of median price)/close), ppo ((EMA12-EMA26)/EMA26), dpo (close vs SMA20 centred 11 bars back, /close), coppock (WMA10 of ROC14+ROC11). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, data through 2026-12-02, 2026 sealed.
+
+| rule (full 2021-25, capped) | n | PF | early 21-23 PF | late 24-25 PF |
+|---|---|---|---|---|
+| champion tilted | 189 | 4.22 | 4.81 | 3.95 |
+| ao low | 116 | 5.56 | 4.99 | 6.19 |
+| dpo low | 115 | 5.86 | 4.89 | 6.77 |
+| coppock low | 121 | 5.30 | 4.93 | 5.68 |
+| ppo low | 117 | 4.17 | 3.20 | 5.22 |
+| any "high" flag | 89-90 | 3.04-3.67 | 1.9-4.5 | 3.0-3.7 |
+
+Direction is consistent: dips whose short-term oscillator is already low (deeply oversold relative to its own history) do better, but these are subsets that skip about 40% of signals and mostly restate the dip depth the champion already selects (run 44 / zreg, dipsize families).
+Early pick (ao low, 4.99) tilted 1.25x/0.75x: PF 4.43 (champion 4.22), return 44.8% (45.4%), max DD 1.9% (2.5%), L12 PF 20.7 (13.9), PF per year 2021 6.85 / 2022 0.14 / 2023 3.87 / 2024 12.52 / 2025 2.23. Random-subset null: beats only 92% (flat PF 3.99), and it is best of 4 families x 2 sides after selection.
+Variants this run: 8 skip rules + 1 tilt = 9, after 266 earlier runs.
+Verdict: REJECT as a promotion. Return is slightly lower than the champion, 2022 and 2025 are not better, and the gain is within multiple-comparison noise. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
