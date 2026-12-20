@@ -7062,3 +7062,9 @@ Variants this run: 6 skip rules + 1 tilt = 7, after 264 earlier runs.
 Verdict: REJECT, tilt worse than the champion on every headline number. Not added to challenger.py, live files untouched. Test: tests/test_lab_mass.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-20 (run 266) - web check, no new backtest (duplicates found)
+Search: "stock strategy backtest daily bars volume-weighted reversal OR dollar volume pullback OR relative strength dip buying new 2026". Hits (titles only, unverified): https://backtest.substack.com/p/buying-weakness-on-the-nasdaq-100 (buy-weakness / N-day-low family, lab_lown.py), https://algotr.substack.com/p/the-mean-reversion-portfolio-that, https://algotr.substack.com/p/this-simple-1994-strategy-still-wins, https://quantifiedstrategies.substack.com/p/rsi-drop-trading-strategy (RSI family, runs on RSI2/crsi), https://quantifiedstrategies.substack.com/p/volume-trading-strategy (volume = lab_relvol.py / lab_volx.py), https://setup4alpha.substack.com/p/tested-5-buy-the-dip-patterns-spy, https://www.pulse.bot/stock-trading/blogs/pullback-strategy-for-the-sp-500-8253106c-090d-4764-a642-f82b3caeaace/, plus hits already logged in runs 251-265 (3-down pullback, Tuesday reversal, 5-day reversion, shorts).
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
