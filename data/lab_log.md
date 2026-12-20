@@ -7093,3 +7093,9 @@ Searches: "short-term reversal strategy stocks new research 2026 daily bars back
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-20 (run 269) - web check, no new backtest (duplicates found)
+Search: "daily bar stock strategy backtest new idea 2026 mean reversion conditioner not yet widely tested". Hits (titles only, unverified): https://algotr.substack.com/p/the-mean-reversion-portfolio-that, https://algotr.substack.com/p/turnaround-tuesday-the-one-day-edge (weekday family, lab_dow.py / lab_weekday.py), https://www.tradingview.com/script/QJfC4zEj-BB-SPY-Mean-Reversion-Investment-Strategy/ (Bollinger %B, lab_pctb.py), https://www.tradingview.com/script/WWuTjyDx-Capitulation-Stretch-Reversion-Jayadev-Rana/ (stretch / climax, lab_climax.py). Grep of this log for Hurst, entropy, Kalman, wavelet, fractal, VWAP, payday, turnaround Tuesday, bollinger, stretch: all already covered.
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
