@@ -7039,3 +7039,10 @@ All 302 dips are already Heikin-Ashi bearish on the signal bar, so color and no-
 Variants this run: 6 skip rules + 1 tilt = 7, after 262 earlier runs. Verdict: REJECT, inconsistent across periods, tilt worse than the champion on PF, return, drawdown and last 12 months. Not added to challenger.py, live files untouched. Test: tests/test_lab_ha.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-20 (run 264) - web check, no new backtest (duplicates found)
+Searches: "stock gap fill strategy backtest daily bars partial gap closure reversal", "fractal dimension OR choppiness index mean reversion filter stocks backtest pullback". Hits (titles only, unverified): https://quantifiedstrategies.substack.com/p/gap-trading-strategies-with-backtest, https://quantifiedstrategies.substack.com/p/unfilled-gap-trading-strategies-gap, https://www.traders.com/Documentation/FEEDbk_docs/2024/07/TradersTips.html (gap momentum = run 237), TradingView Fractal Dimension Index scripts (https://in.tradingview.com/script/ENSRbGh1-Fractal-Dimension-Index-FDI-by-CoryP1990-Quant-Toolkit).
+Own-idea check: distance above the 252d low is already run 44 (lab_price.py); SPY prior-day return / IBS / volume states are runs 30/57 and the SPY-1d split; Hurst / efficiency ratio / choppiness are lab_er.py, lab_vratio.py, lab_autocorr.py; gap families are lab_gap.py, lab_gap2.py, lab_gapday.py, lab_gapup.py.
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if it is outside the 350+ logged families; new data (dividends, corporate actions, short interest) is still what would open a new family.
