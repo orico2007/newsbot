@@ -7195,3 +7195,9 @@ Variants this run: 10 skip rules + 1 tilt = 11, after 276 earlier runs.
 Verdict: REJECT. Worse than the champion on PF, return, drawdown and late years. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc4.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-21 (run 278) - web check, no new backtest (duplicates / not testable)
+Searches: "new daily-bar stock anomaly backtest 2026 ... short-term reversal volume-conditioned or overnight gap", "Quantpedia 2026 new equity strategy mean reversion S&P 500 stocks backtest". Fetched: https://arxiv.org/pdf/2605.11423 (5-minute MNQ futures, first-30-min/gap/volume classifier, 947 days; the author's own directional tests all failed; not daily stock bars, not testable here), https://quantifiedstrategies.substack.com/p/deep-pullback-strategy-only-14-drawdown (rules in an image / paywalled; index-level; deep-pullback = runs 24/26/62, lab_ddstack). Other hits already mapped: https://alphaarchitect.com/what-drives-momentum-and-reversal/ (lab_ovnintra), https://www.nber.org/papers/w35840 (run 39), https://alphaarchitect.com/daily-stock-returns/ (run 184/239), https://arxiv.org/pdf/1909.04327 (mean-reversion survey; portfolio-level families already tested).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files untouched, challenger.py unchanged.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
