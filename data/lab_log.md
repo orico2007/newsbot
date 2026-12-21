@@ -7123,3 +7123,9 @@ Searches: "new stock mean reversion anomaly paper December 2026 SSRN daily retur
 Result: every hit maps to a tested family or is not a testable rule. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-21 (run 272) - web check, no new backtest (duplicates found)
+Search: "stock pullback mean reversion new filter backtest December 2026". Hits (titles only, unverified): https://quantifiedstrategies.substack.com/p/deep-pullback-strategy-only-14-drawdown (drawdown depth = lab_dipsize / lab_depth), https://quantifiedstrategies.substack.com/p/a-simple-stochastic-pullback-strategy (lab_stoch / lab_osc2), https://algomatictrading.substack.com/p/strategy-14-the-3-down-daily-pullback (rule G, challengers.md), https://quantifiedstrategies.substack.com/p/new-low-trading-strategy (N-day low, lab_lown), https://setup4alpha.substack.com/p/stop-loss-mean-reversion-backtest (lab_stop / lab_stopcap), https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (lab_rank / lab_zrank), https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ (multi-asset, lab_etf / lab_gtaa).
+Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
