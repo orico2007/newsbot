@@ -7170,3 +7170,9 @@ Variants this run: 8 skip rules + 1 tilt = 9, after 274 earlier runs.
 Verdict: REJECT. Worse than the champion on PF, return, drawdown, L12; late years worse. Not added to challenger.py, live files untouched. Test: tests/test_lab_drought.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-21 (run 276) - web check, no new backtest (duplicates / paywalled)
+Searches: "stock strategy backtest daily bars new anomaly December 2026", "Quantified Strategies new trading strategy stocks mean reversion exit rule". Hits (unverified): https://alphaarchitect.com/daily-stock-returns/ (run 239), https://www.quantconnect.com/forum/discussion/20416/january-effect-in-stocks-looks-great-on-5-years-falls-apart-on-27-years-a-lesson-in-overfitting/ (calendar effect overfit warning; month-of-year = lab_moy / lab_seasmo), https://quantifiedstrategies.substack.com/p/turnaround-tuesday-strategy-backtest (lab_dow / run 35), https://quantifiedstrategies.substack.com/p/rsi-drop-trading-strategy (fetched: rules paywalled; only claims 81% win / PF 36 on S&P 500, not trusted; RSI-change reversion is the lab_crsi / lab_osc family), https://quantifiedstrategies.substack.com/p/qs-exit-exit-mean-reversion-strategies (exits = lab_exit / lab_exit2 / lab_target), https://quantpedia.com/quantpedia-in-november-2026/ (run 274).
+Result: every hit maps to a tested family or is not a testable rule. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
