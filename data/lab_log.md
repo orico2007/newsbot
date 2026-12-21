@@ -7201,3 +7201,22 @@ Searches: "new daily-bar stock anomaly backtest 2026 ... short-term reversal vol
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files untouched, challenger.py unchanged.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-21 (run 279) - PARKINSON VOL RATIO, VOLUME DRYNESS, GAP-DOWN COUNT, LOWER-LOW COUNT and GREEN-BAR SHARE as conditioners of the champion's dips (own idea; grep for Parkinson / gap count / dryness found nothing or one mention). Script: lab_osc5.py
+No web source (own idea; run 278 was web). Measures at the signal bar, bars up to it only: park (Parkinson vol 5d / 60d), dry (signal-bar volume / min volume of prior 5 bars), gaps (opens below prior close by >1% in last 10 bars), lows (lower lows in last 10 bars), green (share of close>open bars in last 20). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the portfolio cap), data through 2026-12-02, 2026 sealed.
+
+| rule (portfolio, 2021-25) | n | PF | early 21-23 PF | late 24-25 PF |
+|---|---|---|---|---|
+| champion tilted | 189 | 4.22 | 4.81 | 3.95 |
+| park high / low | 112 / 98 | 4.64 / 2.88 | 2.98 / 3.62 | 5.57 / 2.31 |
+| dry high / low | 94 / 122 | 3.35 / 3.23 | 2.40 / 5.49 | 3.88 / 2.40 |
+| gaps high / low | 56 / 143 | 5.54 / 3.06 | 6.45 / 3.16 | 4.79 / 3.02 |
+| lows high / low | 97 / 115 | 4.61 / 3.12 | 3.98 / 3.02 | 5.05 / 3.18 |
+| green high / low | 77 / 129 | 2.44 / 5.01 | 2.46 / 6.16 | 2.42 / 4.62 |
+
+Early pick (needs >=30 signals in 2021-23) = gaps high (PF 6.45 on 30 signals). Tilted 1.25x/0.75x: PF 4.25 (champion 4.22), return 39.6% (45.4%), max DD 2.3% (2.5%), L12 PF 17.2 (13.9), PF per year 2021 8.38 / 2022 0.14 / 2023 3.58 / 2024 13.2 / 2025 2.04. Random-subset null: pick beats 55% of random subsets = no information.
+Side observations, NOT results: "green low" (few green bars in prior 20) is above the champion in BOTH halves as a skip rule (6.16 early / 4.62 late, full PF 5.01) and "lows high" is steady (3.98 / 5.05), but neither was the early pick, both cut 30-50% of signals and lower return in the tilt framework, and picking them now is post-hoc among 10 rules. "green low" is close to the known down-streak / weakness family. Needs a fresh pre-registered threshold if re-tested.
+Variants this run: 10 skip rules + 1 tilt = 11, after 278 earlier runs.
+Verdict: REJECT. PF tied, return lower (39.6% vs 45.4%), 2022 and 2025 no better; random-null says no information. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc5.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
