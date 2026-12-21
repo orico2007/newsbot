@@ -7153,3 +7153,20 @@ Searches: "short-term stock reversal new research 2026 daily bars strategy backt
 Result: every hit maps to a tested family or is not a testable rule. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-21 (run 275) - SIGNAL DROUGHT and REPEAT-DIP history as conditioners of the champion's dips (own idea; grep for drought / second dip / prior dip found nothing). Script: lab_drought.py
+No web source (own idea; run 274 was web). Measures use only champion signals dated strictly before the signal: drought (calendar days since any earlier signal in the universe), rep90 (earlier signals on the same stock within 90 days), since_same (days since this stock's last signal), recent5 (universe signals in the prior 7 days). Flag = above the EXPANDING median of earlier signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the portfolio cap), data through 2026-12-02, 2026 sealed.
+
+| rule (portfolio, 2021-25) | n | PF | early 21-23 PF | late 24-25 PF |
+|---|---|---|---|---|
+| champion tilted | 189 | 4.22 | 4.81 | 3.95 |
+| drought high / low | 114 / 104 | 3.27 / 3.74 | 7.04 / 2.46 | 2.53 / 5.34 |
+| rep90 high / low | 74 / 148 | 3.30 / 3.63 | 2.09 / 6.23 | 4.33 / 2.82 |
+| since_same high / low | 111 / 112 | 3.10 / 3.71 | 6.38 / 2.65 | 2.49 / 4.83 |
+| recent5 high / low | 67 / 142 | 2.85 / 3.80 | 2.02 / 4.44 | 3.58 / 3.53 |
+
+Every measure flips sign between early and late years (drought high 7.04 early, 2.53 late). Early pick (drought high) tilted 1.25x/0.75x: PF 3.80 (champion 4.22), return 42.3% (45.4%), max DD 3.3% (2.5%), L12 PF 9.8 (13.9), PF per year 2021 8.34 / 2022 0.24 / 2023 3.53 / 2024 12.13 / 2025 1.70. Random-subset null: pick beats only 25% of random subsets, i.e. no information.
+Variants this run: 8 skip rules + 1 tilt = 9, after 274 earlier runs.
+Verdict: REJECT. Worse than the champion on PF, return, drawdown, L12; late years worse. Not added to challenger.py, live files untouched. Test: tests/test_lab_drought.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
