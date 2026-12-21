@@ -7129,3 +7129,21 @@ Search: "stock pullback mean reversion new filter backtest December 2026". Hits 
 Result: every hit maps to a tested family. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-21 (run 273) - BALANCE OF POWER, HULL MA, TAIL RATIO, GINI and LAGUERRE RSI as conditioners of the champion's dips (own idea; grep for Balance of Power / Hull / tail ratio / Gini / Laguerre found nothing). Script: lab_osc3.py
+No web source (own idea; run 272 was web). Measures at the signal bar, bars up to it only: bop (20-bar mean of (c-o)/(h-l)), hull (close / Hull MA20 - 1), tail (95th pct / |5th pct| of 60 daily returns), gini (Gini of |daily return| over 60 bars), lag (Ehlers Laguerre RSI, gamma 0.5). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the portfolio cap), data through 2026-12-02, 2026 sealed.
+
+| rule (flat, per signal, 2021-25) | n | PF | early 21-23 PF (capped) | late 24-25 PF (capped) |
+|---|---|---|---|---|
+| champion tilted (capped) | 189 | 4.22 | 4.81 | 3.95 |
+| bop high / low | 130 / 172 | 2.48 / 3.57 | 2.76 / 4.58 | 4.56 / 3.76 |
+| hull high / low | 138 / 164 | 3.89 / 2.59 | 3.54 / 4.73 | 8.35 / 3.15 |
+| tail high / low | 120 / 182 | 3.00 / 3.04 | 6.40 / 3.07 | 3.71 / 2.91 |
+| gini high / low | 162 / 140 | 2.92 / 3.12 | 6.22 / 3.11 | 2.67 / 4.79 |
+| lag high / low | 131 / 171 | 2.04 / 4.38 | 2.16 / 8.39 | 6.71 / 2.70 |
+
+Every measure flips between early and late years (hull high 3.54 early vs 8.35 late; lag low 8.39 early vs 2.70 late; gini 6.22 vs 2.67). Early pick = lag low (8.39) tilted 1.25x/0.75x: PF 3.98 (champion 4.22), return 42.5% (45.4%), max DD 3.0% (2.5%), L12 PF 10.1 (13.9), PF per year 2021 7.15 / 2022 0.33 / 2023 3.87 / 2024 11.39 / 2025 1.88; late-years PF 3.59 vs 3.95. Random-subset null: the pick's flat PF beats 98% of random subsets, but the confirmation years are worse, and with 11 variants one 98% pick is expected by chance.
+Variants this run: 10 skip rules + 1 tilt = 11, after 272 earlier runs.
+Verdict: REJECT. Worse than the champion on PF, return, drawdown, L12 and 2024-25. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc3.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
