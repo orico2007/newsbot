@@ -7176,3 +7176,22 @@ Searches: "stock strategy backtest daily bars new anomaly December 2026", "Quant
 Result: every hit maps to a tested family or is not a testable rule. No variants tried, so no multiple-comparison cost. Live files untouched.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-21 (run 277) - DEMARKER, VERTICAL HORIZONTAL FILTER, TRIX, ELDER BULL POWER and CHAIKIN OSCILLATOR as conditioners of the champion's dips (own idea; grep for DeMarker / VHF / Elder / Chaikin found nothing or one mention). Script: lab_osc4.py
+No web source (own idea; run 276 was web). Measures at the signal bar, bars up to it only: dem (DeMarker 14), vhf (Vertical Horizontal Filter 28, trendiness), trix (1-bar change of triple EMA15), bull (Elder bull power, high - EMA13, / close), chaikin (EMA3-EMA10 of the A/D line / 20d avg volume). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the portfolio cap), data through 2026-12-02, 2026 sealed.
+
+| rule (portfolio, 2021-25) | n | PF | early 21-23 PF | late 24-25 PF |
+|---|---|---|---|---|
+| champion tilted | 189 | 4.22 | 4.81 | 3.95 |
+| dem high / low | 94 / 121 | 2.32 / 6.27 | 2.34 / 4.65 | 2.31 / 8.05 |
+| vhf high / low | 92 / 112 | 2.48 / 7.72 | 3.38 / 4.82 | 2.27 / 13.85 |
+| trix high / low | 87 / 116 | 4.55 / 3.78 | 10.4 / 2.87 | 3.61 / 4.85 |
+| bull high / low | 101 / 120 | 3.38 / 3.68 | 2.58 / 4.97 | 3.80 / 2.93 |
+| chaikin high / low | 79 / 124 | 5.01 / 3.69 | 5.58 / 3.95 | 4.65 / 3.58 |
+
+Early pick (picked on 2021-23, needs >=30 signals) = trix high (PF 10.4 on 32 signals). Tilted 1.25x/0.75x: PF 3.99 (champion 4.22), return 42.3% (45.4%), max DD 3.3% (2.5%), L12 PF 16.4 (13.9), PF per year 2021 8.02 / 2022 0.33 / 2023 3.61 / 2024 12.87 / 2025 1.82; late-years PF 3.71 vs 3.95. Random-subset null: the pick beats 54% of random subsets, i.e. no information.
+Side observation, NOT a result: "dem low" and "vhf low" (low trendiness before the dip) are above the champion in BOTH halves as skip rules, but they were not early picks (early PF 4.65 / 4.82 is no better than the champion's 4.81), they drop 36-41% of the signals, and both lean on 2024 (32 / 58 PF). Picking them now would be post-hoc selection among 10 rules. Both are the same "range, not trend" idea as runs on ER / choppiness / ADX; if re-tested it needs a fresh, pre-registered threshold.
+Variants this run: 10 skip rules + 1 tilt = 11, after 276 earlier runs.
+Verdict: REJECT. Worse than the champion on PF, return, drawdown and late years. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc4.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
