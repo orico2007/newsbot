@@ -7147,3 +7147,9 @@ Variants this run: 10 skip rules + 1 tilt = 11, after 272 earlier runs.
 Verdict: REJECT. Worse than the champion on PF, return, drawdown, L12 and 2024-25. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc3.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-21 (run 274) - web check, no new backtest (duplicates found)
+Searches: "short-term stock reversal new research 2026 daily bars strategy backtest", "Quantpedia blog December 2026 equity strategy". Hits (titles only, unverified): https://alphaarchitect.com/daily-stock-returns/ (run 239), https://www.nber.org/papers/w35840 (run 268), https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (lab_rank / lab_zrank), https://algotr.substack.com/p/this-simple-2009-strategy-still-wins (title only, no rule seen), https://quantpedia.com/quantpedia-in-november-2026/ and Quantpedia "Boundaries of Time Series Momentum" / "When Big Gets Small" (time-series momentum = lab_trendfactor / lab_clenow; size tier = lab_unisize; none gives a new daily-bar rule on the cached universe).
+Result: every hit maps to a tested family or is not a testable rule. No variants tried, so no multiple-comparison cost. Live files untouched.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
