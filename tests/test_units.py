@@ -113,7 +113,7 @@ def test_small_profile_overlay_and_default_unchanged(tmp_path):
     import yaml, rules_loader, pathlib
     live = pathlib.Path(__file__).resolve().parent.parent / "rules.yaml"
     base = rules_loader.load_rules(str(live))
-    assert base["profile"] == "standard" and base["day"]["enabled"] is True and base["swing"]["mr"]["size_mult"] == 2.5
+    assert base["profile"] == "standard" and base["day"]["enabled"] is False and base["swing"]["mr"]["size_mult"] == 2.5
     d = yaml.safe_load(live.read_text(encoding="utf-8")); d["profile"] = "small"
     p = tmp_path / "r.yaml"; p.write_text(yaml.safe_dump(d), encoding="utf-8")
     s = rules_loader.load_rules(str(p))

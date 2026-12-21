@@ -17,7 +17,7 @@ news:
 
 # ---------- מסחר יומי: נכנסים על חדשות חזקות, יוצאים לפני הסגירה ----------
 day:
-  enabled: true
+  enabled: false   # off 2026-12-21: live PF 0.59, never backtested
   min_score: 9                   # [V] "ציון מעל 8"
   allow_short: true
   max_positions: 3
@@ -89,7 +89,7 @@ signals:                         # אין יחס סיכוי-סיכון מיני�
     min_confluence: 45
     news_filter: true            # long pattern entries: skip when recent news is bearish (Claude score >= mr.veto_score) or revenue is shrinking
     min_tools: 3                 # כלל המחברת: לפחות 3 כלים בגרף (תבנית=2, פריצה=1, נפח=1, דגל=1, ...)
-    scan_watchlist_patterns: true
+    scan_watchlist_patterns: false   # off 2026-12-21: live 3/16 wins, backtest PF 1.16; mean-reversion only
     use_actives: true            # + המניות הפעילות ביותר היום
     max_universe: 120
     detectors: {}                # רשימת גלאים לכיבוי: {flag: false} וכו'
@@ -126,7 +126,7 @@ sector_cap: 2                    # מקסימום פוזיציות באותו ס
 
 # ---------- קריפטו 24/7 (לונג בלבד) ----------
 crypto:
-  enabled: true
+  enabled: false   # off 2026-12-21: live 1/4 wins, never backtested
   symbols: [BTC/USD, ETH/USD, SOL/USD, AVAX/USD, LINK/USD, DOGE/USD, LTC/USD, BCH/USD]
   position_pct: 3
   max_positions: 3

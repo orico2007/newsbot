@@ -4,6 +4,11 @@ from rules_loader import load_rules
 from models import Verdict, NewsItem
 
 R = load_rules(str(pathlib.Path(__file__).parent.parent / "rules.yaml"))
+# Live rules run mean-reversion only (day, crypto and chart-pattern scans are off since 2026-12-21);
+# the engine tests still need those code paths switched on.
+R["day"]["enabled"] = True
+R["crypto"]["enabled"] = True
+R.setdefault("signals", {}).setdefault("swing", {})["scan_watchlist_patterns"] = True
 
 def bar(c, v=1000, spread=0.1):
     return {"t": "x", "o": c, "h": c + spread, "l": c - spread, "c": c, "v": v}

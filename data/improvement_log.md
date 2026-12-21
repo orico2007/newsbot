@@ -330,3 +330,6 @@ Checked (~06:30 UTC, before the US open): Mon 12-21 stock session runs started a
 challengers.md (12-20 run, data through 12-18): "lab run187" is still PROMOTE-CANDIDATE, now the 2nd consecutive weekly run (PF 4.70 vs champion 4.17, return 75.4 vs 68.0). The 3rd would be the 12-27 run; promotion decision then, not before.
 Research: none this round (idea space saturated; more variants only add selection bias).
 Decision: no change to live rules.
+
+## 2026-12-21 (UTC, Monday) - Ori's order: use only the tested model (mean-reversion)
+Live PF 0.19 (28 closed) comes from chart-pattern swings (3/16 wins), day trades (3/8) and crypto (1/4), none of which has a strong backtest (pattern book PF 1.16). Mean-reversion, the 4.x backtest, has 1 live close because its SPY>200d gate has been closed. Set day.enabled=false, crypto.enabled=false, signals.swing.scan_watchlist_patterns=false. Mean-reversion rules unchanged. Open positions keep their stops. Tests: helpers re-enable those paths so engine tests still run. Not done: mr-only sector cap (needs code and a backtest-bar check).
