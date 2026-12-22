@@ -333,3 +333,9 @@ Decision: no change to live rules.
 
 ## 2026-12-21 (UTC, Monday) - Ori's order: use only the tested model (mean-reversion)
 Live PF 0.19 (28 closed) comes from chart-pattern swings (3/16 wins), day trades (3/8) and crypto (1/4), none of which has a strong backtest (pattern book PF 1.16). Mean-reversion, the 4.x backtest, has 1 live close because its SPY>200d gate has been closed. Set day.enabled=false, crypto.enabled=false, signals.swing.scan_watchlist_patterns=false. Mean-reversion rules unchanged. Open positions keep their stops. Tests: helpers re-enable those paths so engine tests still run. Not done: mr-only sector cap (needs code and a backtest-bar check).
+
+## 2026-12-22 (UTC, Tuesday) - round: monitoring check, no new backtest
+Checked (~06:30 UTC, before the US open): stock session runs continued overnight (latest 01:20 UTC, success); no failures in the last 30 runs (cancelled ones are queued duplicates). Report 12-21 (Mon): 0 errors, equity $99,198, bear regime, 3 open longs (DIS, MA, META), 0 entries/exits. Scorecard unchanged (28 closed, PF 0.19, mostly non-mean-reversion trades now disabled). Tests: 671 passed.
+challengers.md (12-20 run, data through 12-18): "lab run187" PROMOTE-CANDIDATE, streak 2 of 3; the 3rd would be the 12-27 run, so no promotion yet.
+Research: none this round (idea space saturated; more variants only add selection bias).
+Decision: no change to live rules.
