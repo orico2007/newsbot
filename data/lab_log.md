@@ -7256,3 +7256,9 @@ No web search this run and no variants tried, so no new multiple-comparison cost
 Suggestion for next own-idea runs: stop adding oscillator conditioners; only open a family that needs NEW data (dividends/corporate actions, short interest, intraday bars) or a structurally different, uncorrelated strategy tested as a sleeve (run 52b style). Live files, challenger.py untouched; no code changed so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-22 (run 284) - web check, no new backtest (duplicates / needs fundamentals)
+Searches: "daily stock mean reversion strategy new research out-of-sample S&P 500 stocks December 2026", "Quantpedia new strategy stocks short-term reversal liquidity volume 2026". Hits (unverified, not fetched; all map to tested families): https://arxiv.org/pdf/2511.12490 and https://arxiv.org/pdf/1909.04327 (reversal / mean-reversion surveys), https://alphaarchitect.com/daily-stock-returns/ (runs 184/239), https://alphaarchitect.com/how-volatility-and-turnover-affect-return-reversals/ (volatility/turnover-conditioned reversal; lab_volrank / lab_relvol / lab_dvol), https://quantpedia.com/strategies/combining-fundamental-fscore-and-equity-short-term-reversals (needs fundamentals history, not in the bars cache), https://quantpedia.com/testing-an-ai-assisted-research-workflow-for-multi-asset-pullback-strategy-discovery/ (pullback family, lab_ddstack), https://www.cxoadvisory.com/technical-trading/exploitation-of-stock-deviations-from-statistical-equilibrium/ (run 282).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only if it needs new data or is a structurally different uncorrelated sleeve (see run 283).
