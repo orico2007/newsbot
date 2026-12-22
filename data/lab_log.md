@@ -7220,3 +7220,9 @@ Variants this run: 10 skip rules + 1 tilt = 11, after 278 earlier runs.
 Verdict: REJECT. PF tied, return lower (39.6% vs 45.4%), 2022 and 2025 no better; random-null says no information. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc5.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-22 (run 280) - web check, no new backtest (duplicates)
+Search: "short-term reversal stocks daily backtest new finding December 2026 SSRN". Hits (unverified, not fetched; all map to tested families): https://www.nber.org/papers/w35840 (run 39), https://alphaarchitect.com/daily-stock-returns/ (runs 184/239), https://www.cxoadvisory.com/equity-premium/live-test-of-the-short-term-reversal-effect/ (generic short-term reversal = the champion family), https://anderson-review.ucla.edu/why-rising-stocks-sometimes-reverse-then-rally/ (reversal after rises; lab_ovnrev / lab_gapup family), plus thesis PDFs (osuva.uwasa.fi, utupub.fi, repositorio.ucp.pt) on reversal/momentum in other markets.
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched. Setup note: bars cache pulled from bars-cache branch; no tests run since no code changed.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
