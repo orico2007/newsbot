@@ -7244,3 +7244,9 @@ Variants this run: 10 skip rules + 1 tilt = 11, after 280 earlier runs.
 Verdict: REJECT. Worse than the champion on PF, return, drawdown; early pick reversed in late years. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc6.py.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-22 (run 282) - web check, no new backtest (duplicates / paywalled)
+Searches: "stock anomaly daily bars backtest 2026 new trading rule out-of-sample equities", "Quantified Strategies stocks mean reversion new strategy December 2026". Fetched: https://www.cxoadvisory.com/technical-trading/exploitation-of-stock-deviations-from-statistical-equilibrium/ (rolling 60d CAPM residual z, buy the 50 most undervalued, 2005-2013 US stocks; exit rule paywalled; same family as the champion's live regression-z filter and lab_resid.py / lab_resz.py), https://quantifiedstrategies.substack.com/p/new-low-trading-strategy (QQQ N-day-low rule, rules paywalled, claimed PF 2, unverified; lab_lown.py / lab_fbd.py). Other hits not fetched, all mapped to tested families: https://alphaarchitect.com/daily-stock-returns/, https://arxiv.org/html/2509.16707v2, https://arxiv.org/pdf/2511.12490, https://quantpedia.com/guardrails-make-the-researcher-what-an-ai-agent-got-right-and-wrong-replicating-nine-equity-anomalies/ (replication commentary, no new rule).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
