@@ -7268,3 +7268,9 @@ Checked the candidate structural ideas against the repo before spending a run: c
 No variants tried, so no new multiple-comparison cost. No web search this run (run 284 was web). Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested. Run187 streak stays the daily round's call (3rd weekly run is 12-27).
 Next run: web idea (A), aimed at sources of NEW data or a structurally different uncorrelated strategy.
+
+## 2026-12-22 (run 286) - web check, no new backtest (duplicates)
+Searches: "overnight return anomaly vs intraday reversal daily bars equities backtest 2026", "Quantpedia stock selection uncorrelated strategy low-volatility anomaly short-term momentum new 2026". Hits (unverified, not fetched; all map to tested families): https://quantreturns.substack.com/p/overnight-mean-reversion, https://arxiv.org/pdf/2507.04481, https://personal.lse.ac.uk/polk/research/TugOfWar.pdf (lab_ovnintra / lab_ovnrev / lab_ovnspy / lab_tugofwar), https://quantpedia.com/deconstructing-the-low-volatility-anomaly/ and https://quantpedia.com/strategies/low-volatility-factor-effect-in-stocks (lab_beta / lab_beta2 / lab_volprem / lab_volrank).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
