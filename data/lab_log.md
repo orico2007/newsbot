@@ -7262,3 +7262,9 @@ Searches: "daily stock mean reversion strategy new research out-of-sample S&P 50
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only if it needs new data or is a structurally different uncorrelated sleeve (see run 283).
+
+## 2026-12-22 (run 285) - saturation check, no new backtest (own idea slot)
+Checked the candidate structural ideas against the repo before spending a run: cross-sectional momentum (lab_xsmom, lab_resmom), sector rotation sleeve (lab_rotation/2, run 52b contraction sleeve), bear-regime long/short sleeves (lab_bear/2, lab_short), pairs (lab_pairs), T-bill cash yield (lab_tbill), limit/next-open entries (lab_limit, lab_nextopen), earnings proxies (lab_earnproxy, lab_pead), calendar effects (tom/eom/dow/halloween/lunar/dst). All already logged. Only families still needing NEW data (dividends/corporate actions, short interest, intraday bars, point-in-time fundamentals) remain open and the sandbox cannot reach those hosts.
+No variants tried, so no new multiple-comparison cost. No web search this run (run 284 was web). Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested. Run187 streak stays the daily round's call (3rd weekly run is 12-27).
+Next run: web idea (A), aimed at sources of NEW data or a structurally different uncorrelated strategy.
