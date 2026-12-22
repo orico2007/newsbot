@@ -7226,3 +7226,21 @@ Search: "short-term reversal stocks daily backtest new finding December 2026 SSR
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched. Setup note: bars cache pulled from bars-cache branch; no tests run since no code changed.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-22 (run 281) - CLOSE LOCATION, RANGE EXPANSION, CANDLE BODY SHARE, BARS SINCE 20D HIGH and SIGNAL-DAY RETURN as conditioners of the champion's dips (own idea). Script: lab_osc6.py
+No web source (own idea; run 280 was web). Measures at the signal bar, bars up to it only: clv (close location in day range), rng (day range / avg range 14), body (|c-o|/range), since (bars since the 20d high), ret1 (signal-day return). Flag = above the EXPANDING median of earlier champion signals. Champion = challenger.live_like, 10% x 12, 4/day, 302 signals 2021-25 (189 after the cap), data through 2026-12-02, 2026 sealed.
+
+| rule (portfolio, 2021-25) | n | PF | early 21-23 PF | late 24-25 PF |
+|---|---|---|---|---|
+| champion tilted | 189 | 4.22 | 4.81 | 3.95 |
+| clv high / low | 97 / 122 | 2.59 / 3.90 | 2.19 / 4.51 | 2.74 / 3.45 |
+| rng high / low | 111 / 110 | 4.04 / 3.27 | 3.29 / 3.71 | 4.41 / 2.96 |
+| body high / low | 115 / 103 | 3.69 / 2.86 | 5.19 / 2.67 | 3.24 / 3.04 |
+| since high / low | 87 / 126 | 3.61 / 4.46 | 6.06 / 3.58 | 2.96 / 5.24 |
+| ret1 high / low | 94 / 125 | 2.28 / 4.30 | 1.57 / 5.48 | 3.08 / 3.87 |
+
+Early pick (>=30 signals in 2021-23) = since high (PF 6.06 on 30 signals), which FLIPPED in 2024-25 (2.96). Tilted 1.25x/0.75x: PF 3.90 (champion 4.22), return 39.2% (45.4%), max DD 3.0% (2.5%), L12 PF 16.1 (13.9), PF per year 2021 8.12 / 2022 0.25 / 2023 3.50 / 2024 11.49 / 2025 1.81. Random-subset null: pick beats 87% of random subsets, but the half-split reversal shows it is not stable. Nothing beat the champion in both halves; no rule is a clean skip filter (closest: "ret1 low", 5.48 early / 3.87 late, but below the champion's 3.95 late and a post-hoc choice among 10).
+Variants this run: 10 skip rules + 1 tilt = 11, after 280 earlier runs.
+Verdict: REJECT. Worse than the champion on PF, return, drawdown; early pick reversed in late years. Not added to challenger.py, live files untouched. Test: tests/test_lab_osc6.py.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
