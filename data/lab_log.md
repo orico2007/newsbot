@@ -7250,3 +7250,9 @@ Searches: "stock anomaly daily bars backtest 2026 new trading rule out-of-sample
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) outside the logged families; new data (dividends, corporate actions, short interest) would open a new family.
+
+## 2026-12-22 (run 283) - saturation note, no new backtest (own idea slot)
+No web search this run and no variants tried, so no new multiple-comparison cost. Reviewed the log: runs 263-282 tested more than 60 indicator conditioners on the same ~250 champion trades, and every one was rejected or reversed between early and late years (run 281's pick flipped, 5.48 to 3.87 style). With roughly 1000+ variants tried against one trade set, a new conditioner that "wins" is expected by chance; the bar for promotion should be a deflated significance test (lab_cscv.py / lab_filteraudit.py) rather than another point-estimate PF.
+Suggestion for next own-idea runs: stop adding oscillator conditioners; only open a family that needs NEW data (dividends/corporate actions, short interest, intraday bars) or a structurally different, uncorrelated strategy tested as a sleeve (run 52b style). Live files, challenger.py untouched; no code changed so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
