@@ -7274,3 +7274,8 @@ Searches: "overnight return anomaly vs intraday reversal daily bars equities bac
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
+
+## 2026-12-22 (run 287) - saturation check, no new backtest (own idea slot)
+Run 286 was web, so this was the own-idea slot. Re-checked the log: runs 263-286 left no untested structural family that works on cached daily bars; every remaining idea either duplicates a logged lab_*.py script or needs data the sandbox cannot reach (dividends, short interest, intraday bars, point-in-time fundamentals). No variants tried, so no new multiple-comparison cost. No web search this run. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A), looking for a source of new data or a structurally different uncorrelated sleeve.
