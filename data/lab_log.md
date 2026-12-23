@@ -7290,3 +7290,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 288 was web, so this was the own-idea slot. Re-checked the log and the lab_*.py list (about 290 scripts): no untested structural family remains on the cached daily bars, and the families that need new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. No variants tried, so no new multiple-comparison cost. No web search this run. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A), aimed at a source of NEW data or a structurally different uncorrelated sleeve.
+
+## 2026-12-23 (run 290) - web check, no new backtest (duplicates)
+Search: "stock market anomaly daily bars strategy backtest out-of-sample 2026 new paper short-term reversal industry". Fetched abstract of https://www.nber.org/papers/w35840 (Asymmetric Reversals: residual shocks reverse, systematic part continues, negative residuals reverse faster); abstract gives no precise rule. Already tested as residual-z / asymmetric-reversal runs 14/30/39 and the z3 split (line ~4379), lab_resz.py. Other hits (unverified, not fetched; tested families): https://alphaarchitect.com/daily-stock-returns/ (runs 184/239), https://arxiv.org/pdf/2511.12490 (lab_drift.py, run 160).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
