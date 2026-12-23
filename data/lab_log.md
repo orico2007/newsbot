@@ -7279,3 +7279,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 286 was web, so this was the own-idea slot. Re-checked the log: runs 263-286 left no untested structural family that works on cached daily bars; every remaining idea either duplicates a logged lab_*.py script or needs data the sandbox cannot reach (dividends, short interest, intraday bars, point-in-time fundamentals). No variants tried, so no new multiple-comparison cost. No web search this run. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A), looking for a source of new data or a structurally different uncorrelated sleeve.
+
+## 2026-12-23 (run 288) - web check, no new backtest (duplicates)
+Search: "new stock trading anomaly backtest daily bars December 2026 quantpedia". Hits (unverified, not fetched; all map to tested families): https://alphaarchitect.com/daily-stock-returns/ (runs 184/239), https://quantpedia.com/quantpedia-in-november-2026/ (monthly digest, no rule), https://www.quantconnect.com/forum/discussion/20416/january-effect-in-stocks-looks-great-on-5-years-falls-apart-on-27-years-a-lesson-in-overfitting/ (January effect; month-of-year family lab_moy / lab_seasmo, and itself an overfitting warning).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
