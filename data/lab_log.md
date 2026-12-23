@@ -7301,3 +7301,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 290 was web, so this was the own-idea slot. Nothing new to test on cached daily bars: every structural family (momentum, rotation, bear/short, pairs, calendar, earnings proxies, oscillator conditioners) is already logged, and the families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. No variants tried, so no new multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-23 (run 292) - web check, no new backtest (duplicates)
+Search: "short-term reversal strategy stocks new evidence 2026 backtest holding period exit rule improvement". Fetched https://www.cxoadvisory.com/animal-spirits/refined-short-term-reversal-strategies: within-industry component of 1-month reversal (1982-2009, monthly long-short, 1.57% vs 0.67% a month); full formulas paywalled. This is the sector-peer / within-industry reversal family already in the champion (weakest-peer rank) and lab_sector*.py / lab_weakpeer.py. Other hits (unverified, not fetched; tested): https://algotr.substack.com/p/turnaround-tuesday-the-one-day-edge (lab_dow / lab_weekday), https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion, https://alphaarchitect.com/daily-stock-returns/, https://www.nber.org/papers/w35840 (run 290).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
