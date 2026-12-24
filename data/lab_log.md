@@ -7334,3 +7334,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 296 was web, so this was the own-idea slot. Re-read the last entries and data/challengers.md: champion PF 4.17 / 253 trades; run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars (about 300 lab_*.py scripts); families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-297 are no-ops, so more backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-24 (run 298) - web check, no new backtest (needs intraday bars)
+Search: "short-term mean reversion stock strategy backtest new research 2026 daily bars". Fetched https://algomatictrading.substack.com/p/strategy-26-raschke-ema-reversion: intraday EMA reversion on Nasdaq-100 CFD with 15-minute bars (trade only if no bar touched the EMA that session; target the EMA, flat at close). Reported PF 1.55, 70.8% win, 463 trades 2012-2026, EMA length not stated, code paywalled; unverified. Cannot be tested on cached daily bars (needs intraday touches). Other hits (not fetched, map to tested families): https://delphicalpha.substack.com/p/us-equity-cross-sectional-mean-reversion (run 292), https://finabase.io/learn/strategies/short-term-reversal, https://quantifiedstrategies.substack.com/p/30-ways-to-use-indicators-for-mean (oscillator conditioners, runs 263-281).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
