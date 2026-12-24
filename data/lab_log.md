@@ -7323,3 +7323,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 294 was web, so this was the own-idea slot. Re-checked the last entries and the lab_*.py list: no untested structural family remains on the cached daily bars; families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-295 are all no-ops, so more backtests of the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-24 (run 296) - web check, no new backtest (duplicates)
+Search: "cross-sectional mean reversion stocks consecutive down days volume-confirmed capitulation backtest daily bars". Hits (unverified, not fetched; all map to tested families): https://in.tradingview.com/script/WWuTjyDx-Capitulation-Stretch-Reversion-Jayadev-Rana/ (stretch/capitulation: lab_climax.py, lab_volx.py, lab_zdepth.py), https://www.pulse.bot/stock-trading/news/consecutive-down-days-strategy-6da16fbe-f77c-4350-b1c7-8edb448194d6/ (lab_streak.py, lab_streaksize.py), https://quantpedia.com/?p=44948 (pullback strategy discovery digest, no rule).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
