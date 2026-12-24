@@ -7345,3 +7345,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 298 was web, so this was the own-idea slot. Re-checked the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-299 are no-ops, so further backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-24 (run 300) - web check, no new backtest (duplicates)
+Search: "new short-term stock mean reversion strategy backtest daily bars 2026 quant research". Hits (unverified, not fetched; all map to tested families): https://delphicalpha.substack.com/p/the-mean-reversion-atlas-a-recipe (ML mean-reversion models; needs a fitted model, same multiple-comparison problem as lab_knn.py / lab_metalabel.py), https://technosight.substack.com/p/mean-reversion-100k-to-225k-since (panic-day reversion: lab_fear.py, lab_breadth.py), https://data.finzdata.com/s/short-term-reversal-5d-20d-top-3000-long-short-4d2975 and https://finlab.finance/en/blog/us-mean-reversion-strategy (5d/20d reversal, long-short: lab_stmom.py, lab_xsmom.py, shorts unproven), https://www.quantconnect.com/forum/discussion/3327/Enhanced+Short-Term+Mean+Reversion+Algorithm (old).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
