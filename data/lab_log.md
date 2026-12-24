@@ -7329,3 +7329,8 @@ Search: "cross-sectional mean reversion stocks consecutive down days volume-conf
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
+
+## 2026-12-24 (run 297) - saturation check, no new backtest (own idea slot)
+Run 296 was web, so this was the own-idea slot. Re-read the last entries and data/challengers.md: champion PF 4.17 / 253 trades; run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars (about 300 lab_*.py scripts); families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-297 are no-ops, so more backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
