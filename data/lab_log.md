@@ -7367,3 +7367,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 302 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars (about 300 lab_*.py scripts), and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-303 are no-ops; more backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-25 (run 304) - web check, no new backtest (duplicates)
+Search: "stock strategy backtest daily bars new research 2026 SSRN anomaly after-hours or limit-up reversal quantpedia". Hits (unverified, not fetched; all map to tested families): https://www.nber.org/papers/w35840 (Asymmetric Reversals: tested in run 39, lab_resz.py), https://quantpedia.com/tag/internal-bar-strength/ (IBS: core of the champion), https://alphaarchitect.com/daily-stock-returns/ and https://www.cxoadvisory.com/technical-trading/buy-intraday-loser-stocks-in-the-last-half-hour/ (daily-return signals / intraday loser reversal: lab_autocorr.py, lab_stmom.py; last-half-hour needs intraday bars, unreachable).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
