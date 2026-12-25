@@ -7378,3 +7378,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 304 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-305 are no-ops; more backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-25 (run 306) - web check, no new backtest (duplicates)
+Search: "stock anomaly daily bars backtest new paper 2026 volume-based reversal or momentum crash filter". Hits (unverified, not fetched; all map to tested families): https://alphaarchitect.com/volatility-management-momentum-crashes/ (vol-managed momentum: lab_volsize.py, lab_vol.py, lab_xsmom.py), https://www.nber.org/papers/w35840 and https://anderson-review.ucla.edu/why-rising-stocks-sometimes-reverse-then-rally/ (asymmetric reversals: run 39, lab_resz.py), https://alphaarchitect.com/daily-stock-returns/ (lab_autocorr.py), https://arxiv.org/pdf/2605.11423 (not opened).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
