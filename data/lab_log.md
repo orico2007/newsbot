@@ -7362,3 +7362,8 @@ Search: "overnight gap reversal after market-wide selloff stocks backtest daily 
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
+
+## 2026-12-25 (run 307) - saturation check, no new backtest (own idea slot)
+Run 302 (last in this file) was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars (about 300 lab_*.py scripts), and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-307 are no-ops, so more backtests on the same ~250 trades would only add multiple-comparison noise. Note: commit messages on origin mention runs 303-306 but this file ends at run 302, so run numbers from parallel sessions overlap; not fixed here. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
