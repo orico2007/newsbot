@@ -351,3 +351,9 @@ Checked (~06:30 UTC, before the US open): stock session runs continued overnight
 challengers.md unchanged since the 12-20 run: "lab run187" PROMOTE-CANDIDATE, streak 2 of 3; the 3rd would be the 12-27 run, so no promotion yet.
 Research: none this round (idea space saturated; more variants only add selection bias).
 Decision: no change to live rules.
+
+## 2026-12-25 (UTC, Friday, US market holiday) - round: monitoring check, no new backtest
+Checked (~06:30 UTC): stock session runs continued through 12-24 (latest success 23:26 UTC; a manual dispatch at 01:17 UTC 12-25 in progress); 0 failed runs among the last 100 (cancelled ones are queued duplicates). Report 12-24: 0 errors, equity $99,362, 3 open longs (DIS, MA, META), 0 entries/exits. Tests: 671 passed.
+challengers.md unchanged since the 12-20 run: "lab run187" PROMOTE-CANDIDATE, streak 2 of 3; the 3rd would be the 12-27 run, so no promotion yet.
+Research: none this round (idea space saturated; more variants only add selection bias).
+Decision: no change to live rules.
