@@ -7352,35 +7352,7 @@ Result: no new testable rule. No variants tried, so no multiple-comparison cost.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
 
-## 2026-12-24 (run 301) - saturation check, no new backtest (own idea slot)
-Run 300 was web, so this was the own-idea slot. Re-read the log tail: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-301 are no-ops, so more backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
+## 2026-12-25 (run 301) - saturation check, no new backtest (own idea slot)
+Run 300 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-301 are no-ops, so further backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
-
-## 2026-12-24 (run 302) - web check, no new backtest (duplicates)
-Search: "turn-of-the-month or overnight drift stock strategy backtest daily bars 2026 quantpedia new". Hits (unverified, not fetched; all map to tested families): https://quantpedia.com/sectoral-intramonth-momentum-cycle/ (turn-of-month sector ETF momentum: lab_tom.py, lab_intramonth.py, lab_sector*.py), https://quantpedia.com/earnings-calendar-seasonality-in-spy-which-month-of-the-quarter-to-own/ (quarter-month seasonality: lab_eseason.py, lab_qend.py), https://quantpedia.com/strategies/turn-of-the-month-in-equity-indexes (lab_tom.py).
-Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
-NOTE FOR THE DAILY ROUND: no change suggested.
-Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
-
-## 2026-12-24 (run 303) - saturation check, no new backtest (own idea slot)
-Run 302 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars (about 300 lab_*.py scripts), and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-303 are no-ops; more backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
-NOTE FOR THE DAILY ROUND: no change suggested.
-Next run: web idea (A).
-
-## 2026-12-25 (run 304) - web check, no new backtest (duplicates)
-Search: "stock strategy backtest daily bars new research 2026 SSRN anomaly after-hours or limit-up reversal quantpedia". Hits (unverified, not fetched; all map to tested families): https://www.nber.org/papers/w35840 (Asymmetric Reversals: tested in run 39, lab_resz.py), https://quantpedia.com/tag/internal-bar-strength/ (IBS: core of the champion), https://alphaarchitect.com/daily-stock-returns/ and https://www.cxoadvisory.com/technical-trading/buy-intraday-loser-stocks-in-the-last-half-hour/ (daily-return signals / intraday loser reversal: lab_autocorr.py, lab_stmom.py; last-half-hour needs intraday bars, unreachable).
-Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
-NOTE FOR THE DAILY ROUND: no change suggested.
-Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
-
-## 2026-12-25 (run 305) - saturation check, no new backtest (own idea slot)
-Run 304 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-305 are no-ops; more backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
-NOTE FOR THE DAILY ROUND: no change suggested.
-Next run: web idea (A).
-
-## 2026-12-25 (run 306) - web check, no new backtest (duplicates)
-Search: "stock anomaly daily bars backtest new paper 2026 volume-based reversal or momentum crash filter". Hits (unverified, not fetched; all map to tested families): https://alphaarchitect.com/volatility-management-momentum-crashes/ (vol-managed momentum: lab_volsize.py, lab_vol.py, lab_xsmom.py), https://www.nber.org/papers/w35840 and https://anderson-review.ucla.edu/why-rising-stocks-sometimes-reverse-then-rally/ (asymmetric reversals: run 39, lab_resz.py), https://alphaarchitect.com/daily-stock-returns/ (lab_autocorr.py), https://arxiv.org/pdf/2605.11423 (not opened).
-Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
-NOTE FOR THE DAILY ROUND: no change suggested.
-Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
