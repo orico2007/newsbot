@@ -7356,3 +7356,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 300 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (dividends, short interest, intraday bars, point-in-time fundamentals) are unreachable from the sandbox. Runs 283-301 are no-ops, so further backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-25 (run 302) - web check, no new backtest (duplicates)
+Search: "overnight gap reversal after market-wide selloff stocks backtest daily strategy Quantpedia 2026". Hits (unverified, not fetched; all map to tested families): https://quantreturns.substack.com/p/overnight-mean-reversion and https://www.cxoadvisory.com/technical-trading/overnightintraday-return-reversal-trading/ (overnight/intraday reversal: lab_ovnrev.py, lab_ovnintra.py), https://setup4alpha.substack.com/p/the-simplest-gap-down-reversal-trading and https://strategyquant.com/ja/blog/exploiting-market-overreactions-a-gap-fill-trading-strategy/ (gap fades: lab_gap.py, lab_gap2.py, lab_gapday.py), https://strategyquant.com/blog/tuesday-reversal-strategy-tested-on-nasdaq-100-and-sp-500-stocks/ (weekday effect: lab_dow.py, lab_weekday.py), https://quantpedia.com/?p=44948 (pullback discovery digest, already seen in run 296).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
