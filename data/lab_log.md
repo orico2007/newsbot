@@ -7378,3 +7378,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 308 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (intraday bars, dividends, short interest, point-in-time fundamentals) are unreachable from the sandbox. Further backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-26 (run 310) - web check, no new backtest (duplicates)
+Search: "stock market anomaly backtest daily bars new 2026 strategy relative strength pullback uncorrelated sleeve". Hits (unverified, not fetched; all map to tested families): https://delphicalpha.substack.com/p/buying-the-dip-on-s-and-p-500-stocks (sector dip buying: lab_sector*.py, lab_dipsize.py), https://tradinginvestingstrategies.substack.com/p/2-day-pullback-trading-strategy and https://algomatictrading.substack.com/p/strategy-14-the-3-down-daily-pullback (multi-day pullback: lab_streak.py), https://www.quantifiedstrategies.com/rsi-trading-strategy/ and https://docs.openalgo.in/trading-platform/python/backtesting/examples/rsi-pullback (RSI pullback: lab_osc*.py, lab_crsi.py), https://github.com/Abhishek18071999/Jeron/pull/14 (RS-leader pullback: lab_rs60.py, lab_leaders.py).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
