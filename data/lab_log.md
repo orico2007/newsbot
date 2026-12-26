@@ -7411,3 +7411,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 314 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (intraday bars, dividends, short interest, point-in-time fundamentals) are unreachable from the sandbox. Further backtests on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-26 (run 316) - web check, no new backtest (duplicates)
+Search: "stock strategy backtest daily bars new anomaly December 2026 pullback in uptrend, post-Christmas, volatility contraction breakout". Hits (unverified, not fetched; all map to tested families): https://cxoadvisory.com/calendar-effects/stock-returns-around-christmas and https://optionsamurai.com/blog/santa-rally-backtest (Santa/holiday effects: lab_holiday.py, lab_toy.py), https://www.quantconnect.com/forum/discussion/20416/january-effect-in-stocks-looks-great-on-5-years-falls-apart-on-27-years-a-lesson-in-overfitting/p1 (January effect, warns of overfitting: lab_moy.py), https://quantifiedstrategies.substack.com/p/a-simple-stochastic-pullback-strategy (lab_stoch.py), https://roguequant.substack.com/p/the-quiet-breakout-edge-i-found-while (quiet breakout: lab_vcb.py, lab_vcb2.py, lab_inside.py).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
