@@ -1,58 +1,44 @@
 # Weekly review
 
-# Weekly Review (week ending 2026-12-18)
+# Weekly review: Dec 18–24, 2026
 
 ## 1. What worked and what did not
 
-**Sample:** 28 closed trades, which clears the 20-trade bar. Per-pattern and per-strategy cells are still tiny (mostly 1–6 trades), so I treat them as hints rather than proof.
+**This week:** equity went from $99,127 to $99,362 (+$235, +0.24%). There were no entries, exits or errors, so the gain came from the three open longs (DIS, MA, META), now up $170 unrealized combined. It says nothing yet about the Dec 21 rule changes.
 
-**Overall:** win rate 25.0%, avg P&L -2.65%, profit factor 0.19, avg R -0.35. Avg win is +2.56% against avg loss -4.39%. That combination of a low win rate and losses larger than wins is what drives the damage.
+**All closed trades (28):** 25% win rate, average -2.65% per trade, profit factor (PF) 0.19, average -0.35R. The average loss (-4.39%) is much larger than the average win (+2.56%).
 
-**By strategy**
-- **Day (8 trades):** the least bad. Win rate 37.5%, avg P&L -0.13%, PF 0.59, avg R +0.08, slippage 0.017%. It is roughly breakeven. This week's NVDA shorts closed at +0.67% (vwap_bounce), +0.38% and -0.19% (ema9_pullback_5m).
-- **Swing (16 trades):** the main drag. Win rate 18.8%, avg P&L -3.33%, PF 0.20, avg R -0.49, slippage 0.19%.
-- **Crypto (4 trades):** win rate 25%, avg P&L -4.97%, PF 0.13, avg R -0.66. The avg loss of -7.61% is large for a 3% position with a 10% max stop.
+| Strategy | Trades | Win % | Avg P&L % | PF | Status |
+|---|---|---|---|---|---|
+| Swing | 16 | 18.8 | -3.33 | 0.20 | On |
+| Crypto | 4 | 25.0 | -4.97 | 0.13 | Off since Dec 21 |
+| Day | 8 | 37.5 | -0.13 | 0.59 | Off since Dec 21 |
 
-**By pattern (very small n)**
-- Winners were single trades: avwap_reclaim (+3.54%), donchian55_W (+2.41%), vwap_bounce (+0.67%).
-- ema9_pullback_5m (6 trades): PF 0.70, avg -0.06%. It is a scratch strategy.
-- trend_pullback (4 trades): 25% win rate, avg -2.26%, PF 0.45.
-- cum_rsi2 (3 trades): avg -1.96%, PF 0.33.
-- Worst: news (2 trades, avg -9.80%, slippage 0.62%), adx_pullback_W (1 trade, -9.68%), trend_pullback_W (1 trade, -8.02%), spring_reversal (1 trade, -6.68%), fib_pullback (2 trades, -4.98%, slippage 0.67%) and higher_low_breakout (2 trades, -3.02%, slippage 0.52%).
+- **Worked:** `avwap_reclaim` (+3.54%), `donchian55_W` (+2.41%) and `vwap_bounce` (+0.67%) won, but each is a single trade.
+- **Did not work:** `news` (0 of 2, -9.80%), `fib_pullback` (0 of 2, -4.98%), `higher_low_breakout` (0 of 2, -3.02%) and `trend_pullback` (1 of 4, -2.26%).
+- **Mean reversion is largely untested live:** only 1 trade is labelled `mr_E`.
 
-**Week's equity:** from $99,201 to $99,127 over the five daily reports, a change of about -$74. Closed swing losses this week were COST (-3.47%) and LLY (-6.26%). Open swing positions DIS (-$38.78) and MA (-$39.97) are both still under water, and META is +$14.31.
+## 2. Suggested changes to rules.yaml
 
-**Backtest context:** the backtest's own numbers are weak. Across all 20,914 trades the profit factor is 0.87. Longs are slightly positive (PF 1.05) and shorts clearly negative (PF 0.76). The regime has been bear all week.
+The total passes 20 trades, but each signal has only 1–6. These are cautious risk reductions, not proven fixes.
 
-## 2. Suggested rules.yaml changes
+| # | Key and value | Live trades | Other evidence and caveats |
+|---|---|---|---|
+| 1 | `signals.swing.detectors: {higher_low_breakout: false, fib_pullback: false}` | 4 (0 wins) | Backtest PF 0.70 (291 trades) and 0.89 (329 trades). This is the best-supported change. |
+| 2 | `swing.scan.new_per_day: 1` (from 2) | 4 `trend_pullback` (1 win) | Backtest PF is 1.08 (534 trades), so throttle rather than disable. Check that these trades came from this scan. |
+| 3 | `swing.catalyst_min_score: 9` (from 8) | 2 `news` (0 wins) | Weak evidence. I can't tell whether both were swing entries or whether their scores were 8. |
+| 4 | `swing.mr.size_mult: 1.25` (from 2.5), until about 20 closed mean-reversion trades | 1 | A risk precaution, not a performance finding. It halves position size to 5% of equity, and also halves gains if the edge holds. |
 
-1. **`swing.pattern_size_mult`: 0.5 → 0.25.**
-   - Supported by 16 swing trades (PF 0.20, avg -3.33%).
-   - The comment cites a holdout PF of about 1.2, while live is nowhere near that. Cutting size limits the damage while the evidence builds, and it can be restored if live PF recovers.
-
-2. **`swing.long.max_stop_pct`: 12 → 8.**
-   - Supported by 16 swing trades (avg loss -5.13%) and by the individual losses of -9.68%, -8.02% and -6.26%, which are well beyond the planned risk.
-   - This is a process fix. It is only worth adopting if the tighter stop is actually enforced at the fill. Check why single losses reach -8% to -10% when the stop is capped at 12%.
-
-3. **`news.max_chase_pct`: 6 → 3, and consider a stricter `news.max_news_age_minutes` (15 → 10).**
-   - Supported by 2 news trades (avg -9.80%, slippage 0.62%).
-   - n=2 is thin, so treat this as a process fix for chasing, not a statistical conclusion.
-
-4. **`crypto.max_stop_pct`: 10 → 6, or `crypto.enabled: false` until fixed.**
-   - Supported by 4 trades (PF 0.13, avg loss -7.61%).
-   - The realized loss is far above what a 3% position should cost, so audit the stop and fill logic first. Entry slippage is reported as None for crypto, which means it is not being measured.
-
-5. **`signals.swing.min_confluence`: 45 → 55.**
-   - Supported by 16 swing trades. The META entry at confluence 52.8 would have been filtered, and it is currently slightly positive, so this is a weak change.
-   - The case rests on the backtest, where "3+ chart tools" is not better than ALL (PF 0.87 for both). I'd treat this as the lowest-confidence item and test it before relying on it.
-
-I have not suggested disabling any pattern. No pattern has the 15+ trades needed for the auto-disable rule, and no cell has enough data to justify a pattern-level change.
+**Process checks:**
+- `scan_watchlist_patterns` is off, but `signals.swing.use_actives` is still true. Confirm whether chart-pattern trades can still enter through it.
+- Log strategy, exit reason and news score for each closed trade.
 
 ## 3. Risks
 
-- **Regime mismatch:** the market has been in a bear regime all week, yet the bot opened a long swing (META, conf 52.8, size x0.39) and holds DIS and MA longs. Swing shorts are off because of their poor backtest, so in a bear tape the bot has no sensible edge except day shorts. Consider whether `market.veto_against` is being applied consistently to swing longs.
-- **Losing streak / loss asymmetry:** at a 25% win rate with a 1.7:1 loss-to-win ratio, expected value is strongly negative. Equity is down only about 0.9% from $100k, so position sizing is holding, but the trend is clear.
-- **Concentration:** NVDA was the day short on three consecutive days (12/14, 12/15, 12/16). It is one name, one direction and a falling-leader theme. The `cooldown_minutes: 90` rule does not limit repeated entries across days.
-- **Slippage:** it is low on day trades (0.017%) but high on higher_low_breakout (0.52%), fib_pullback (0.67%) and news (0.62%). That is a meaningful share of a 2–4% target, though those are 2 trades each.
-- **Data gaps:** the backtest table was cut off mid-row (channel_bounce), and crypto slippage is not recorded. I could not check the rest of the backtest or the crypto fill quality.
-- **Blocked ideas:** most blocks this week were "not shortable / hard to borrow". Day shorts are the only strategy near breakeven, so that constraint is capping the one thing that works.
+- **Stop size on mean reversion:** `max_stop_pct: 40` at 10% position size allows a loss of up to 4% of equity on one trade. That is twice `max_daily_loss_pct`, which only stops new activity and does not cap open losses. Gaps can make it worse.
+- **Correlated entries:** mean reversion buys when many stocks are oversold together, up to 4 new positions a day. Several could hit stops at once.
+- **Exposure limits:** 12 positions at 10% would be 120%, so the 90% gross cap binds first. The comment on that line says 60%, but the value is 90; confirm which you intend.
+- **Concentration now:** DIS and META are both communication services, which fills `sector_cap: 2` for that sector.
+- **Slippage:** the average is 0.132%, against 0.05% per side in the backtest. It is much higher for `fib_pullback` (0.669%), `news` (0.624%) and `higher_low_breakout` (0.521%).
+- **Losing streaks:** the data has no trade order, so I can't measure them. A 25% win rate makes long streaks likely.
+- **Regime:** it flipped from bear to bull on Dec 24. One day is not a confirmed trend, so watch the next entries closely.
