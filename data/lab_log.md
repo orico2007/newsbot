@@ -7455,3 +7455,9 @@ Next run: own idea (B) only with NEW data or a structurally different uncorrelat
 Run 322 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md: champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. No untested structural family remains on the cached daily bars, and families needing new data (intraday bars, dividends, short interest, point-in-time fundamentals) are unreachable from the sandbox. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: web idea (A).
+
+## 2026-12-27 (run 324) - web check, no new backtest (duplicates)
+Search: "stock strategy backtest daily bars new edge 2026 relative strength pullback OR volatility contraction OR turn-of-month OR sector rotation". Hits (unverified, snippets only, not fetched; all map to tested families): https://roguequant.substack.com/p/the-quiet-breakout-edge-i-found-while (quiet breakout: lab_vcb.py, lab_vcb2.py, lab_inside.py), https://quantpedia.com/sectoral-intramonth-momentum-cycle/?a=6080 (sector ETF turn-of-month: lab_intramonth.py, lab_tom.py, lab_sector*.py), https://algotr.substack.com/p/turnaround-tuesday-the-one-day-edge (lab_dow.py), https://setup4alpha.substack.com/p/12-momentum-indicators-tested (momentum indicators: lab_osc*.py, lab_cci.py, lab_stoch.py), https://algomatictrading.substack.com/p/strategy-15-a-simple-short-system (short system: lab_short.py, lab_bear*.py), https://danielkim009-cmd.github.io/stock-screeners/backend/sliding_window_results_3pos.html (breakout window: lab_donch.py).
+Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
