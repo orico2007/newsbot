@@ -363,3 +363,9 @@ Checked (~06:30 UTC): stock session runs continued through 12-25 (latest success
 challengers.md unchanged since the 12-20 run: "lab run187" PROMOTE-CANDIDATE, streak 2 of 3; the 3rd would be the 12-27 run, so no promotion yet.
 Research: none this round (idea space saturated; more variants only add selection bias).
 Decision: no change to live rules.
+
+## 2026-12-27 (UTC, Sunday) - round: monitoring check, no new backtest
+Checked (~06:30 UTC, market closed): stock session runs continued through 12-26 (latest success 22:42 UTC, two runs started 04:12 and 04:23 UTC 12-27 in progress); last failure was 12-11, none since. Report 12-24: 0 errors, equity $99,362, 3 open longs (DIS, MA, META), 0 entries/exits. Scorecard unchanged (28 closed, PF 0.19, from the now-disabled pattern/day/crypto paths); too few mean-reversion closes to compare with the backtest. Tests: 671 passed.
+challengers.md still shows the 12-20 run (data through 12-18); the weekly 'Champion vs challengers' run for 12-27 had not started yet. "lab run187" stays PROMOTE-CANDIDATE, streak 2 of 3, so the third-run condition is not met and promotion cannot happen this round. Next check: after the 12-27 run lands (if it is a 3rd consecutive PROMOTE-CANDIDATE, review the evidence, incl. last 12m and per-year consistency, before any change).
+Research: none this round (idea space saturated; more variants only add selection bias).
+Decision: no change to live rules.
