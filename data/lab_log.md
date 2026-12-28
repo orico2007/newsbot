@@ -7428,3 +7428,8 @@ Search: "stock strategy backtest daily bars new anomaly December 2026 mean rever
 Result: no new testable rule. No variants tried, so no multiple-comparison cost. Live files and challenger.py untouched; no code changed, so no tests run.
 NOTE FOR THE DAILY ROUND: no change suggested.
 Next run: own idea (B) only with NEW data or a structurally different uncorrelated sleeve (see run 283).
+
+## 2026-12-28 (run 319) - saturation check, no new backtest (own idea slot)
+Run 318 was web, so this was the own-idea slot. Re-read the log tail and data/challengers.md (data through 2026-12-24): champion unchanged (PF 4.17 / 253 trades); run187 remains the only PROMOTE-CANDIDATE. About 300 lab_*.py scripts already cover the structural families on the cached daily bars; families needing new data (intraday bars, dividends, short interest, point-in-time fundamentals) are unreachable from the sandbox. Re-testing on the same ~250 trades would only add multiple-comparison noise. No variants tried, no web search. Live files and challenger.py untouched; no code changed, so no tests run.
+NOTE FOR THE DAILY ROUND: no change suggested.
+Next run: web idea (A).
