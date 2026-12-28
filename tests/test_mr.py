@@ -311,3 +311,15 @@ def test_scan_record_failure_never_stops_trading(mk3, monkeypatch):
     (bot.DATA / "mr_scan.csv").mkdir()                    # cannot be opened as a file
     e.swing_pass(NOW, 10)
     assert b.orders and b.orders[0][2] == "buy"
+
+
+def test_washout_age2_and_apply_age_tilt():
+    from mr import washout_age2, apply_age_tilt
+    assert washout_age2({"A": [{"c": 1}] * 3}) is None
+    # yesterday oversold for all 40 stocks -> 2nd+ session
+    down = [{"c": c} for c in [100, 101, 100, 101, 100, 101, 100, 99, 97, 94, 90, 85, 80]]
+    assert washout_age2({f"S{i}": down for i in range(40)}) is True
+    up = [{"c": c} for c in [100, 99, 100, 99, 100, 99, 100, 99, 100, 101, 102, 103, 80]]
+    assert washout_age2({f"S{i}": up for i in range(40)}) is False
+    assert apply_age_tilt(1.0, True) == 1.25 and apply_age_tilt(1.0, False) == 0.75
+    assert apply_age_tilt(1.5, True) == 1.5 and apply_age_tilt(0.5, False) == 0.5 and apply_age_tilt(1.1, None) == 1.1

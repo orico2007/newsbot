@@ -432,6 +432,13 @@ class Engine:
                 self._mr_tilt, tilt_desc = mr.tilt_multiplier(bars, spy)
             except Exception as e:
                 log.warning("mr tilt failed: %s", e)
+            if cfg.get("age_tilt", True):
+                try:
+                    age2 = mr.washout_age2(bars, cfg.get("breadth_min", 0.10))
+                    self._mr_tilt = mr.apply_age_tilt(self._mr_tilt, age2)
+                    tilt_desc += f", washout {'2nd+ session' if age2 else '1st session' if age2 is False else 'age unknown'}"
+                except Exception as e:
+                    log.warning("mr age tilt failed: %s", e)
         def peer3(sym):
             sec = SECTOR_OF.get(sym); xs = []
             for p, b in bars.items():

@@ -105,3 +105,20 @@ def tilt_multiplier(bars_by_sym, spy, hi=1.25, lo=0.75, clip=(0.5, 1.5)):
     m = max(clip[0], min(clip[1], m))
     desc = ", ".join(f"{n} {'hi' if on else 'lo'}" + (f" {v:.2f}" if v is not None else "") for n, on, v in flags)
     return round(m, 3), desc
+
+
+def washout_age2(bars_by_sym, thr=0.10, min_known=30):
+    """Lab run 187 (promoted): True if the market washout (>= thr of the universe at RSI2 < 10) was ALREADY on at the previous close,
+    i.e. today is at least the 2nd washout session in a row; False if yesterday was not a washout; None if too little data."""
+    known = []
+    for daily in bars_by_sym.values():
+        c = [b["c"] for b in daily[:-1]]
+        r = _rsi(c) if len(c) >= 7 else None
+        if r is not None: known.append(r)
+    if len(known) < min_known: return None
+    return sum(1 for v in known if v < 10) / len(known) >= thr
+
+def apply_age_tilt(mult, age2, hi=1.25, lo=0.75, clip=(0.5, 1.5)):
+    """Multiply the live size tilt by 1.25 (2nd+ washout session) or 0.75 (1st), clipped to 0.5-1.5x. None leaves it unchanged."""
+    if age2 is None: return mult
+    return round(max(clip[0], min(clip[1], mult * (hi if age2 else lo))), 3)

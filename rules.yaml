@@ -44,6 +44,7 @@ swing:
     zreg_window: 20
     max_stop_pct: 40             # mr stops are 4 ATR (median 11%, p90 18%); the generic 12% cap silently skipped ~40% of signals and ~70% of backtest return (lab run 91). 10% size => max loss at the stop is stop% x 10% of equity
     tilt: true                   # market-state size tilt (dispersion / SPY IBS / SPY volume), multiplier clipped 0.5-1.5x; lab runs 58-61: PF 3.7 vs 3.0, DD 2.9% vs 4.3% walk-forward
+    age_tilt: true               # lab run 187 (promoted 2026-12-28): size x1.25 from the 2nd washout session, x0.75 on the 1st, product with the tilt clipped 0.5-1.5x; PF 4.7 vs 4.17, 3 weekly wins, confirmed 1990-2015
     vol_min: 1.75                # only stocks whose 60d daily-return stdev >= 1.75% (backtest runs 8-12: PF 2.83 vs 1.88, same return, lower DD, better in every year)
     breadth_min: 0.10            # only buy dips when >= 10% of the universe has RSI2 < 10 (backtest: PF 1.79 vs 1.40, return 52% vs 37%); dips of lone stocks lose
     gate: spy200                 # SPY above its 200-day average (backtest PF 1.44-1.5); 'bull' = stricter regime (fewer trades)
