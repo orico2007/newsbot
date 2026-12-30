@@ -1,14 +1,16 @@
-# Daily report 2026-12-29
+# Daily report 2026-12-30
 
-- Equity: $99,321.78  |  Day P&L: **-6.79 (-0.01%)**
-- Entries: 0  |  Exits: 0  |  Trailing-stop raises: 0  |  Blocked ideas: 0  |  Errors: 0
+- Equity: $99,262.38  |  Day P&L: **-57.85 (-0.06%)**
+- Entries: 0  |  Exits: 1  |  Trailing-stop raises: 0  |  Blocked ideas: 0  |  Errors: 0
 
 ## Market
-Regime: **bear**. Leading: ITA (7.56), XLRE (7.18), XLC (7.18). Lagging: XBI (-2.77), XLK (-4.52), SMH (-11.01)
+Regime: **bear**. Leading: ITA (8.33), XLRE (7.58), XLC (5.92). Lagging: XBI (-2.8), XLK (-4.58), SMH (-11.97)
 
 ## Open positions
 | Symbol | Side | Qty | Unrealized P&L |
 |---|---|---|---|
-| DIS | long | 17 | +74.44 |
-| MA | long | 2 | +18.94 |
-| META | long | 2 | +36.46 |
+| MA | long | 2 | +3.64 |
+| META | long | 2 | +3.18 |
+
+## Exits
+- 20:45 DIS (swing): time stop 21d

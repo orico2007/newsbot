@@ -2,19 +2,20 @@
 
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
-| ALL | 28 | 25.0 | -2.65 | 2.56 / -4.39 | 0.19 | -0.35 | 0.132 |
+| ALL | 29 | 27.6 | -2.46 | 2.6 / -4.39 | 0.23 | -0.33 | 0.126 |
 
 ## By strategy
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
 | crypto | 4 | 25.0 | -4.974 | 2.92 / -7.61 | 0.13 | -0.66 | None |
 | day | 8 | 37.5 | -0.129 | 0.5 / -0.51 | 0.59 | 0.08 | 0.017 |
-| swing | 16 | 18.8 | -3.329 | 4.5 / -5.13 | 0.2 | -0.49 | 0.19 |
+| swing | 17 | 23.5 | -2.965 | 4.09 / -5.13 | 0.24 | -0.44 | 0.178 |
 
 ## By pattern / signal
 | | Trades | Win % | Avg P&L % | Avg win / loss % | Profit factor | Avg R | Entry slippage % |
 |---|---|---|---|---|---|---|---|
 | avwap_reclaim | 1 | 100.0 | 3.542 | 3.54 / 0 | None | 1.59 | 0.0 |
+| donchian55 | 1 | 100.0 | 2.851 | 2.85 / 0 | None | 0.43 | -0.018 |
 | donchian55_W | 1 | 100.0 | 2.41 | 2.41 / 0 | None | 0.21 | -0.006 |
 | vwap_bounce | 1 | 100.0 | 0.67 | 0.67 / 0 | None | 1.91 | 0.012 |
 | ema9_pullback_5m | 6 | 33.3 | -0.059 | 0.41 / -0.29 | 0.7 | -0.15 | 0.001 |
