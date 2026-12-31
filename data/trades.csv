@@ -28,3 +28,4 @@ closed,symbol,strategy,pattern,side,entry,exit,pnl_pct,R,held_days,entry_slip_pc
 2026-12-16T14:33:32.380700+00:00,LLY,swing,trend_pullback,long,1410.05,1321.81,-6.258,-1.17,16,0.008,stop/target/other
 2026-12-16T17:40:33.599273+00:00,NVDA,day,ema9_pullback_5m,short,119.67,119.9,-0.192,-1.0,0,-0.013,stop/target/other
 2026-12-30T20:46:52.392205+00:00,DIS,swing,donchian55,long,131.1512,134.89,2.851,0.43,21,-0.018,time stop 21d
+2026-12-31T20:46:37.765955+00:00,MA,swing,flag_W,long,674.58,665.305,-1.375,-0.17,21,0.015,time stop 21d
